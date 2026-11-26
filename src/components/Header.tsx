@@ -32,7 +32,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { baseUrl, navURL } from "@/utils/config";
+import { baseUrl } from "@/utils/config";
 
 export const Header = ({ itemupdate }: any) => {
 
@@ -88,6 +88,12 @@ export const Header = ({ itemupdate }: any) => {
             setCartList(apiCartList);
           }
         } catch (error) {
+          // 401 = stored token is expired/invalid: treat the user as logged out.
+          if (axios.isAxiosError(error) && error.response?.status === 401) {
+            sessionStorage.removeItem("authToken");
+            setToken(null);
+            return;
+          }
           console.error("Error fetching cart data:", error);
         }
       } else {
@@ -586,31 +592,7 @@ export const Header = ({ itemupdate }: any) => {
                       )}
                     </PopupState>
                   </Box>
-                ) : (
-                  <>
-                      <Link
-                        href="/login"
-                        className="custom-link"
-                        style={NavLinkCss({ isActive: false }) as React.CSSProperties}
-                      >
-                          <HoverTypography
-                            fontSize={{
-                              xs: "10px",
-                              sm: "10px",
-                              md: "13px",
-                              lg: "20px",
-                            }}
-                            sx={{
-                              fontSize: isLgDown ? "13px" : "14px",
-                              fontWeight: 500,
-                            }}
-                            isActive={false}
-
-                          >
-                            Login
-                          </HoverTypography>
-                        </Link></>
-                )}
+                ) : null}
               </Stack>
             )}
             {!isSmScreen && !isMediumScreen && (
@@ -644,7 +626,7 @@ export const Header = ({ itemupdate }: any) => {
                   </Button>
                 </Link>
 
-                {!token && (<Button component={Link} href={navURL + "login"} variant="outlined" sx={{ borderColor: "#00999E", color: "#007c80", borderRadius: "999px", textTransform: "none", fontWeight: 700, px: 2.5, py: 0.9, whiteSpace: "nowrap", "&:hover": { backgroundColor: "#effdff", borderColor: "#007c80" } }}>Student Login</Button>)}
+                {!token && (<Button component={Link} href="/login" variant="outlined" sx={{ borderColor: "#00999E", color: "#007c80", borderRadius: "999px", textTransform: "none", fontWeight: 700, px: 2.5, py: 0.9, whiteSpace: "nowrap", "&:hover": { backgroundColor: "#effdff", borderColor: "#007c80" } }}>Student Login</Button>)}
                 <Button type="button" variant="contained" disableElevation sx={{ backgroundColor: "#00999E", color: "white", borderRadius: "999px", textTransform: "none", fontWeight: 700, fontSize: isLgDown ? "12px" : "13px", px: isLgDown ? 2 : 2.5, py: isLgDown ? 0.85 : 1, whiteSpace: "nowrap", cursor: "pointer", "&:hover": { backgroundColor: "#007c80" } }}>Partner Login</Button>
                 <Link href={`/cart`} className="custom-link">
                   <Badge badgeContent={cartList?.length} color="secondary">

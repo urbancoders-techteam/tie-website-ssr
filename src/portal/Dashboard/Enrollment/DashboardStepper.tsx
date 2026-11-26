@@ -6,7 +6,13 @@ import EnrollmentProgramForm from "./EnrollmentProgramForm";
 import { buildEnrollmentPayload } from "./enrollmentProgram";
 import { axiosInstance } from "@/portal/utils/axiosConfig";
 
-const DashboardEnrollmentStepper = ({ embedded = false, onEnrolled }) => {
+const DashboardEnrollmentStepper = ({
+  embedded = false,
+  onEnrolled,
+}: {
+  embedded?: boolean;
+  onEnrolled?: () => void;
+}) => {
   const [successModalOpen, setSuccessModalOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [snackbarOpen, setSnackbarOpen] = useState(false);

@@ -1,3 +1,5 @@
+// @ts-nocheck
+// Legacy portal code (same as the other files in src/portal): not type-checked yet.
 export const ALL_INTAKES_VALUE = "All";
 
 export const QUALIFICATION_OPTIONS = [

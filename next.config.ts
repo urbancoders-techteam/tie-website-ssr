@@ -4,6 +4,8 @@ import { expandSeoBlogRedirects } from "./src/lib/blog/seoBlogRedirects";
 import { expandSeoIndiaUniversityRedirects } from "./src/lib/indiaUniversitySeoRedirects";
 
 const nextConfig: NextConfig = {
+  // Keep the dev server and production build from overwriting each other's chunks.
+  distDir: process.env.NODE_ENV === "development" ? ".next-dev" : ".next",
   env: {
     REACT_APP_WEB_URL: "/",
     REACT_APP_BASE_URL: process.env.NEXT_PUBLIC_BASE_URL ?? "",
@@ -37,8 +39,11 @@ const nextConfig: NextConfig = {
 
     config.module.rules.forEach((rule: never) => excludePortal(rule));
     config.module.rules.unshift({
-      test: /\.(png|jpe?g|gif|svg|webp|avif|ico|bmp|mp3|pdf)$/i,
-      include: portalDir,
+      // Only assets inside src/portal. A function `test` is used instead of `include`:
+      // with `include`, Next's own handling of `.svg` imports from /public stopped working.
+      test: (resource: string) =>
+        resource.startsWith(portalDir + path.sep) &&
+        /\.(png|jpe?g|gif|svg|webp|avif|ico|bmp|mp3|pdf)$/i.test(resource),
       type: "asset/resource",
     });
 
