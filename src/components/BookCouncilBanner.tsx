@@ -33,7 +33,7 @@ export type BookCouncilBannerProps = {
 };
 
 const DEFAULT_DESCRIPTION =
-  "Book your FREE counselling session today. 5,000+ students did — and never looked back.";
+  "Book your FREE counselling session today. 3,000+ students did — and never looked back.";
 
 export default function BookCouncilBanner({
   redirectPath,

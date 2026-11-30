@@ -1,6 +1,6 @@
 export default function SocialProof() {
   const stats = [
-    { number: '⭐ 1,000+', label: 'Students Successfully Placed in International Universities' },
+    { number: '⭐ 3,000+', label: 'Students Successfully Placed in International Universities' },
     { number: '⭐ High', label: 'Visa Success Rate with Expert Guidance' },
     { number: '⭐ Trusted', label: 'By Students Across India' }
   ]

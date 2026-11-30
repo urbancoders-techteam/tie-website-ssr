@@ -100,7 +100,7 @@ export default function Page() {
       <WhereYouAre />
       <BookCouncilBanner
         redirectPath="/thankyou"
-        description="Book your FREE counselling session today with one of India's most trusted overseas education consultants in India. 5,000+ students did, and never looked back."
+        description="Book your FREE counselling session today with one of India's most trusted overseas education consultants in India. 3,000+ students did, and never looked back."
       />
       <div id="home-testimonials"><Testimonial /></div>
       {/* <TaksheelaInsights /> */}

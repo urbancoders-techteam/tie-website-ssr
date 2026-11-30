@@ -33,7 +33,7 @@ export const studyAbroadImpactStats = [
   },
   {
     icon: "🎓",
-    value: 500,
+    value: 3000,
     suffix: "+",
     label: "Students Placed Globally",
     cardClassName: "border border-[#d9eeee] bg-white/45 text-[#0d233f] shadow-[0_20px_45px_rgba(13,35,63,0.07)]",
@@ -74,7 +74,7 @@ export const milestonesData = [
   {
     id: 4,
     icon: studyAbroadImageUrl + "milestone-4.png",
-    count: 500,
+    count: 3000,
     parameter: "+",
     title: "Students Placed",
   },

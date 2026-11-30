@@ -132,7 +132,7 @@ export const trustTaksheelaHero = {
 
 export const trustTaksheelaIntro = {
   eyebrow: "THE TAKSHEELA DIFFERENCE",
-  title: "Why 5,000+ Indian Students Trust Taksheela to Study Abroad",
+  title: "Why 3,000+ Indian Students Trust Taksheela to Study Abroad",
   description:
     "From shortlisting universities to visa filing and pre-departure briefings, Taksheela delivers trusted overseas education counselling in India, combining certified counsellors, transparent processes, and a technology-backed journey so you can plan your future abroad with confidence.",
   ctaLabel: "Book Free Counselling Session",

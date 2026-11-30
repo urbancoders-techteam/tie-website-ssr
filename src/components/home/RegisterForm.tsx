@@ -130,7 +130,7 @@ const RegisterForm = ({
           <h2 className="text-base font-extrabold text-white sm:text-lg">
             {heading} <span className="font-semibold text-white/70">— Free Consultation</span>
           </h2>
-          <p className="mt-1 text-xs text-white/70 sm:text-sm">5,000+ students guided. Let us guide you too.</p>
+          <p className="mt-1 text-xs text-white/70 sm:text-sm">3,000+ students guided. Let us guide you too.</p>
         </div>
       ) : (
         <h2 className="rounded-t-[20px] bg-[#00999E] py-2.5 text-center text-base font-semibold text-white sm:py-3 sm:text-lg">
