@@ -31,7 +31,7 @@ import WhyTaksheela from '@/components/study-abroad/new-changes/WhyTakhseela';
 const studyAbroadHeroStats = [
   { value: '10+', label: 'Years of Expert Counselling' },
   { value: '98%', label: 'Application Success Rate' },
-  { value: '500+', label: 'Students Placed Globally' },
+  { value: '3,000+', label: 'Students Placed Globally' },
   { value: '14+', label: 'Countries Covered' },
 ];
 

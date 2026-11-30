@@ -26,7 +26,7 @@ export const forParentsContent = {
   heroImageAlt:
     "Parents and counsellors collaborating over study abroad planning documents",
   stats: [
-    { value: "500+", label: "Students Guided" },
+    { value: "3,000+", label: "Students Guided" },
     { value: "98%", label: "Success Rate" },
     { value: "10+", label: "Years Experience" },
   ] as const,
