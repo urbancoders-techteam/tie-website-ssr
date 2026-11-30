@@ -87,6 +87,7 @@ export default function Page() {
       <HomeCounter />
       <div className="h-1 bg-white" aria-hidden="true" />
       <HomeSectionTabs />
+      <div id="home-testimonials"><Testimonial /></div>
       <div id="home-services"><OurServices /></div>
       <div id="home-study-abroad">
         <GlobalReach />
@@ -107,7 +108,6 @@ export default function Page() {
         className="!py-5 md:!py-6 lg:!py-6"
         description="Book your FREE counselling session today with one of India's most trusted overseas education consultants in India. 3,000+ students did, and never looked back."
       />
-      <div id="home-testimonials"><Testimonial /></div>
       {/* <TaksheelaInsights /> */}
       <WebinarEvent showBrochure />
       <Blogs />
