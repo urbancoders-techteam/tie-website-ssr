@@ -137,7 +137,7 @@ export const taksheelaEdge = {
 /** Why trust us — home section (TrustTaksheela) */
 export const trustTaksheelaHero = {
   image: homePageImageUrl + "home-taksheela-diffrences.jpg",
-  badgeValue: "15+",
+  badgeValue: "10+",
   badgeLabel: "YEARS TRUSTED",
 };
 
