@@ -2,7 +2,6 @@ import { homePageImageUrl, imageBaseUrl } from "@/utils/config";
 // import mbbsStudent from "@/assets/mbbs_student.png"
 
 const stbg = imageBaseUrl + "homestudybg.svg";
-const imbg = imageBaseUrl + "homeimmigrationbg.svg";
 const mbbg = imageBaseUrl + "homembbsbg.svg";
 const tpbg = imageBaseUrl + "hometestprepbg.svg";
 // const st = imageBaseUrl + "homestudyabroad.svg";
@@ -11,7 +10,6 @@ const tpbg = imageBaseUrl + "hometestprepbg.svg";
 
 // Overview Images
 const st = homePageImageUrl + "study-abroad-home.png";
-const im = homePageImageUrl + "immerssion-home.png";
 const ie = homePageImageUrl + "international-engagement-home.png";
 const mbbs = homePageImageUrl + "mbbs-home.jpg";
 
@@ -45,14 +43,6 @@ export const ourserviceshomedata = [
       "Study abroad consultants India — student with globe End-to-end guidance for UG, PG & PhD admissions in USA, UK, Canada, Germany, Australia & more. SOP, visa, scholarships, all covered.",
   },
   {
-    background: imbg,
-    image: im,
-    title: "IMMERSION",
-    path: "/immersion",
-    description:
-      "Short-term global programs (7–21 days) in Thailand, Malaysia, Dubai, Germany & France: industry exposure, university visits & cultural immersion.",
-  },
-  {
     background: mbbg,
     image: ie,
     title: "STUDY IN INDIA",
@@ -63,17 +53,16 @@ export const ourserviceshomedata = [
   {
     background: tpbg,
     image: mbbs,
-    title: "MBBS",
+    title: "MBBS Abroad",
     path: "/mbbs",
     description:
       "Affordable NMC/WHO-recognised MBBS in Russia, Uzbekistan, Georgia & Philippines. From ₹20 lakhs. Full application, visa & FMGE prep support.",
   },
 ];
 
-/** Top-left, top-right, bottom-left, bottom-right for the home services mosaic */
+/** Images for the home service cards, in service order. */
 export const ourServicesCornerImages = [
   { src: st, alt: "Study abroad consultants India — student with globe" },
-  { src: im, alt: "Group immersion experience abroad" },
   { src: ie, alt: "Academic writing and international engagement" },
   { src: mbbs, alt: "Medical education and MBBS pathways" },
 ];
