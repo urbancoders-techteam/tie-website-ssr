@@ -18,7 +18,6 @@ const FAQHome = dynamic(() => import("@/components/home/FAQHome"));
 const BookCouncilBanner = dynamic(() => import("@/components/BookCouncilBanner"));
 // const TaksheelaInsights = dynamic(() => import("@/components/home/TaksheelaInsights"));
 const WebinarEvent = dynamic(() => import("@/components/home/Webinar"));
-const DownloadBrochure = dynamic(() => import("@/components/home/DownloadBrochure"));
 const Blogs = dynamic(() => import("@/components/home/Blogs"));
 
 // Cache the route output for short windows to improve TTFB while staying fresh.
@@ -89,7 +88,14 @@ export default function Page() {
       <div className="h-1 bg-white" aria-hidden="true" />
       <HomeSectionTabs />
       <div id="home-services"><OurServices /></div>
-      <div id="home-study-abroad"><GlobalReach /></div>
+      <div id="home-study-abroad">
+        <GlobalReach />
+        <BookCouncilBanner
+          redirectPath="/thankyou"
+          className="!py-5 md:!py-6 lg:!py-6"
+          description="Book your FREE counselling session today with one of India's most trusted overseas education consultants in India. 3,000+ students did, and never looked back."
+        />
+      </div>
       <div id="home-mbbs"><MedicalEducation /></div>
       <div id="home-study-india"><StudyInIndiaHome /></div>
       <div id="home-test-prep"><TestPrepSectionHome /></div>
@@ -98,12 +104,12 @@ export default function Page() {
       <WhereYouAre />
       <BookCouncilBanner
         redirectPath="/thankyou"
+        className="!py-5 md:!py-6 lg:!py-6"
         description="Book your FREE counselling session today with one of India's most trusted overseas education consultants in India. 3,000+ students did, and never looked back."
       />
       <div id="home-testimonials"><Testimonial /></div>
       {/* <TaksheelaInsights /> */}
-      <WebinarEvent />
-      <DownloadBrochure />
+      <WebinarEvent showBrochure />
       <Blogs />
       <div id="home-faq"><FAQHome /></div>
     </>

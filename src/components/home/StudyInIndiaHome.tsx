@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import ContainerWrapper from "../ContainerWrapper";
 import HomeSectionHeader from "./HomeSectionHeader";
+import EventActions from "./EventActions";
 import { ProgramCard, type ProgramCardData } from "@/components/custom-component";
 import { studyInIndiaHome } from "@/constants/home";
 
@@ -274,6 +275,7 @@ export default function StudyInIndiaHome() {
             ›
           </button>
         </div>
+        <EventActions showBrochure />
       </ContainerWrapper>
     </section>
   );
