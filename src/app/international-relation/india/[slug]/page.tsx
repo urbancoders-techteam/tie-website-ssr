@@ -23,7 +23,7 @@ import {
   useState,
 } from "react";
 
-const bennettKnowMoreImages: Record<string, string> = {
+const knowMoreImages: Record<string, string> = {
   "campus life": "Campus Life",
   "how to apply": "How to Apply",
   "international students": "International Students",
@@ -187,11 +187,9 @@ export default function UniversityDetailsPage() {
                   item.url ? "hover:bg-gray-100" : ""
                 } border md:border-gray-300 rounded-md transition`}
               >
-                <div className={`relative mb-2 ${slug?.toLowerCase() === "bennett-university" ? "w-[75px] h-[75px]" : "w-[50px] h-[50px]"}`}>
+                <div className="relative mb-2 w-[75px] h-[75px]">
                   <Image
-                    src={slug?.toLowerCase() === "bennett-university"
-                      ? `${internationalRelationImageUrl}india/bennett-university/University%20Details/${encodeURIComponent(item.title)}.png`
-                      : item.image}
+                    src={`${internationalRelationImageUrl}india/University%20Details/${encodeURIComponent(item.title)}.png`}
                     alt={item?.title || "University image"}
                     fill
                     className="object-contain rounded-md"
@@ -324,10 +322,10 @@ export default function UniversityDetailsPage() {
         <div className="flex flex-wrap justify-center gap-6 mt-10">
           {data?.knowMore?.map((item: any) => {
             const imageName = typeof item?.label === "string"
-              ? bennettKnowMoreImages[item.label.trim().toLowerCase()]
+              ? knowMoreImages[item.label.trim().toLowerCase()]
               : undefined;
-            const image = slug?.toLowerCase() === "bennett-university" && imageName
-              ? `${internationalRelationImageUrl}india/bennett-university/Know%20More/${encodeURIComponent(imageName)}.png`
+            const image = imageName
+              ? `${internationalRelationImageUrl}india/Know%20More/${encodeURIComponent(imageName)}.png`
               : item?.image;
             return (
               <Link
