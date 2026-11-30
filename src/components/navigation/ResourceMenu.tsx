@@ -5,10 +5,11 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const resourceLinks = [
-  { href: "/aboutus", label: "About Us" },
+  { href: "/blogs", label: "Blog" },
   { href: "/webinar-events", label: "Webinar & Events" },
+  { href: "/study-abroad/university-finder", label: "University Finder" },
   { href: "/international-relation", label: "International Engagement" },
-  { href: "/blogs", label: "Blogs" },
+  { href: "/aboutus", label: "About" },
 ];
 const otherServiceLinks = [
   { href: "/test", label: "Test Prep" },
