@@ -7,7 +7,6 @@ const tabs = [
   { label: "Study Abroad", id: "home-study-abroad" },
   { label: "MBBS Abroad", id: "home-mbbs" },
   { label: "Study in India", id: "home-study-india" },
-  { label: "Global Immersion", id: "home-immersion" },
   { label: "Test Prep", id: "home-test-prep" },
   { label: "Why Taksheela", id: "home-why-taksheela" },
   { label: "Testimonials", id: "home-testimonials" },

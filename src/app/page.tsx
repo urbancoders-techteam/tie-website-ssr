@@ -12,7 +12,6 @@ import dynamic from "next/dynamic";
 
 const Testimonial = dynamic(() => import("@/components/home/Testimonials"));
 const GlobalReach = dynamic(() => import("@/components/home/GlobalReach"));
-const GlobalImmersionHome = dynamic(() => import("@/components/home/GlobalImmersionHome"));
 const StudyInIndiaHome = dynamic(() => import("@/components/home/StudyInIndiaHome"));
 const TestPrepSectionHome = dynamic(() => import("@/components/home/TestPrepSectionHome"));
 const FAQHome = dynamic(() => import("@/components/home/FAQHome"));
@@ -93,7 +92,6 @@ export default function Page() {
       <div id="home-study-abroad"><GlobalReach /></div>
       <div id="home-mbbs"><MedicalEducation /></div>
       <div id="home-study-india"><StudyInIndiaHome /></div>
-      <div id="home-immersion"><GlobalImmersionHome /></div>
       <div id="home-test-prep"><TestPrepSectionHome /></div>
       <div id="home-why-taksheela"><TrustTaksheela /></div>
       <GlobalDegree />
