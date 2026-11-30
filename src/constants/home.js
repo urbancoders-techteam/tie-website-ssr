@@ -186,7 +186,7 @@ export const trustTaksheelaFeatures = [
 ];
 
 export const globalReachIntro = {
-  eyebrow: "GLOBAL REACH",
+  eyebrow: "STUDY ABROAD",
   title: "Top Study Abroad Destinations for Indian Students",
   subtitle:
     "From tuition-free Germany to PR-pathway Canada, as experienced foreign education consultants in India we cover the full global map of higher education.",
