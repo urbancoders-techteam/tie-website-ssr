@@ -41,15 +41,17 @@ const fetchEvents = async (): Promise<EventData[]> => {
   }
 };
 
-export default async function WebinarEvent() {
+export default async function WebinarEvent({ showHeading = true }: { showHeading?: boolean }) {
   const eventData = await fetchEvents();
 
   return (
     <section className="bg-[#effdff] py-12 w-full overflow-hidden">
       <ContainerWrapper>
-        <div className="mb-10">
-          <HeadingTypography content="Webinar & Events" textAlign="center" />
-        </div>
+        {showHeading && (
+          <div className="mb-10">
+            <HeadingTypography content="Webinar & Events" textAlign="center" />
+          </div>
+        )}
 
         {eventData.length > 0 ? (
           <WebinarSlider eventData={eventData} />

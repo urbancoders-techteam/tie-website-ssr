@@ -14,6 +14,7 @@ export const STATIC_SITEMAP_PATHS: StaticPathConfig[] = [
   { path: "/international-relation", changeFrequency: "weekly", priority: 1 },
   { path: "/immersion", changeFrequency: "weekly", priority: 1 },
   { path: "/blogs", changeFrequency: "daily", priority: 0.9 },
+  { path: "/webinar-events", changeFrequency: "weekly", priority: 0.8 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
   { path: "/aboutus", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
