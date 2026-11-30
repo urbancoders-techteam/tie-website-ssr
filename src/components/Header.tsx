@@ -2,6 +2,7 @@
 "use client";
 
 import CloseIcon from "@mui/icons-material/Close";
+import HomeIcon from "@mui/icons-material/Home";
 import MenuIcon from "@mui/icons-material/Menu";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import {
@@ -322,6 +323,7 @@ export const Header = ({ itemupdate }: any) => {
                 sx={{
                   display: "flex",
                   alignItems: "center",
+                  gap: { md: 0.5, lg: 1 },
                   minWidth: { md: 130, lg: 160 },
                   flexShrink: 0,
                 }}
@@ -334,6 +336,17 @@ export const Header = ({ itemupdate }: any) => {
                     height={60}
                   />
                 </Link>
+                <Box
+                  component={Link}
+                  href="/"
+                  aria-label="Home"
+                  aria-current={isParentMenuSelected("Home") ? "page" : undefined}
+                  className="custom-link"
+                  onClick={() => setSelectedParentMenu("Home")}
+                  sx={{ display: "flex", alignItems: "center", justifyContent: "center", color: isParentMenuSelected("Home") ? "#00999E" : "#000", "&:hover": { color: "#00999E" } }}
+                >
+                  <HomeIcon sx={{ fontSize: 34 }} />
+                </Box>
               </Box>
             )}
 
@@ -505,20 +518,6 @@ export const Header = ({ itemupdate }: any) => {
                   minWidth: 0,
                 }}
               >
-                <Link
-                  href="/"
-                  className="custom-link"
-                  style={NavLinkCss({ isActive: isParentMenuSelected("Home") }) as React.CSSProperties}
-                  onClick={() => setSelectedParentMenu("Home")}
-                >
-                  <HoverTypography
-                    isActive={isParentMenuSelected("Home")}
-                    sx={{ fontSize: isLgDown ? "14px" : "15px", fontWeight: 500 }}
-                  >
-                    Home
-                  </HoverTypography>
-                </Link>
-
                 <UniversityMenu />
                 <UniversityDirectoryMenu />
 
