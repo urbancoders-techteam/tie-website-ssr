@@ -451,7 +451,7 @@ export const Header = ({ itemupdate }: any) => {
                           style={{ display: "block" }}
                         >
                           <HoverTypography sx={{ fontSize: "16px", fontWeight: 600 }}>
-                            Login
+                            Student Login
                           </HoverTypography>
                         </Link>
                       </Box>
@@ -460,6 +460,15 @@ export const Header = ({ itemupdate }: any) => {
                 </List>
 
                 <Box sx={{ px: 2, pb: 2, pt: 1 }}>
+                  <Button
+                    type="button"
+                    fullWidth
+                    variant="contained"
+                    disableElevation
+                    sx={{ backgroundColor: "#00999E", color: "white", borderRadius: "999px", textTransform: "none", fontWeight: 800, fontSize: "13px", py: 1.1, mb: 1, cursor: "pointer", "&:hover": { backgroundColor: "#007c80" } }}
+                  >
+                    Partner Login
+                  </Button>
                   <Link href="/contact" className="custom-link" onClick={handleDrawerClose}>
                     <Button
                       fullWidth
@@ -668,7 +677,8 @@ export const Header = ({ itemupdate }: any) => {
                   </Button>
                 </Link>
 
-                {!token && (<Button component={Link} href={navURL + "login"} variant="outlined" sx={{ borderColor: "#00999E", color: "#007c80", borderRadius: "999px", textTransform: "none", fontWeight: 700, px: 2.5, py: 0.9, "&:hover": { backgroundColor: "#effdff", borderColor: "#007c80" } }}>Login</Button>)}
+                {!token && (<Button component={Link} href={navURL + "login"} variant="outlined" sx={{ borderColor: "#00999E", color: "#007c80", borderRadius: "999px", textTransform: "none", fontWeight: 700, px: 2.5, py: 0.9, whiteSpace: "nowrap", "&:hover": { backgroundColor: "#effdff", borderColor: "#007c80" } }}>Student Login</Button>)}
+                <Button type="button" variant="contained" disableElevation sx={{ backgroundColor: "#00999E", color: "white", borderRadius: "999px", textTransform: "none", fontWeight: 700, fontSize: isLgDown ? "12px" : "13px", px: isLgDown ? 2 : 2.5, py: isLgDown ? 0.85 : 1, whiteSpace: "nowrap", cursor: "pointer", "&:hover": { backgroundColor: "#007c80" } }}>Partner Login</Button>
                 <Link href={`/cart`} className="custom-link">
                   <Badge badgeContent={cartList?.length} color="secondary">
                     <ShoppingCartIcon
