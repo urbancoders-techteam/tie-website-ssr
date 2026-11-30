@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const tabs = [
   { label: "Our Services", id: "home-services" },
-  { label: "Global Reach", id: "home-global-reach" },
+  { label: "Study Abroad", id: "home-study-abroad" },
   { label: "MBBS Abroad", id: "home-mbbs" },
   { label: "Study in India", id: "home-study-india" },
   { label: "Global Immersion", id: "home-immersion" },

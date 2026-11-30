@@ -90,7 +90,7 @@ export default function Page() {
       <div className="h-1 bg-white" aria-hidden="true" />
       <HomeSectionTabs />
       <div id="home-services"><OurServices /></div>
-      <div id="home-global-reach"><GlobalReach /></div>
+      <div id="home-study-abroad"><GlobalReach /></div>
       <div id="home-mbbs"><MedicalEducation /></div>
       <div id="home-study-india"><StudyInIndiaHome /></div>
       <div id="home-immersion"><GlobalImmersionHome /></div>
