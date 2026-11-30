@@ -400,6 +400,11 @@ export const Header = ({ itemupdate }: any) => {
                       </Link>
                     </Box>
                   ))}
+                  <Box sx={{ py: 1.5 }}>
+                    <Link href="/international-relation/india" className="custom-link" onClick={handleDrawerClose}>
+                      <HoverTypography isActive={location === "/international-relation/india"} sx={{ fontSize: "16px", fontWeight: 500 }}>Study India</HoverTypography>
+                    </Link>
+                  </Box>
                   <ResourceMenu otherServices mobile onNavigate={handleDrawerClose} />
                   <ResourceMenu mobile onNavigate={handleDrawerClose} />
                   <Box sx={{ py: 0.75 }}>
@@ -503,6 +508,13 @@ export const Header = ({ itemupdate }: any) => {
               >
                 <UniversityMenu />
                 <UniversityDirectoryMenu />
+                <Link
+                  href="/international-relation/india"
+                  className={`border-b-[3px] pb-1 text-sm font-medium xl:text-[15px] ${location === "/international-relation/india" ? "border-[#00999E] text-[#00999E]" : "border-transparent text-black hover:text-[#00999E]"}`}
+                  aria-current={location === "/international-relation/india" ? "page" : undefined}
+                >
+                  Study India
+                </Link>
 
 
                 <ResourceMenu otherServices />

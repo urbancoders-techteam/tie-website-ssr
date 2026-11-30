@@ -28,7 +28,8 @@ export default function ResourceMenu({
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const active = links.some(
-    (link) => pathname === link.href || pathname.startsWith(`${link.href}/`)
+    (link) => (pathname === link.href || pathname.startsWith(`${link.href}/`)) &&
+      !(link.href === "/international-relation" && pathname === "/international-relation/india")
   );
   return (
     <div
