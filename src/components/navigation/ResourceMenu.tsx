@@ -4,20 +4,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-const links = [
+const resourceLinks = [
   { href: "/aboutus", label: "About Us" },
   { href: "/webinar-events", label: "Webinar & Events" },
   { href: "/international-relation", label: "International Engagement" },
   { href: "/blogs", label: "Blogs" },
 ];
+const otherServiceLinks = [
+  { href: "/test", label: "Test Prep" },
+  { href: "/immersion", label: "Immersion" },
+];
 
 export default function ResourceMenu({
   mobile = false,
   onNavigate,
+  otherServices = false,
 }: {
   mobile?: boolean;
   onNavigate?: () => void;
+  otherServices?: boolean;
 }) {
+  const links = otherServices ? otherServiceLinks : resourceLinks;
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const active = links.some(
@@ -51,7 +58,7 @@ export default function ResourceMenu({
             : "border-transparent text-black hover:text-[#00999E]"
         }`}
       >
-        Resources
+        {otherServices ? "Other Services" : "Resources"}
       </button>
       {open && (
         <div

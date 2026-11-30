@@ -174,19 +174,6 @@ export const Header = ({ itemupdate }: any) => {
     );
   };
 
-  const NavLinkCss = ({
-    isActive,
-  }: {
-    isActive: boolean;
-  }): React.CSSProperties => ({
-    color: isActive ? "#00999e" : "",
-    display: "inline-block",
-    position: "relative",
-    borderBottom: "3px solid transparent",
-    paddingBottom: "4px",
-    // marginBottom: "-4px",
-  });
-
   const [selectedParentMenu, setSelectedParentMenu] = useState<any>("Home");
 
   // Sync selected menu with current pathname so correct item shows active + bottom underline
@@ -402,7 +389,7 @@ export const Header = ({ itemupdate }: any) => {
                   </IconButton>
                 </Box>
                 <List sx={{ padding: "0px 20px" }}>
-                  {navbarData.filter(menuItem => !["About Us", "International Engagement"].includes(menuItem.menu.name)).map(menuItem => menuItem.menu.name === "University" ? (
+                  {navbarData.filter(menuItem => !["About Us", "International Engagement", "Test Prep"].includes(menuItem.menu.name)).map(menuItem => menuItem.menu.name === "University" ? (
                     <Box key="university"><UniversityMenu mobile onNavigate={handleDrawerClose} /><UniversityDirectoryMenu mobile onNavigate={handleDrawerClose} /></Box>
                   ) : (
                     <Box key={menuItem.menu.link} sx={{ py: 1.5 }}>
@@ -413,11 +400,7 @@ export const Header = ({ itemupdate }: any) => {
                       </Link>
                     </Box>
                   ))}
-                  <Box sx={{ py: 1.5 }}>
-                    <Link href="/immersion" className="custom-link" onClick={handleDrawerClose}>
-                      <HoverTypography isActive={location === "/immersion"} sx={{ fontSize: "16px", fontWeight: 500 }}>Immersion</HoverTypography>
-                    </Link>
-                  </Box>
+                  <ResourceMenu otherServices mobile onNavigate={handleDrawerClose} />
                   <ResourceMenu mobile onNavigate={handleDrawerClose} />
                   <Box sx={{ py: 0.75 }}>
                     <Link
@@ -522,33 +505,7 @@ export const Header = ({ itemupdate }: any) => {
                 <UniversityDirectoryMenu />
 
 
-                <Link
-                  href="/test"
-                  className="custom-link"
-                  style={NavLinkCss({ isActive: isParentMenuSelected("Test Prep") }) as React.CSSProperties}
-                  onClick={() => setSelectedParentMenu("Test Prep")}
-                >
-                  <HoverTypography
-                    isActive={isParentMenuSelected("Test Prep")}
-                    sx={{ fontSize: isLgDown ? "14px" : "15px", fontWeight: 500 }}
-                  >
-                    Test Prep
-                  </HoverTypography>
-                </Link>
-                <Link
-                  href="/immersion"
-                  className="custom-link"
-                  style={NavLinkCss({ isActive: isParentMenuSelected("Immersion") }) as React.CSSProperties}
-                  onClick={() => setSelectedParentMenu("Immersion")}
-                >
-                  <HoverTypography
-                    isActive={isParentMenuSelected("Immersion")}
-                    sx={{ fontSize: isLgDown ? "14px" : "15px", fontWeight: 500 }}
-                  >
-                    Immersion
-                  </HoverTypography>
-                </Link>
-
+                <ResourceMenu otherServices />
                 <ResourceMenu />
 
                 {token ? (
