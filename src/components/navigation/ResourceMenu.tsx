@@ -6,6 +6,7 @@ import { useState } from "react";
 
 const links = [
   { href: "/aboutus", label: "About Us" },
+  { href: "/webinar-events", label: "Webinar & Events" },
   { href: "/international-relation", label: "International Engagement" },
   { href: "/blogs", label: "Blogs" },
 ];
@@ -50,7 +51,7 @@ export default function ResourceMenu({
             : "border-transparent text-black hover:text-[#00999E]"
         }`}
       >
-        Resource
+        Resources
       </button>
       {open && (
         <div
