@@ -6,6 +6,7 @@ import HeadingTypography from "../Heading";
 import { baseUrl } from "@/utils/config";
 import WebinarSlider from "../slider/WebinarSlider";
 import { formatDate } from "@/utils/methods";
+import EventActions from "./EventActions";
 
 interface EventData {
   title: string;
@@ -41,7 +42,7 @@ const fetchEvents = async (): Promise<EventData[]> => {
   }
 };
 
-export default async function WebinarEvent({ showHeading = true }: { showHeading?: boolean }) {
+export default async function WebinarEvent({ showHeading = true, showBrochure = false }: { showHeading?: boolean; showBrochure?: boolean }) {
   const eventData = await fetchEvents();
 
   return (
@@ -62,14 +63,7 @@ export default async function WebinarEvent({ showHeading = true }: { showHeading
             </p>
           </div>
         )}
-        <div className="mt-8 flex justify-center">
-          <a
-            href="tel:+919831241212"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00999E] px-6 py-3 text-white text-base sm:text-lg font-semibold shadow-md transition hover:bg-[#00777E]"
-          >
-            📞 Need Help Registering for an Event?
-          </a>
-        </div>
+        <EventActions showBrochure={showBrochure} />
       </ContainerWrapper>
     </section>
   );
