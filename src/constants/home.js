@@ -43,14 +43,6 @@ export const ourserviceshomedata = [
       "Study abroad consultants India — student with globe End-to-end guidance for UG, PG & PhD admissions in USA, UK, Canada, Germany, Australia & more. SOP, visa, scholarships, all covered.",
   },
   {
-    background: mbbg,
-    image: ie,
-    title: "STUDY IN INDIA",
-    path: "/international-relation",
-    description:
-      "Group immersion experience abroad Academic writing and international engagement Helping Indian HEIs build global partnerships, MoUs, faculty exchanges and international student mobility programs with world-class universities.",
-  },
-  {
     background: tpbg,
     image: mbbs,
     title: "MBBS Abroad",
@@ -58,13 +50,21 @@ export const ourserviceshomedata = [
     description:
       "Affordable NMC/WHO-recognised MBBS in Russia, Uzbekistan, Georgia & Philippines. From ₹20 lakhs. Full application, visa & FMGE prep support.",
   },
+  {
+    background: mbbg,
+    image: ie,
+    title: "STUDY IN INDIA",
+    path: "/international-relation",
+    description:
+      "Group immersion experience abroad Academic writing and international engagement Helping Indian HEIs build global partnerships, MoUs, faculty exchanges and international student mobility programs with world-class universities.",
+  },
 ];
 
 /** Images for the home service cards, in service order. */
 export const ourServicesCornerImages = [
   { src: st, alt: "Study abroad consultants India — student with globe" },
-  { src: ie, alt: "Academic writing and international engagement" },
   { src: mbbs, alt: "Medical education and MBBS pathways" },
+  { src: ie, alt: "Academic writing and international engagement" },
 ];
 
 /** Home — Taksheela Edge (why us) — icons: trophy | calculator | users | handshake | clipboardCheck | globe */
