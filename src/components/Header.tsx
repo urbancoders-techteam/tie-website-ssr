@@ -322,17 +322,6 @@ export const Header = ({ itemupdate }: any) => {
                     height={60}
                   />
                 </Link>
-                <Box
-                  component={Link}
-                  href="/"
-                  aria-label="Home"
-                  aria-current={isParentMenuSelected("Home") ? "page" : undefined}
-                  className="custom-link"
-                  onClick={() => setSelectedParentMenu("Home")}
-                  sx={{ display: "flex", alignItems: "center", justifyContent: "center", color: isParentMenuSelected("Home") ? "#00999E" : "#000", "&:hover": { color: "#00999E" } }}
-                >
-                  <HomeIcon sx={{ fontSize: 34 }} />
-                </Box>
               </Box>
             )}
 
@@ -505,6 +494,17 @@ export const Header = ({ itemupdate }: any) => {
                   minWidth: 0,
                 }}
               >
+                <Box
+                  component={Link}
+                  href="/"
+                  aria-label="Home"
+                  aria-current={isParentMenuSelected("Home") ? "page" : undefined}
+                  className="custom-link"
+                  onClick={() => setSelectedParentMenu("Home")}
+                  sx={{ display: "flex", alignItems: "center", justifyContent: "center", paddingBottom: "7px", color: isParentMenuSelected("Home") ? "#00999E" : "#000", "&:hover": { color: "#00999E" } }}
+                >
+                  <HomeIcon sx={{ fontSize: 34 }} />
+                </Box>
                 <StudyPathMenu groupIndex={1} />
                 <StudyPathMenu groupIndex={0} />
                 <Link
