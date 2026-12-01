@@ -5,7 +5,6 @@ import HomeSectionTabs from "@/components/home/HomeSectionTabs";
 import OurServices from "@/components/home/OurServices";
 import TrustTaksheela from "@/components/home/TrustTaksheela";
 import MedicalEducation from "@/components/home/MedicalEducation";
-import GlobalDegree from "@/components/home/GlobalDegree";
 import WhereYouAre from "@/components/home/WhereYouAre";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
@@ -101,7 +100,6 @@ export default function Page() {
       <div id="home-study-india"><StudyInIndiaHome /></div>
       <div id="home-test-prep"><TestPrepSectionHome /></div>
       <div id="home-why-taksheela"><TrustTaksheela /></div>
-      <GlobalDegree />
       <WhereYouAre />
       <BookCouncilBanner
         redirectPath="/thankyou"
