@@ -34,7 +34,7 @@ export default function HomeCounter() {
     >
       <ContainerWrapper className="px-0">
         <dl className="grid grid-cols-2 lg:grid-cols-4">
-          <div className={`flex flex-col items-center justify-center px-4 py-[25px] text-center sm:px-6 sm:py-[29px] lg:py-[19px] ${cellBorderClass(0)}`}>
+          <div className={`flex flex-col items-center justify-center px-4 py-[25px] text-center sm:px-6 sm:py-[29px] lg:items-start lg:px-0 lg:py-[19px] ${cellBorderClass(0)}`}>
             <dt className="sr-only">Google rating</dt>
             <dd>
               <a

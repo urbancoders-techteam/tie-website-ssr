@@ -22,9 +22,8 @@ import {
 } from "@mui/material";
 
 import { navbarData } from "@/constants/navbar";
-import UniversityMenu from "@/components/navigation/UniversityMenu";
-import UniversityDirectoryMenu from "@/components/navigation/UniversityDirectoryMenu";
 import ResourceMenu from "@/components/navigation/ResourceMenu";
+import StudyPathMenu from "@/components/navigation/StudyPathMenu";
 import Popover from "@mui/material/Popover";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import axios from "axios";
@@ -106,7 +105,7 @@ export const Header = ({ itemupdate }: any) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isMobile = useMediaQuery("(max-width:768px)");
   const isSmScreen = useMediaQuery(theme.breakpoints.down("sm"));
-  const isMediumScreen = useMediaQuery(theme.breakpoints.down("md"));
+  const isMediumScreen = useMediaQuery("(max-width:1350px)");
   const isLgDown = useMediaQuery(theme.breakpoints.down("lg"));
   const handleDrawerOpen = () => {
     setDrawerOpen(true);
@@ -389,9 +388,7 @@ export const Header = ({ itemupdate }: any) => {
                   </IconButton>
                 </Box>
                 <List sx={{ padding: "0px 20px" }}>
-                  {navbarData.filter(menuItem => !["About Us", "International Engagement", "Test Prep"].includes(menuItem.menu.name)).map(menuItem => menuItem.menu.name === "University" ? (
-                    <Box key="university"><UniversityMenu mobile onNavigate={handleDrawerClose} /><UniversityDirectoryMenu mobile onNavigate={handleDrawerClose} /></Box>
-                  ) : (
+                  {navbarData.filter(menuItem => !["About Us", "International Engagement", "Test Prep", "University"].includes(menuItem.menu.name)).map(menuItem => (
                     <Box key={menuItem.menu.link} sx={{ py: 1.5 }}>
                       <Link href={menuItem.menu.link} className="custom-link" onClick={handleDrawerClose}>
                         <HoverTypography isActive={location === menuItem.menu.link} sx={{ fontSize: "16px", fontWeight: 500 }}>
@@ -400,6 +397,8 @@ export const Header = ({ itemupdate }: any) => {
                       </Link>
                     </Box>
                   ))}
+                  <StudyPathMenu groupIndex={1} mobile onNavigate={handleDrawerClose} />
+                  <StudyPathMenu groupIndex={0} mobile onNavigate={handleDrawerClose} />
                   <Box sx={{ py: 1.5 }}>
                     <Link href="/international-relation/india" className="custom-link" onClick={handleDrawerClose}>
                       <HoverTypography isActive={location === "/international-relation/india"} sx={{ fontSize: "16px", fontWeight: 500 }}>Study India</HoverTypography>
@@ -494,7 +493,7 @@ export const Header = ({ itemupdate }: any) => {
             ) : (
               <Stack
                 direction="row"
-                spacing={isLgDown ? 2.25 : 3.25}
+                spacing={isLgDown ? 1.25 : 2}
                 display="flex"
                 justifyContent="center"
                 alignItems="center"
@@ -506,8 +505,8 @@ export const Header = ({ itemupdate }: any) => {
                   minWidth: 0,
                 }}
               >
-                <UniversityMenu />
-                <UniversityDirectoryMenu />
+                <StudyPathMenu groupIndex={1} />
+                <StudyPathMenu groupIndex={0} />
                 <Link
                   href="/international-relation/india"
                   className={`border-b-[3px] pb-1 text-sm font-medium xl:text-[15px] ${location === "/international-relation/india" ? "border-[#00999E] text-[#00999E]" : "border-transparent text-black hover:text-[#00999E]"}`}
