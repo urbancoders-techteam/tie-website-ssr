@@ -27,7 +27,7 @@ type ApiBannerRow = {
   bannerImg?: string;
 };
 
-const SLIDE_HEIGHT = "h-[620px] sm:h-[680px] md:h-[max(500px,calc(92dvh-220px))] md:max-h-[720px]";
+const SLIDE_HEIGHT = "h-[660px] sm:h-[720px] md:h-[max(540px,calc(92dvh-180px))] md:max-h-[760px]";
 const SLICK_FULL_HEIGHT =
   "[&_.slick-slider]:relative [&_.slick-slider]:h-full [&_.slick-slider]:overflow-visible [&_.slick-list]:h-full [&_.slick-track]:h-full [&_.slick-slide]:h-full [&_.slick-slide>div]:h-full";
 /** Pull dots inside the banner (slick-theme defaults to bottom:-25px, which clips below fixed-height heroes). */
