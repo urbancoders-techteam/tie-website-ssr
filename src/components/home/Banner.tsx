@@ -4,8 +4,8 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Slider from "react-slick";
 import Image from "next/image";
 import Link from "next/link";
-import RegisterForm from "./RegisterForm";
 import ContainerWrapper from "../ContainerWrapper";
+import ModalTrigger from "@/components/ModalTrigger";
 import { baseUrl } from "@/utils/config";
 import fallbackBannerImage from "@/assets/doctor.png";
 
@@ -27,15 +27,14 @@ type ApiBannerRow = {
   bannerImg?: string;
 };
 
-/** Leave room for the header and counter on desktop; keep enough height for the form. */
-const SLIDE_HEIGHT = "h-[calc(60.32vh-18px)] min-h-[294px] md:h-[max(481px,calc(104dvh-278px))]";
+const SLIDE_HEIGHT = "h-[620px] sm:h-[680px] md:h-[max(500px,calc(92dvh-220px))] md:max-h-[720px]";
 const SLICK_FULL_HEIGHT =
   "[&_.slick-slider]:relative [&_.slick-slider]:h-full [&_.slick-slider]:overflow-visible [&_.slick-list]:h-full [&_.slick-track]:h-full [&_.slick-slide]:h-full [&_.slick-slide>div]:h-full";
 /** Pull dots inside the banner (slick-theme defaults to bottom:-25px, which clips below fixed-height heroes). */
 const SLICK_DOTS =
   "[&_ul.slick-dots]:!relative [&_ul.slick-dots]:!inset-auto [&_ul.slick-dots]:!mt-0 [&_ul.slick-dots]:!mb-0 [&_ul.slick-dots]:!w-auto [&_ul.slick-dots]:!translate-none [&_li.slick-active>div]:!bg-[#00B2B8] [&_li.slick-active>div]:!opacity-100";
 const TITLE_CLASS =
-  "text-white text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight";
+  "text-[#102b43] text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight";
 const DEFAULT_CATEGORY = "TEST PREPARATION";
 const FALLBACK_BODY =
   "Expert coaching for IELTS, TOEFL, PTE, GRE, GMAT, SAT & DUOLINGO. Personalised study plans with certified trainers online and at centres across India.";
@@ -75,7 +74,7 @@ function BannerArrow({
       type="button"
       onClick={onClick}
       aria-label={direction === "prev" ? "Previous slide" : "Next slide"}
-      className="banner-mobile-arrow absolute bottom-6 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/25 text-white/85 backdrop-blur transition hover:bg-black/35 md:hidden"
+      className="banner-mobile-arrow absolute bottom-4 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-[#00999E]/25 bg-white text-[#007c80] shadow-sm transition hover:bg-[#dcf5f2] md:hidden"
       style={direction === "prev" ? { right: "3.25rem" } : { right: "1rem" }}
     >
       <span className="text-lg leading-none" aria-hidden>
@@ -114,14 +113,9 @@ function BannerHeroTitle({ title }: { title: string }) {
 
 function BannerFallback() {
   return (
-    <>
-      <div className={`relative w-full ${SLIDE_HEIGHT}`}>
-        <BannerSlide item={FALLBACK_BANNER} priority />
-      </div>
-      <div className="block bg-[#0B162C] px-4 pb-10 pt-5 md:hidden">
-        <RegisterForm floating={false} variant="dark" heading="Book Free Demo" />
-      </div>
-    </>
+    <div className={`relative w-full ${SLIDE_HEIGHT}`}>
+      <BannerSlide item={FALLBACK_BANNER} priority />
+    </div>
   );
 }
 
@@ -130,34 +124,34 @@ function BannerSlide({ item, priority = false }: { item: BannerItem; priority?: 
   const body = item.content || FALLBACK_BODY;
 
   return (
-    <div className={`relative ${SLIDE_HEIGHT}`}>
-      <Image
-        src={item.image}
-        alt={item.title}
-        fill
-        className="object-cover"
-        priority={priority}
-        loading={priority ? "eager" : "lazy"}
-        sizes="100vw"
-      />
+    <div className={`relative overflow-hidden bg-[#eaf8f6] ${SLIDE_HEIGHT}`}>
+      <div className="absolute inset-x-0 top-0 h-[42%] md:inset-y-0 md:left-[42%] md:right-0 md:h-full">
+        <Image
+          src={item.image}
+          alt=""
+          fill
+          className="object-cover object-center"
+          priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          sizes="(max-width: 767px) 100vw, 60vw"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#eaf8f6] via-transparent to-transparent md:bg-gradient-to-r md:from-[#eaf8f6] md:via-[#eaf8f6]/20 md:to-transparent" />
+      </div>
 
-      <div className="absolute inset-0 flex items-center">
-        <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/35 to-black/10" />
-        <ContainerWrapper>
-          <div className="relative flex w-full items-center justify-between gap-6">
-            <div className="w-full md:w-[55%] lg:w-1/2">
+      <div className="absolute inset-x-0 bottom-0 top-[38%] flex items-center pb-10 md:inset-0 md:pb-0">
+        <ContainerWrapper className="w-full">
+          <div className="relative w-full md:w-[53%] lg:w-[48%]">
               {item.href ? (
                 <Link
                   href={item.href}
                   aria-label={`Explore ${category}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-semibold tracking-wide text-white transition hover:border-white/35 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#00999E]/20 bg-white/75 px-4 py-1.5 text-xs font-bold tracking-wide text-[#007c80] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00999E]"
                 >
                   <span className="inline-block h-2 w-2 rounded-full bg-[#00B2B8]" />
                   {category}
                 </Link>
               ) : (
-                <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1 text-xs font-semibold tracking-wide text-white">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#00999E]/20 bg-white/75 px-4 py-1.5 text-xs font-bold tracking-wide text-[#007c80]">
                   <span className="inline-block h-2 w-2 rounded-full bg-[#00B2B8]" />
                   {category}
                 </div>
@@ -167,13 +161,11 @@ function BannerSlide({ item, priority = false }: { item: BannerItem; priority?: 
                 <BannerHeroTitle title={item.title} />
               </div>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/80 md:text-[13px]">{body}</p>
-
-            </div>
-
-            <div className="hidden w-[340px] shrink-0 items-center justify-center md:flex lg:w-[360px] [&_form]:!gap-2 [&_form]:!p-4">
-              <RegisterForm floating={false} heading="Book Free Demo" />
-            </div>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#385762] sm:text-base">{body}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a href="tel:+919831241212" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00999E] px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-[#007c80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007c80]">📞 Need Help Registering for an Event?</a>
+                <ModalTrigger variant="custom" text="Free Consultation" aria-label="Book a free consultation" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00999E] px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-[#007c80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007c80]" />
+              </div>
           </div>
         </ContainerWrapper>
       </div>
@@ -241,7 +233,7 @@ export default function Banner() {
         </div>
       ),
       customPaging: () => (
-        <div className="h-[3px] w-8 rounded-full bg-white/50 shadow-sm transition-all" />
+        <div className="h-[3px] w-8 rounded-full bg-[#007c80]/30 transition-all" />
       ),
     }),
     [],
@@ -263,10 +255,6 @@ export default function Banner() {
             <BannerSlide key={item.id} item={item} priority={idx === 0} />
           ))}
         </Slider>
-      </div>
-      {/* Mobile-only: keep the form as a separate, clean block (no overlap) */}
-      <div className="block bg-[#0B162C] px-4 pb-10 pt-5 md:hidden">
-        <RegisterForm floating={false} variant="dark" heading="Book Free Demo" />
       </div>
     </>
   );
