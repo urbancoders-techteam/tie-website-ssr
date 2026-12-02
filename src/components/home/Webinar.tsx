@@ -46,7 +46,7 @@ export default async function WebinarEvent({ showHeading = true, showBrochure = 
   const eventData = await fetchEvents();
 
   return (
-    <section className="bg-[#effdff] py-12 w-full overflow-hidden">
+    <section className="bg-[#effdff] py-8 md:py-10 w-full overflow-hidden">
       <ContainerWrapper>
         {showHeading && (
           <div className="mb-10">

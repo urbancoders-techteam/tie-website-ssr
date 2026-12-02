@@ -28,7 +28,7 @@ export default async function Blogs() {
   const scrollData = await fetchHomeBlogs();
 
   return (
-    <section id="blog-section" className="w-full bg-white py-12 md:py-16 lg:py-20">
+    <section id="blog-section" className="w-full bg-white py-8 md:py-10">
       <ContainerWrapper>
         {scrollData.length > 0 ? (
           <>

@@ -19,7 +19,7 @@ export default function FAQHome() {
   };
 
   return (
-    <section className="w-full bg-white py-12 md:py-16 lg:py-20" id="faq" aria-labelledby={`${baseId}-heading`}>
+    <section className="w-full bg-white py-8 md:py-10" id="faq" aria-labelledby={`${baseId}-heading`}>
       <ContainerWrapper>
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
           <div className="flex flex-col lg:col-span-5 lg:pt-0.5">

@@ -78,7 +78,7 @@ export default function GlobalReach() {
   }, [updateFromScroll]);
 
   return (
-    <section className="w-full py-12 md:py-14 lg:py-12 xl:py-14" style={{ backgroundColor: NAVY }}>
+    <section className="w-full py-8 md:py-10" style={{ backgroundColor: NAVY }}>
       <ContainerWrapper>
         <HomeSectionHeader
           headerClassName="mx-auto mb-8 max-w-4xl text-center md:mb-10 lg:mb-8"

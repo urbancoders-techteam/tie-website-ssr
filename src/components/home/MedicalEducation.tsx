@@ -35,7 +35,7 @@ export default function MedicalEducation() {
 
   return (
     <section
-      className="relative overflow-hidden py-12 md:py-16 lg:py-20 xl:py-[5.5rem]"
+      className="relative overflow-hidden py-8 md:py-10"
       style={{ backgroundColor: NAVY }}
     >
       <p
