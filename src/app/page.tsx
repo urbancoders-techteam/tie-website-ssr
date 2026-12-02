@@ -1,6 +1,5 @@
 import Banner from "@/components/home/Banner";
 import HomeCounter from "@/components/home/HomeCounter";
-import HomeSectionTabs from "@/components/home/HomeSectionTabs";
 // import FreeCounsellingBanner from "@/components/home/FreeCouncellingBanner";
 import OurServices from "@/components/home/OurServices";
 import TrustTaksheela from "@/components/home/TrustTaksheela";
@@ -84,7 +83,6 @@ export default function Page() {
       <Banner />
       <HomeCounter />
       <div className="h-1 bg-white" aria-hidden="true" />
-      <HomeSectionTabs />
       <div id="home-testimonials"><Testimonial /></div>
       <div id="home-services"><OurServices /></div>
       <div id="home-study-abroad">
