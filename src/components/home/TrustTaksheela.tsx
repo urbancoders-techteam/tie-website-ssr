@@ -44,7 +44,7 @@ function FeatureIcon({ name }: { name: IconKey }) {
 
 export default function TrustTaksheela() {
   return (
-    <section className="w-full bg-white py-10 md:py-12 lg:py-8 xl:py-10 2xl:py-14">
+    <section className="w-full bg-white py-8 md:py-10">
       <ContainerWrapper>
         <div className="flex flex-col items-stretch gap-8 lg:flex-row lg:items-center lg:gap-8 xl:gap-10 2xl:gap-12">
           {/* Left: image + badge */}

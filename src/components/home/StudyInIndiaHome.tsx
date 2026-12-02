@@ -122,7 +122,7 @@ export default function StudyInIndiaHome() {
   const navDisabled = maxIndex <= 0;
 
   return (
-    <section className="w-full bg-white py-12 md:py-14 lg:py-16 xl:py-[4.5rem]">
+    <section className="w-full bg-white py-8 md:py-10">
       <ContainerWrapper>
         <HomeSectionHeader
           headerClassName="mx-auto mb-8 max-w-3xl text-center md:mb-10 lg:mb-11"

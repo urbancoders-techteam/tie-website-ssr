@@ -160,7 +160,7 @@ export default function OurServices() {
 
   return (
     <section className="bg-[#f0f9f8]">
-      <ContainerWrapper className="py-10 md:py-12 lg:py-12 xl:py-14 2xl:py-16">
+      <ContainerWrapper className="py-8 md:py-10">
         <HomeSectionHeader
           headerClassName="mx-auto mb-8 max-w-4xl text-center sm:mb-9 md:mb-10 lg:mb-10 xl:mb-11"
           eyebrow="OUR SERVICES"

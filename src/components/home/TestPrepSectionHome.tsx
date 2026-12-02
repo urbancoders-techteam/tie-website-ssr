@@ -68,7 +68,7 @@ export default function TestPrepSectionHome() {
 
   return (
     <section
-      className="w-full py-12 md:py-14 lg:py-16 xl:py-[4.5rem]"
+      className="w-full py-8 md:py-10"
       style={{ backgroundColor: "#f8f9fa" }}
     >
       <ContainerWrapper>
