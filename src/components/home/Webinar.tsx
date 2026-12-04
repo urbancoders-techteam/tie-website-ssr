@@ -6,6 +6,7 @@ import HeadingTypography from "../Heading";
 import { baseUrl } from "@/utils/config";
 import WebinarSlider from "../slider/WebinarSlider";
 import { formatDate } from "@/utils/methods";
+import EventActions from "./EventActions";
 
 interface EventData {
   title: string;
@@ -41,15 +42,17 @@ const fetchEvents = async (): Promise<EventData[]> => {
   }
 };
 
-export default async function WebinarEvent() {
+export default async function WebinarEvent({ showHeading = true, showBrochure = false }: { showHeading?: boolean; showBrochure?: boolean }) {
   const eventData = await fetchEvents();
 
   return (
-    <section className="bg-[#effdff] py-12 w-full overflow-hidden">
+    <section className="bg-[#effdff] py-8 md:py-10 w-full overflow-hidden">
       <ContainerWrapper>
-        <div className="mb-10">
-          <HeadingTypography content="Webinar & Events" textAlign="center" />
-        </div>
+        {showHeading && (
+          <div className="mb-10">
+            <HeadingTypography content="Webinar & Events" textAlign="center" />
+          </div>
+        )}
 
         {eventData.length > 0 ? (
           <WebinarSlider eventData={eventData} />
@@ -60,14 +63,7 @@ export default async function WebinarEvent() {
             </p>
           </div>
         )}
-        <div className="mt-8 flex justify-center">
-          <a
-            href="tel:+919831241212"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00999E] px-6 py-3 text-white text-base sm:text-lg font-semibold shadow-md transition hover:bg-[#00777E]"
-          >
-            📞 Need Help Registering for an Event?
-          </a>
-        </div>
+        <EventActions showBrochure={showBrochure} />
       </ContainerWrapper>
     </section>
   );

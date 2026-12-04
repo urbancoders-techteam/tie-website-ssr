@@ -4,10 +4,10 @@ import ContainerWrapper from "@/components/ContainerWrapper";
 import { MdSearch } from "react-icons/md";
 
 const HERO_STATS = [
-  { value: "5,000+", label: "Students Guided" },
+  { value: "3,000+", label: "Students Guided" },
   { value: "30+", label: "Countries Covered" },
   { value: "200+", label: "Blog Articles" },
-  { value: "15+", label: "Years Trusted" },
+  { value: "10+", label: "Years Trusted" },
   { value: "500+", label: "Partner Universities" },
 ] as const;
 

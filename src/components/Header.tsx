@@ -2,6 +2,7 @@
 "use client";
 
 import CloseIcon from "@mui/icons-material/Close";
+import HomeIcon from "@mui/icons-material/Home";
 import MenuIcon from "@mui/icons-material/Menu";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import {
@@ -21,9 +22,8 @@ import {
 } from "@mui/material";
 
 import { navbarData } from "@/constants/navbar";
-import UniversityMenu from "@/components/navigation/UniversityMenu";
-import UniversityDirectoryMenu from "@/components/navigation/UniversityDirectoryMenu";
 import ResourceMenu from "@/components/navigation/ResourceMenu";
+import StudyPathMenu from "@/components/navigation/StudyPathMenu";
 import Popover from "@mui/material/Popover";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import axios from "axios";
@@ -105,7 +105,7 @@ export const Header = ({ itemupdate }: any) => {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const isMobile = useMediaQuery("(max-width:768px)");
   const isSmScreen = useMediaQuery(theme.breakpoints.down("sm"));
-  const isMediumScreen = useMediaQuery(theme.breakpoints.down("md"));
+  const isMediumScreen = useMediaQuery("(max-width:1350px)");
   const isLgDown = useMediaQuery(theme.breakpoints.down("lg"));
   const handleDrawerOpen = () => {
     setDrawerOpen(true);
@@ -172,19 +172,6 @@ export const Header = ({ itemupdate }: any) => {
       </Typography>
     );
   };
-
-  const NavLinkCss = ({
-    isActive,
-  }: {
-    isActive: boolean;
-  }): React.CSSProperties => ({
-    color: isActive ? "#00999e" : "",
-    display: "inline-block",
-    position: "relative",
-    borderBottom: "3px solid transparent",
-    paddingBottom: "4px",
-    // marginBottom: "-4px",
-  });
 
   const [selectedParentMenu, setSelectedParentMenu] = useState<any>("Home");
 
@@ -322,6 +309,7 @@ export const Header = ({ itemupdate }: any) => {
                 sx={{
                   display: "flex",
                   alignItems: "center",
+                  gap: { md: 0.5, lg: 1 },
                   minWidth: { md: 130, lg: 160 },
                   flexShrink: 0,
                 }}
@@ -389,9 +377,7 @@ export const Header = ({ itemupdate }: any) => {
                   </IconButton>
                 </Box>
                 <List sx={{ padding: "0px 20px" }}>
-                  {navbarData.filter(menuItem => !["About Us", "International Engagement"].includes(menuItem.menu.name)).map(menuItem => menuItem.menu.name === "University" ? (
-                    <Box key="university"><UniversityMenu mobile onNavigate={handleDrawerClose} /><UniversityDirectoryMenu mobile onNavigate={handleDrawerClose} /></Box>
-                  ) : (
+                  {navbarData.filter(menuItem => !["About Us", "International Engagement", "Test Prep", "University"].includes(menuItem.menu.name)).map(menuItem => (
                     <Box key={menuItem.menu.link} sx={{ py: 1.5 }}>
                       <Link href={menuItem.menu.link} className="custom-link" onClick={handleDrawerClose}>
                         <HoverTypography isActive={location === menuItem.menu.link} sx={{ fontSize: "16px", fontWeight: 500 }}>
@@ -400,11 +386,14 @@ export const Header = ({ itemupdate }: any) => {
                       </Link>
                     </Box>
                   ))}
+                  <StudyPathMenu groupIndex={1} mobile onNavigate={handleDrawerClose} />
+                  <StudyPathMenu groupIndex={0} mobile onNavigate={handleDrawerClose} />
                   <Box sx={{ py: 1.5 }}>
-                    <Link href="/immersion" className="custom-link" onClick={handleDrawerClose}>
-                      <HoverTypography isActive={location === "/immersion"} sx={{ fontSize: "16px", fontWeight: 500 }}>Immersion</HoverTypography>
+                    <Link href="/international-relation/india" className="custom-link" onClick={handleDrawerClose}>
+                      <HoverTypography isActive={location === "/international-relation/india"} sx={{ fontSize: "16px", fontWeight: 500 }}>Study India</HoverTypography>
                     </Link>
                   </Box>
+                  <ResourceMenu otherServices mobile onNavigate={handleDrawerClose} />
                   <ResourceMenu mobile onNavigate={handleDrawerClose} />
                   <Box sx={{ py: 0.75 }}>
                     <Link
@@ -451,7 +440,7 @@ export const Header = ({ itemupdate }: any) => {
                           style={{ display: "block" }}
                         >
                           <HoverTypography sx={{ fontSize: "16px", fontWeight: 600 }}>
-                            Login
+                            Student Login
                           </HoverTypography>
                         </Link>
                       </Box>
@@ -460,6 +449,15 @@ export const Header = ({ itemupdate }: any) => {
                 </List>
 
                 <Box sx={{ px: 2, pb: 2, pt: 1 }}>
+                  <Button
+                    type="button"
+                    fullWidth
+                    variant="contained"
+                    disableElevation
+                    sx={{ backgroundColor: "#00999E", color: "white", borderRadius: "999px", textTransform: "none", fontWeight: 800, fontSize: "13px", py: 1.1, mb: 1, cursor: "pointer", "&:hover": { backgroundColor: "#007c80" } }}
+                  >
+                    Partner Login
+                  </Button>
                   <Link href="/contact" className="custom-link" onClick={handleDrawerClose}>
                     <Button
                       fullWidth
@@ -484,7 +482,7 @@ export const Header = ({ itemupdate }: any) => {
             ) : (
               <Stack
                 direction="row"
-                spacing={isLgDown ? 2.25 : 3.25}
+                spacing={isLgDown ? 1.25 : 2}
                 display="flex"
                 justifyContent="center"
                 alignItems="center"
@@ -496,51 +494,29 @@ export const Header = ({ itemupdate }: any) => {
                   minWidth: 0,
                 }}
               >
-                <Link
+                <Box
+                  component={Link}
                   href="/"
+                  aria-label="Home"
+                  aria-current={isParentMenuSelected("Home") ? "page" : undefined}
                   className="custom-link"
-                  style={NavLinkCss({ isActive: isParentMenuSelected("Home") }) as React.CSSProperties}
                   onClick={() => setSelectedParentMenu("Home")}
+                  sx={{ display: "flex", alignItems: "center", justifyContent: "center", paddingBottom: "7px", color: isParentMenuSelected("Home") ? "#00999E" : "#000", "&:hover": { color: "#00999E" } }}
                 >
-                  <HoverTypography
-                    isActive={isParentMenuSelected("Home")}
-                    sx={{ fontSize: isLgDown ? "14px" : "15px", fontWeight: 500 }}
-                  >
-                    Home
-                  </HoverTypography>
-                </Link>
-
-                <UniversityMenu />
-                <UniversityDirectoryMenu />
-
-
+                  <HomeIcon sx={{ fontSize: 34 }} />
+                </Box>
+                <StudyPathMenu groupIndex={1} />
+                <StudyPathMenu groupIndex={0} />
                 <Link
-                  href="/test"
-                  className="custom-link"
-                  style={NavLinkCss({ isActive: isParentMenuSelected("Test Prep") }) as React.CSSProperties}
-                  onClick={() => setSelectedParentMenu("Test Prep")}
+                  href="/international-relation/india"
+                  className={`border-b-[3px] pb-1 text-sm font-medium xl:text-[15px] ${location === "/international-relation/india" ? "border-[#00999E] text-[#00999E]" : "border-transparent text-black hover:text-[#00999E]"}`}
+                  aria-current={location === "/international-relation/india" ? "page" : undefined}
                 >
-                  <HoverTypography
-                    isActive={isParentMenuSelected("Test Prep")}
-                    sx={{ fontSize: isLgDown ? "14px" : "15px", fontWeight: 500 }}
-                  >
-                    Test Prep
-                  </HoverTypography>
-                </Link>
-                <Link
-                  href="/immersion"
-                  className="custom-link"
-                  style={NavLinkCss({ isActive: isParentMenuSelected("Immersion") }) as React.CSSProperties}
-                  onClick={() => setSelectedParentMenu("Immersion")}
-                >
-                  <HoverTypography
-                    isActive={isParentMenuSelected("Immersion")}
-                    sx={{ fontSize: isLgDown ? "14px" : "15px", fontWeight: 500 }}
-                  >
-                    Immersion
-                  </HoverTypography>
+                  Study India
                 </Link>
 
+
+                <ResourceMenu otherServices />
                 <ResourceMenu />
 
                 {token ? (
@@ -644,7 +620,8 @@ export const Header = ({ itemupdate }: any) => {
                   </Button>
                 </Link>
 
-                {!token && (<Button component={Link} href={navURL + "login"} variant="outlined" sx={{ borderColor: "#00999E", color: "#007c80", borderRadius: "999px", textTransform: "none", fontWeight: 700, px: 2.5, py: 0.9, "&:hover": { backgroundColor: "#effdff", borderColor: "#007c80" } }}>Login</Button>)}
+                {!token && (<Button component={Link} href={navURL + "login"} variant="outlined" sx={{ borderColor: "#00999E", color: "#007c80", borderRadius: "999px", textTransform: "none", fontWeight: 700, px: 2.5, py: 0.9, whiteSpace: "nowrap", "&:hover": { backgroundColor: "#effdff", borderColor: "#007c80" } }}>Student Login</Button>)}
+                <Button type="button" variant="contained" disableElevation sx={{ backgroundColor: "#00999E", color: "white", borderRadius: "999px", textTransform: "none", fontWeight: 700, fontSize: isLgDown ? "12px" : "13px", px: isLgDown ? 2 : 2.5, py: isLgDown ? 0.85 : 1, whiteSpace: "nowrap", cursor: "pointer", "&:hover": { backgroundColor: "#007c80" } }}>Partner Login</Button>
                 <Link href={`/cart`} className="custom-link">
                   <Badge badgeContent={cartList?.length} color="secondary">
                     <ShoppingCartIcon

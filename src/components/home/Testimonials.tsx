@@ -13,7 +13,7 @@ import HomeSectionHeader from "./HomeSectionHeader";
 const SECTION_EYEBROW = "TRIUMPH TALES";
 const SECTION_TITLE = "What Our Students Say About Taksheela";
 const SECTION_SUB =
-  "As trusted abroad education consultants in India, Taksheela has placed 5,000+ students globally across 30+ countries. Here is what some of them have to say.";
+  "As trusted abroad education consultants in India, Taksheela has placed 3,000+ students globally across 30+ countries. Here is what some of them have to say.";
 
 const Testimonial = () => {
   const [testimonials, setTestimonials] = useState<TestimonialViewModel[]>([]);
@@ -56,7 +56,7 @@ const Testimonial = () => {
   }, []);
 
   return (
-    <section className="w-full bg-slate-50 py-12 md:py-14 lg:py-16 xl:py-[4.5rem]">
+    <section className="w-full bg-slate-50 py-8 md:py-10">
       <ContainerWrapper>
         <HomeSectionHeader
           headerClassName="mx-auto mb-10 max-w-3xl text-center md:mb-12"

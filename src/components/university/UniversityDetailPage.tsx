@@ -1,4 +1,4 @@
-import Image from "next/image";
+import UniversityImage from "./UniversityImage";
 import Link from "next/link";
 import ModalTrigger from "@/components/ModalTrigger";
 import CampaignTabs from "@/components/campaign/mbbs-campaign/CampaignTabs";
@@ -36,7 +36,7 @@ export default function UniversityDetailPage({ university }: { university: Unive
   return (
     <>
       <section className="relative overflow-hidden bg-[#092c46] text-white">
-        <Image src={university.image} alt="" fill priority sizes="100vw" className="object-cover" aria-hidden />
+        <UniversityImage src={university.image} priority sizes="100vw" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#071c30]/95 via-[#092c46]/85 to-[#092c46]/55" />
         <div className={`${wrap} relative flex min-h-[470px] items-center py-16 md:min-h-[560px]`}>
           <div className="max-w-2xl space-y-5">
@@ -71,7 +71,7 @@ export default function UniversityDetailPage({ university }: { university: Unive
 
       <section id="programmes" className={`${section} bg-white`}><div className={wrap}><h2 className={heading}>Explore <span className="text-[#00999E]">Programmes</span></h2><div className="mt-8 grid gap-5 md:grid-cols-3">{content.programmes.map(item => <div key={item.title} className="rounded-2xl border border-slate-200 p-6"><h3 className="text-lg font-bold text-slate-900">{item.title}</h3><p className="mt-3 text-slate-600">{item.text}</p></div>)}</div></div></section>
 
-      <section id="student-life" className={`${section} bg-[#f6f8fb]`}><div className={`${wrap} grid items-center gap-8 md:grid-cols-2`}><div><h2 className={heading}>Student Life at <span className="text-[#00999E]">{university.name}</span></h2><p className="mt-5 leading-relaxed text-slate-600">University life is about more than classes. Discover a new culture, meet fellow students and explore the community around your campus.</p><p className="mt-4 leading-relaxed text-slate-600">Our counsellors can help you prepare for accommodation, travel and settling into your new destination.</p></div><div className="relative h-64 overflow-hidden rounded-2xl md:h-80"><Image src={university.image} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" aria-hidden /></div></div></section>
+      <section id="student-life" className={`${section} bg-[#f6f8fb]`}><div className={`${wrap} grid items-center gap-8 md:grid-cols-2`}><div><h2 className={heading}>Student Life at <span className="text-[#00999E]">{university.name}</span></h2><p className="mt-5 leading-relaxed text-slate-600">University life is about more than classes. Discover a new culture, meet fellow students and explore the community around your campus.</p><p className="mt-4 leading-relaxed text-slate-600">Our counsellors can help you prepare for accommodation, travel and settling into your new destination.</p></div><div className="relative h-64 overflow-hidden rounded-2xl md:h-80"><UniversityImage src={university.image} sizes="(max-width: 768px) 100vw, 50vw" /></div></div></section>
 
       <div id="faq" className="scroll-mt-36"><FAQSection items={content.faqs} /></div>
       <section className="bg-[#0b777b] px-5 py-14 text-center text-white"><h2 className="text-2xl font-bold md:text-3xl">Ready to start your journey?</h2><p className="mx-auto mt-3 max-w-2xl text-white/85">Talk to our team about your study options at {university.name}.</p><div className="mt-6 flex flex-wrap justify-center gap-4"><ModalTrigger variant="custom" className={button} text="Talk to Expert" /><Link href={university.countryHref} className={button}>Explore {university.country}</Link></div></section>

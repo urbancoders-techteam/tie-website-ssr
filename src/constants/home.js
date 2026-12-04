@@ -2,7 +2,6 @@ import { homePageImageUrl, imageBaseUrl } from "@/utils/config";
 // import mbbsStudent from "@/assets/mbbs_student.png"
 
 const stbg = imageBaseUrl + "homestudybg.svg";
-const imbg = imageBaseUrl + "homeimmigrationbg.svg";
 const mbbg = imageBaseUrl + "homembbsbg.svg";
 const tpbg = imageBaseUrl + "hometestprepbg.svg";
 // const st = imageBaseUrl + "homestudyabroad.svg";
@@ -11,7 +10,6 @@ const tpbg = imageBaseUrl + "hometestprepbg.svg";
 
 // Overview Images
 const st = homePageImageUrl + "study-abroad-home.png";
-const im = homePageImageUrl + "immerssion-home.png";
 const ie = homePageImageUrl + "international-engagement-home.png";
 const mbbs = homePageImageUrl + "mbbs-home.jpg";
 
@@ -45,12 +43,12 @@ export const ourserviceshomedata = [
       "Study abroad consultants India — student with globe End-to-end guidance for UG, PG & PhD admissions in USA, UK, Canada, Germany, Australia & more. SOP, visa, scholarships, all covered.",
   },
   {
-    background: imbg,
-    image: im,
-    title: "IMMERSION",
-    path: "/immersion",
+    background: tpbg,
+    image: mbbs,
+    title: "MBBS Abroad",
+    path: "/mbbs",
     description:
-      "Short-term global programs (7–21 days) in Thailand, Malaysia, Dubai, Germany & France: industry exposure, university visits & cultural immersion.",
+      "Affordable NMC/WHO-recognised MBBS in Russia, Uzbekistan, Georgia & Philippines. From ₹20 lakhs. Full application, visa & FMGE prep support.",
   },
   {
     background: mbbg,
@@ -60,22 +58,13 @@ export const ourserviceshomedata = [
     description:
       "Group immersion experience abroad Academic writing and international engagement Helping Indian HEIs build global partnerships, MoUs, faculty exchanges and international student mobility programs with world-class universities.",
   },
-  {
-    background: tpbg,
-    image: mbbs,
-    title: "MBBS",
-    path: "/mbbs",
-    description:
-      "Affordable NMC/WHO-recognised MBBS in Russia, Uzbekistan, Georgia & Philippines. From ₹20 lakhs. Full application, visa & FMGE prep support.",
-  },
 ];
 
-/** Top-left, top-right, bottom-left, bottom-right for the home services mosaic */
+/** Images for the home service cards, in service order. */
 export const ourServicesCornerImages = [
   { src: st, alt: "Study abroad consultants India — student with globe" },
-  { src: im, alt: "Group immersion experience abroad" },
-  { src: ie, alt: "Academic writing and international engagement" },
   { src: mbbs, alt: "Medical education and MBBS pathways" },
+  { src: ie, alt: "Academic writing and international engagement" },
 ];
 
 /** Home — Taksheela Edge (why us) — icons: trophy | calculator | users | handshake | clipboardCheck | globe */
@@ -137,13 +126,13 @@ export const taksheelaEdge = {
 /** Why trust us — home section (TrustTaksheela) */
 export const trustTaksheelaHero = {
   image: homePageImageUrl + "home-taksheela-diffrences.jpg",
-  badgeValue: "15+",
+  badgeValue: "10+",
   badgeLabel: "YEARS TRUSTED",
 };
 
 export const trustTaksheelaIntro = {
   eyebrow: "THE TAKSHEELA DIFFERENCE",
-  title: "Why 5,000+ Indian Students Trust Taksheela to Study Abroad",
+  title: "Why 3,000+ Indian Students Trust Taksheela to Study Abroad",
   description:
     "From shortlisting universities to visa filing and pre-departure briefings, Taksheela delivers trusted overseas education counselling in India, combining certified counsellors, transparent processes, and a technology-backed journey so you can plan your future abroad with confidence.",
   ctaLabel: "Book Free Counselling Session",
@@ -197,7 +186,7 @@ export const trustTaksheelaFeatures = [
 ];
 
 export const globalReachIntro = {
-  eyebrow: "GLOBAL REACH",
+  eyebrow: "STUDY ABROAD",
   title: "Top Study Abroad Destinations for Indian Students",
   subtitle:
     "From tuition-free Germany to PR-pathway Canada, as experienced foreign education consultants in India we cover the full global map of higher education.",

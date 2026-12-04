@@ -189,7 +189,7 @@ const us = imageBaseUrl + "CountryUniversities/us/us5.png";
 
 const utah = imageBaseUrl + "CountryUniversities/us/utah.png";
 const wisconsin = imageBaseUrl + "CountryUniversities/us/wisconsin.png";
-const yeshiva = imageBaseUrl + "CountryUniversities/us/yeshiva.png";
+const yeshiva = "/images/universityViewBanner.png";
 const colorado = imageBaseUrl + "CountryUniversities/us/colorado.png";
 const Illinois = imageBaseUrl + "CountryUniversities/us/Illinois.png";
 const stanford = imageBaseUrl + "CountryUniversities/us/stanford.png";

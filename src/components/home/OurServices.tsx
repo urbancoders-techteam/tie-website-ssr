@@ -108,61 +108,6 @@ function ServiceContent({
   );
 }
 
-function ServiceCell({
-  title,
-  description,
-  href,
-}: {
-  title: string;
-  description: string;
-  href: string;
-}) {
-  return (
-    <div
-      className="group relative flex h-full min-h-[11rem] flex-col text-white sm:min-h-[12rem] lg:min-h-0 lg:h-full"
-      style={{ backgroundColor: TEAL, ...plusPatternStyle }}
-    >
-      <div
-        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/[0.06] via-transparent to-transparent"
-        aria-hidden
-      />
-      <ServiceContent title={title} description={description} href={href} />
-    </div>
-  );
-}
-
-function MosaicImage({
-  src,
-  alt,
-}: {
-  src: string | StaticImageData;
-  alt: string;
-}) {
-  return (
-    <div className="relative h-full min-h-[10rem] bg-[#e8eef0] sm:min-h-[11rem] lg:min-h-0 lg:h-full">
-      <Image
-        fill
-        loading="lazy"
-        alt={alt}
-        src={src}
-        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
-        className="object-cover object-center transition-transform duration-500 ease-out lg:group-hover:scale-[1.02]"
-      />
-    </div>
-  );
-}
-
-function MosaicImageCell(props: {
-  src: string | StaticImageData;
-  alt: string;
-}) {
-  return (
-    <div className="group relative h-full min-h-0 overflow-hidden">
-      <MosaicImage {...props} />
-    </div>
-  );
-}
-
 function MobileServiceCard({
   imageSrc,
   imageAlt,
@@ -177,8 +122,8 @@ function MobileServiceCard({
   href: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-2xl bg-white shadow-[0_4px_28px_-10px_rgba(15,39,68,0.14)] ring-1 ring-black/5">
-      <div className="relative aspect-[16/10] w-full bg-[#e8eef0]">
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_28px_-10px_rgba(15,39,68,0.14)] sm:rounded-none sm:shadow-none">
+      <div className="relative aspect-[16/8] w-full bg-[#e8eef0] sm:aspect-[16/7]">
         <Image
           fill
           loading="lazy"
@@ -189,7 +134,7 @@ function MobileServiceCard({
         />
       </div>
       <div
-        className="group relative flex min-h-[11rem] flex-col text-white"
+        className="group relative flex min-h-[11rem] flex-1 flex-col text-white"
         style={{ backgroundColor: TEAL, ...plusPatternStyle }}
       >
         <div
@@ -213,22 +158,9 @@ export default function OurServices() {
     }))
     .filter((item): item is ServiceWithImage => Boolean(item.image));
 
-  const desktopSlots: ReadonlyArray<
-    { kind: "image"; index: number } | { kind: "service"; index: number }
-  > = [
-      { kind: "image", index: 0 },
-      { kind: "service", index: 0 },
-      { kind: "service", index: 1 },
-      { kind: "image", index: 1 },
-      { kind: "image", index: 2 },
-      { kind: "service", index: 2 },
-      { kind: "service", index: 3 },
-      { kind: "image", index: 3 },
-    ];
-
   return (
     <section className="bg-[#f0f9f8]">
-      <ContainerWrapper className="py-10 md:py-12 lg:py-12 xl:py-14 2xl:py-16">
+      <ContainerWrapper className="py-8 md:py-10">
         <HomeSectionHeader
           headerClassName="mx-auto mb-8 max-w-4xl text-center sm:mb-9 md:mb-10 lg:mb-10 xl:mb-11"
           eyebrow="OUR SERVICES"
@@ -258,36 +190,18 @@ export default function OurServices() {
           </Slider>
         </div>
 
-        {/* DESKTOP / TABLET (sm and above): 2x4 mosaic grid layout */}
-        <div className="overflow-hidden rounded-2xl bg-white p-px shadow-[0_4px_28px_-6px_rgba(15,39,68,0.1)] ring-1 ring-white">
-          <div
-            className="hidden grid-cols-1 gap-px bg-white sm:grid sm:grid-cols-2 lg:h-[24.5rem] lg:w-full lg:grid-cols-4 lg:grid-rows-2 xl:h-[26.5rem] 2xl:h-[27.5rem]"
-          >
-            {desktopSlots.map((slot) => {
-              if (slot.kind === "image") {
-                const image = cards[slot.index]?.image;
-                if (!image) return null;
-                return (
-                  <MosaicImageCell
-                    key={`image-${slot.index}`}
-                    src={image.src}
-                    alt={image.alt}
-                  />
-                );
-              }
-
-              const service = cards[slot.index]?.service;
-              if (!service) return null;
-              return (
-                <ServiceCell
-                  key={`service-${slot.index}`}
-                  title={service.title}
-                  description={service.description}
-                  href={service.path}
-                />
-              );
-            })}
-          </div>
+        {/* Tablet and desktop service cards */}
+        <div className="hidden overflow-hidden rounded-2xl bg-white shadow-[0_4px_28px_-10px_rgba(15,39,68,0.14)] sm:grid sm:grid-cols-3 sm:gap-[10px]">
+          {cards.map(({ service, image }) => (
+            <MobileServiceCard
+              key={service.path}
+              imageSrc={image.src}
+              imageAlt={image.alt}
+              title={service.title}
+              description={service.description}
+              href={service.path}
+            />
+          ))}
         </div>
       </ContainerWrapper>
     </section>
