@@ -1,4 +1,5 @@
 import UniversityImage from "./UniversityImage";
+import MbbsUniversitySections from "./MbbsUniversitySections";
 import Link from "next/link";
 import ModalTrigger from "@/components/ModalTrigger";
 import CampaignTabs from "@/components/campaign/mbbs-campaign/CampaignTabs";
@@ -52,6 +53,7 @@ export default function UniversityDetailPage({ university }: { university: Unive
         </div>
       </section>
 
+      {university.category.toLowerCase().includes("mbbs") ? <MbbsUniversitySections university={university} /> : <>
       <CampaignTabs tabs={tabs} />
 
       <section id="overview" className={`${section} bg-white`}><div className={`${wrap} grid gap-8 lg:grid-cols-[2fr_1fr]`}>
@@ -74,6 +76,7 @@ export default function UniversityDetailPage({ university }: { university: Unive
       <section id="student-life" className={`${section} bg-[#f6f8fb]`}><div className={`${wrap} grid items-center gap-8 md:grid-cols-2`}><div><h2 className={heading}>Student Life at <span className="text-[#00999E]">{university.name}</span></h2><p className="mt-5 leading-relaxed text-slate-600">University life is about more than classes. Discover a new culture, meet fellow students and explore the community around your campus.</p><p className="mt-4 leading-relaxed text-slate-600">Our counsellors can help you prepare for accommodation, travel and settling into your new destination.</p></div><div className="relative h-64 overflow-hidden rounded-2xl md:h-80"><UniversityImage src={university.image} sizes="(max-width: 768px) 100vw, 50vw" /></div></div></section>
 
       <div id="faq" className="scroll-mt-36"><FAQSection items={content.faqs} /></div>
+      </>}
       <section className="bg-[#0b777b] px-5 py-14 text-center text-white"><h2 className="text-2xl font-bold md:text-3xl">Ready to start your journey?</h2><p className="mx-auto mt-3 max-w-2xl text-white/85">Talk to our team about your study options at {university.name}.</p><div className="mt-6 flex flex-wrap justify-center gap-4"><ModalTrigger variant="custom" className={button} text="Talk to Expert" /><Link href={university.countryHref} className={button}>Explore {university.country}</Link></div></section>
     </>
   );
