@@ -1,0 +1,107 @@
+"use client";
+
+import Image from "next/image";
+import ContainerWrapper from "@/components/ContainerWrapper";
+import ModalTrigger from "@/components/ModalTrigger";
+import { useStickyChromeOffset } from "@/hooks/useStickyChromeOffset";
+import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
+
+export default function CountryTeachingSection({
+  content,
+  syllabus,
+}: {
+  content: AbroadFullPageCopy["teaching"];
+  syllabus: AbroadFullPageCopy["syllabus"];
+}) {
+  const offset = useStickyChromeOffset();
+  const years = syllabus.years;
+  const groups = Array.from({ length: Math.ceil(years.length / 2) }, (_, i) =>
+    years.slice(i * 2, i * 2 + 2),
+  );
+  return (
+    <section
+      id="teaching-methodology"
+      aria-labelledby="teaching-methodology-heading"
+      className="bg-white py-14 md:py-20"
+    >
+      <ContainerWrapper>
+        <div className="mx-auto max-w-7xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00999e]">
+            {content.eyebrow}
+          </p>
+          <h2
+            id="teaching-methodology-heading"
+            className="mt-3 text-3xl font-bold leading-tight text-[#102941] md:text-4xl"
+          >
+            {content.titlePrimary}{" "}
+            <span className="text-[#00999e]">{content.titleAccent}</span>
+          </h2>
+          <div className="mt-5 h-1 w-14 rounded bg-[#00999e]" />
+          {content.intro && (
+            <p className="mt-5 max-w-5xl leading-relaxed text-[#52657a]">
+              {content.intro}
+            </p>
+          )}
+          <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
+            <div className="space-y-4">
+              {content.items.map((item, index) => (
+                <article
+                  key={`${item.title}-${index}`}
+                  style={{ top: offset + 56 + index * 12 }}
+                  className="rounded-2xl border border-[#d7e8e7] bg-white p-6 shadow-md sm:p-8 lg:sticky"
+                >
+                  <h3 className="text-xl font-bold text-[#007f83] sm:text-2xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 leading-relaxed text-[#52657a]">
+                    {item.description}
+                  </p>
+                  <ModalTrigger
+                    variant="custom"
+                    className="mt-6 rounded-lg bg-[#00999e] px-6 py-3 font-semibold text-white hover:bg-[#007f83]"
+                  >
+                    Enquire Now <span aria-hidden>→</span>
+                  </ModalTrigger>
+                </article>
+              ))}
+            </div>
+            <div
+              style={{ top: offset + 72 }}
+              className="relative h-72 overflow-hidden rounded-2xl bg-[#e8f5f3] shadow-lg sm:h-96 lg:sticky lg:h-[440px]"
+            >
+              <Image
+                src="/images/whatismbbs.png"
+                alt="Medical student"
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+          {groups.length > 0 && (
+            <div className="mt-10 grid gap-6 rounded-2xl border border-[#a9deda] bg-[#f5fbfa] p-6 sm:p-8 md:grid-cols-3">
+              {groups.map((group, i) => (
+                <div
+                  key={i}
+                  className="md:border-r md:border-[#cce6e4] md:pr-5 last:border-0"
+                >
+                  <p className="inline-block rounded-lg bg-[#00999e] px-3 py-1 text-sm font-bold text-white">
+                    {group.map((y) => y.yearLabel).join(" – ")}
+                  </p>
+                  {group.map((year, index) => (
+                    <div key={`${year.yearLabel}-${index}`} className="mt-3">
+                      <h3 className="font-bold text-[#102941]">{year.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#52657a]">
+                        {year.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </ContainerWrapper>
+    </section>
+  );
+}

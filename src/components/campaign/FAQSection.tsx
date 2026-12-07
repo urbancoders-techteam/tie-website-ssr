@@ -132,7 +132,7 @@ const FAQCard = memo(function FAQCard({
       <button
         type="button"
         onClick={onToggle}
-        className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-gray-50/50"
+        className={`flex w-full items-center gap-4 px-5 text-left transition-colors hover:bg-gray-50/50 ${variant === "abroad" ? "min-h-24 py-5" : "py-4"}`}
         aria-expanded={isOpen}
         aria-controls={aId}
         id={qId}
@@ -247,7 +247,7 @@ export default function FAQSection({
         <div className={`${MBBS_HUB_SECTION_UNDERLINE} mx-auto`} />
       </>
     ) : variant === "abroad" ? (
-      <h2 id={headingId} className={`text-center ${ABROAD_SECTION_TITLE}`}>
+      <h2 id={headingId} className={ABROAD_SECTION_TITLE}>
         {themedCustomHeading ?? (
           <>
             Frequently asked <span className={ABROAD_SECTION_ACCENT}>Questions</span>

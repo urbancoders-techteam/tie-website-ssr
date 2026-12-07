@@ -1,154 +1,18 @@
 "use client";
-
+import { useState } from "react";
+import Image from "next/image";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
-import {
-  ABROAD_SECTION_ACCENT,
-  ABROAD_SECTION_EYEBROW,
-  ABROAD_SECTION_TITLE,
-} from "@/constants/abroadSectionTheme";
-import type { ReactNode } from "react";
-import { useMemo } from "react";
-import { FaHome, FaThermometerHalf } from "react-icons/fa";
-import Slider from "react-slick";
-import type { Settings } from "react-slick";
-
-/** Same object as `abroadCopy.accommodation` from `getAbroadFullPageCopy`. */
-type AccommodationSectionContent = AbroadFullPageCopy["accommodation"];
-
-interface AccomodationAndClimateAbroadProps {
-  content: AccommodationSectionContent;
-}
-
-const CARD_ICON_BOX =
-  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E8ECF2] bg-[#F8FAFC] text-[#143C83]";
-
-function CardHeader({ icon, title }: { icon: ReactNode; title: string }) {
-  return (
-    <div className="flex items-center gap-3 border-b border-[#F1F5F9] pb-4">
-      <span className={CARD_ICON_BOX} aria-hidden>
-        {icon}
-      </span>
-      <h3 className="min-w-0 flex-1 break-words font-serif text-base font-semibold leading-snug text-[#143C83] sm:text-lg md:text-xl">
-        {title}
-      </h3>
-    </div>
-  );
-}
-
-function HostelCard({ content }: { content: AccommodationSectionContent["hostel"] }) {
-  return (
-    <article className="flex h-full min-h-0 flex-col rounded-2xl border border-[#E8ECF2] bg-white p-4 shadow-[0_2px_12px_rgba(15,40,95,0.05)] sm:p-6 md:p-8">
-      <CardHeader icon={<FaHome className="h-6 w-6 shrink-0" />} title={content.title} />
-      <ul className="mt-4 flex min-h-0 flex-1 flex-col gap-3 text-[13px] leading-relaxed text-[#5B6475] sm:mt-5 sm:gap-3.5 sm:text-[14px] md:text-[15px]">
-        {content.bullets.map((line, i) => (
-          <li key={i} className="flex gap-2.5">
-            <span className="mt-0.5 shrink-0 font-semibold text-[#00999E]" aria-hidden>
-              ›
-            </span>
-            <span className="min-w-0 break-words">{line}</span>
-          </li>
-        ))}
-      </ul>
-    </article>
-  );
-}
-
-function ClimateCard({ content }: { content: AccommodationSectionContent["climate"] }) {
-  return (
-    <article className="flex h-full min-h-0 flex-col rounded-2xl border border-[#E8ECF2] bg-white p-4 shadow-[0_2px_12px_rgba(15,40,95,0.05)] sm:p-6 md:p-8">
-      <CardHeader
-        icon={<FaThermometerHalf className="h-6 w-6 shrink-0" />}
-        title={content.title}
-      />
-      <p className="mt-4 break-words text-[13px] leading-relaxed text-[#5B6475] sm:mt-5 sm:text-[14px] md:text-[15px]">
-        {content.intro}
-      </p>
-      <div className="mt-4 flex min-h-0 flex-1 flex-col border-t border-[#E8ECF2] pt-1 sm:mt-5">
-        {content.rows.map((row) => (
-          <div
-            key={row.city}
-            className="flex flex-col gap-1 border-b border-[#EEF2F7] py-3 last:border-b-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
-          >
-            <p className="min-w-0 shrink-0 break-words text-[13px] font-semibold text-[#143C83] sm:text-[14px] md:text-[15px]">
-              {row.city}
-            </p>
-            <p className="min-w-0 flex-1 text-[12px] leading-snug text-[#64748B] sm:max-w-[58%] sm:text-right sm:text-[13px] md:text-[14px]">
-              {row.ranges}
-            </p>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 shrink-0 rounded-xl border border-amber-200/90 bg-amber-50/90 px-3 py-3 sm:mt-5 sm:px-4 sm:py-3.5">
-        <p className="text-[12px] font-semibold text-[#92400E] sm:text-[13px] md:text-[14px]">{content.tipLabel}</p>
-        <p className="mt-1.5 break-words text-[12px] leading-relaxed text-[#57534E] sm:text-[13px] md:text-[14px]">
-          {content.tipBody}
-        </p>
-      </div>
-    </article>
-  );
-}
-
-export default function AccomodationAndClimateAbroad({ content }: AccomodationAndClimateAbroadProps) {
-  const settings: Settings = useMemo(
-    () => ({
-      dots: true,
-      infinite: false,
-      speed: 400,
-      slidesToShow: 2,
-      slidesToScroll: 1,
-      arrows: true,
-      swipe: true,
-      touchMove: true,
-      draggable: true,
-      adaptiveHeight: false,
-      responsive: [
-        {
-          breakpoint: 1024,
-          settings: {
-            slidesToShow: 1,
-            slidesToScroll: 1,
-            arrows: false,
-          },
-        },
-      ],
-    }),
-    []
-  );
-
-  return (
-    <section
-      className="overflow-x-hidden bg-[#F8F9FA] py-10 sm:py-12 md:py-14 lg:py-16"
-      aria-labelledby="accommodation-climate-heading"
-      id="accommodation-climate"
-    >
-      <ContainerWrapper>
-        <div className="mx-auto min-w-0 max-w-7xl">
-          <div className="text-center">
-            <p className={ABROAD_SECTION_EYEBROW}>{content.eyebrow}</p>
-            <h2 id="accommodation-climate-heading" className={ABROAD_SECTION_TITLE}>
-              {content.titlePrimary}{" "}
-              <span className={ABROAD_SECTION_ACCENT}>{content.titleAccent}</span>
-            </h2>
-          </div>
-
-          <div
-            className="accommodation-climate-slider mt-8 min-w-0 pb-10 sm:mt-9 sm:-mx-2 sm:pb-11 md:mt-10 md:-mx-3 md:pb-12 [&_.slick-arrow]:z-10 [&_.slick-arrow]:h-9 [&_.slick-arrow]:w-9 [&_.slick-arrow]:before]:text-[15px] [&_.slick-arrow:before]:text-[#143C83] [&_.slick-dots]:bottom-0 [&_.slick-dots_li.slick-active_button:before]:text-[#00999E] [&_.slick-dots_li_button:before]:text-[#cbd5e1] [&_.slick-list]:overflow-visible [&_.slick-slide]:px-2 sm:[&_.slick-slide]:px-2 md:[&_.slick-slide]:px-3 [&_.slick-slide>div]:h-full [&_.slick-slide>div]:min-h-0 [&_.slick-slide>div]:w-full [&_.slick-track]:!flex [&_.slick-track]:items-stretch [&_.slick-slide]:!flex [&_.slick-slide]:!h-auto [&_.slick-slide]:min-h-0 [&_.slick-slide]:flex-col"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label={`${content.titlePrimary} ${content.titleAccent}`}
-          >
-            <Slider {...settings}>
-              <div className="flex h-full min-h-0">
-                <HostelCard content={content.hostel} />
-              </div>
-              <div className="flex h-full min-h-0">
-                <ClimateCard content={content.climate} />
-              </div>
-            </Slider>
-          </div>
-        </div>
-      </ContainerWrapper>
-    </section>
-  );
+export default function AccomodationAndClimateAbroad({ content }: { content: AbroadFullPageCopy["accommodation"] }) {
+ const [index,setIndex] = useState(0); const bullets=content.hostel.bullets; const active=Math.min(index,Math.max(0,bullets.length-1));
+ const seasons = ["Summer", "Winter"] as const;
+ const seasonRows = (season: string) => content.climate.rows.flatMap(row => {
+  if (row.city.toLowerCase().includes(season.toLowerCase())) return [{ label: row.city, value: row.ranges }];
+  const part = row.ranges.split("|").map(value => value.trim()).find(value => value.toLowerCase().startsWith(`${season.toLowerCase()}:`));
+  return part ? [{ label: row.city, value: part.replace(/^[^:]+:\s*/, "") }] : [];
+ });
+ const otherRows = content.climate.rows.filter(row => !/summer|winter/i.test(`${row.city} ${row.ranges}`));
+ return <><section id="accommodation-climate" aria-labelledby="accommodation-climate-heading" className="bg-white py-14 md:py-20"><ContainerWrapper><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00999e]">{content.eyebrow}</p><h2 id="accommodation-climate-heading" className="mt-3 text-3xl font-bold text-[#102941] md:text-4xl">{content.hostel.title}</h2><div className="mt-5 h-1 w-14 rounded bg-[#00999e]"/><p className="mt-5 text-[#52657a]">Explore accommodation options and details to consider when planning your stay.</p>
+ <div className="mt-8 grid items-start gap-5 rounded-2xl border border-[#d9eae9] bg-[#f7fbfa] p-5 lg:grid-cols-[0.7fr_1fr_1.2fr] lg:p-7"><div className="max-h-[340px] space-y-2 overflow-y-auto">{bullets.map((line,i)=><button key={i} type="button" onClick={()=>setIndex(i)} aria-pressed={i===active} className={`w-full rounded-lg border px-4 py-3 text-left text-sm font-semibold ${i===active?"border-[#008f91] bg-[#008f91] text-white":"border-[#d7e8e7] bg-white text-[#344b5c] hover:bg-[#eaf7f5]"}`}>Accommodation detail {i+1}</button>)}</div><div className="relative h-56 overflow-hidden rounded-xl lg:h-72"><Image src="/images/accomodation.png" alt="Student accommodation" fill sizes="(max-width: 1024px) 100vw, 30vw" className="object-cover"/></div><p aria-live="polite" className="leading-relaxed text-[#52657a]">{bullets[active]}</p></div></div></ContainerWrapper></section>
+ <section id="climate-conditions" aria-labelledby="climate-conditions-heading" className="bg-white pb-14 md:pb-20"><ContainerWrapper><div className="mx-auto max-w-7xl"><h2 id="climate-conditions-heading" className="text-3xl font-bold text-[#102941] md:text-4xl">{content.climate.title}</h2><div className="mt-5 h-1 w-14 rounded bg-[#00999e]"/><p className="mt-5 leading-relaxed text-[#52657a]">{content.climate.intro}</p><div className="mt-8 grid gap-4 md:grid-cols-2">{seasons.map(season => <article key={season} className={`rounded-2xl border p-6 sm:p-8 ${season === "Summer" ? "border-[#f4dec5] bg-[#fff3e2]" : "border-[#c6e5ee] bg-[#eaf6fc]"}`}><div className="flex items-center gap-4"><span aria-hidden className="text-3xl">{season === "Summer" ? "☀️" : "❄️"}</span><h3 className={`text-xl font-bold ${season === "Summer" ? "text-[#c66a12]" : "text-[#08749b]"}`}>{season} Season</h3></div><ul className="mt-6 space-y-3">{seasonRows(season).map((row,i) => <li key={`${row.label}-${i}`} className="text-sm leading-relaxed text-[#52657a] sm:text-base"><strong className="text-[#102941]">{row.label}: </strong>{row.value}</li>)}</ul></article>)}</div>{otherRows.length > 0 && <details className="mt-5 rounded-xl border border-[#d9eae9] p-5 text-[#52657a]"><summary className="cursor-pointer font-semibold text-[#102941]">Other seasons</summary><ul className="mt-3 space-y-2">{otherRows.map((row,i) => <li key={`${row.city}-${i}`}><strong>{row.city}: </strong>{row.ranges}</li>)}</ul></details>}<div className="mt-5 rounded-xl bg-[#eaf8f4] p-5 text-[#52657a]"><strong className="text-[#102941]">{content.climate.tipLabel}: </strong>{content.climate.tipBody}</div></div></ContainerWrapper></section></>;
 }

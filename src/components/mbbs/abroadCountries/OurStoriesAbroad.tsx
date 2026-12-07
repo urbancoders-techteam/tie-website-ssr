@@ -1,143 +1,30 @@
 "use client";
 
+import { useRef, useState } from "react";
+import { FiArrowLeft, FiArrowRight, FiPlay } from "react-icons/fi";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
-import {
-  ABROAD_SECTION_ACCENT,
-  ABROAD_SECTION_EYEBROW,
-  ABROAD_SECTION_TITLE,
-} from "@/constants/abroadSectionTheme";
-import { useMemo } from "react";
-import { FaStar } from "react-icons/fa";
-import Slider from "react-slick";
-import type { Settings } from "react-slick";
 
-/** Same object as `abroadCopy.stories` from `getAbroadFullPageCopy`. */
-type StoriesSectionContent = AbroadFullPageCopy["stories"];
-type StoryItem = StoriesSectionContent["stories"][number];
+type ShortVideo = { id: string; title: string };
+// Add actual YouTube video IDs here for each country when the Shorts are available.
+const shortsByCountry: Record<string, ShortVideo[]> = {};
 
-interface OurStoriesAbroadProps {
-  content: StoriesSectionContent;
-  /**
-   * Country slug for a stable section anchor, e.g. `georgia` → `id="our-stories-georgia"`.
-   * Omit to use the generic `our-stories-abroad` id.
-   */
-  sectionSlug?: string;
+function ShortCard({ video }: { video: ShortVideo }) {
+ const [playing, setPlaying] = useState(false);
+ return <article className="relative aspect-[9/16] w-[70vw] max-w-[260px] shrink-0 snap-start overflow-hidden rounded-2xl bg-[#102c3b] sm:w-[230px] lg:w-[calc((100%-3rem)/4)] lg:max-w-none">
+  {playing ? <iframe title={video.title} src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.id)}?autoplay=1&playsinline=1`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen className="h-full w-full border-0" /> : <button type="button" onClick={() => setPlaying(true)} aria-label={`Play ${video.title}`} className="group relative flex h-full w-full items-center justify-center overflow-hidden text-left text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#70ded5]">
+   {/* YouTube provides the thumbnail for each actual video ID. */}
+   {/* eslint-disable-next-line @next/next/no-img-element */}<img src={`https://i.ytimg.com/vi/${encodeURIComponent(video.id)}/hqdefault.jpg`} alt="" className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-105"/>
+   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#071b26] via-[#071b26]/15 to-[#071b26]/20"/><span aria-hidden className="relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-white bg-black/25"><FiPlay className="ml-1 h-6 w-6"/></span><span className="absolute inset-x-0 bottom-0 p-5 text-lg font-bold">{video.title}</span>
+  </button>}
+ </article>;
 }
 
-function StarRow({ rating }: { rating: number }) {
-  const n = Math.min(5, Math.max(0, Math.round(rating)));
-  return (
-    <div className="flex gap-0.5" aria-label={`${n} out of 5 stars`}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <FaStar
-          key={i}
-          className={`h-4 w-4 ${i < n ? "text-amber-400" : "text-[#E8E8E8]"}`}
-          aria-hidden
-        />
-      ))}
-    </div>
-  );
-}
-
-function StoryCard({ story }: { story: StoryItem }) {
-  return (
-    <article className="flex h-[22rem] w-full min-h-0 flex-col rounded-2xl border border-[#E8ECF2] bg-white p-4 shadow-[0_2px_12px_rgba(15,40,95,0.05)] sm:h-[24rem] sm:p-6 md:h-[26rem] md:p-7">
-      <StarRow rating={story.rating} />
-      <blockquote className="mt-4 min-h-0 flex-1 overflow-y-auto pr-0.5 font-serif text-[15px] leading-[1.65] text-[#1a1a1a] md:text-[16px] md:leading-[1.7]">
-        &ldquo;<span className="break-words">{story.quote}</span>&rdquo;
-      </blockquote>
-      <footer className="mt-6 flex shrink-0 items-center gap-3 border-t border-[#F1F5F9] pt-5">
-        <div
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#00999E] text-[15px] font-semibold text-white shadow-sm"
-          aria-hidden
-        >
-          {story.initial}
-        </div>
-        <div className="min-w-0">
-          <p className="text-[15px] font-semibold leading-tight text-[#0f172a]">{story.name}</p>
-          <p className="mt-1 break-words text-[13px] leading-snug text-[#64748B]">{story.meta}</p>
-        </div>
-      </footer>
-    </article>
-  );
-}
-
-export default function OurStoriesAbroad({ content, sectionSlug }: OurStoriesAbroadProps) {
-  const count = content.stories.length;
-  const sectionId = sectionSlug ? `our-stories-${sectionSlug}` : "our-stories-abroad";
-  const headingId = "our-stories-heading";
-
-  const sliderSettings: Settings = useMemo(
-    () => ({
-      dots: count > 1,
-      infinite: count > 3,
-      speed: 500,
-      slidesToShow: Math.min(3, count),
-      slidesToScroll: 1,
-      arrows: count > 1,
-      autoplay: count > 2,
-      autoplaySpeed: 4500,
-      pauseOnHover: true,
-      swipe: true,
-      touchMove: true,
-      draggable: true,
-      adaptiveHeight: false,
-      responsive: [
-        {
-          breakpoint: 1024,
-          settings: {
-            slidesToShow: Math.min(2, count),
-            slidesToScroll: 1,
-          },
-        },
-        {
-          breakpoint: 640,
-          settings: {
-            slidesToShow: 1,
-            slidesToScroll: 1,
-            arrows: false,
-          },
-        },
-      ],
-    }),
-    [count]
-  );
-
-  const carouselLabel = `${content.titlePrimary} ${content.titleAccent}`;
-
-  return (
-    <section
-      className="overflow-x-hidden bg-[#F8F9FA] py-10 sm:py-12 md:py-14 lg:py-16"
-      aria-labelledby={headingId}
-      id={sectionId}
-    >
-      <ContainerWrapper>
-        <div className="mx-auto min-w-0 max-w-7xl">
-          <div className="text-center">
-            <p className={ABROAD_SECTION_EYEBROW}>{content.eyebrow}</p>
-            <h2 id={headingId} className={ABROAD_SECTION_TITLE}>
-              {content.titlePrimary}{" "}
-              <span className={ABROAD_SECTION_ACCENT}>{content.titleAccent}</span>
-            </h2>
-          </div>
-
-          <div
-            className="our-stories-abroad-slider mt-8 min-w-0 pb-10 sm:mt-9 sm:-mx-2 sm:pb-11 md:mt-10 md:-mx-3 md:pb-12 [&_.slick-arrow]:z-10 [&_.slick-arrow]:h-9 [&_.slick-arrow]:w-9 [&_.slick-arrow:before]:text-[15px] [&_.slick-arrow:before]:text-[#143C83] [&_.slick-dots]:bottom-0 [&_.slick-dots_li.slick-active_button:before]:text-[#00999E] [&_.slick-dots_li_button:before]:text-[#cbd5e1] [&_.slick-list]:overflow-visible [&_.slick-slide]:px-2 sm:[&_.slick-slide]:px-2 md:[&_.slick-slide]:px-3 [&_.slick-slide>div]:h-full [&_.slick-slide>div]:min-h-0 [&_.slick-slide>div]:w-full [&_.slick-track]:!flex [&_.slick-track]:items-stretch [&_.slick-slide]:!flex [&_.slick-slide]:!h-auto [&_.slick-slide]:min-h-0 [&_.slick-slide]:flex-col"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label={carouselLabel}
-          >
-            <Slider {...sliderSettings}>
-              {content.stories.map((story, index) => (
-                <div key={`${story.name}-${story.initial}-${index}`} className="flex h-full min-h-0">
-                  <StoryCard story={story} />
-                </div>
-              ))}
-            </Slider>
-          </div>
-        </div>
-      </ContainerWrapper>
-    </section>
-  );
+export default function OurStoriesAbroad({ content, sectionSlug }: { content: AbroadFullPageCopy["stories"]; sectionSlug?: string }) {
+ const scroll = useRef<HTMLDivElement>(null);
+ const videos = (shortsByCountry[sectionSlug ?? ""] ?? []).filter(video => /^[A-Za-z0-9_-]{11}$/.test(video.id));
+ const move = (direction: number) => scroll.current?.scrollBy({ left: direction * (scroll.current.clientWidth * 0.75), behavior: "smooth" });
+ return <section id={sectionSlug ? `our-stories-${sectionSlug}` : "our-stories-abroad"} aria-labelledby="our-stories-heading" className="bg-[#f5f9f8] py-14 md:py-20"><ContainerWrapper><div className="mx-auto max-w-7xl"><div className="flex flex-wrap items-end justify-between gap-5"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00999e]">{content.eyebrow}</p><h2 id="our-stories-heading" className="mt-3 text-3xl font-bold text-[#102941] md:text-4xl">{content.titlePrimary} <span className="text-[#00999e]">{content.titleAccent}</span></h2></div>{videos.length > 1 && <div className="flex gap-2"><button type="button" aria-label="Previous videos" onClick={() => move(-1)} className="rounded-lg border border-[#00999e] p-3 text-[#008b90]"><FiArrowLeft/></button><button type="button" aria-label="Next videos" onClick={() => move(1)} className="rounded-lg border border-[#00999e] p-3 text-[#008b90]"><FiArrowRight/></button></div>}</div>
+ {videos.length > 0 ? <div ref={scroll} role="region" aria-label="Student video testimonials" tabIndex={0} className="mt-8 flex snap-x gap-4 overflow-x-auto pb-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00999e]">{videos.map(video => <ShortCard key={video.id} video={video}/>)}</div> : <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">{Array.from({length: 4}, (_, i) => <div key={i} className="flex aspect-[9/16] flex-col items-center justify-center rounded-2xl border border-[#d4e8e6] bg-gradient-to-br from-[#eaf6f4] to-[#d9eeeb] text-[#56817f]"><span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full border border-[#86bcb6]"><FiPlay className="ml-1 h-6 w-6"/></span><p className="mt-4 text-sm font-semibold">Video coming soon</p></div>)}</div>}
+ </div></ContainerWrapper></section>;
 }

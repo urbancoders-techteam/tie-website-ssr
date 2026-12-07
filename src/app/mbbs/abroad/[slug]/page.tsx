@@ -1,11 +1,17 @@
 "use client";
 
+import CountryTeachingSection from "@/components/mbbs/abroadCountries/CountryTeachingSection";
+import OtherDestinationsAbroad from "@/components/mbbs/abroadCountries/OtherDestinationsAbroad";
+import RelatedBlogsAbroad from "@/components/mbbs/abroadCountries/RelatedBlogsAbroad";
+import DocumentsRequiredAbroad from "@/components/mbbs/abroadCountries/DocumentsRequiredAbroad";
+
 import CustomAbroadHero from "@/components/custom-component/CustomAbroadHero";
 import CommonFearsSection from "@/components/mbbs/abroadCountries/CommonFearsSection";
 import AdmissionProcessAbroad from "@/components/mbbs/abroadCountries/AdmissionProcessAbroad";
 import EligibilityCriteraAbroad from "@/components/mbbs/abroadCountries/EligibilityCriteraAbroad";
 import IntakePeriodAbroad from "@/components/mbbs/abroadCountries/IntakePeriodAbroad";
 import OverviewAbroad from "@/components/mbbs/abroadCountries/OverviewAbroad";
+import AbroadSectionNav from "@/components/mbbs/abroadCountries/AbroadSectionNav";
 import QuickFactsAbroad from "@/components/mbbs/abroadCountries/QuickFactsAbroad";
 import ConsiderBeforeAbroad from "@/components/mbbs/abroadCountries/ConsiderBeforeAbroad";
 import CompleteComparissionAbroad from "@/components/mbbs/abroadCountries/CompleteComparissionAbroad";
@@ -17,7 +23,7 @@ import AccomodationAndClimateAbroad from "@/components/mbbs/abroadCountries/Acco
 import KeyFactsAbroad from "@/components/mbbs/abroadCountries/KeyFactsAbroad";
 import ScholarshipsAbroad from "@/components/mbbs/abroadCountries/ScholarshipsAbroad";
 import EducationLoanAbroad from "@/components/mbbs/abroadCountries/EducationLoanAbroad";
-import TeachingMethodologyAbroad from "@/components/mbbs/abroadCountries/TeachingMethodologyAbroad";
+import CareerOpportunitiesAbroad from "@/components/mbbs/abroadCountries/CareerOpportunitiesAbroad";
 import TopTenUniversityAbroad from "@/components/mbbs/abroadCountries/TopTenUniversityAbroad";
 import WhyChooseMbbs from "@/components/mbbs/abroadCountries/WhyChooseMbbs";
 import WhyChooseTaksheelaAbroad from "@/components/mbbs/abroadCountries/WhyChooseTaksheelaAbroad";
@@ -95,39 +101,33 @@ export default function Page() {
         showRegisterForm
       />
 
+      <AbroadSectionNav />
       <OverviewAbroad country={country} overview={abroadCopy.overview} mediaImageSrc={overviewMediaSrc} />
       <QuickFactsAbroad country={country} facts={abroadCopy.quickFacts} section={abroadCopy.quickFactsSection} />
       <CommonFearsSection country={country} fears={abroadCopy.fears} />
       <WhyChooseMbbs country={country} content={abroadCopy.whyChooseMbbs} />
       <EligibilityCriteraAbroad country={country} eligibility={abroadCopy.eligibility} />
       <AdmissionProcessAbroad country={country} process={abroadCopy.admissionProcess} />
+      <DocumentsRequiredAbroad country={country} />
       <TopTenUniversityAbroad content={abroadCopy.topUniversities} />
-      <CostBreakdownAbroad content={abroadCopy.cost} />
       <ConsiderBeforeAbroad content={abroadCopy.consider} />
       <RulesAndComplainsAbroad content={abroadCopy.regulatory} />
+      <CostBreakdownAbroad content={abroadCopy.cost} />
       <IntakePeriodAbroad content={abroadCopy.intake} />
 
-      <TeachingMethodologyAbroad
-        content={abroadCopy.teaching}
-        sectionId="teaching-methodology"
-        headingId="teaching-methodology-heading"
-        carouselAriaLabel="Teaching methodology"
-      />
+      <CountryTeachingSection content={abroadCopy.teaching} syllabus={abroadCopy.syllabus} />
 
       <MbbsSylabusAbroad content={abroadCopy.syllabus} />
       <CompleteComparissionAbroad content={abroadCopy.comparison} />
-      <AccomodationAndClimateAbroad content={abroadCopy.accommodation} />
       <OurStoriesAbroad content={abroadCopy.stories} sectionSlug={slugLower} />
+      <OtherDestinationsAbroad currentSlug={slugLower} />
+      <RelatedBlogsAbroad country={countryTitle} />
+      <AccomodationAndClimateAbroad content={abroadCopy.accommodation} />
       <KeyFactsAbroad content={abroadCopy.keyFacts} sectionSlug={slugLower} />
       <ScholarshipsAbroad content={abroadCopy.scholarships} sectionSlug={slugLower} />
       <EducationLoanAbroad content={abroadCopy.educationLoan} sectionSlug={slugLower} />
 
-      <TeachingMethodologyAbroad
-        content={abroadCopy.career}
-        sectionId="career-opportunities-abroad"
-        headingId="career-opportunities-heading"
-        carouselAriaLabel="Career opportunities"
-      />
+      <CareerOpportunitiesAbroad content={abroadCopy.career} />
 
       <WhyChooseTaksheelaAbroad content={abroadCopy.whyTaksheela} sectionSlug={slugLower} />
       <AbroadMbbsCtaBanner
@@ -135,7 +135,7 @@ export default function Page() {
         sectionSlug={slugLower}
         redirectPath={`/mbbs/abroad/${slug}`}
       />
-      <FAQSection items={abroadCopy.faq.items} variant="abroad" sectionSlug={slugLower} />
+      <div id="abroad-faq-section"><FAQSection items={abroadCopy.faq.items} variant="abroad" sectionSlug={slugLower} /></div>
 
       <LetsStart />
     </>

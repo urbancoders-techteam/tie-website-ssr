@@ -1,137 +1,22 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
-import { FaChevronDown } from "react-icons/fa";
+import { useState } from "react";
+import { FiArrowLeft, FiArrowRight, FiFileText } from "react-icons/fi";
 import ContainerWrapper from "@/components/ContainerWrapper";
-import {
-  ABROAD_SECTION_ACCENT,
-  ABROAD_SECTION_EYEBROW,
-  ABROAD_SECTION_SUBTITLE,
-  ABROAD_SECTION_TITLE,
-} from "@/constants/abroadSectionTheme";
-import type { AbroadCountry } from "@/components/mbbs/abroadCountries/AbroadHeroSection";
-import {
-  abroadDefaultAdmissionProcessContent,
-  type AbroadAdmissionProcessContent,
-} from "@/constants/abroad/russiaAbroadConstent";
+import ModalTrigger from "@/components/ModalTrigger";
+import type { AbroadCountry } from "./AbroadHeroSection";
+import { abroadDefaultAdmissionProcessContent, type AbroadAdmissionProcessContent } from "@/constants/abroad/russiaAbroadConstent";
 
-interface AdmissionProcessAbroadProps {
-  country: AbroadCountry;
-  /** Full hero + steps. Defaults to `abroadDefaultAdmissionProcessContent`. */
-  process?: AbroadAdmissionProcessContent;
-}
-
-function interpolateCountryTitle(text: string, countryTitle: string) {
-  return text.replace(/\{country\}/g, countryTitle);
-}
-
-export default function AdmissionProcessAbroad({ country, process }: AdmissionProcessAbroadProps) {
-  const content = process ?? abroadDefaultAdmissionProcessContent;
-  const steps = content.steps;
-  const uid = useId();
-  const [openIndex, setOpenIndex] = useState(0);
-
-  const { title } = country;
-  const eyebrow = interpolateCountryTitle(content.eyebrow, title);
-  const subtitle = interpolateCountryTitle(content.subtitle, title);
-
-  useEffect(() => {
-    setOpenIndex(0);
-  }, [country.path]);
-
-  return (
-    <section className="bg-[#F4F6FB] py-12 md:py-16" id="admission-process-abroad">
-      <ContainerWrapper>
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center">
-            <p className={ABROAD_SECTION_EYEBROW}>{eyebrow}</p>
-            <h2 className={ABROAD_SECTION_TITLE}>
-              {content.titleLead}
-              {title}{" "}
-              <span className={ABROAD_SECTION_ACCENT}>{content.titleAccent}</span>
-              {content.titleTrail}
-            </h2>
-            <p className={ABROAD_SECTION_SUBTITLE}>{subtitle}</p>
-          </div>
-
-          <div className="mt-9 space-y-3 md:hidden">
-            {steps.map((step, index) => {
-              const isOpen = openIndex === index;
-              const headerId = `${uid}-admission-h-${index}`;
-              const panelId = `${uid}-admission-p-${index}`;
-              return (
-                <div
-                  key={`${step.title}-${index}`}
-                  className="overflow-hidden rounded-2xl border border-[#E3E8F1] bg-white shadow-[0_2px_12px_rgba(15,40,95,0.06)]"
-                >
-                  <button
-                    type="button"
-                    id={headerId}
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex(index)}
-                    className="flex w-full items-start gap-3 p-4 text-left transition-colors hover:bg-[#F8FAFC]"
-                  >
-                    <div
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#00999E] text-[14px] font-semibold text-white shadow-sm"
-                      aria-hidden
-                    >
-                      {index + 1}
-                    </div>
-                    <span className="min-w-0 flex-1 pt-1.5 text-[16px] font-semibold leading-snug text-[#143C83]">
-                      {step.title}
-                    </span>
-                    <FaChevronDown
-                      className={`mt-2 h-4 w-4 shrink-0 text-[#8B93A4] transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                      aria-hidden
-                    />
-                  </button>
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={headerId}
-                    className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none ${
-                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <p className="border-t border-[#EEF1F6] pb-4 pl-[4.25rem] pr-4 pt-3 text-[15px] font-medium leading-[1.65] text-[#6A7384]">
-                        {step.description}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="mt-9 hidden grid-cols-1 gap-5 md:grid md:grid-cols-2 md:gap-6">
-            {steps.map((step, index) => (
-              <article
-                key={`${step.title}-${index}`}
-                className="flex gap-4 rounded-2xl border border-[#E3E8F1] bg-white p-5 md:p-6 shadow-[0_2px_12px_rgba(15,40,95,0.06)]"
-              >
-                <div
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#00999E] text-[15px] font-semibold text-white shadow-sm"
-                  aria-hidden
-                >
-                  {index + 1}
-                </div>
-                <div className="min-w-0">
-                  <h3 className="text-[18px] font-semibold leading-[1.35] text-[#143C83] md:text-[20px]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-[15px] font-medium leading-[1.65] text-[#6A7384] md:text-[16px]">
-                    {step.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </ContainerWrapper>
-    </section>
-  );
+export default function AdmissionProcessAbroad({ country, process }: { country: AbroadCountry; process?: AbroadAdmissionProcessContent }) {
+ const content = process ?? abroadDefaultAdmissionProcessContent;
+ const steps = content.steps;
+ const [index, setIndex] = useState(0);
+ const start = Math.min(index, Math.max(0, steps.length - 3));
+ return <section id="admission-process-abroad" className="relative isolate overflow-hidden bg-[#0b263c] py-14 text-white md:py-20">
+  <div aria-hidden className="absolute inset-0 -z-10 bg-[url('/images/study-abroad-bg.png')] bg-cover bg-center"/><div aria-hidden className="absolute inset-0 -z-10 bg-[#081c2c]/80"/>
+  <ContainerWrapper><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8ce3d9]">{content.eyebrow.replace(/\{country\}/g, country.title)}</p><h2 className="mt-3 text-3xl font-bold leading-tight md:text-4xl">{content.titleLead}{country.title} <span className="text-[#8ce3d9]">{content.titleAccent}</span>{content.titleTrail}</h2><p className="mt-5 max-w-5xl leading-relaxed text-white/80">{content.subtitle.replace(/\{country\}/g, country.title)}</p>
+  {steps.length > 3 && <div className="mt-6 flex justify-end gap-2"><button type="button" aria-label="Previous admission steps" disabled={start === 0} onClick={() => setIndex(start - 1)} className="rounded-lg border border-white/50 p-3 disabled:opacity-35"><FiArrowLeft/></button><button type="button" aria-label="Next admission steps" disabled={start >= steps.length - 3} onClick={() => setIndex(start + 1)} className="rounded-lg border border-white/50 p-3 disabled:opacity-35"><FiArrowRight/></button></div>}
+  <div className="mt-8 grid gap-5 md:grid-cols-3" aria-live="polite">{steps.slice(start, start + 3).map((step, i) => <div key={`${step.title}-${start+i}`} className="relative border-t border-white/40 pt-6"><span aria-hidden className="absolute -top-2 left-0 h-4 w-4 rounded-full border-2 border-white bg-[#00aaa7]"/><p className="mb-3 text-sm font-semibold text-[#8ce3d9]">Step {start + i + 1}</p><article className="flex h-[calc(100%-2rem)] gap-4 rounded-xl border border-white/20 bg-[#0c2535]/65 p-5 backdrop-blur-sm"><span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10 text-xl text-[#8ce3d9]"><FiFileText/></span><div><h3 className="text-lg font-bold">{step.title}</h3><p className="mt-3 text-sm leading-relaxed text-white/80">{step.description}</p></div></article></div>)}</div>
+  <div className="mt-10 text-center"><ModalTrigger variant="custom" className="rounded-lg bg-[#00999e] px-7 py-3 font-bold text-white transition hover:bg-[#00aeb1]">Start Your Admission Process <span aria-hidden>→</span></ModalTrigger></div>
+  </div></ContainerWrapper></section>;
 }
