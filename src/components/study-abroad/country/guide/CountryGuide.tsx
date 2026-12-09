@@ -606,8 +606,8 @@ export default function CountryGuide({
                   <MdSchool className={styles.icon} />
                   <h3>{course.title}</h3>
                   <ul className={styles.courseSubjects}>
-                    {course.items.map((item) => (
-                      <li key={item}>{item}</li>
+                    {course.items.map((item, index) => (
+                      <li key={`${index}-${item}`}>{item}</li>
                     ))}
                   </ul>
                   <div className={styles.courseFacts}>
