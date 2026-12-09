@@ -27,7 +27,7 @@ type ApiBannerRow = {
   bannerImg?: string;
 };
 
-const SLIDE_HEIGHT = "min-h-[620px] sm:min-h-[660px] md:min-h-[clamp(420px,calc(100dvh-230px),760px)]";
+const SLIDE_HEIGHT = "min-h-[620px] sm:min-h-[660px] md:min-h-[var(--home-banner-height,calc(100dvh-280px))]";
 const SLICK_FULL_HEIGHT =
   "[&_.slick-slider]:relative [&_.slick-slider]:overflow-visible";
 /** Pull dots inside the banner (slick-theme defaults to bottom:-25px, which clips below fixed-height heroes). */
@@ -138,7 +138,7 @@ function BannerSlide({ item, priority = false }: { item: BannerItem; priority?: 
         <div className="absolute inset-0 bg-gradient-to-t from-[#eaf8f6] via-transparent to-transparent md:bg-gradient-to-r md:from-[#eaf8f6] md:via-[#eaf8f6]/20 md:to-transparent" />
       </div>
 
-      <div className="relative flex min-h-[620px] items-end px-0 pb-12 pt-[270px] sm:min-h-[660px] sm:pt-[300px] md:min-h-[clamp(420px,calc(100dvh-230px),760px)] md:items-center md:py-12">
+      <div className="relative flex min-h-[620px] items-end px-0 pb-12 pt-[270px] sm:min-h-[660px] sm:pt-[300px] md:min-h-[var(--home-banner-height,calc(100dvh-280px))] md:items-center md:py-8">
         <ContainerWrapper className="w-full">
           <div className="relative w-full min-w-0 md:w-[53%] lg:w-[48%]">
               {item.href ? (

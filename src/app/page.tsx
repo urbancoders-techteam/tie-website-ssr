@@ -1,5 +1,4 @@
-import Banner from "@/components/home/Banner";
-import HomeCounter from "@/components/home/HomeCounter";
+import HomeHero from "@/components/home/HomeHero";
 // import FreeCounsellingBanner from "@/components/home/FreeCouncellingBanner";
 import OurServices from "@/components/home/OurServices";
 import TrustTaksheela from "@/components/home/TrustTaksheela";
@@ -80,8 +79,7 @@ export default function Page() {
       <h3 className="sr-only">Personalized Study Plans for Success</h3>
       <h4 className="sr-only">Contact Us for a Free Consultation</h4>
 
-      <Banner />
-      <HomeCounter />
+      <HomeHero />
       <div className="h-1 bg-white" aria-hidden="true" />
       <div id="home-testimonials"><Testimonial /></div>
       <div id="home-services"><OurServices /></div>
