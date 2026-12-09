@@ -55,9 +55,9 @@ export default function HomeSectionTabs() {
     <nav ref={navRef} aria-label="Home page sections" style={{ top: headerHeight }} className="sticky z-50 border-b border-[#1c555d] bg-[#102c3b] shadow-[0_5px_16px_rgba(15,39,68,0.14)]">
       <div className="mx-auto flex max-w-7xl items-stretch overflow-x-auto px-4 [scrollbar-width:none] sm:px-6 lg:justify-between [&::-webkit-scrollbar]:hidden">
         {tabs.map((tab) => (
-          <button key={tab.id} type="button" onClick={() => scrollToSection(tab.id)} aria-current={active === tab.id ? "location" : undefined} className={`group relative flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap px-3 py-2.5 text-center text-xs font-semibold transition-colors before:absolute before:bottom-2 before:left-0 before:top-2 before:w-px before:bg-white/20 first:before:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#73e4df] sm:text-[13px] lg:flex-1 ${active === tab.id ? "text-white" : "text-slate-200 hover:bg-white/5 hover:text-white"}`}>
+          <button key={tab.id} type="button" onClick={() => scrollToSection(tab.id)} aria-current={active === tab.id ? "location" : undefined} className={`group relative flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap min-h-[56px] px-4 py-3 text-center text-sm font-semibold transition-colors before:absolute before:bottom-2 before:left-0 before:top-2 before:w-px before:bg-white/20 first:before:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#73e4df] sm:px-5 sm:text-base lg:flex-1 ${active === tab.id ? "text-white" : "text-slate-200 hover:bg-white/5 hover:text-white"}`}>
             {tab.label}
-            <span aria-hidden className={`absolute inset-x-3 bottom-0 h-[3px] rounded-t-full bg-[#57d8ce] transition-opacity ${active === tab.id ? "opacity-100" : "opacity-0 group-hover:opacity-50"}`} />
+            <span aria-hidden className={`absolute inset-x-4 bottom-0 h-[3px] rounded-t-full bg-[#57d8ce] transition-opacity ${active === tab.id ? "opacity-100" : "opacity-0 group-hover:opacity-50"}`} />
           </button>
         ))}
       </div>

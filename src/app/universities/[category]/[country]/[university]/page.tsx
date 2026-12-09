@@ -9,5 +9,5 @@ export default async function UniversityPlaceholder({ params }: { params: Promis
   const countryData = universityGroups[groupIndex].countries.find(item => item.slug.toLowerCase() === country.toLowerCase());
   const item = getUniversityDirectory(groupIndex, country).find(entry => entry.slug === university);
   if (!countryData || !item) notFound();
-  return <UniversityDetailPage university={{ name: item.name, country: countryData.name, countryHref: countryData.href, category: universityGroups[groupIndex].label, image: item.image || "/images/universityViewBanner.png" }} />;
+  return <UniversityDetailPage university={{ name: item.name, country: countryData.name, countryHref: countryData.href, category: universityGroups[groupIndex].label, image: item.image || "/images/universityViewBanner.png", ...(groupIndex === 1 ? { countrySlug: country, otherUniversities: getUniversityDirectory(groupIndex, country).filter(entry => entry.slug !== item.slug) } : {}) }} />;
 }

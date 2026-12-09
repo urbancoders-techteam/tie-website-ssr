@@ -2,10 +2,13 @@ import UniversityImage from "./UniversityImage";
 import MbbsUniversitySections from "./MbbsUniversitySections";
 import Link from "next/link";
 import ModalTrigger from "@/components/ModalTrigger";
-import CampaignTabs from "@/components/campaign/mbbs-campaign/CampaignTabs";
-import FAQSection from "@/components/campaign/FAQSection";
+import StudyAbroadUniversityIntro from "./StudyAbroadUniversityIntro";
+import StudyAbroadAdmission from "./StudyAbroadAdmission";
+import OtherStudyUniversities, { type DirectoryUniversity } from "./OtherStudyUniversities";
+import { GuideRelatedBlogs, GuideFaqs } from "@/components/study-abroad/country/guide/GuideMoreSections";
+import guideStyles from "@/components/study-abroad/country/guide/CountryGuide.module.css";
 import { universityDetailSample as content } from "@/constants/university/detailContent";
-import { FiDownload, FiMessageCircle } from "react-icons/fi";
+import { FiDownload, FiMessageCircle, FiCheckCircle } from "react-icons/fi";
 
 export type UniversityDetail = {
   name: string;
@@ -15,22 +18,12 @@ export type UniversityDetail = {
   category: string;
   rating?: string;
   brochureUrl?: string;
+  countrySlug?: string;
+  otherUniversities?: DirectoryUniversity[];
 };
 
-const tabs = [
-  { label: "Overview", href: "#overview" },
-  { label: "Quick Facts", href: "#quick-facts" },
-  { label: "Why Choose", href: "#why-choose" },
-  { label: "Eligibility", href: "#eligibility" },
-  { label: "Admission", href: "#admission" },
-  { label: "Documents", href: "#documents" },
-  { label: "Programmes", href: "#programmes" },
-  { label: "Student Life", href: "#student-life" },
-  { label: "FAQ", href: "#faq" },
-];
 const wrap = "mx-auto max-w-7xl px-5 sm:px-6";
 const section = "scroll-mt-36 py-14 md:py-20";
-const heading = "text-2xl font-extrabold text-slate-900 md:text-4xl";
 const button = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-[#103d58]";
 
 export default function UniversityDetailPage({ university }: { university: UniversityDetail }) {
@@ -54,28 +47,34 @@ export default function UniversityDetailPage({ university }: { university: Unive
       </section>
 
       {university.category.toLowerCase().includes("mbbs") ? <MbbsUniversitySections university={university} /> : <>
-      <CampaignTabs tabs={tabs} />
+      <StudyAbroadUniversityIntro university={university} />
 
-      <section id="overview" className={`${section} bg-white`}><div className={`${wrap} grid gap-8 lg:grid-cols-[2fr_1fr]`}>
-        <div><p className="mb-3 text-sm font-bold uppercase tracking-wider text-[#00999E]">Discover your university</p><h2 className={heading}>Overview of <span className="text-[#00999E]">{university.name}</span></h2>{content.overview.map(text => <p key={text} className="mt-5 leading-relaxed text-slate-600">{text}</p>)}</div>
-        <div className="rounded-2xl border border-[#cbe9e9] bg-[#effdff] p-7"><p className="text-sm font-bold uppercase tracking-wide text-[#007c80]">Your journey starts here</p><h3 className="mt-3 text-xl font-bold text-slate-900">Planning to study in {university.country}?</h3><p className="mt-3 leading-relaxed text-slate-600">Connect with our team to discuss courses, admissions and your next steps.</p><ModalTrigger text="Talk to an Expert" className="mt-6 text-white" /></div>
+      <StudyAbroadAdmission university={university.name} />
+
+      <section id="roi" className={`${section} bg-white`}><div className={wrap}>
+        <h2 className="text-3xl font-bold tracking-tight text-[#102941] md:text-[40px]">Return on Investment <span className="text-[#00898e]">(ROI)</span></h2>
+        <div className="mt-6 h-1 w-20 rounded-full bg-[#00999e]" />
+        <p className="mt-7 max-w-5xl text-base leading-relaxed text-[#52657a] md:text-lg">Consider your total study costs alongside potential career paths when evaluating {university.name}. Earnings depend on your role, location, experience and employer. Explore the example fields below and check current figures for your circumstances.</p>
+        <div className="mt-10 overflow-x-auto rounded-xl border border-[#dce8e7] shadow-[0_12px_32px_rgba(15,45,55,.07)]"><table className="w-full min-w-[640px] border-collapse text-left"><caption className="sr-only">Example career fields and salary information</caption><thead className="bg-[#102f3b] text-white"><tr><th scope="col" className="px-6 py-5 font-semibold">Field of Work</th><th scope="col" className="px-6 py-5 font-semibold">Career Options</th><th scope="col" className="px-6 py-5 font-semibold">Salary Information</th></tr></thead><tbody className="text-[#40545b]">{[["Business & Finance", "Business and finance roles"], ["Technology", "Software and technology roles"], ["Engineering", "Engineering roles"], ["Research", "Academic and research roles"]].map(([field, role]) => <tr key={field} className="border-t border-[#e6eeec] odd:bg-[#f6f9f8] even:bg-white"><th scope="row" className="px-6 py-5 font-semibold text-[#203c44]">{field}</th><td className="px-6 py-5">{role}</td><td className="px-6 py-5">Not available</td></tr>)}</tbody></table></div>
+        <p className="mt-6 text-sm leading-relaxed text-[#52657a]">These fields are examples, not university-specific graduate outcomes. Salary and ROI data for this university are not available here.</p>
       </div></section>
 
-      <section id="quick-facts" className={`${section} bg-gradient-to-br from-[#0b777b] via-[#104653] to-[#102b43] text-white`}><div className={`${wrap} grid gap-8 lg:grid-cols-2 lg:items-center`}><div><p className="mb-3 text-sm font-bold uppercase tracking-wider text-teal-200">At a glance</p><h2 className="text-2xl font-extrabold md:text-4xl">{university.name} — <span className="text-[#5dd4d9]">Quick Facts</span></h2><p className="mt-4 max-w-xl leading-relaxed text-white/85">A starting point for exploring the university and planning your study journey.</p></div><div className="grid gap-4 sm:grid-cols-2">{content.facts.map(item => <div key={item.label} className="rounded-xl bg-white p-5 text-slate-900 shadow-sm"><span className="text-2xl" aria-hidden>{item.icon}</span><p className="mt-3 text-sm text-slate-500">{item.label}</p><p className="mt-1 font-bold">{item.value}</p></div>)}</div></div></section>
+      <section id="scholarships" className="scroll-mt-36 bg-gradient-to-br from-[#071b2a] via-[#082e3f] to-[#0b4b56] py-16 text-white md:py-24"><div className={`${wrap} grid items-center gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16`}>
+        <div><h2 className="text-3xl font-bold leading-tight text-[#bce8dc] md:text-[40px]">Scholarships at {university.name}</h2><div className="mt-6 h-1 w-20 rounded-full bg-[#8bd7c7]"/><p className="mt-7 text-base leading-[1.8] text-[#e5f0f0] md:text-lg">Explore funding options as you plan your studies. Scholarship availability, award values and eligibility vary by university, programme and application cycle.</p></div>
+        <div className="grid gap-5 sm:grid-cols-2">{[["Scholarships", ["Explore university-funded awards", "Review external funding opportunities", "Check awards for your study level", "Confirm current application deadlines"]], ["Requirements", ["Review the eligibility criteria for each award", "Check academic and programme requirements", "Prepare the requested supporting documents", "Confirm the application process and deadline"]]].map(([title, items]) => <article key={title as string} tabIndex={0} className="group relative min-h-[320px] rounded-2xl border border-[#9fdad3] bg-[#f8fcfb] p-7 shadow-lg transition-colors duration-200 hover:border-[#006f74] hover:bg-[#00868c] focus-visible:bg-[#00868c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8bd7c7]"><h3 className="text-2xl font-bold text-[#007f83] group-hover:text-white group-focus-visible:text-white">{title as string}</h3><ul className="mt-7 grid gap-5">{(items as string[]).map(item => <li key={item} className="flex items-start gap-3 text-[#465b63] group-hover:text-white group-focus-visible:text-white"><FiCheckCircle aria-hidden className="mt-1 shrink-0 text-[#00999e] group-hover:text-white group-focus-visible:text-white"/><span>{item}</span></li>)}</ul></article>)}</div>
+      </div></section>
 
-      <section id="why-choose" className={`${section} bg-white`}><div className={wrap}><h2 className={heading}>Why Choose <span className="text-[#00999E]">{university.name}?</span></h2><div className="mt-8 grid gap-5 md:grid-cols-3">{content.reasons.map(item => <div key={item.title} className="rounded-2xl border border-slate-200 p-6 shadow-sm"><span className="text-3xl" aria-hidden>{item.icon}</span><h3 className="mt-4 text-lg font-bold text-slate-900">{item.title}</h3><p className="mt-2 leading-relaxed text-slate-600">{item.text}</p></div>)}</div></div></section>
+      <OtherStudyUniversities country={university.country} countrySlug={university.countrySlug ?? ""} universities={university.otherUniversities ?? []} />
 
-      <section id="eligibility" className={`${section} bg-[#f6f8fb]`}><div className={wrap}><h2 className={heading}>Eligibility <span className="text-[#00999E]">Criteria</span></h2><p className="mt-4 text-slate-600">Requirements depend on your selected programme and academic background.</p><div className="mt-8 grid gap-4 md:grid-cols-3">{content.eligibility.map(item => <div key={item.title} className="rounded-xl bg-white p-6 shadow-sm"><h3 className="font-bold text-[#007c80]">{item.title}</h3><p className="mt-2 leading-relaxed text-slate-600">{item.text}</p></div>)}</div></div></section>
+      <section id="campus-locator" className={`${section} bg-white`}><div className={wrap}>
+        <h2 className="text-3xl font-bold tracking-tight text-[#102941] md:text-[40px]">Campus <span className="text-[#00898e]">Locator</span></h2>
+        <div className="mt-6 h-1 w-20 rounded-full bg-[#00999e]" />
+        <p className="mt-7 max-w-5xl text-base leading-relaxed text-[#52657a] md:text-lg">Explore the location of {university.name} in {university.country}. Confirm the address of your specific campus with the university before planning your visit.</p>
+        <div className="mt-10 overflow-hidden rounded-2xl border border-[#b8ded8] bg-[#eef8f6] shadow-[0_16px_35px_rgba(15,45,55,.12)]"><div className="flex flex-wrap items-center justify-between gap-4 bg-[#087c80] px-6 py-5 text-white"><div><h3 className="text-lg font-bold">{university.name}</h3><p className="text-sm text-[#d7f3ef]">{university.country}</p></div><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${university.name}, ${university.country}`)}`} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/70 px-4 py-2 text-sm font-semibold hover:bg-white hover:text-[#007f83]">Open in Maps ↗</a></div><iframe title={`Map search for ${university.name}`} src={`https://maps.google.com/maps?q=${encodeURIComponent(`${university.name}, ${university.country}`)}&output=embed`} className="block h-[360px] w-full border-0 sm:h-[480px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>
+      </div></section>
 
-      <section id="admission" className={`${section} bg-white`}><div className={wrap}><h2 className={heading}>Admission <span className="text-[#00999E]">Process</span></h2><p className="mt-4 text-slate-600">A simple guide to getting started with your application.</p><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{content.steps.map((item, index) => <div key={item.title} className="rounded-xl border border-slate-200 p-6"><span className="text-2xl font-extrabold text-[#00999E]">0{index + 1}</span><h3 className="mt-3 font-bold text-slate-900">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</p></div>)}</div></div></section>
-
-      <section id="documents" className={`${section} bg-[#effdff]`}><div className={wrap}><h2 className={heading}>Documents <span className="text-[#00999E]">Required</span></h2><p className="mt-4 text-slate-600">The final list depends on your chosen course and university requirements.</p><div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{content.documents.map(item => <div key={item} className="rounded-xl bg-white p-5 font-semibold text-slate-700 shadow-sm"><span className="mr-3 text-[#00999E]" aria-hidden>✓</span>{item}</div>)}</div></div></section>
-
-      <section id="programmes" className={`${section} bg-white`}><div className={wrap}><h2 className={heading}>Explore <span className="text-[#00999E]">Programmes</span></h2><div className="mt-8 grid gap-5 md:grid-cols-3">{content.programmes.map(item => <div key={item.title} className="rounded-2xl border border-slate-200 p-6"><h3 className="text-lg font-bold text-slate-900">{item.title}</h3><p className="mt-3 text-slate-600">{item.text}</p></div>)}</div></div></section>
-
-      <section id="student-life" className={`${section} bg-[#f6f8fb]`}><div className={`${wrap} grid items-center gap-8 md:grid-cols-2`}><div><h2 className={heading}>Student Life at <span className="text-[#00999E]">{university.name}</span></h2><p className="mt-5 leading-relaxed text-slate-600">University life is about more than classes. Discover a new culture, meet fellow students and explore the community around your campus.</p><p className="mt-4 leading-relaxed text-slate-600">Our counsellors can help you prepare for accommodation, travel and settling into your new destination.</p></div><div className="relative h-64 overflow-hidden rounded-2xl md:h-80"><UniversityImage src={university.image} sizes="(max-width: 768px) 100vw, 50vw" /></div></div></section>
-
-      <div id="faq" className="scroll-mt-36"><FAQSection items={content.faqs} /></div>
+      <section id="blogs" className={`${guideStyles.page} ${guideStyles.section} ${guideStyles.blogsSection} scroll-mt-36`}><div className={wrap}><GuideRelatedBlogs country={university.country} searchTerm={university.name} /></div></section>
+      <section id="faq" className={`${guideStyles.page} ${guideStyles.section} ${guideStyles.faqsSection} scroll-mt-36`}><div className={wrap}><GuideFaqs items={content.faqs.map(item => ({ title: item.question, Desc: item.answer }))} /></div></section>
       </>}
       <section className="bg-[#0b777b] px-5 py-14 text-center text-white"><h2 className="text-2xl font-bold md:text-3xl">Ready to start your journey?</h2><p className="mx-auto mt-3 max-w-2xl text-white/85">Talk to our team about your study options at {university.name}.</p><div className="mt-6 flex flex-wrap justify-center gap-4"><ModalTrigger variant="custom" className={button} text="Talk to Expert" /><Link href={university.countryHref} className={button}>Explore {university.country}</Link></div></section>
     </>

@@ -644,14 +644,14 @@ export function GuideStudentLife({ country }: { country: string }) {
   );
 }
 
-export function GuideRelatedBlogs({ country }: { country: string }) {
+export function GuideRelatedBlogs({ country, searchTerm }: { country: string; searchTerm?: string }) {
   const [posts, setPosts] = useState<BlogPostHome[]>([]);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     let active = true;
     setLoading(true);
     setPosts([]);
-    fetchBlogsWebPaginated({ search: country, limit: 12 })
+    fetchBlogsWebPaginated({ search: searchTerm || country, limit: 12 })
       .then((result) => {
         if (!active) return;
         setPosts(
@@ -676,14 +676,14 @@ export function GuideRelatedBlogs({ country }: { country: string }) {
     return () => {
       active = false;
     };
-  }, [country]);
+  }, [country, searchTerm]);
   return (
     <>
       <h2>
         Related <span>Blogs</span>
       </h2>
       <p>
-        Explore articles about studying in {country}, including courses,
+        Explore articles about {searchTerm || `studying in ${country}`}, including courses,
         universities and student life.
       </p>
       {posts.length ? (
