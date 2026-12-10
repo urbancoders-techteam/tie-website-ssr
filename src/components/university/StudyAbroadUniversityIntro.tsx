@@ -1,5 +1,7 @@
 "use client";
 
+import { useKeepActiveTabVisible } from "@/hooks/useKeepActiveTabVisible";
+
 import { useEffect, useRef, useState } from "react";
 import { FiGlobe, FiCalendar, FiMapPin, FiAward, FiArrowRight, FiClock, FiCreditCard } from "react-icons/fi";
 import { useStickyChromeOffset } from "@/hooks/useStickyChromeOffset";
@@ -18,6 +20,7 @@ export default function StudyAbroadUniversityIntro({ university }: { university:
   const visibleCourses = courseAreas.slice(coursePage * 4, coursePage * 4 + 4);
   const [active, setActive] = useState<string>("overview");
   const nav = useRef<HTMLElement>(null);
+  useKeepActiveTabVisible(nav, active);
   const offset = useStickyChromeOffset();
   useEffect(() => {
     const update = () => {
@@ -72,13 +75,13 @@ export default function StudyAbroadUniversityIntro({ university }: { university:
         </div>
       </div>
     </section>
-    <section id="courses" className="scroll-mt-36 bg-white py-16 md:py-24">
+    <section id="courses" className="scroll-mt-36 bg-white py-8 md:py-12">
       <div className={wrap}>
         <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-[40px]">Top Courses at <span className="text-[#00898e]">{university.name}</span></h2>
-        <div className="mt-6 h-1 w-20 rounded-full bg-[#00999e]" />
-        <p className="mt-7 max-w-5xl text-base leading-relaxed text-[#52657a] md:text-lg">Explore undergraduate and postgraduate study options. Course availability, duration and fees depend on the programme and university.</p>
-        <div className="mt-8 flex flex-wrap gap-3" role="group" aria-label="Choose course level">{(["Bachelors", "Masters"] as const).map(level => <button key={level} type="button" aria-pressed={courseLevel === level} onClick={() => { setCourseLevel(level); setCoursePage(0); }} className={`min-w-32 rounded-lg border px-6 py-3 font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00999e] ${courseLevel === level ? "border-[#00868c] bg-[#00868c] text-white shadow-md" : "border-[#9cbeb9] bg-white text-[#20464b] hover:bg-[#edf8f6]"}`}>{level === "Bachelors" ? "Bachelor’s" : "Master’s"}</button>)}</div>
-        <p className="mt-7 text-sm leading-relaxed text-[#52657a]">Explore common subject areas. Confirm whether {university.name} offers your chosen programme and check its current requirements.</p>
+        <div className="mt-4 h-1 w-20 rounded-full bg-[#00999e]" />
+        <p className="mt-5 max-w-5xl text-base leading-relaxed text-[#52657a] md:text-lg">Explore undergraduate and postgraduate study options. Course availability, duration and fees depend on the programme and university.</p>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4"><div className="flex flex-wrap gap-3" role="group" aria-label="Choose course level">{(["Bachelors", "Masters"] as const).map(level => <button key={level} type="button" aria-pressed={courseLevel === level} onClick={() => { setCourseLevel(level); setCoursePage(0); }} className={`min-w-32 rounded-lg border px-6 py-3 font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00999e] ${courseLevel === level ? "border-[#00868c] bg-[#00868c] text-white shadow-md" : "border-[#9cbeb9] bg-white text-[#20464b] hover:bg-[#edf8f6]"}`}>{level === "Bachelors" ? "Bachelor’s" : "Master’s"}</button>)}</div><div className="flex gap-3"><button type="button" disabled={coursePage === 0} onClick={() => setCoursePage(coursePage - 1)} className="rounded-lg border border-[#a5d4d1] px-5 py-3 font-semibold text-[#00868c] disabled:cursor-not-allowed disabled:opacity-40">← Previous</button><button type="button" disabled={(coursePage + 1) * 4 >= courseAreas.length} onClick={() => setCoursePage(coursePage + 1)} className="rounded-lg border border-[#a5d4d1] px-5 py-3 font-semibold text-[#00868c] disabled:cursor-not-allowed disabled:opacity-40">Next →</button></div></div>
+        <p className="mt-5 text-sm leading-relaxed text-[#52657a]">Explore common subject areas. Confirm whether {university.name} offers your chosen programme and check its current requirements.</p>
         <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-4" aria-live="polite">
           {visibleCourses.map(area => <article key={`${courseLevel}-${area}`} className="flex min-h-[370px] flex-col rounded-2xl border border-[#dce7e5] bg-white p-6 shadow-[0_12px_28px_rgba(15,45,55,.05)] transition hover:border-[#00999e] hover:shadow-[0_16px_32px_rgba(0,110,110,.12)]">
             <span className="grid h-14 w-14 place-items-center rounded-xl bg-gradient-to-br from-[#e6f8f4] to-[#a4ded5] text-3xl text-[#00868c]"><MdSchool aria-hidden /></span>
@@ -88,7 +91,7 @@ export default function StudyAbroadUniversityIntro({ university }: { university:
             <ModalTrigger variant="custom" text="Enquire Now" className="mt-6 w-full rounded-lg bg-[#00868c] px-5 py-3 text-center font-semibold text-white transition hover:bg-[#006f74]" />
           </article>)}
         </div>
-        <div className="mt-8 flex justify-center gap-3"><button type="button" disabled={coursePage === 0} onClick={() => setCoursePage(coursePage - 1)} className="rounded-lg border border-[#a5d4d1] px-5 py-3 font-semibold text-[#00868c] disabled:cursor-not-allowed disabled:opacity-40">← Previous</button><button type="button" disabled={(coursePage + 1) * 4 >= courseAreas.length} onClick={() => setCoursePage(coursePage + 1)} className="rounded-lg border border-[#a5d4d1] px-5 py-3 font-semibold text-[#00868c] disabled:cursor-not-allowed disabled:opacity-40">Next →</button></div>
+
       </div>
     </section>
   </>;

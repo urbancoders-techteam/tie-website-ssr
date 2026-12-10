@@ -1,5 +1,7 @@
 "use client";
 
+import { useKeepActiveTabVisible } from "@/hooks/useKeepActiveTabVisible";
+
 import { useEffect, useRef, useState } from "react";
 import { useStickyChromeOffset } from "@/hooks/useStickyChromeOffset";
 
@@ -16,6 +18,7 @@ export default function AbroadSectionNav() {
   const offset = useStickyChromeOffset();
   const nav = useRef<HTMLElement>(null);
   const [active, setActive] = useState<string>(tabs[0][1]);
+  useKeepActiveTabVisible(nav, active);
   useEffect(() => {
     const update = () => {
       const threshold = offset + (nav.current?.offsetHeight ?? 0) + 50;

@@ -132,7 +132,7 @@ const FAQCard = memo(function FAQCard({
       <button
         type="button"
         onClick={onToggle}
-        className={`flex w-full items-center gap-4 px-5 text-left transition-colors hover:bg-gray-50/50 ${variant === "abroad" ? "min-h-24 py-5" : "py-4"}`}
+        className="flex min-h-16 w-full items-center gap-4 px-5 py-3 text-left transition-colors hover:bg-gray-50/50"
         aria-expanded={isOpen}
         aria-controls={aId}
         id={qId}

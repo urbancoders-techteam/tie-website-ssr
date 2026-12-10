@@ -1,5 +1,7 @@
 "use client";
 
+import { useKeepActiveTabVisible } from "@/hooks/useKeepActiveTabVisible";
+
 import { useEffect, useRef, useState } from "react";
 
 const tabs = [
@@ -17,6 +19,7 @@ export default function HomeSectionTabs() {
   const [active, setActive] = useState<string | null>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
   const navRef = useRef<HTMLElement>(null);
+  useKeepActiveTabVisible(navRef, active);
 
   useEffect(() => {
     const header = document.querySelector<HTMLElement>("[data-site-sticky-chrome]");

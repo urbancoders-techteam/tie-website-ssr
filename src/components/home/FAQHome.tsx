@@ -72,7 +72,7 @@ export default function FAQHome() {
                   <button
                     type="button"
                     id={qId}
-                    className="flex w-full items-start gap-2.5 px-3 py-2.5 text-left sm:px-3.5 sm:py-3"
+                    className="flex min-h-16 w-full items-center gap-2.5 px-3 py-3 text-left sm:px-3.5"
                     aria-expanded={isOpen}
                     aria-controls={aId}
                     onClick={() => toggle(item.id)}

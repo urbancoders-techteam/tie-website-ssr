@@ -1,5 +1,7 @@
 "use client";
 
+import { useKeepActiveTabVisible } from "@/hooks/useKeepActiveTabVisible";
+
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -90,6 +92,7 @@ export default function CountryGuide({
   const formRef = useRef<HTMLDivElement>(null);
   const [formTop, setFormTop] = useState(offset + 80);
   const [active, setActive] = useState("overview");
+  useKeepActiveTabVisible(nav, active);
   const reasons = Object.entries(data.whyStudy ?? {})
     .filter(([key]) => key.startsWith("point"))
     .sort(([a], [b]) => a.localeCompare(b))

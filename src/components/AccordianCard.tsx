@@ -33,7 +33,7 @@ const AccordionCard: React.FC<AccordionCardProps> = ({ data, i, keepAnswerInDom 
     >
       <button
         onClick={toggleAccordion}
-        className="w-full flex items-center justify-between p-4 text-left cursor-pointer "
+        className="flex min-h-16 w-full items-center justify-between px-4 py-3 text-left cursor-pointer"
         aria-expanded={isOpen}
       >
         <div className="flex items-center gap-2 ">
