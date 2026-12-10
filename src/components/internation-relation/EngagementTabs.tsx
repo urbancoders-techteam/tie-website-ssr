@@ -35,7 +35,7 @@ export default function EngagementTabs() {
             type="button"
             onClick={() => scrollToSection(tab.targetId, index)}
             aria-current={activeTab === index ? "location" : undefined}
-            className={`group relative flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap min-h-[56px] px-4 py-3 text-center text-sm font-semibold transition-colors before:absolute before:bottom-2 before:left-0 before:top-2 before:w-px before:bg-white/20 first:before:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#73e4df] sm:px-5 sm:text-base lg:flex-1 ${
+            className={`group relative flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap min-h-[48px] px-4 py-2 text-center text-sm font-semibold transition-colors before:absolute before:bottom-2 before:left-0 before:top-2 before:w-px before:bg-white/20 first:before:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#73e4df] sm:px-5 sm:text-base lg:flex-1 ${
               activeTab === index
                 ? "text-white"
                 : "text-slate-200 hover:bg-white/5 hover:text-white"

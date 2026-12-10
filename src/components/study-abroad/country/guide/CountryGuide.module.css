@@ -86,6 +86,9 @@
   background: linear-gradient(110deg, #071d2b, #124b5b);
   color: #fff;
 }
+.section.glanceSection {
+  background: linear-gradient(110deg, #071d2b, #124b5b);
+}
 .dark h2 span {
   color: #c7e7be;
 }
@@ -287,7 +290,7 @@
   align-items: center;
   gap: 14px;
   width: 100%;
-  padding: 23px 20px;
+  padding: 8px 20px;
   text-align: left;
   border-bottom: 1px solid #e0e8e8;
   background: #f7f9f9;
@@ -315,6 +318,16 @@
   border: 1px solid #dee7e7;
   background: #f8fafb;
   border-radius: 12px;
+}
+@media (min-width: 1024px) {
+  .universities {
+    align-items: stretch;
+  }
+  .universityList {
+    height: 0;
+    min-height: 100%;
+    max-height: none;
+  }
 }
 .universityDetail h3 {
   color: #00858b;
@@ -892,12 +905,15 @@
   padding: 12px;
   width: 100%;
 }
+.visaSection {
+  padding: 48px 0;
+}
 .visaLayout {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: 56px;
   align-items: start;
-  margin-top: 44px;
+  margin-top: 28px;
 }
 .timeline {
   display: grid;
@@ -907,7 +923,10 @@
   position: relative;
   display: flex;
   gap: 24px;
-  padding-bottom: 52px;
+  padding-bottom: 32px;
+}
+.section .timeline li:last-child {
+  padding-bottom: 0;
 }
 .timeline li::before {
   content: "";
@@ -1359,7 +1378,7 @@
   color: #075ab2;
 }
 .course .courseSubjects {
-  margin: 20px 0 28px;
+  margin: 20px 0 16px;
   gap: 8px;
 }
 .courseSubjects li {
@@ -1465,7 +1484,7 @@
   color: #4b5868;
 }
 .intakesSection {
-  padding: 80px 0;
+  padding: 40px 0;
   background: linear-gradient(110deg, #001725, #002c56);
 }
 .intakesSection p {
@@ -1474,7 +1493,7 @@
 .intakeLayout {
   grid-template-columns: 1.2fr 0.75fr 0.4fr;
   gap: 24px;
-  margin-top: 52px;
+  margin-top: 28px;
 }
 .intakeLayout h3 {
   font-size: 32px;
@@ -1544,6 +1563,9 @@
   .intakesSection {
     padding: 48px 0;
   }
+  .intakesSection {
+    padding: 32px 0;
+  }
   .nav a {
     padding: 10px 14px;
   }
@@ -1599,7 +1621,7 @@
 /* Admission process: timeline and cards match the supplied reference. */
 .admission {
   overflow: hidden;
-  padding: 80px 0 56px;
+  padding: 48px 0 28px;
 }
 .admissionImage {
   object-position: center;
@@ -1623,12 +1645,22 @@
   line-height: 1.6;
 }
 .admission .controls {
-  margin: 0 0 54px;
+  position: absolute;
+  top: auto;
+  bottom: -80px;
+  left: 0;
+  right: auto;
+  z-index: 1;
+  margin: 0;
   gap: 10px;
 }
+.admission .carousel {
+  position: relative;
+  margin-top: 32px;
+}
 .admission .controls button {
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   padding: 0;
   border-radius: 9px;
   background: #ffffff0a;
@@ -1636,14 +1668,15 @@
 .admission .track {
   align-items: stretch;
   gap: 16px;
-  padding: 0 0 12px;
+  padding: 8px 0 12px;
 }
 .admission .track > article {
+  position: relative;
   flex-basis: calc((100% - 32px) / 2.8);
 }
 .admission .stepMarker {
   height: 24px;
-  margin-bottom: 36px;
+  margin-bottom: 28px;
 }
 .admission .stepMarker::before {
   top: 10px;
@@ -1654,10 +1687,19 @@
   height: 22px;
 }
 .admission .stepNumber {
-  margin-bottom: 25px;
+  position: absolute;
+  top: 0;
+  left: calc((100% + 16px) / 2);
+  transform: translateX(-50%);
+  padding: 4px 14px;
+  border: 1px solid #ffffff55;
+  border-radius: 999px;
+  background: #102f3b;
+  color: #fff;
+  line-height: 24px;
   font-size: 20px;
   font-weight: 500;
-  color: #d1cece;
+  margin-top: -5px;
 }
 .admission .stepBody {
   min-height: 250px;
@@ -1677,7 +1719,7 @@
   color: #e0dddd;
 }
 .admission .center {
-  margin-top: 64px;
+  margin-top: 24px;
 }
 .admission .cta {
   min-height: 56px;
@@ -1690,13 +1732,15 @@
     flex-basis: 65%;
   }
   .admission .controls {
-    margin-top: 20px;
-    margin-bottom: 35px;
+    position: static;
+    order: 0;
+    justify-content: flex-start;
+    margin: 12px 0 0;
   }
 }
 @media (max-width: 600px) {
   .admission {
-    padding: 48px 0;
+    padding: 36px 0 24px;
   }
   .admission > div > p {
     font-size: 16px;
@@ -1716,14 +1760,14 @@
     font-size: 15px;
   }
   .admission .center {
-    margin-top: 36px;
+    margin-top: 20px;
   }
 }
 
 /* Documents and course cards for the general country guides. */
 .documentsSection {
   background: #f8fbfd;
-  padding: 90px 0 110px;
+  padding: 90px 0 48px;
 }
 .documentsSection .split {
   grid-template-columns: 0.85fr 1.15fr;
@@ -1764,7 +1808,7 @@
   background: white;
 }
 .coursesSection {
-  padding: 78px 0;
+  padding: 48px 0 28px;
   background: #fff;
 }
 .coursesSection .controls {
@@ -1774,7 +1818,7 @@
   align-items: stretch;
 }
 .coursesSection .course {
-  min-height: 470px;
+  min-height: 0;
   padding: 30px;
   background: #fff;
 }
@@ -1783,7 +1827,8 @@
   line-height: 1.25;
 }
 .coursesSection .courseSubjects {
-  flex: 1;
+  flex: none;
+  align-content: start;
 }
 .coursesSection .courseFacts {
   margin-top: auto;
@@ -1793,11 +1838,12 @@
   margin-top: 20px;
 }
 .coursesSection .center {
-  margin-top: 42px;
+  margin-top: 24px;
 }
 .coursesSection .center .cta {
   min-width: min(320px, 100%);
   min-height: 58px;
+  margin-top: 0;
 }
 @media (max-width: 1023px) {
   .documentsSection .split {
@@ -1810,6 +1856,13 @@
   .coursesSection {
     padding: 48px 0;
   }
+  .documentsSection {
+    padding-bottom: 28px;
+  }
+  .coursesSection {
+    padding-top: 28px;
+    padding-bottom: 24px;
+  }
   .documents {
     gap: 12px;
   }
@@ -1819,20 +1872,20 @@
     font-size: 14px;
   }
   .coursesSection .course {
-    min-height: 400px;
+    min-height: 0;
     padding: 24px;
   }
   .coursesSection .controls {
     margin-bottom: 24px;
   }
   .coursesSection .center {
-    margin-top: 24px;
+    margin-top: 20px;
   }
 }
 
 /* Scholarship and testimonial sections use the site's navy and teal palette. */
 .scholarshipsSection {
-  padding: 88px 0;
+  padding: 48px 0;
   background: linear-gradient(115deg, #08273a 0%, #0b4552 100%);
 }
 .scholarshipsSection .split {
@@ -1863,11 +1916,55 @@
   background: #eaf8f5;
 }
 .scholarships {
+  position: relative;
+  isolation: isolate;
   background: #fff;
   border: 2px solid #79c9c0;
   border-radius: 24px;
   padding: 24px;
   box-shadow: 0 18px 40px #001b2926;
+}
+.scholarships::before,
+.scholarships::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  display: none;
+}
+.scholarships::before {
+  background: #79c9c0;
+}
+.scholarships::after {
+  background: #fff;
+}
+.scholarships .controls {
+  justify-content: flex-start;
+}
+@media (min-width: 1024px) {
+  .scholarships::before,
+  .scholarships::after {
+    display: block;
+    clip-path: polygon(0 35%, 28% 0, 100% 0, 100% 100%, 0 100%);
+    border-radius: 14px 0 0 14px;
+  }
+  .scholarships::before {
+    left: -138px;
+    bottom: -2px;
+    width: 160px;
+    height: 90px;
+  }
+  .scholarships::after {
+    left: -136px;
+    bottom: 0;
+    width: 158px;
+    height: 86px;
+  }
+  .scholarships .controls {
+    position: absolute;
+    left: -116px;
+    bottom: 18px;
+    margin: 0;
+  }
 }
 .scholarship {
   min-height: 410px;
@@ -1895,8 +1992,11 @@
   color: #007f83;
 }
 .testimonialsSection {
-  padding: 80px 0;
+  padding: 32px 0;
   background: #f6f9f8;
+}
+.testimonialsSection > div {
+  position: relative;
 }
 .testimonialsSection h2,
 .testimonialsSection h2 span {
@@ -1907,10 +2007,28 @@
   color: #52657a;
 }
 .testimonials .controls {
-  margin-bottom: 26px;
+  position: absolute;
+  top: calc(clamp(28px, 3vw, 42px) * 1.22 + 28px);
+  right: 32px;
+  margin: 0;
 }
 .testimonials .track {
   align-items: stretch;
+  margin-top: 20px;
+}
+@media (min-width: 768px) {
+  .testimonialsSection > div > p {
+    padding-right: 130px;
+  }
+}
+@media (max-width: 767px) {
+  .testimonials .controls {
+    position: static;
+    margin: 16px 0 0;
+  }
+  .testimonials .track {
+    margin-top: 20px;
+  }
 }
 .review {
   border: 1px solid #e0eae8;
@@ -1941,8 +2059,21 @@
   .testimonialsSection {
     padding: 48px 0;
   }
+  .scholarshipsSection {
+    padding: 32px 0;
+  }
+  .testimonialsSection {
+    padding: 24px 0;
+  }
   .scholarships {
     padding: 14px;
+    background: #fff;
+    border: 2px solid #79c9c0;
+    border-radius: 20px;
+  }
+  .scholarships::before,
+  .scholarships::after {
+    display: none;
   }
   .scholarship {
     min-height: 330px;
@@ -2469,6 +2600,6 @@
 }
 
 /* Consistent section-navigation sizing across country and university pages. */
-.nav a { min-height: 56px; padding: 12px 16px; font-size: 14px; }
+.nav a { min-height: 48px; padding: 8px 16px; font-size: 14px; }
 .nav a::after { left: 16px; right: 16px; }
 @media (min-width: 640px) { .nav a { padding-left: 20px; padding-right: 20px; font-size: 16px; } }

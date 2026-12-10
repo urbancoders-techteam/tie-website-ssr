@@ -231,7 +231,7 @@ export default function CountryGuide({
   return (
     <div
       className={styles.page}
-      style={{ ["--guide-scroll-offset" as string]: `${offset + 80}px` }}
+      style={{ ["--guide-scroll-offset" as string]: `${offset + 56}px` }}
     >
       <TwoColumnContent
         heading={data.info?.title ?? `Study in ${country}`}
@@ -241,8 +241,10 @@ export default function CountryGuide({
         reverse
         description={
           <>
-            {data.info?.content}
-            <ModalTrigger />
+            <p>{data.info?.content}</p>
+            <div className="mt-6">
+              <ModalTrigger className="text-white" />
+            </div>
           </>
         }
       />
@@ -652,10 +654,17 @@ export default function CountryGuide({
               Our counsellors can help you check which options fit your profile
               and prepare the required documents.
             </p>
-            {cta(`Explore Scholarships in ${country}`)}
+            <ModalTrigger
+              variant="custom"
+              aria-label={`Explore Scholarships in ${country}`}
+              className={styles.cta}
+            >
+              Explore Scholarships in {country}
+              <MdArrowForward aria-hidden />
+            </ModalTrigger>
           </div>
           <div className={styles.scholarships}>
-            <GuideCarousel label="scholarships" two textControls>
+            <GuideCarousel label="scholarships" two>
               {scholarshipNames.map((name) => (
                 <article className={styles.scholarship} key={name} tabIndex={0}>
                   <MdSchool

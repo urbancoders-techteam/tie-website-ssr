@@ -39,7 +39,7 @@ export default function AbroadSectionNav() {
         window.history.replaceState(null, "", `#${id}`);
         window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset - (nav.current?.offsetHeight ?? 0) - 8, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         setActive(id);
-      }} className={`group relative flex shrink-0 items-center justify-center whitespace-nowrap min-h-[56px] px-4 py-3 text-sm font-semibold before:absolute before:bottom-2 before:left-0 before:top-2 before:w-px before:bg-white/20 first:before:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#73e4df] sm:px-5 sm:text-base ${active === id ? "text-white" : "text-slate-200 hover:bg-white/5 hover:text-white"}`}>
+      }} className={`group relative flex shrink-0 items-center justify-center whitespace-nowrap min-h-[48px] px-4 py-2 text-sm font-semibold before:absolute before:bottom-2 before:left-0 before:top-2 before:w-px before:bg-white/20 first:before:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#73e4df] sm:px-5 sm:text-base ${active === id ? "text-white" : "text-slate-200 hover:bg-white/5 hover:text-white"}`}>
         {label}<span aria-hidden className={`absolute inset-x-4 bottom-0 h-[3px] rounded-t-full bg-[#57d8ce] ${active === id ? "opacity-100" : "opacity-0 group-hover:opacity-50"}`} />
       </a>)}
     </div>
