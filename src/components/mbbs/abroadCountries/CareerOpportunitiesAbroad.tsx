@@ -8,7 +8,7 @@ export default function CareerOpportunitiesAbroad({ content }: { content: Abroad
   ].filter((group) => group.items.length > 0);
 
   return (
-    <section id="career-opportunities-abroad" aria-labelledby="career-opportunities-heading" className="bg-white py-14 md:py-20">
+    <section id="career-opportunities-abroad" aria-labelledby="career-opportunities-heading" className="bg-white py-8 md:py-10">
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
           <h2 id="career-opportunities-heading" className="text-3xl font-bold text-[#102941] md:text-4xl">

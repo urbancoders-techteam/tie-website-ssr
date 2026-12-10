@@ -47,7 +47,7 @@ export default function CommonFearsSection({ country, fears }: CommonFearsSectio
   const { title } = country;
 
   return (
-    <section className="bg-white py-12 md:py-16" id="common-fears-abroad">
+    <section className="bg-white py-8 md:py-10" id="common-fears-abroad">
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
           <div className="text-center">

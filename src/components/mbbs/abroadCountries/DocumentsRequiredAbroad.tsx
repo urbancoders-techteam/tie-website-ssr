@@ -28,7 +28,7 @@ export default function DocumentsRequiredAbroad({
   return (
     <section
       id="documents-required-abroad"
-      className="bg-[#f6fafb] py-14 md:py-20"
+      className="bg-[#f6fafb] py-8 md:py-10"
     >
       <ContainerWrapper>
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">

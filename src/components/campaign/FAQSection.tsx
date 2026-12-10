@@ -296,7 +296,7 @@ export default function FAQSection({
           ? hideHeading
             ? "mt-6 min-w-0 overflow-x-hidden scroll-mt-24"
             : "mt-10 min-w-0 overflow-x-hidden scroll-mt-24"
-          : `overflow-x-hidden py-12 sm:py-14 md:py-16${variant === "abroad" ? "" : " scroll-mt-24"} ${background ? "" : variant === "dubai" ? "bg-[#FBF8F3]" : "bg-[#f9fafb]"}`
+          : `overflow-x-hidden ${variant === "abroad" ? "py-8 md:py-10" : "py-12 sm:py-14 md:py-16 scroll-mt-24"} ${background ? "" : variant === "dubai" ? "bg-[#FBF8F3]" : "bg-[#f9fafb]"}`
       }
       style={background ? { background } : undefined}
       aria-labelledby={variant === "abroad" || variant === "hub" || embedded ? headingId : undefined}

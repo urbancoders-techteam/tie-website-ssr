@@ -6,7 +6,7 @@ export default function EducationLoanAbroad({ content, sectionSlug }: { content:
   const cardClass = "group rounded-2xl border border-[#cbe5e3] bg-[#f7fbfa] p-6 text-[#102941] shadow-sm transition-colors duration-200 hover:border-[#007f83] hover:bg-gradient-to-br hover:from-[#0c4050] hover:to-[#007f83] hover:text-white";
 
   return (
-    <section id={sectionSlug ? `education-loan-${sectionSlug}` : "education-loan-abroad"} aria-labelledby="education-loan-heading" className="bg-white py-14 md:py-20">
+    <section id={sectionSlug ? `education-loan-${sectionSlug}` : "education-loan-abroad"} aria-labelledby="education-loan-heading" className="bg-white py-8 md:py-10">
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00999e]">{content.eyebrow}</p>

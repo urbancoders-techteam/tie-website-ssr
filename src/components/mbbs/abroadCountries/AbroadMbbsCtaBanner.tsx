@@ -29,7 +29,7 @@ export default function AbroadMbbsCtaBanner({ content, sectionSlug, redirectPath
   return (
     <section
       id={sectionId}
-      className={`${BANNER_RED} scroll-mt-24 overflow-x-hidden py-10 sm:py-12 md:py-14`}
+      className={`${BANNER_RED} scroll-mt-24 overflow-x-hidden py-8 md:py-10`}
       aria-labelledby={headingId}
     >
       <div className="mx-auto min-w-0 max-w-4xl px-4 text-center sm:px-4">

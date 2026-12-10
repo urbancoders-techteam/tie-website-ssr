@@ -137,7 +137,7 @@ export default function Page() {
       />
       <div id="abroad-faq-section"><FAQSection items={abroadCopy.faq.items} variant="abroad" sectionSlug={slugLower} /></div>
 
-      <LetsStart />
+      <LetsStart marginTop="mt-4" marginBottom="mb-8" />
     </>
   );
 }
