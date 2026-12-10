@@ -23,9 +23,8 @@ import { realStudentsJourneysContent } from "@/constants/study_abroad/realStuden
 import type { CountryGuideData } from "./types";
 import GuideCarousel from "./GuideCarousel";
 import styles from "./CountryGuide.module.css";
-import { fetchBlogsWebPaginated } from "@/lib/blog/fetch";
-import { blogHref, mapApiBlogToPost, excerptFrom } from "@/lib/blog/map";
-import type { BlogPostHome } from "@/components/home/BlogsCarousel";
+import { useRelatedBlogs } from "@/hooks/useRelatedBlogs";
+import { excerptFrom } from "@/lib/blog/map";
 
 const DestinationMap = dynamic(() => import("./DestinationMap"), {
   ssr: false,
@@ -645,38 +644,7 @@ export function GuideStudentLife({ country }: { country: string }) {
 }
 
 export function GuideRelatedBlogs({ country, searchTerm }: { country: string; searchTerm?: string }) {
-  const [posts, setPosts] = useState<BlogPostHome[]>([]);
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setPosts([]);
-    fetchBlogsWebPaginated({ search: searchTerm || country, limit: 12 })
-      .then((result) => {
-        if (!active) return;
-        setPosts(
-          result.blogs.map((blog, index) => {
-            const post = mapApiBlogToPost(blog, index);
-            return {
-              title: post.title,
-              description: blog.description,
-              image: post.image || "",
-              slugUrl: blogHref(blog.slugUrl),
-              date: post.date,
-            };
-          }),
-        );
-      })
-      .catch(() => {
-        if (active) setPosts([]);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [country, searchTerm]);
+  const { posts, loading } = useRelatedBlogs(searchTerm || country);
   return (
     <>
       <h2>

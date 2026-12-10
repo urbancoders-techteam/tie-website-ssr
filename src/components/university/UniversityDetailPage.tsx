@@ -1,14 +1,19 @@
 import UniversityImage from "./UniversityImage";
 import MbbsUniversitySections from "./MbbsUniversitySections";
 import Link from "next/link";
+import Image from "next/image";
 import ModalTrigger from "@/components/ModalTrigger";
 import StudyAbroadUniversityIntro from "./StudyAbroadUniversityIntro";
 import StudyAbroadAdmission from "./StudyAbroadAdmission";
+import StudyAbroadFaqs from "./StudyAbroadFaqs";
+import StudyAbroadCampus from "./StudyAbroadCampus";
+import StudyAbroadRankings from "./StudyAbroadRankings";
+import StudyAbroadCareers from "./StudyAbroadCareers";
+import StudyAbroadScholarships from "./StudyAbroadScholarships";
 import OtherStudyUniversities, { type DirectoryUniversity } from "./OtherStudyUniversities";
-import { GuideRelatedBlogs, GuideFaqs } from "@/components/study-abroad/country/guide/GuideMoreSections";
-import guideStyles from "@/components/study-abroad/country/guide/CountryGuide.module.css";
+import StudyAbroadBlogs from "./StudyAbroadBlogs";
 import { universityDetailSample as content } from "@/constants/university/detailContent";
-import { FiDownload, FiMessageCircle, FiCheckCircle } from "react-icons/fi";
+import { FiArrowRight, FiDownload, FiMessageCircle } from "react-icons/fi";
 
 export type UniversityDetail = {
   name: string;
@@ -26,6 +31,7 @@ const wrap = "mx-auto max-w-7xl px-5 sm:px-6";
 const button = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white px-6 py-3 text-sm font-bold text-white transition hover:bg-white hover:text-[#103d58]";
 
 export default function UniversityDetailPage({ university }: { university: UniversityDetail }) {
+  const isMbbs = university.category.toLowerCase().includes("mbbs");
   return (
     <>
       <section className="relative overflow-hidden bg-[#092c46] text-white">
@@ -45,37 +51,59 @@ export default function UniversityDetailPage({ university }: { university: Unive
         </div>
       </section>
 
-      {university.category.toLowerCase().includes("mbbs") ? <MbbsUniversitySections university={university} /> : <>
+      {isMbbs ? <MbbsUniversitySections university={university} /> : <>
       <StudyAbroadUniversityIntro university={university} />
 
       <StudyAbroadAdmission university={university.name} />
 
-      <section id="roi" className="scroll-mt-36 bg-white py-8 md:py-12"><div className={wrap}>
-        <h2 className="text-3xl font-bold tracking-tight text-[#102941] md:text-[40px]">Return on Investment <span className="text-[#00898e]">(ROI)</span></h2>
-        <div className="mt-6 h-1 w-20 rounded-full bg-[#00999e]" />
-        <p className="mt-7 max-w-5xl text-base leading-relaxed text-[#52657a] md:text-lg">Consider your total study costs alongside potential career paths when evaluating {university.name}. Earnings depend on your role, location, experience and employer. Explore the example fields below and check current figures for your circumstances.</p>
-        <div className="mt-6 overflow-x-auto rounded-xl border border-[#dce8e7] shadow-[0_12px_32px_rgba(15,45,55,.07)]"><table className="w-full min-w-[640px] border-collapse text-left"><caption className="sr-only">Example career fields and salary information</caption><thead className="bg-[#102f3b] text-white"><tr><th scope="col" className="px-6 py-3 font-semibold">Field of Work</th><th scope="col" className="px-6 py-3 font-semibold">Career Options</th><th scope="col" className="px-6 py-3 font-semibold">Salary Information</th></tr></thead><tbody className="text-[#40545b]">{[["Business & Finance", "Business and finance roles"], ["Technology", "Software and technology roles"], ["Engineering", "Engineering roles"], ["Research", "Academic and research roles"]].map(([field, role]) => <tr key={field} className="border-t border-[#e6eeec] odd:bg-[#f6f9f8] even:bg-white"><th scope="row" className="px-6 py-3 font-semibold text-[#203c44]">{field}</th><td className="px-6 py-3">{role}</td><td className="px-6 py-3">Not available</td></tr>)}</tbody></table></div>
-        <p className="mt-6 text-sm leading-relaxed text-[#52657a]">These fields are examples, not university-specific graduate outcomes. Salary and ROI data for this university are not available here.</p>
-      </div></section>
+      <StudyAbroadScholarships university={university.name} />
 
-      <section id="scholarships" className="scroll-mt-36 bg-gradient-to-br from-[#071b2a] via-[#082e3f] to-[#0b4b56] py-8 text-white md:py-12"><div className={`${wrap} grid items-center gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16`}>
-        <div><h2 className="text-3xl font-bold leading-tight text-[#bce8dc] md:text-[40px]">Scholarships at {university.name}</h2><div className="mt-6 h-1 w-20 rounded-full bg-[#8bd7c7]"/><p className="mt-7 text-base leading-[1.8] text-[#e5f0f0] md:text-lg">Explore funding options as you plan your studies. Scholarship availability, award values and eligibility vary by university, programme and application cycle.</p></div>
-        <div className="grid gap-5 sm:grid-cols-2">{[["Scholarships", ["Explore university-funded awards", "Review external funding opportunities", "Check awards for your study level", "Confirm current application deadlines"]], ["Requirements", ["Review the eligibility criteria for each award", "Check academic and programme requirements", "Prepare the requested supporting documents", "Confirm the application process and deadline"]]].map(([title, items]) => <article key={title as string} tabIndex={0} className="group relative min-h-[320px] rounded-2xl border border-[#9fdad3] bg-[#f8fcfb] p-7 shadow-lg transition-colors duration-200 hover:border-[#006f74] hover:bg-[#00868c] focus-visible:bg-[#00868c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8bd7c7]"><h3 className="text-2xl font-bold text-[#007f83] group-hover:text-white group-focus-visible:text-white">{title as string}</h3><ul className="mt-7 grid gap-5">{(items as string[]).map(item => <li key={item} className="flex items-start gap-3 text-[#465b63] group-hover:text-white group-focus-visible:text-white"><FiCheckCircle aria-hidden className="mt-1 shrink-0 text-[#00999e] group-hover:text-white group-focus-visible:text-white"/><span>{item}</span></li>)}</ul></article>)}</div>
-      </div></section>
+      <StudyAbroadCareers university={university.name} />
 
+      <StudyAbroadRankings university={university.name} />
+
+      <StudyAbroadCampus name={university.name} country={university.country} />
+
+      <StudyAbroadFaqs university={university.name} items={content.faqs} />
       <OtherStudyUniversities country={university.country} countrySlug={university.countrySlug ?? ""} universities={university.otherUniversities ?? []} />
 
-      <section id="campus-locator" className="scroll-mt-36 bg-white py-8 md:py-12"><div className={wrap}>
-        <h2 className="text-3xl font-bold tracking-tight text-[#102941] md:text-[40px]">Campus <span className="text-[#00898e]">Locator</span></h2>
-        <div className="mt-6 h-1 w-20 rounded-full bg-[#00999e]" />
-        <p className="mt-7 max-w-5xl text-base leading-relaxed text-[#52657a] md:text-lg">Explore the location of {university.name} in {university.country}. Confirm the address of your specific campus with the university before planning your visit.</p>
-        <div className="mt-10 overflow-hidden rounded-2xl border border-[#b8ded8] bg-[#eef8f6] shadow-[0_16px_35px_rgba(15,45,55,.12)]"><div className="flex flex-wrap items-center justify-between gap-4 bg-[#087c80] px-6 py-5 text-white"><div><h3 className="text-lg font-bold">{university.name}</h3><p className="text-sm text-[#d7f3ef]">{university.country}</p></div><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${university.name}, ${university.country}`)}`} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/70 px-4 py-2 text-sm font-semibold hover:bg-white hover:text-[#007f83]">Open in Maps ↗</a></div><iframe title={`Map search for ${university.name}`} src={`https://maps.google.com/maps?q=${encodeURIComponent(`${university.name}, ${university.country}`)}&output=embed`} className="block h-[360px] w-full border-0 sm:h-[480px]" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /></div>
-      </div></section>
-
-      <section id="blogs" className={`${guideStyles.page} ${guideStyles.section} ${guideStyles.blogsSection} ${guideStyles.universityCompactSection} scroll-mt-36`}><div className={wrap}><GuideRelatedBlogs country={university.country} searchTerm={university.name} /></div></section>
-      <section id="faq" className={`${guideStyles.page} ${guideStyles.section} ${guideStyles.faqsSection} ${guideStyles.universityCompactSection} scroll-mt-36`}><div className={wrap}><GuideFaqs items={content.faqs.map(item => ({ title: item.question, Desc: item.answer }))} /></div></section>
+      <StudyAbroadBlogs university={university.name} />
+      <section
+        id="next-steps"
+        aria-labelledby="next-steps-heading"
+        className="scroll-mt-36 overflow-hidden border-t border-[#c1ded7] bg-[#e6f4ef] text-[#102941]"
+      >
+        <div className="mx-auto grid max-w-7xl px-5 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-8 lg:gap-16">
+          <div className="min-w-0 self-center py-9 sm:py-12 lg:py-14">
+            <h2 id="next-steps-heading" className="max-w-[17ch] text-4xl font-bold leading-[1.08] tracking-tight lg:text-5xl">
+              Ready to start <span className="inline-block text-[#006f70]">your journey?</span>
+            </h2>
+            <p className="mt-4 max-w-[50ch] text-pretty leading-relaxed text-[#395765] [overflow-wrap:anywhere]">
+              Talk to our team about your study options at {university.name}.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <ModalTrigger
+                variant="custom"
+                aria-label="Talk to an expert"
+                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#07585d] px-5 py-3 font-bold text-white hover:bg-[#103443] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007479]"
+              >
+                <FiMessageCircle aria-hidden /> Talk to Expert
+              </ModalTrigger>
+              <Link
+                href={university.countryHref}
+                className="inline-flex min-h-12 max-w-full items-center gap-2 rounded-sm font-semibold text-[#095a60] underline decoration-[#78aaa3] underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007479]"
+              >
+                Explore {university.country} <FiArrowRight aria-hidden className="shrink-0" />
+              </Link>
+            </div>
+          </div>
+          <div className="relative mt-6 hidden overflow-hidden rounded-tl-[5rem] border-l-8 border-[#a8dacf] md:block lg:rounded-tl-[7rem]">
+            <Image src="/images/study-abroad-conversation.webp" alt="" fill sizes="(min-width: 1280px) 535px, (min-width: 768px) 42vw, 1px" className="object-cover object-center" />
+          </div>
+        </div>
+      </section>
       </>}
-      <section className="bg-[#0b777b] px-5 py-8 text-center text-white"><h2 className="text-2xl font-bold md:text-3xl">Ready to start your journey?</h2><p className="mx-auto mt-3 max-w-2xl text-white/85">Talk to our team about your study options at {university.name}.</p><div className="mt-6 flex flex-wrap justify-center gap-4"><ModalTrigger variant="custom" className={button} text="Talk to Expert" /><Link href={university.countryHref} className={button}>Explore {university.country}</Link></div></section>
+      {isMbbs && <section className="bg-[#0b777b] px-5 py-8 text-center text-white"><h2 className="text-2xl font-bold md:text-3xl">Ready to start your journey?</h2><p className="mx-auto mt-3 max-w-2xl text-white/85">Talk to our team about your study options at {university.name}.</p><div className="mt-6 flex flex-wrap justify-center gap-4"><ModalTrigger variant="custom" className={button} text="Talk to Expert" /><Link href={university.countryHref} className={button}>Explore {university.country}</Link></div></section>}
     </>
   );
 }
