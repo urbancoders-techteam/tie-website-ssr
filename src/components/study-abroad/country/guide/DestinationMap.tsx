@@ -38,9 +38,11 @@ function pathFromCoordinates(coordinates: Coordinates) {
 
 export default function DestinationMap({
   selected,
+  excluded,
   onSelect,
 }: {
   selected: string;
+  excluded: string;
   onSelect: (slug: string) => void;
 }) {
   const features = useMemo(
@@ -72,7 +74,7 @@ export default function DestinationMap({
       preserveAspectRatio="xMidYMid meet"
     >
       {features.map((feature) => {
-        const slug = Object.keys(iso).find((key) => iso[key] === feature.code);
+        const slug = Object.keys(iso).find((key) => iso[key] === feature.code && key.toLowerCase() !== excluded.toLowerCase());
         return (
           <path
             key={feature.name}
@@ -80,7 +82,7 @@ export default function DestinationMap({
             fill={
               feature.code === iso[selected]
                 ? "#00999e"
-                : feature.code === "IND"
+                : slug ? "#8ebfb5" : feature.code === "IND"
                   ? "#125467"
                   : "#dde3e4"
             }

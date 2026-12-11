@@ -82,11 +82,13 @@ export type CountryTableRow = {
 };
 
 type CountryDataTableProps = {
+  caption?: string;
   rows: CountryTableRow[];
+  headers?: [string, string];
   className?: string;
 };
 
-export function CountryDataTable({ rows, className }: CountryDataTableProps) {
+export function CountryDataTable({ rows, caption, className, headers = ["Parameter", "Details"] }: CountryDataTableProps) {
   if (!rows.length) return null;
 
   return (
@@ -99,19 +101,20 @@ export function CountryDataTable({ rows, className }: CountryDataTableProps) {
     >
       <div className="overflow-x-auto [-webkit-overflow-scrolling:touch]">
         <table className="w-full min-w-full border-collapse text-sm leading-normal sm:min-w-[520px] sm:text-[0.9375rem] lg:min-w-0 lg:text-[0.8125rem] lg:leading-snug">
+          {caption && <caption className="sr-only">{caption}</caption>}
           <thead className="bg-[#002147]">
             <tr>
               <th
                 scope="col"
                 className="px-[0.85rem] py-3 text-left text-sm font-bold text-white sm:px-[1.15rem] sm:py-[0.9rem] lg:px-[0.7rem] lg:py-[0.55rem] lg:text-xs"
               >
-                Parameter
+                {headers[0]}
               </th>
               <th
                 scope="col"
                 className="px-[0.85rem] py-3 text-left text-sm font-bold text-white sm:px-[1.15rem] sm:py-[0.9rem] lg:px-[0.7rem] lg:py-[0.55rem] lg:text-xs"
               >
-                Details
+                {headers[1]}
               </th>
             </tr>
           </thead>

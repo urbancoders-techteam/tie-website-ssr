@@ -1,14 +1,24 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 const FALLBACK_IMAGE = "/images/universityViewBanner.png";
 
-export default function UniversityImage({ src, priority = false, sizes }: { src: string; priority?: boolean; sizes: string }) {
-  const [imageSrc, setImageSrc] = useState(src);
-
-  useEffect(() => setImageSrc(src), [src]);
+export default function UniversityImage({
+  src,
+  priority = false,
+  sizes,
+  fallbackSrc = FALLBACK_IMAGE,
+}: {
+  src: string;
+  priority?: boolean;
+  sizes: string;
+  fallbackSrc?: string | null;
+}) {
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const imageSrc = src && src !== failedSrc ? src : fallbackSrc;
+  if (!imageSrc) return null;
 
   return (
     <Image
@@ -20,7 +30,7 @@ export default function UniversityImage({ src, priority = false, sizes }: { src:
       className="object-cover"
       aria-hidden
       unoptimized={imageSrc.startsWith("http")}
-      onError={() => setImageSrc(FALLBACK_IMAGE)}
+      onError={() => setFailedSrc(src)}
     />
   );
 }

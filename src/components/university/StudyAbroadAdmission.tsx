@@ -1,79 +1,39 @@
-import Image from "next/image";
-import { FiArrowUpRight } from "react-icons/fi";
-import ModalTrigger from "@/components/ModalTrigger";
-import { realStudentsJourneysContent } from "@/constants/study_abroad/realStudentsJourneys";
+import AdmissionSection from "@/components/study-abroad/AdmissionSection";
 
 const steps = [
   {
     title: "Plan your application",
-    description: "Discuss your academic background, preferred programme and budget with a counsellor.",
+    description:
+      "Discuss your academic background, preferred programme and budget with a counsellor.",
   },
   {
     title: "Prepare your documents",
-    description: "Gather your transcripts and passport. Check which language scores and supporting documents your programme requires.",
+    description:
+      "Gather your transcripts and passport. Check which language scores and supporting documents your programme requires.",
   },
   {
     title: "Submit your application",
-    description: "Apply through the university’s designated channel and send the required documents before the deadline.",
+    description:
+      "Apply through the university’s designated channel and send the required documents before the deadline.",
   },
   {
     title: "Review your offer",
-    description: "Read the offer conditions and acceptance deadline before arranging enrolment and travel.",
+    description:
+      "Read the offer conditions and acceptance deadline before arranging enrolment and travel.",
   },
 ];
 
-export default function StudyAbroadAdmission({ university }: { university: string }) {
+export default function StudyAbroadAdmission({
+  university,
+}: {
+  university: string;
+}) {
   return (
-    <section
+    <AdmissionSection
       id="admission"
-      aria-labelledby="admission-heading"
-      className="scroll-mt-36 bg-[#edf5f3] py-10 text-[#102941] md:py-14"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <header className="overflow-hidden rounded-t-3xl bg-[#102e3c] text-white sm:grid sm:grid-cols-[3fr_2fr]">
-          <div className="self-center p-6 sm:p-9">
-            <p className="text-sm font-semibold text-[#9de5d7]">{university}</p>
-            <h2 id="admission-heading" className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
-              Your admission process
-            </h2>
-          </div>
-          <div className="relative h-28 sm:h-auto">
-            <Image
-              src={realStudentsJourneysContent.gallery[2].src}
-              alt=""
-              fill
-              sizes="(min-width: 1280px) 500px, (min-width: 640px) 40vw, 100vw"
-              className="object-cover object-center"
-            />
-            <div aria-hidden className="absolute inset-0 sm:bg-gradient-to-r sm:from-[#102e3c] sm:via-transparent" />
-          </div>
-        </header>
-        <div className="rounded-b-3xl border border-t-0 border-[#cfdfda] bg-white px-6 pb-6 pt-8 sm:px-9">
-          <ol className="grid md:grid-cols-4">
-            {steps.map((step, index) => (
-              <li key={step.title} className="relative pb-6 pl-12 last:pb-0 md:pl-0 md:pr-6 md:pb-0 md:last:pr-0">
-                {index < steps.length - 1 && (
-                  <span aria-hidden className="absolute bottom-0 left-4 top-8 w-px bg-[#a8d4ca] md:inset-x-8 md:top-4 md:h-px md:w-full" />
-                )}
-                <span aria-hidden className="absolute left-0 top-0 grid size-8 place-items-center rounded-full bg-[#d8f0ea] text-sm font-bold tabular-nums text-[#07645f] md:relative md:ring-4 md:ring-white">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="pt-1 text-lg font-bold leading-snug md:mt-4">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#49616d]">{step.description}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-6 border-t border-[#dce8e4] pt-5">
-            <ModalTrigger
-              variant="custom"
-              aria-label="Start your admission process"
-              className="inline-flex items-center gap-3 rounded-full bg-[#006d70] px-5 py-3 font-semibold text-white hover:bg-[#085559] focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              Start your admission process <FiArrowUpRight aria-hidden />
-            </ModalTrigger>
-          </div>
-        </div>
-      </div>
-    </section>
+      context={university}
+      title="Your admission process"
+      steps={steps}
+    />
   );
 }

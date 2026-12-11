@@ -21,6 +21,10 @@ import {
 } from "@/utils/testimonialWeb";
 import { realStudentsJourneysContent } from "@/constants/study_abroad/realStudentsJourneys";
 import type { CountryGuideData } from "./types";
+import { CountryDataTable } from "@/components/study-abroad/new-changes/countries/components/countrySectionUi";
+import UniversityDirectory from "@/components/university/UniversityDirectory";
+import UniversityImage from "@/components/university/UniversityImage";
+import Intake from "../Intake";
 import GuideCarousel from "./GuideCarousel";
 import styles from "./CountryGuide.module.css";
 import { useRelatedBlogs } from "@/hooks/useRelatedBlogs";
@@ -106,112 +110,23 @@ export function GuideIntakes({
   data: CountryGuideData;
   country: string;
 }) {
-  const [active, setActive] = useState(0);
-  const intakes =
-    data.intake?.find((item) => item.title.toLowerCase() === "intake")
-      ?.listitem ?? [];
-  const duration =
-    data.intake?.find((item) => item.title.toLowerCase() === "duration")
-      ?.listitem ?? [];
-  const applications =
-    data.intake?.find((item) =>
-      item.title.toLowerCase().includes("applications"),
-    )?.listitem ?? [];
-  const photos = data.places?.data ?? [];
   return (
-    <>
-      <h2>
-        Intakes in <span>{country}</span>
-      </h2>
-      <p>
-        Plan your studies around the available academic intakes. Explore the
-        study periods and application windows below, then confirm deadlines for
-        your chosen programme.
-      </p>
-      <div className={styles.intakeLayout}>
-        <div
-          id="guide-intake-panel"
-          role="tabpanel"
-          aria-labelledby={`guide-intake-tab-${active}`}
-        >
-          <h3>{intakes[active]}</h3>
-          <p>
-            Explore programmes available for this intake in {country}. Start
-            preparing your documents early so you have time to review your
-            university options.
+    <section id="study-guide-intakes" aria-labelledby="guide-intakes-title" className="bg-[#f2f7f5] py-10 text-[#102941] md:py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <header className="mb-6">
+          <h2 id="guide-intakes-title" className="text-3xl font-bold tracking-tight md:text-4xl">
+            Intakes in <span className="text-[#007479]">{country}</span>
+          </h2>
+          <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">
+            Compare study periods and application windows, then confirm deadlines for your chosen programme.
           </p>
-          <dl>
-            <dt>Study period</dt>
-            <dd>{duration[active] ?? "Confirm with your university"}</dd>
-            <dt>Applications open</dt>
-            <dd>{applications[active] ?? "Confirm with your university"}</dd>
-          </dl>
-        </div>
-        <div className={styles.intakePhoto}>
-          {(photos[active % Math.max(photos.length, 1)]?.img ||
-            data.info?.image) && (
-            <Image
-              src={
-                photos[active % Math.max(photos.length, 1)]?.img ||
-                data.info!.image
-              }
-              alt={
-                photos[active % Math.max(photos.length, 1)]?.city ??
-                `Study in ${country}`
-              }
-              fill
-              sizes="(max-width: 768px) 100vw, 35vw"
-            />
-          )}
-          <span>
-            {String(active + 1).padStart(2, "0")}
-            <small>{intakes[active]}</small>
-          </span>
-        </div>
-        <div
-          className={styles.intakeTabs}
-          role="tablist"
-          aria-label="Study intakes"
-        >
-          {intakes.map((intake, index) => (
-            <button
-              key={intake}
-              type="button"
-              id={`guide-intake-tab-${index}`}
-              role="tab"
-              aria-selected={active === index}
-              aria-controls="guide-intake-panel"
-              tabIndex={active === index ? 0 : -1}
-              onKeyDown={(event) => {
-                if (
-                  !["ArrowLeft", "ArrowRight", "Home", "End"].includes(
-                    event.key,
-                  )
-                )
-                  return;
-                event.preventDefault();
-                const next =
-                  event.key === "Home"
-                    ? 0
-                    : event.key === "End"
-                      ? intakes.length - 1
-                      : (index +
-                          (event.key === "ArrowRight" ? 1 : -1) +
-                          intakes.length) %
-                        intakes.length;
-                setActive(next);
-                document.getElementById(`guide-intake-tab-${next}`)?.focus();
-              }}
-              onClick={() => setActive(index)}
-            >
-              <MdArrowForward aria-hidden />
-              <span>{intake}</span>
-              <b>{String(index + 1).padStart(2, "0")}</b>
-            </button>
-          ))}
-        </div>
+        </header>
+        <Intake data={data.intake} />
+        <p className="mt-4 text-sm leading-relaxed text-[#455e70]">
+          Start preparing your documents early so you have time to review your university options.
+        </p>
       </div>
-    </>
+    </section>
   );
 }
 
@@ -227,184 +142,117 @@ export function GuideDestinations({
   );
   const [active, setActive] = useState(0);
   const selected = options[active];
+  if (!selected) return null;
+  const name = selected.pathname.replaceAll("-", " ");
   return (
-    <>
-      <h2>
-        Explore Other Study Abroad <span>Destinations</span>
-      </h2>
-      <p>
-        Compare study destinations beyond {country}. Explore universities,
-        courses and student life to find the right fit for your plans.
-      </p>
-      <div className={styles.destinationLayout}>
-        <div
-          className={styles.destinationMap}
-          role="region"
-          aria-label="Study destinations world map"
-        >
-          <DestinationMap
-            selected={selected.pathname}
-            onSelect={(name) => {
-              const index = options.findIndex((item) => item.pathname === name);
-              if (index >= 0) setActive(index);
-            }}
-          />
+    <UniversityDirectory id="study-guide-destinations" title={<>Explore other <span className="text-[#007479]">study destinations</span></>}
+      description={`Compare study destinations beyond ${country}. Explore universities, courses and student life to find the right fit for your plans.`}>
+      <div className="mt-6 grid overflow-hidden rounded-2xl border border-[#c8dcd6] bg-white md:grid-cols-[3fr_2fr]">
+        <div className="aspect-[2/1] w-full self-center p-3 sm:p-6" role="region" aria-label="Study destinations world map">
+          <DestinationMap selected={selected.pathname} excluded={slug} onSelect={name => {
+            const index = options.findIndex(item => item.pathname === name);
+            if (index >= 0) setActive(index);
+          }} />
         </div>
-        <div>
-          <article className={styles.destinationCard}>
-            <Image
-              src={selected.info.image}
-              alt={selected.info.title}
-              width={650}
-              height={380}
-            />
-            <div>
-              <h3>{selected.pathname.replaceAll("-", " ")}</h3>
-              <p>Explore courses, universities and application guidance.</p>
-              <div className={styles.destinationActions}>
-                <ModalTrigger
-                  variant="custom"
-                  className={styles.cta}
-                  text="Apply Now"
-                />
-                <Link
-                  href={`/study-abroad/country/${selected.pathname}`}
-                  className={styles.cta}
-                >
-                  Explore
-                  <MdArrowForward />
-                </Link>
-              </div>
-            </div>
-          </article>
-          <div className={styles.destinationControls}>
-            <button
-              type="button"
-              disabled={active === 0}
-              onClick={() => setActive(active - 1)}
-              aria-label="Previous destination"
-            >
-              <MdArrowBack />
-            </button>
-            <progress
-              value={active + 1}
-              max={options.length}
-              aria-label="Destination position"
-            />
-            <button
-              type="button"
-              disabled={active === options.length - 1}
-              onClick={() => setActive(active + 1)}
-              aria-label="Next destination"
-            >
-              <MdArrowForward />
-            </button>
+        <div className="relative isolate min-w-0 overflow-hidden bg-[#103541] p-5 text-white sm:p-8">
+          <div aria-hidden className="absolute inset-0 -z-10">
+            <UniversityImage src={selected.info.image} sizes="(min-width: 768px) 40vw, 100vw" fallbackSrc={null} />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#092934] via-[#092934]/90 to-[#092934]/80" />
+          </div>
+          <label className="block text-sm font-semibold">Choose a destination
+            <select className="mt-2 block min-h-11 w-full rounded-lg bg-white px-3 text-base text-[#102941]" value={active} onChange={event => setActive(Number(event.target.value))}>
+              {options.map((item,index) => <option key={item.pathname} value={index}>{item.pathname.replaceAll("-", " ")}</option>)}
+            </select>
+          </label>
+          <h3 className="mt-6 text-3xl font-bold">{name}</h3>
+          <p className="mt-2 text-[#dcf0eb]">Explore courses, universities and application guidance.</p>
+          <div className="mt-5 flex flex-wrap items-center gap-4">
+            <Link href={`/study-abroad/country/${selected.pathname}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#beeee2] px-5 font-bold text-[#123840]">Explore {name} <MdArrowForward aria-hidden /></Link>
+            <ModalTrigger variant="custom" aria-label={`Apply to study in ${name}`} className="min-h-11 font-semibold underline underline-offset-4" text="Apply Now" />
+          </div>
+          <div className="mt-5 flex items-center gap-3 border-t border-white/25 pt-3">
+            <button type="button" className="grid size-11 place-items-center disabled:opacity-40" aria-label="Previous destination" disabled={active===0} onClick={() => setActive(active-1)}><MdArrowBack /></button>
+            <span className="text-sm tabular-nums">{active+1} / {options.length}</span>
+            <button type="button" className="grid size-11 place-items-center disabled:opacity-40" aria-label="Next destination" disabled={active===options.length-1} onClick={() => setActive(active+1)}><MdArrowForward /></button>
           </div>
         </div>
       </div>
-    </>
+    </UniversityDirectory>
   );
 }
 
 export function GuideCosts({
-  data,
-  country,
+  id, data, country,
 }: {
+  id: string;
   data: CountryGuideData;
   country: string;
 }) {
-  const [tab, setTab] = useState("study");
   const [calculator, setCalculator] = useState(false);
   const [tuition, setTuition] = useState("");
   const [living, setLiving] = useState("");
-  const costs = data.cost ?? [];
-  const rows = costs.filter((item) =>
-    tab === "study"
-      ? /tuition/i.test(item.title)
-      : !/tuition/i.test(item.title),
-  );
+  const fees = (data.cost ?? []).filter(item => /tuition/i.test(item.title));
+  const expenses = (data.cost ?? []).filter(item => !/tuition/i.test(item.title));
+  const inputClass = "mt-1 block min-h-11 w-full rounded-lg border border-[#94b6af] bg-white px-3 text-base text-[#102941]";
   return (
-    <div className={styles.split}>
-      <div>
-        <h2>
-          Cost of Studying in <span>{country}</span>
+    <section id={id} aria-labelledby="guide-cost-title" className="bg-[#f2f7f5] py-10 text-[#102941] md:py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 id="guide-cost-title" className="text-3xl font-bold tracking-tight md:text-4xl">
+          Study &amp; living costs in <span className="text-[#007479]">{country}</span>
         </h2>
-        <p>
-          Plan for tuition and everyday living expenses. Your budget depends on
-          your course, university, accommodation and lifestyle.
+        <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">
+          Plan for tuition and everyday living expenses. Your budget depends on your course, university, accommodation and lifestyle.
         </p>
-        <p>
-          Compare the cost categories, then use your own tuition quote and
-          monthly living budget to estimate a year of study.
-        </p>
-        <button
-          type="button"
-          className={styles.cta}
-          onClick={() => setCalculator(!calculator)}
-          aria-expanded={calculator}
-          aria-controls="guide-budget"
-        >
-          {calculator ? "Close Calculator" : "Calculate Total Cost"}
-          <MdArrowForward />
-        </button>
-        {calculator && (
-          <div id="guide-budget" className={styles.budget}>
-            <label>
-              Annual tuition (INR)
-              <input
-                type="number"
-                min="0"
-                value={tuition}
-                onChange={(event) => setTuition(event.target.value)}
-              />
-            </label>
-            <label>
-              Monthly living expenses (INR)
-              <input
-                type="number"
-                min="0"
-                value={living}
-                onChange={(event) => setLiving(event.target.value)}
-              />
-            </label>
-            <output aria-live="polite">
-              {tuition !== "" && living !== "" && +tuition >= 0 && +living >= 0
-                ? `Estimated annual total: ₹${(+tuition + +living * 12).toLocaleString("en-IN")}`
-                : "Enter both amounts to calculate your annual estimate."}
-            </output>
-          </div>
-        )}
-      </div>
-      <div>
-        <div className={styles.costTabs} aria-label="Cost categories">
-          {["study", "living"].map((value) => (
-            <button
-              type="button"
-              key={value}
-              aria-pressed={tab === value}
-              onClick={() => setTab(value)}
-            >
-              {value === "study"
-                ? `Study in ${country} Cost`
-                : "Living Expenses"}
-            </button>
-          ))}
-        </div>
-        <dl className={styles.costRows}>
-          {rows.map((item) => (
-            <div key={item.title}>
-              <dt>{item.title}</dt>
-              <dd>{item.cost}</dd>
+        <div className="mt-7 flex flex-col items-start gap-6 lg:flex-row lg:gap-10">
+          {fees.length > 0 && (
+            <dl className="grid w-full gap-4 rounded-2xl bg-[#103541] p-6 text-white sm:p-8 lg:max-w-sm">
+              {fees.map(item => (
+                <div key={item.title}>
+                  <dt className="font-semibold text-[#aee8db]">{item.title}</dt>
+                  <dd className="mt-2 text-3xl font-bold tracking-tight [overflow-wrap:anywhere]">{item.cost}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {expenses.length > 0 && (
+            <div className="w-full min-w-0 flex-1">
+              <h3 className="text-xl font-bold">Living expenses</h3>
+              <CountryDataTable headers={["Expense", "Indicative cost (INR)"]} rows={expenses.map(item => ({parameter: item.title, details: item.cost}))} />
             </div>
-          ))}
-        </dl>
-        <p className={styles.costNote}>
-          Indicative figures in INR. Confirm the billing period and current
-          amounts with your institution or accommodation provider. Calculator
-          totals exclude travel, insurance and visa costs.
+          )}
+        </div>
+        <p className="mt-4 text-sm leading-relaxed text-[#49626b]">
+          Indicative figures in INR. Confirm the billing period and current amounts with your institution or accommodation provider.
         </p>
+        <div className="mt-7 rounded-2xl border border-[#cbded7] bg-white p-5 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 className="text-xl font-bold">Your annual study budget</h3>
+              <p className="mt-1 max-w-prose text-[#455e70]">Use your own tuition quote and monthly living budget to estimate a year of study. Calculator totals exclude travel, insurance and visa costs.</p>
+            </div>
+            <button type="button" aria-expanded={calculator} aria-controls="guide-budget" onClick={() => setCalculator(!calculator)}
+              className="inline-flex min-h-11 items-center gap-3 rounded-full bg-[#006e73] px-5 py-2 font-bold text-white hover:bg-[#07565c]">
+              {calculator ? "Close Calculator" : "Calculate Total Cost"} <MdArrowForward aria-hidden />
+            </button>
+          </div>
+          <div id="guide-budget" hidden={!calculator}>
+            <div className="mt-5 grid items-end gap-4 border-t border-[#d6e6df] pt-5 sm:grid-cols-2 lg:grid-cols-3">
+              <label className="text-sm font-semibold">Annual tuition (INR)
+                <input className={inputClass} type="number" min="0" value={tuition} onChange={event => setTuition(event.target.value)} />
+              </label>
+              <label className="text-sm font-semibold">Monthly living expenses (INR)
+                <input className={inputClass} type="number" min="0" value={living} onChange={event => setLiving(event.target.value)} />
+              </label>
+              <output aria-live="polite" className="rounded-lg bg-[#e2f1eb] p-3 font-semibold text-[#124b48] [overflow-wrap:anywhere]">
+                {tuition !== "" && living !== "" && +tuition >= 0 && +living >= 0
+                  ? `Estimated annual total: ₹${(+tuition + +living * 12).toLocaleString("en-IN")}`
+                  : "Enter both amounts to calculate your annual estimate."}
+              </output>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -424,109 +272,45 @@ export function GuideVisa({
     "Supporting documents for your application",
   ];
   return (
-    <>
-      <h2>
-        How to Prepare Your <span>{country} Student Visa Application</span>
-      </h2>
-      <p>
-        Use the steps below to organise your application. Confirm the current
-        checklist for your circumstances with the relevant immigration authority
-        before submitting.
-      </p>
-      <div className={styles.visaLayout}>
-        <ol className={styles.timeline}>
-          {data.visa?.data.map((step, index) => (
-            <li key={step}>
-              <span>{index + 1}</span>
-              <div>
-                <h3>{step}</h3>
-              </div>
-            </li>
-          ))}
-        </ol>
-        <div className={styles.visaPanel}>
-          <div className={styles.visaFacts}>
-            {[
-              ["Application", "Check the official portal"],
-              ["Fees", "Confirm current charges"],
-              ["Processing", "Check current timelines"],
-              ["Documents", "Review your checklist"],
-            ].map(([label, value]) => (
-              <article key={label}>
-                <h3>{label}</h3>
-                <p>{value}</p>
-              </article>
-            ))}
+    <section id="study-guide-visa" aria-labelledby="guide-visa-title" className="bg-white py-10 text-[#102941] md:py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 id="guide-visa-title" className="text-3xl font-bold tracking-tight md:text-4xl">Student visa application for <span className="text-[#007479]">{country}</span></h2>
+        <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">Use the steps below to organise your application. Confirm the current checklist for your circumstances with the relevant immigration authority before submitting.</p>
+        <div className="mt-7 grid items-start gap-7 md:grid-cols-[3fr_2fr] md:gap-12">
+          <div>
+            <h3 className="text-xl font-bold">Application steps</h3>
+            <ol className="mt-3 divide-y divide-[#ccdfd9] border-y border-[#ccdfd9]">
+              {data.visa?.data.map((step,index) => <li key={step} className="flex items-baseline gap-4 py-4"><span aria-hidden className="text-sm font-bold tabular-nums text-[#007479]">{String(index+1).padStart(2,"0")}</span><span className="font-semibold leading-relaxed">{step}</span></li>)}
+            </ol>
           </div>
-          <div className={styles.visaDocuments}>
-            {checklist.map((item) => (
-              <article key={item}>
-                <MdDescription aria-hidden />
-                <strong>{item}</strong>
-              </article>
-            ))}
-          </div>
+          <aside className="rounded-2xl bg-[#edf6f2] p-5 sm:p-7">
+            <h3 className="text-xl font-bold">Visa document checklist</h3>
+            <ul className="mt-4 space-y-3">
+              {checklist.map(item => <li key={item} className="flex items-start gap-3 text-[#354f60]"><MdDescription aria-hidden className="mt-1 shrink-0 text-[#007479]" />{item}</li>)}
+            </ul>
+          </aside>
         </div>
+        <p className="mt-6 border-l-4 border-[#72b9ae] pl-4 text-sm leading-relaxed text-[#455e70]">Before applying, review your checklist and check the official portal for current fees and processing times.</p>
       </div>
-    </>
+    </section>
   );
 }
 
 export function GuideOpportunities({ country }: { country: string }) {
   return (
-    <>
-      <h2>
-        Post-Study Work <span>Opportunities in {country}</span>
-      </h2>
-      <p>
-        Plan your next step beyond graduation by exploring career support,
-        potential employers and the work permissions relevant to your
-        circumstances.
-      </p>
-      <div className={styles.opportunityLayout}>
-        <Image
-          src={realStudentsJourneysContent.gallery[3].src}
-          alt={realStudentsJourneysContent.gallery[3].alt}
-          width={650}
-          height={650}
-        />
-        <div
-          className={styles.opportunityCards}
-          role="region"
-          tabIndex={0}
-          aria-label="Post-study planning"
-        >
-          <article>
-            <h3>Career Planning</h3>
-            <p>
-              Use your university’s careers service to explore roles, improve
-              your CV and prepare for interviews.
-            </p>
-          </article>
-          <article>
-            <h3>Build Professional Connections</h3>
-            <p>
-              Attend employer events, connect with alumni and learn about the
-              skills valued in your chosen field.
-            </p>
-          </article>
-          <article>
-            <h3>Check Work Permissions</h3>
-            <p>
-              Review the official requirements that apply to your qualification
-              and immigration status before making post-study work plans.
-            </p>
-          </article>
-          <article>
-            <h3>Explore Further Study</h3>
-            <p>
-              Compare postgraduate courses and research opportunities with your
-              longer-term academic and career goals.
-            </p>
-          </article>
-        </div>
-      </div>
-    </>
+    <GuidePhotoTopics
+      id="study-guide-opportunities"
+      title="Post-Study Work"
+      accent={`Opportunities in ${country}`}
+      description="Plan your next step beyond graduation by exploring career support, potential employers and the work permissions relevant to your circumstances."
+      photo={realStudentsJourneysContent.gallery[3]}
+      items={[
+        ["Career Planning", "Use your university’s careers service to explore roles, improve your CV and prepare for interviews."],
+        ["Build Professional Connections", "Attend employer events, connect with alumni and learn about the skills valued in your chosen field."],
+        ["Check Work Permissions", "Review the official requirements that apply to your qualification and immigration status before making post-study work plans."],
+        ["Explore Further Study", "Compare postgraduate courses and research opportunities with your longer-term academic and career goals."],
+      ]}
+    />
   );
 }
 
@@ -594,7 +378,7 @@ export function GuidePathways({ country }: { country: string }) {
 }
 
 export function GuideStudentLife({ country }: { country: string }) {
-  const items = [
+  const items: [string, string][] = [
     [
       "Academic Life",
       "Explore teaching styles, campus facilities and academic support offered by your chosen university.",
@@ -613,33 +397,46 @@ export function GuideStudentLife({ country }: { country: string }) {
     ],
   ];
   return (
-    <div className={styles.studentLifeLayout}>
-      <Image
-        src={realStudentsJourneysContent.gallery[2].src}
-        alt={realStudentsJourneysContent.gallery[2].alt}
-        width={800}
-        height={600}
-      />
-      <div>
-        <span className={styles.studentLifeBadge}>Study in {country}</span>
-        <h2>
-          Student Life <span>in {country}</span>
+    <GuidePhotoTopics
+      id="study-guide-student-life"
+      title="Student Life"
+      accent={`in ${country}`}
+      photo={realStudentsJourneysContent.gallery[2]}
+      items={items}
+    />
+  );
+}
+
+function GuidePhotoTopics({ id, title, accent, description, photo, items }: {
+  id: string;
+  title: string;
+  accent: string;
+  description?: string;
+  photo: { src: string; alt: string };
+  items: [string, string][];
+}) {
+  return (
+    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-36 bg-white py-9 text-[#102941] md:py-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <h2 id={`${id}-heading`} className="border-b-2 border-[#1b494c] pb-6 text-3xl font-bold leading-tight tracking-tight md:text-[40px]">
+          {title} <span className="text-[#00767a]">{accent}</span>
         </h2>
-        <div
-          className={styles.studentLifeCards}
-          role="region"
-          tabIndex={0}
-          aria-label="Student life topics"
-        >
-          {items.map(([title, text]) => (
-            <article key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
+        {description && <p className="mt-4 max-w-3xl leading-relaxed text-[#49626b]">{description}</p>}
+        <div className="mt-6 grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-10">
+          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl lg:aspect-auto">
+            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw" className="object-cover" />
+          </div>
+          <div className="grid gap-x-8 sm:grid-cols-2">
+            {items.map(([title, text]) => (
+              <article key={title} className="border-t border-[#c9deda] py-5">
+                <h3 className="text-xl font-bold text-[#006e73]">{title}</h3>
+                <p className="mt-2 leading-relaxed text-[#49626b]">{text}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

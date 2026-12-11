@@ -103,15 +103,24 @@ export const admissionSteps = [
   },
 ];
 
-export const applicationDocuments = [
-  "Passport",
-  "Language Test Results (if required)",
-  "Academic Transcripts",
-  "CV / Resume",
-  "Letters of Recommendation",
-  "Portfolio (where required)",
-  "Statement of Purpose",
-  "Passport-size Photo",
+export const applicationDocumentGroups = [
+  {
+    title: "Identity",
+    documents: ["Valid passport", "Passport-size photo"],
+  },
+  {
+    title: "Academic records",
+    documents: ["Academic transcripts", "Language test results (if required)"],
+  },
+  {
+    title: "Supporting documents",
+    documents: [
+      "Statement of Purpose (SOP)",
+      "CV / Resume",
+      "References or Letters of Recommendation (LORs)",
+      "Portfolio (where required)",
+    ],
+  },
 ];
 
 export function reasonDescription(title: string, country: string) {

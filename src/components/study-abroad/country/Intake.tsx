@@ -1,73 +1,34 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-"use client";
-
-import { Icon } from "@iconify/react";
-import React from "react";
-
-interface IntakeProps {
-  data: any;
-}
-
-const Intake: React.FC<IntakeProps> = ({ data }) => {
-  return (
-    <div className="flex flex-wrap justify-center gap-20 ">
-      {data?.map((pkg: any, idx: number) => (
-        <div key={pkg.id || idx} className="flex justify-center">
-          <div
-            className="w-[300px] h-fit max-h-[400px] border-t-4 rounded-lg shadow-md p-5 flex flex-col justify-between items-center text-center"
-            style={{ borderTopColor: pkg.topColor || "#00999E" }}
-          >
-            <h3 className="text-xl font-semibold text-teal-700">{pkg.title}</h3>
-
-            <div className="my-4 flex-1 flex flex-col justify-start gap-5">
-              {pkg?.listitem?.map(
-                (
-                  item:
-                    | string
-                    | number
-                    | bigint
-                    | boolean
-                    | React.ReactElement<
-                        unknown,
-                        string | React.JSXElementConstructor<any>
-                      >
-                    | Iterable<React.ReactNode>
-                    | React.ReactPortal
-                    | Promise<
-                        | string
-                        | number
-                        | bigint
-                        | boolean
-                        | React.ReactPortal
-                        | React.ReactElement<
-                            unknown,
-                            string | React.JSXElementConstructor<any>
-                          >
-                        | Iterable<React.ReactNode>
-                        | null
-                        | undefined
-                      >
-                    | null
-                    | undefined,
-                  idx: number
-                ) => (
-                  <div key={idx} className="flex items-start gap-2">
-                    <Icon
-                      icon="iconamoon:check-bold"
-                      className="text-teal-600 text-xl mt-1"
-                    />
-                    <p className="text-sm text-gray-700 text-left capitalize">
-                      {item}
-                    </p>
-                  </div>
-                )
-              )}
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+type IntakeProps = {
+  data?: { title: string; listitem: string[] }[];
 };
 
-export default Intake;
+export default function Intake({ data = [] }: IntakeProps) {
+  const names = data.find(group => group.title.trim().toLowerCase() === "intake")?.listitem ?? [];
+  const fields = data.filter(group => group.title.trim().toLowerCase() !== "intake");
+
+  if (!names.length) return <p>Confirm available intakes with your university.</p>;
+
+  return (
+    <ul aria-label="Academic intake schedule" className="divide-y divide-[#ccdfd9] overflow-hidden rounded-2xl border border-[#ccdfd9] bg-white">
+      {names.map((name, index) => (
+        <li key={name} className="grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.65fr)]">
+          <h3 className="flex items-center bg-[#103541] px-5 py-4 text-lg font-bold leading-snug text-white sm:px-7 sm:py-6">
+            {name}
+          </h3>
+          <dl className="grid gap-4 px-5 py-4 sm:grid-cols-2 sm:px-7 sm:py-6">
+            {fields.map(field => (
+              <div key={field.title} className="min-w-0">
+                <dt className="text-sm font-semibold text-[#35645f]">
+                  {field.title.toLowerCase() === "duration" ? "Study period" : field.title}
+                </dt>
+                <dd className="mt-1 font-semibold leading-snug text-[#102941] [overflow-wrap:anywhere]">
+                  {field.listitem[index]?.trim() || "Confirm with your university"}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </li>
+      ))}
+    </ul>
+  );
+}

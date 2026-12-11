@@ -7,6 +7,7 @@ import StudyAbroadUniversityIntro from "./StudyAbroadUniversityIntro";
 import StudyAbroadAdmission from "./StudyAbroadAdmission";
 import StudyAbroadFaqs from "./StudyAbroadFaqs";
 import StudyAbroadCampus from "./StudyAbroadCampus";
+import StudyAbroadCourses from "./StudyAbroadCourses";
 import StudyAbroadRankings from "./StudyAbroadRankings";
 import StudyAbroadCareers from "./StudyAbroadCareers";
 import StudyAbroadScholarships from "./StudyAbroadScholarships";
@@ -54,13 +55,15 @@ export default function UniversityDetailPage({ university }: { university: Unive
       {isMbbs ? <MbbsUniversitySections university={university} /> : <>
       <StudyAbroadUniversityIntro university={university} />
 
+      <StudyAbroadRankings university={university.name} />
+
+      <StudyAbroadCourses universityName={university.name} />
+
       <StudyAbroadAdmission university={university.name} />
 
       <StudyAbroadScholarships university={university.name} />
 
       <StudyAbroadCareers university={university.name} />
-
-      <StudyAbroadRankings university={university.name} />
 
       <StudyAbroadCampus name={university.name} country={university.country} />
 

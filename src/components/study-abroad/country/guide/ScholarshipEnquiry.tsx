@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import { baseUrl } from "@/utils/config";
+import { FiAward } from "react-icons/fi";
 import styles from "./CountryGuide.module.css";
 
 export default function ScholarshipEnquiry({
@@ -75,61 +76,45 @@ export default function ScholarshipEnquiry({
       onSubmit={submit}
       aria-label="Scholarship eligibility enquiry"
     >
-      <h3>Check Your Scholarship Eligibility</h3>
-      <p>Share your details for guidance from our counsellors.</p>
+      <header className={styles.enquiryIntro}>
+        <FiAward aria-hidden size={28} />
+        <h3>Check Your Scholarship Eligibility</h3>
+        <p>Share your details for guidance from our counsellors.</p>
+      </header>
       <fieldset disabled={submitting}>
-        <input
-          aria-label="Your name"
-          name="name"
-          autoComplete="name"
-          placeholder="Your Name"
-          required
-        />
-        <div className={styles.phone}>
-          <span>+91</span>
-          <input
-            aria-label="Your 10-digit phone number"
-            name="phone"
-            type="tel"
-            inputMode="numeric"
-            autoComplete="tel-national"
-            pattern="[0-9]{10}"
-            maxLength={10}
-            placeholder="Your Phone"
-            required
-          />
-        </div>
-        <input
-          aria-label="Your email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          placeholder="Your Email"
-          required
-        />
-        <input
-          aria-label="Your city"
-          name="city"
-          autoComplete="address-level2"
-          placeholder="Your City"
-          required
-        />
-        <input aria-label="Study destination" value={country} readOnly />
-        <select
-          aria-label="12th passing year"
-          name="year"
-          defaultValue=""
-          required
-        >
-          <option value="" disabled>
-            12th Passing Year
-          </option>
-          {Array.from({ length: 18 }, (_, i) => currentYear + 2 - i).map(
-            (year) => (
-              <option key={year}>{year}</option>
-            ),
-          )}
-        </select>
+        <label>
+          Your name
+          <input name="name" autoComplete="name" required />
+        </label>
+        <label>
+          Phone number
+          <span className={styles.phone}>
+            <span>+91</span>
+            <input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national"
+              aria-label="Your 10-digit phone number" pattern="[0-9]{10}" maxLength={10} required />
+          </span>
+        </label>
+        <label>
+          Email address
+          <input name="email" type="email" autoComplete="email" required />
+        </label>
+        <label>
+          Your city
+          <input name="city" autoComplete="address-level2" required />
+        </label>
+        <label>
+          Study destination
+          <input value={country} readOnly />
+        </label>
+        <label>
+          12th passing year
+          <select name="year" defaultValue="" required>
+            <option value="" disabled>Select year</option>
+            {Array.from({ length: 18 }, (_, i) => currentYear + 2 - i).map(
+              (year) => <option key={year}>{year}</option>,
+            )}
+          </select>
+        </label>
         <label className={styles.consent}>
           <input type="checkbox" required />
           <span>
