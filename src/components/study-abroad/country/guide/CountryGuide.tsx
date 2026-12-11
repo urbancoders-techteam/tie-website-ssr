@@ -1,8 +1,8 @@
 "use client";
 
-import { useKeepActiveTabVisible } from "@/hooks/useKeepActiveTabVisible";
+import SectionNav, { SECTION_NAV_HEIGHT } from "@/components/navigation/SectionNav";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -89,9 +89,6 @@ export default function CountryGuide({
     string | null
   >(null);
   const offset = useStickyChromeOffset();
-  const nav = useRef<HTMLElement>(null);
-  const [active, setActive] = useState("overview");
-  useKeepActiveTabVisible(nav, active);
   const reasons = Object.entries(data.whyStudy ?? {})
     .filter(([key]) => key.startsWith("point"))
     .sort(([a], [b]) => a.localeCompare(b))
@@ -151,39 +148,10 @@ export default function CountryGuide({
       ["why-us", "Why Choose Us"],
       ["blogs", "Blogs"],
       ...(data.faq?.length ? [["faqs", "FAQs"]] : []),
-    ],
+    ].map(([id, label]) => ({ id: `study-guide-${id}`, label })),
     [data],
   );
   const sectionId = (id: string) => `study-guide-${id}`;
-
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      let next = tabs[0][0];
-      for (const [id] of tabs) {
-        const section = document.getElementById(`study-guide-${id}`);
-        if (
-          section &&
-          section.getBoundingClientRect().top <=
-            offset + (nav.current?.offsetHeight ?? 0) + 50
-        )
-          next = id;
-      }
-      setActive(next);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [offset, tabs]);
 
   function section(id: string, children: ReactNode, dark = false) {
     return (
@@ -209,7 +177,7 @@ export default function CountryGuide({
   return (
     <div
       className={styles.page}
-      style={{ ["--guide-scroll-offset" as string]: `${offset + 56}px` }}
+      style={{ ["--guide-scroll-offset" as string]: `${offset + SECTION_NAV_HEIGHT + 8}px` }}
     >
       <TwoColumnContent
         heading={data.info?.title ?? `Study in ${country}`}
@@ -226,45 +194,7 @@ export default function CountryGuide({
           </>
         }
       />
-      <div className={styles.navWrap} style={{ top: offset }}>
-        <div className={styles.navContainer}>
-          <nav
-            ref={nav}
-            className={styles.nav}
-            aria-label={`${country} study guide sections`}
-          >
-            {tabs.map(([id, label]) => (
-              <a
-                key={id}
-                href={`#${sectionId(id)}`}
-                aria-current={active === id ? "location" : undefined}
-                onClick={(event) => {
-                  const target = document.getElementById(sectionId(id));
-                  if (!target) return;
-                  event.preventDefault();
-                  window.history.replaceState(null, "", `#${sectionId(id)}`);
-                  window.scrollTo({
-                    top:
-                      target.getBoundingClientRect().top +
-                      window.scrollY -
-                      offset -
-                      (nav.current?.offsetHeight ?? 0) -
-                      8,
-                    behavior: window.matchMedia(
-                      "(prefers-reduced-motion: reduce)",
-                    ).matches
-                      ? "auto"
-                      : "smooth",
-                  });
-                  setActive(id);
-                }}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </div>
+      <SectionNav label={`${country} study guide sections`} items={tabs} />
 
       <StudyAbroadOverview
         id={sectionId("overview")}

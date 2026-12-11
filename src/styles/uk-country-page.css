@@ -10,46 +10,6 @@
   background: #fff;
 }
 
-.uk-country-tabs-wrap {
-  position: sticky;
-  z-index: 40;
-  background: #fff;
-  border-bottom: 1px solid #e2e8f0;
-  box-shadow: 0 4px 16px -8px rgba(11, 22, 44, 0.08);
-}
-
-.uk-country-tabs {
-  display: flex;
-  gap: 0;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.uk-country-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.uk-country-tab {
-  flex-shrink: 0;
-  padding: 1rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #64748b;
-  border-bottom: 3px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
-  white-space: nowrap;
-}
-
-.uk-country-tab:hover {
-  color: #00999e;
-}
-
-.uk-country-tab.is-active {
-  color: #00999e;
-  border-bottom-color: #00999e;
-}
-
 .uk-country-layout {
   display: grid;
   width: 100%;
@@ -230,11 +190,6 @@
   .uk-country-main section[id] {
     scroll-margin-top: var(--country-scroll-offset, 6rem);
   }
-
-  .uk-country-tab {
-    padding: 0.75rem 0.85rem;
-    font-size: 0.8125rem;
-  }
 }
 
 /* Small phones */
@@ -260,11 +215,6 @@
 
   .uk-country-main {
     font-size: 0.9375rem;
-  }
-
-  .uk-country-tab {
-    padding: 0.55rem 0.7rem;
-    font-size: 0.75rem;
   }
 
   .uk-country-section {

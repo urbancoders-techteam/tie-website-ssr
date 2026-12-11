@@ -106,39 +106,6 @@
 .split > div {
   min-width: 0;
 }
-.navWrap {
-  position: sticky;
-  z-index: 40;
-  background: #102f3b;
-  box-shadow: 0 3px 10px #0002;
-}
-.nav {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  overflow-x: auto;
-  scrollbar-width: none;
-  gap: 24px;
-  height: 64px;
-}
-.nav a {
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-  padding: 12px 4px;
-  color: #dbe9ec;
-  font-size: 15px;
-  font-weight: 600;
-  border-bottom: 4px solid transparent;
-  flex-shrink: 0;
-}
-.nav a[aria-current] {
-  color: white;
-  border-color: #54d1c5;
-}
-.nav a:hover {
-  color: #7fe2d8;
-}
 .enquiry {
   margin-top: clamp(28px, 4vw, 52px);
   display: grid;
@@ -500,12 +467,6 @@
   }
   .threeGrid {
     grid-template-columns: 1fr;
-  }
-  .nav {
-    gap: 20px;
-  }
-  .nav a {
-    font-size: 14px;
   }
   .cta {
     padding: 14px 20px;
@@ -934,30 +895,6 @@
 }
 
 /* Reference layouts for the general country guide only. */
-.navWrap {
-  background: #fff;
-}
-.nav {
-  align-items: center;
-  gap: 10px;
-  height: 72px;
-}
-.nav a {
-  padding: 12px 20px;
-  border: 0;
-  border-radius: 9px;
-  color: #354255;
-  font-weight: 500;
-}
-.nav a[aria-current] {
-  background: linear-gradient(110deg, #000 20%, #007fff);
-  color: white;
-  box-shadow: 0 3px 7px #0002;
-}
-.nav a:hover:not([aria-current]) {
-  background: #edf5ff;
-  color: #0067dd;
-}
 .carousel {
   display: flex;
   flex-direction: column;
@@ -1335,9 +1272,6 @@
   }
   .intakesSection {
     padding: 32px 0;
-  }
-  .nav a {
-    padding: 10px 14px;
   }
   .admission .track > article {
     flex-basis: 92%;
@@ -2139,47 +2073,6 @@
   }
 }
 
-/* Match the dark section navigation used across the site. */
-.navWrap {
-  background: #102f3b;
-}
-.nav {
-  height: 64px;
-  align-items: stretch;
-  gap: 24px;
-}
-.nav a {
-  display: flex;
-  align-items: center;
-  padding: 12px 4px;
-  border: 0;
-  border-bottom: 4px solid transparent;
-  border-radius: 0;
-  background: transparent;
-  color: #dbe9ec;
-  font-size: 15px;
-  font-weight: 600;
-  box-shadow: none;
-}
-.nav a[aria-current] {
-  background: transparent;
-  border-bottom-color: #54d1c5;
-  color: #fff;
-  box-shadow: none;
-}
-.nav a:hover:not([aria-current]) {
-  background: transparent;
-  color: #7fe2d8;
-}
-@media (max-width: 600px) {
-  .nav {
-    gap: 20px;
-  }
-  .nav a {
-    padding: 12px 4px;
-    font-size: 14px;
-  }
-}
 
 /* Keep scholarship cards and their contents in place when the icon appears. */
 .scholarship {
@@ -2201,85 +2094,3 @@
   margin: 0;
   opacity: 0.2;
 }
-
-/* Match the MBBS country section navigation. */
-.navWrap {
-  z-index: 50;
-  background: #102c3b;
-  border-bottom: 1px solid #1c555d;
-  box-shadow: 0 5px 16px rgba(15, 39, 68, 0.14);
-}
-.navContainer {
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: 0 16px;
-}
-.nav {
-  height: auto;
-  min-height: 0;
-  align-items: stretch;
-  gap: 0;
-}
-.nav a {
-  position: relative;
-  justify-content: center;
-  padding: 10px 12px;
-  border: 0;
-  font-size: 12px;
-  line-height: 1.5;
-  font-weight: 600;
-  color: #e2e8f0;
-}
-.nav a::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 8px;
-  bottom: 8px;
-  width: 1px;
-  background: #ffffff33;
-}
-.nav a:first-child::before {
-  display: none;
-}
-.nav a::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 12px;
-  right: 12px;
-  height: 3px;
-  border-radius: 999px 999px 0 0;
-  background: #57d8ce;
-  opacity: 0;
-}
-.nav a[aria-current] {
-  color: white;
-  border: 0;
-}
-.nav a[aria-current]::after {
-  opacity: 1;
-}
-.nav a:hover:not([aria-current]) {
-  background: #ffffff0d;
-  color: white;
-}
-.nav a:hover::after {
-  opacity: 0.5;
-}
-.nav a[aria-current]:hover::after {
-  opacity: 1;
-}
-@media (min-width: 640px) {
-  .navContainer {
-    padding: 0 24px;
-  }
-  .nav a {
-    font-size: 13px;
-  }
-}
-
-/* Consistent section-navigation sizing across country and university pages. */
-.nav a { min-height: 48px; padding: 8px 16px; font-size: 14px; }
-.nav a::after { left: 16px; right: 16px; }
-@media (min-width: 640px) { .nav a { padding-left: 20px; padding-right: 20px; font-size: 16px; } }

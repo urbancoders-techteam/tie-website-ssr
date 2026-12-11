@@ -24,15 +24,13 @@ import type {
 import { useCountryPageSectionNav } from "@/hooks/useCountryPageSectionNav";
 import { useStickyChromeOffset } from "@/hooks/useStickyChromeOffset";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import CountryPageMobileNav from "./components/CountryPageMobileNav";
+import SectionNav, { SECTION_NAV_HEIGHT } from "@/components/navigation/SectionNav";
 import CountryPageSidebar from "./components/CountryPageSidebar";
 import OtherDestination from "./components/OtherDestination";
 import FAQSection, { type FAQItem } from "@/components/campaign/FAQSection";
 
 const LG_MEDIA_QUERY = "(min-width: 1024px)";
 const SCROLL_OFFSET_GAP = 8;
-const DEFAULT_TABS_HEIGHT = 52;
-const DEFAULT_MOBILE_NAV_HEIGHT = 72;
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
@@ -47,29 +45,6 @@ function useMediaQuery(query: string) {
   }, [query]);
 
   return matches;
-}
-
-function useMeasuredHeight<T extends HTMLElement>(fallbackHeight: number) {
-  const [element, setElement] = useState<T | null>(null);
-  const [height, setHeight] = useState(fallbackHeight);
-
-  useEffect(() => {
-    if (!element) return;
-
-    const measure = () => setHeight(element.offsetHeight || fallbackHeight);
-    measure();
-
-    const resizeObserver = new ResizeObserver(measure);
-    resizeObserver.observe(element);
-    window.addEventListener("resize", measure);
-
-    return () => {
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", measure);
-    };
-  }, [element, fallbackHeight]);
-
-  return [setElement, height] as const;
 }
 
 export type UkCountryPageData = {
@@ -145,16 +120,8 @@ export default function MainTabPage({
   const { hero, sectionIds: countrySectionIds, sections } = countryPage;
   const { topTabs, sidebarLinks, sidebarCta, sidebarAriaLabel } = nav ?? countryPage.nav;
   const chromeOffset = useStickyChromeOffset(128);
-  const [tabsWrapRef, tabsBarHeight] =
-    useMeasuredHeight<HTMLDivElement>(DEFAULT_TABS_HEIGHT);
-  const [mobileNavRef, mobileNavHeight] =
-    useMeasuredHeight<HTMLDivElement>(DEFAULT_MOBILE_NAV_HEIGHT);
   const isLgUp = useMediaQuery(LG_MEDIA_QUERY);
-
-  const desktopScrollOffset = chromeOffset + tabsBarHeight + SCROLL_OFFSET_GAP;
-  const mobileScrollOffset = chromeOffset + mobileNavHeight + SCROLL_OFFSET_GAP;
-  const scrollOffset = isLgUp ? desktopScrollOffset : mobileScrollOffset;
-  const sidebarStickyTop = desktopScrollOffset;
+  const scrollOffset = chromeOffset + SECTION_NAV_HEIGHT + SCROLL_OFFSET_GAP;
 
   const faqItems = useMemo<FAQItem[]>(
     () => {
@@ -247,14 +214,6 @@ export default function MainTabPage({
     syncTabForSection(nextSectionId);
   }, [activeSectionId, sectionIds, syncTabForSection]);
 
-  const onTabClick = useCallback(
-    (tab: (typeof topTabs)[number]) => {
-      setActiveTabId(tab.id);
-      scrollToSection(tab.sectionId);
-    },
-    [scrollToSection]
-  );
-
   return (
     <div
       className="uk-country-page mt-3 sm:mt-5"
@@ -263,38 +222,15 @@ export default function MainTabPage({
       {/* Hero */}
       <CountryHero hero={hero} />
 
-      {/* Top tabs - desktop / laptop only */}
-      <div
-        ref={tabsWrapRef}
-        className="uk-country-tabs-wrap hidden lg:block"
-        style={{ top: chromeOffset }}
-      >
-        <ContainerWrapper className="!px-0 sm:!px-6 md:!px-6 lg:!px-5 xl:!px-8">
-          <nav className="uk-country-tabs px-4 sm:px-0" aria-label={sidebarAriaLabel}>
-            {topTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onTabClick(tab)}
-                className={`uk-country-tab ${activeTabId === tab.id ? "is-active" : ""}`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </nav>
-        </ContainerWrapper>
-      </div>
+      <SectionNav
+        label={sidebarAriaLabel}
+        items={(isLgUp ? topTabs : visibleSidebarLinks).map(({ label, sectionId }) => ({ label, id: sectionId }))}
+        activeId={isLgUp ? topTabs.find(tab => tab.id === activeTabId)?.sectionId : activeSectionId}
+        onNavigate={scrollToSection}
+      />
 
       <ContainerWrapper className="!px-4 sm:!px-6 md:!px-8 lg:!px-5 xl:!px-8">
-        <div ref={mobileNavRef} className="lg:hidden">
-          <CountryPageMobileNav
-            links={visibleSidebarLinks}
-            activeSectionId={activeSectionId}
-            onNavigate={scrollToSection}
-            stickyTopPx={chromeOffset}
-            ariaLabel={sidebarAriaLabel}
-          />
-        </div>
+
 
         <div className="uk-country-layout">
           <CountryPageSidebar
@@ -303,7 +239,7 @@ export default function MainTabPage({
             onNavigate={scrollToSection}
             ctaText={sidebarCta}
             ariaLabel={sidebarAriaLabel}
-            stickyTopPx={sidebarStickyTop}
+            stickyTopPx={scrollOffset}
           />
 
           <div className="uk-country-main min-w-0">
