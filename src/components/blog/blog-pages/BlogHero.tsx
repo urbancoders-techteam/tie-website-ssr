@@ -156,7 +156,7 @@ export default function BlogHero({ blog }: BlogHeroProps) {
               {edition ? (
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <MdCalendarToday
-                    className="h-3.5 w-3.5 shrink-0 text-[#00999E] lg:h-4 lg:w-4"
+                    className="h-3.5 w-3.5 shrink-0 text-icon-accent lg:h-4 lg:w-4"
                     aria-hidden
                   />
                   {edition}
@@ -164,7 +164,7 @@ export default function BlogHero({ blog }: BlogHeroProps) {
               ) : formattedDate ? (
                 <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <MdCalendarToday
-                    className="h-3.5 w-3.5 shrink-0 text-[#00999E] lg:h-4 lg:w-4"
+                    className="h-3.5 w-3.5 shrink-0 text-icon-accent lg:h-4 lg:w-4"
                     aria-hidden
                   />
                   {formattedDate}
@@ -173,7 +173,7 @@ export default function BlogHero({ blog }: BlogHeroProps) {
 
               <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                 <MdAccessTime
-                  className="h-3.5 w-3.5 shrink-0 text-[#00999E] lg:h-4 lg:w-4"
+                  className="h-3.5 w-3.5 shrink-0 text-icon-accent lg:h-4 lg:w-4"
                   aria-hidden
                 />
                 {readTime}

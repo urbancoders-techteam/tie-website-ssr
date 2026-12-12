@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useState } from "react";
 
 const FALLBACK_IMAGE = "/images/universityViewBanner.png";
@@ -11,13 +11,14 @@ export default function UniversityImage({
   sizes,
   fallbackSrc = FALLBACK_IMAGE,
 }: {
-  src: string;
+  src: string | StaticImageData;
   priority?: boolean;
   sizes: string;
   fallbackSrc?: string | null;
 }) {
   const [failedSrc, setFailedSrc] = useState<string>();
-  const imageSrc = src && src !== failedSrc ? src : fallbackSrc;
+  const sourceUrl = typeof src === "string" ? src : src?.src;
+  const imageSrc = sourceUrl && sourceUrl !== failedSrc ? src : fallbackSrc;
   if (!imageSrc) return null;
 
   return (
@@ -29,8 +30,8 @@ export default function UniversityImage({
       sizes={sizes}
       className="object-cover"
       aria-hidden
-      unoptimized={imageSrc.startsWith("http")}
-      onError={() => setFailedSrc(src)}
+      unoptimized={typeof imageSrc === "string" && imageSrc.startsWith("http")}
+      onError={() => setFailedSrc(sourceUrl)}
     />
   );
 }

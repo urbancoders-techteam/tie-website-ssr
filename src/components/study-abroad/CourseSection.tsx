@@ -43,7 +43,7 @@ export default function CourseSection({
             aria-hidden
             className="pointer-events-none absolute -right-20 -top-28 -z-10 h-56 w-56 rounded-full border border-white/10 ring-8 ring-white/5"
           />
-          <p className="text-sm font-semibold text-[#9ee4d8]">{context}</p>
+          <p className="text-sm font-semibold text-primary-button">{context}</p>
           <h2
             id={`${id}-heading`}
             className="mt-2 text-4xl font-bold tracking-tight"
@@ -55,7 +55,7 @@ export default function CourseSection({
           <div className="mt-auto pt-8">
             <div className="border-t border-white/20 pt-4">
               <p className="flex items-center gap-2 font-bold">
-                <FiCreditCard aria-hidden /> Tuition &amp; duration
+                <FiCreditCard aria-hidden className="text-icon-accent" /> Tuition &amp; duration
               </p>
               <p className="mt-1 text-sm leading-relaxed text-[#deeeef]">
                 {tuitionNote}
@@ -70,12 +70,12 @@ export default function CourseSection({
                 <ModalTrigger
                   variant="custom"
                   aria-label={enquiryLabel}
-                  className="group flex h-full w-full flex-col items-start rounded-2xl border border-[#cfe2df] bg-[#f6faf9] p-5 text-left transition-colors hover:border-[#549d96] hover:bg-[#edf7f4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00777b]"
+                  className="group flex h-full w-full flex-col items-start rounded-2xl border border-[#cfe2df] bg-[#f6faf9] p-5 text-left transition-colors hover:border-[#549d96] hover:bg-[#edf7f4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover"
                 >
                   <span className="mb-4 flex w-full items-center justify-between">
-                    <Icon aria-hidden className="text-2xl text-[#08757a]" />
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#08696d]">
-                      {actionText} <FiArrowUpRight aria-hidden />
+                    <Icon aria-hidden className="text-2xl text-icon-accent" />
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary-button group-hover:text-primary-button-hover">
+                      {actionText} <FiArrowUpRight aria-hidden className="text-icon-accent" />
                     </span>
                   </span>
                   <span className="text-lg font-bold leading-snug text-[#102941]">

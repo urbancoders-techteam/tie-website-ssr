@@ -23,8 +23,8 @@ export default function StudyAbroadBlogs({
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-y border-[#c5dad6] py-6 sm:py-8">
           <div className="min-w-0 max-w-2xl">
-            <p className="flex items-center gap-2 text-sm font-semibold text-[#006d70]">
-              <FiBookOpen aria-hidden className="shrink-0" /> {university}
+            <p className="flex items-center gap-2 text-sm font-semibold text-primary-button">
+              <FiBookOpen aria-hidden className="shrink-0 text-icon-accent" /> {university}
             </p>
             <h2
               id="related-blogs-title"
@@ -42,7 +42,7 @@ export default function StudyAbroadBlogs({
           </div>
           <Link
             href="/blogs"
-            className="inline-flex min-h-11 items-center gap-3 rounded-full bg-[#0d6266] px-5 py-2.5 font-bold text-white hover:bg-[#0f3843] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00777b]"
+            className="inline-flex min-h-11 items-center gap-3 rounded-full bg-primary-button px-5 py-2.5 font-bold text-white hover:bg-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover"
           >
             Explore all blogs <FiArrowRight aria-hidden />
           </Link>
@@ -55,7 +55,7 @@ export default function StudyAbroadBlogs({
             <article>
               <Link
                 href={lead.slugUrl}
-                className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00777b]"
+                className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-button-hover"
               >
                 {lead.image && (
                   <div className="relative mb-4 aspect-[5/2] overflow-hidden rounded-xl bg-[#edf5f2]">
@@ -72,7 +72,7 @@ export default function StudyAbroadBlogs({
                 {lead.date && (
                   <time className="text-sm text-[#526777]">{lead.date}</time>
                 )}
-                <h3 className="mt-1 text-2xl font-bold leading-tight [overflow-wrap:anywhere] group-hover:text-[#007479] md:text-3xl">
+                <h3 className="mt-1 text-2xl font-bold leading-tight [overflow-wrap:anywhere] group-hover:text-primary-button-hover md:text-3xl">
                   {lead.title}
                 </h3>
                 {lead.description && (
@@ -80,8 +80,8 @@ export default function StudyAbroadBlogs({
                     {excerptFrom(lead.description, 22)}
                   </p>
                 )}
-                <span className="mt-3 inline-flex items-center gap-2 font-semibold text-[#006d70]">
-                  Read article <FiArrowRight aria-hidden />
+                <span className="mt-3 inline-flex items-center gap-2 font-semibold text-primary-button">
+                  Read article <FiArrowRight aria-hidden className="text-icon-accent" />
                 </span>
               </Link>
             </article>
@@ -91,7 +91,7 @@ export default function StudyAbroadBlogs({
                   <li key={post.slugUrl + index}>
                     <Link
                       href={post.slugUrl}
-                      className="group flex items-center gap-4 py-4 focus-visible:outline-2 focus-visible:outline-[#00777b]"
+                      className="group flex items-center gap-4 py-4 focus-visible:outline-2 focus-visible:outline-primary-button-hover"
                     >
                       {post.image && (
                         <span className="relative size-16 shrink-0 overflow-hidden rounded-md bg-[#edf5f2]">
@@ -111,7 +111,7 @@ export default function StudyAbroadBlogs({
                             {post.date}
                           </time>
                         )}
-                        <h3 className="text-lg font-bold leading-snug [overflow-wrap:anywhere] group-hover:text-[#007479]">
+                        <h3 className="text-lg font-bold leading-snug [overflow-wrap:anywhere] group-hover:text-primary-button-hover">
                           {post.title}
                         </h3>
                         {post.description && (
@@ -122,7 +122,7 @@ export default function StudyAbroadBlogs({
                       </div>
                       <FiArrowRight
                         aria-hidden
-                        className="shrink-0 text-[#007479]"
+                        className="shrink-0 text-icon-accent"
                       />
                     </Link>
                   </li>

@@ -6,7 +6,7 @@ export function UniversityThumbnail({ image }: { image?: string }) {
   return (
     <span
       aria-hidden
-      className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#d8ede7] text-[#28716d] sm:size-16"
+      className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#d8ede7] text-icon-accent sm:size-16"
     >
       <FiBookOpen size={24} />
       <UniversityImage src={image ?? ""} sizes="64px" fallbackSrc={null} />

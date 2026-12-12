@@ -1,3 +1,4 @@
+import type { StaticImageData } from "next/image";
 import { FiMapPin } from "react-icons/fi";
 import ModalTrigger from "@/components/ModalTrigger";
 import UniversityDirectory from "@/components/university/UniversityDirectory";
@@ -6,7 +7,7 @@ import UniversityImage from "@/components/university/UniversityImage";
 type PlacesProps = {
   id: string;
   title: string;
-  cities: { city: string; img: string }[];
+  cities: { city: string; img: string | StaticImageData }[];
 };
 
 export default function Places({ id, title, cities }: PlacesProps) {

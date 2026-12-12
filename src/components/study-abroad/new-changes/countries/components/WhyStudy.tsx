@@ -92,7 +92,7 @@ function CardIcon({ type }: { type: WhyStudyCardIcon }) {
     case "graduation":
     default:
       return (
-        <MdOutlineSchool className={`${className} text-[#00999e]`} aria-hidden />
+        <MdOutlineSchool className={`${className} text-icon-accent`} aria-hidden />
       );
   }
 }

@@ -18,7 +18,7 @@ type Props = {
 };
 
 const overviewActionClass =
-  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 rounded-full bg-[#006e73] px-5 py-2.5 font-semibold text-white hover:bg-[#07565c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007479]";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-3 rounded-full bg-primary-button px-5 py-2.5 font-semibold text-white hover:bg-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover";
 
 export default function StudyAbroadOverview({
   id,
@@ -64,7 +64,7 @@ export default function StudyAbroadOverview({
             </a>
           </div>
           <div className="min-w-0 p-6 sm:p-9 lg:px-12">
-            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-[#006e72]">
+            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
               <span aria-hidden className="h-px w-8 bg-current" />
               {label}
             </p>
@@ -84,7 +84,7 @@ export default function StudyAbroadOverview({
               {secondaryLink && (
                 <a
                   href={secondaryLink.href}
-                  className="font-semibold text-[#006e73] underline decoration-[#8acdc5] underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4"
+                  className="font-semibold text-primary-button underline underline-offset-4 hover:text-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   {secondaryLink.label}
                 </a>

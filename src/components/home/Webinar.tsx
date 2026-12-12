@@ -19,6 +19,7 @@ interface EventData {
 const EVENT_FETCH_REVALIDATE_SECONDS = 300;
 
 const fetchEvents = async (): Promise<EventData[]> => {
+  if (!baseUrl) return [];
   try {
     const res = await fetch(`${baseUrl}event/web`, {
       method: "POST",
@@ -29,6 +30,7 @@ const fetchEvents = async (): Promise<EventData[]> => {
       next: { revalidate: EVENT_FETCH_REVALIDATE_SECONDS },
     });
 
+    if (!res.ok) throw new Error(`Events request failed: ${res.status}`);
     const json = await res.json();
     return (json?.data || [])?.map((item: any) => ({
       title: item.title,
@@ -37,7 +39,7 @@ const fetchEvents = async (): Promise<EventData[]> => {
       date: formatDate(item.date),
     }));
   } catch (error) {
-    console.error("SSR Event fetch failed:", error);
+    console.warn("Home events are currently unavailable.", error);
     return [];
   }
 };

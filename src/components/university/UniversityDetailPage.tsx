@@ -1,7 +1,7 @@
 import UniversityImage from "./UniversityImage";
 import MbbsUniversitySections from "./MbbsUniversitySections";
 import Link from "next/link";
-import Image from "next/image";
+import ConsultationBanner from "@/components/ConsultationBanner";
 import ModalTrigger from "@/components/ModalTrigger";
 import StudyAbroadUniversityIntro from "./StudyAbroadUniversityIntro";
 import StudyAbroadAdmission from "./StudyAbroadAdmission";
@@ -14,7 +14,7 @@ import StudyAbroadScholarships from "./StudyAbroadScholarships";
 import OtherStudyUniversities, { type DirectoryUniversity } from "./OtherStudyUniversities";
 import StudyAbroadBlogs from "./StudyAbroadBlogs";
 import { universityDetailSample as content } from "@/constants/university/detailContent";
-import { FiArrowRight, FiDownload, FiMessageCircle } from "react-icons/fi";
+import { FiDownload, FiMessageCircle } from "react-icons/fi";
 
 export type UniversityDetail = {
   name: string;
@@ -71,40 +71,15 @@ export default function UniversityDetailPage({ university }: { university: Unive
       <OtherStudyUniversities country={university.country} countrySlug={university.countrySlug ?? ""} universities={university.otherUniversities ?? []} />
 
       <StudyAbroadBlogs university={university.name} />
-      <section
+      <ConsultationBanner
         id="next-steps"
-        aria-labelledby="next-steps-heading"
-        className="scroll-mt-36 overflow-hidden border-t border-[#c1ded7] bg-[#e6f4ef] text-[#102941]"
-      >
-        <div className="mx-auto grid max-w-7xl px-5 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-8 lg:gap-16">
-          <div className="min-w-0 self-center py-9 sm:py-12 lg:py-14">
-            <h2 id="next-steps-heading" className="max-w-[17ch] text-4xl font-bold leading-[1.08] tracking-tight lg:text-5xl">
-              Ready to start <span className="inline-block text-[#006f70]">your journey?</span>
-            </h2>
-            <p className="mt-4 max-w-[50ch] text-pretty leading-relaxed text-[#395765] [overflow-wrap:anywhere]">
-              Talk to our team about your study options at {university.name}.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <ModalTrigger
-                variant="custom"
-                aria-label="Talk to an expert"
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-[#07585d] px-5 py-3 font-bold text-white hover:bg-[#103443] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007479]"
-              >
-                <FiMessageCircle aria-hidden /> Talk to Expert
-              </ModalTrigger>
-              <Link
-                href={university.countryHref}
-                className="inline-flex min-h-12 max-w-full items-center gap-2 rounded-sm font-semibold text-[#095a60] underline decoration-[#78aaa3] underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#007479]"
-              >
-                Explore {university.country} <FiArrowRight aria-hidden className="shrink-0" />
-              </Link>
-            </div>
-          </div>
-          <div className="relative mt-6 hidden overflow-hidden rounded-tl-[5rem] border-l-8 border-[#a8dacf] md:block lg:rounded-tl-[7rem]">
-            <Image src="/images/study-abroad-conversation.webp" alt="" fill sizes="(min-width: 1280px) 535px, (min-width: 768px) 42vw, 1px" className="object-cover object-center" />
-          </div>
-        </div>
-      </section>
+        heading="Ready to start"
+        accent="your journey?"
+        description={`Talk to our team about your study options at ${university.name}.`}
+        primaryLabel="Talk to Expert"
+        secondaryLabel={`Explore ${university.country}`}
+        secondaryHref={university.countryHref}
+      />
       </>}
       {isMbbs && <section className="bg-[#0b777b] px-5 py-8 text-center text-white"><h2 className="text-2xl font-bold md:text-3xl">Ready to start your journey?</h2><p className="mx-auto mt-3 max-w-2xl text-white/85">Talk to our team about your study options at {university.name}.</p><div className="mt-6 flex flex-wrap justify-center gap-4"><ModalTrigger variant="custom" className={button} text="Talk to Expert" /><Link href={university.countryHref} className={button}>Explore {university.country}</Link></div></section>}
     </>

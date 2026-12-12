@@ -3047,16 +3047,18 @@ const NewZealandPost = [
 ];
 
 // recruiter section
-const us1 = imageBaseUrl + "CountryRecruiter/us/google.png";
-const us2 = imageBaseUrl + "CountryRecruiter/us/amazon.png";
-const us3 = imageBaseUrl + "CountryRecruiter/us/microspft.png";
-const us4 = imageBaseUrl + "CountryRecruiter/us/apple.png";
-const us5 = imageBaseUrl + "CountryRecruiter/us/facebook.png";
-const us6 = imageBaseUrl + "CountryRecruiter/us/ibm.png";
-const us7 = imageBaseUrl + "CountryRecruiter/us/goldman.png";
-const us8 = imageBaseUrl + "CountryRecruiter/us/jp.png";
-const us9 = imageBaseUrl + "CountryRecruiter/us/deloitte.png";
-const us10 = imageBaseUrl + "CountryRecruiter/us/pwc.png";
+const usaRecruiterImage = (name) =>
+  `${studyAbroadImageUrl}country/usa/popularRecruiters/${encodeURIComponent(name)}.png`;
+const us1 = usaRecruiterImage("Google");
+const us2 = usaRecruiterImage("Amazon");
+const us3 = usaRecruiterImage("Microsoft");
+const us4 = usaRecruiterImage("Apple");
+const us5 = usaRecruiterImage("Facebook");
+const us6 = usaRecruiterImage("IBM");
+const us7 = usaRecruiterImage("Goldman Sachs");
+const us8 = usaRecruiterImage("JPMorgan");
+const us9 = usaRecruiterImage("Deloitte");
+const us10 = usaRecruiterImage("PwC");
 const uk1 = imageBaseUrl + "CountryRecruiter/uk/bp.png";
 const uk2 = imageBaseUrl + "CountryRecruiter/uk/unilever.png";
 const uk3 = imageBaseUrl + "CountryRecruiter/uk/pwc.png";

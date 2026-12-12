@@ -163,8 +163,8 @@ function BannerSlide({ item, priority = false }: { item: BannerItem; priority?: 
 
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#385762] sm:text-base">{body}</p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                <a href="tel:+919831241212" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00999E] px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-[#007c80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007c80]">📞 Need Help Registering for an Event?</a>
-                <ModalTrigger variant="custom" text="Free Consultation" aria-label="Book a free consultation" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00999E] px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-[#007c80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007c80]" />
+                <a href="tel:+919831241212" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-primary-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover">📞 Need Help Registering for an Event?</a>
+                <ModalTrigger variant="custom" text="Free Consultation" aria-label="Book a free consultation" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-primary-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover" />
               </div>
           </div>
         </ContainerWrapper>
@@ -182,6 +182,7 @@ export default function Banner() {
 
     async function load() {
       try {
+        if (!baseUrl) return;
         const res = await fetch(`${baseUrl}web-banner`);
         if (!res.ok) throw new Error(`Banner request failed: ${res.status}`);
         const data: { data?: { formattedData?: ApiBannerRow[] } } = await res.json();
@@ -195,7 +196,7 @@ export default function Banner() {
         }
         if (!cancelled) setBanners(next);
       } catch (err) {
-        console.error("Failed to fetch banner data", err);
+        if (!cancelled) console.warn("Using the home banner fallback.", err);
       } finally {
         if (!cancelled) setLoading(false);
       }

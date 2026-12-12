@@ -6,7 +6,7 @@ import { imageBaseUrl } from "@/utils/config";
 import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa";
 import Link from "next/link";
-import FAQSection, { type FAQItem } from "@/components/campaign/FAQSection";
+import FAQSection, { type FAQItem } from "@/components/FAQSection";
 import { faqData } from "@/constants/mbbs";
 import LetsStart from "@/components/immersion/LetsStart";
 import ContainerWrapper from "@/components/ContainerWrapper";
@@ -438,7 +438,6 @@ export default function Page() {
 
       <FAQSection
         items={mbbsHubFaqItems}
-        variant="hub"
         sectionSlug="mbbs-hub"
         headingId="mbbs-hub-faq-heading"
       />

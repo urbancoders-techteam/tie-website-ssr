@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
-import FAQSection from "@/components/campaign/FAQSection";
+import FAQSection from "@/components/FAQSection";
 import RelatedBlogsAbroad from "@/components/mbbs/abroadCountries/RelatedBlogsAbroad";
 import CareerOpportunitiesAbroad from "@/components/mbbs/abroadCountries/CareerOpportunitiesAbroad";
 import WhyChooseTaksheelaAbroad from "@/components/mbbs/abroadCountries/WhyChooseTaksheelaAbroad";
@@ -44,6 +44,6 @@ export default function MbbsUniversityMoreSections({ university }: { university:
     <section id="university-climate" className={`${section} bg-white`}><div className={wrap}><h2 className={heading}>Weather at a <span className="text-[#00999e]">Glance</span></h2><div className="mt-5 h-1 w-14 rounded bg-[#00999e]"/><p className="mt-5 text-slate-600">Prepare for seasonal changes and check the local forecast before travelling to {university.country}.</p><div className="mt-8 grid gap-5 md:grid-cols-2">{[["☀️", "Summer", "Explore the local climate and plan suitable clothing for warmer months.", "bg-[#fff5e6] border-[#ffdfb8]"], ["❄️", "Winter", "Check local winter conditions and prepare clothing suitable for your destination.", "bg-[#edf7fd] border-[#c9e5f3]"]].map(([icon,name,text,style]) => <article key={name} className={`rounded-2xl border p-8 ${style}`}><h3 className="text-2xl font-bold text-[#102941]">{icon} {name}</h3><p className="mt-5 leading-relaxed text-slate-600">{text}</p><p className="mt-5 rounded-xl bg-white p-4 text-slate-600">Our team can help you prepare for your arrival.</p></article>)}</div></div></section>
     {copy && <><CareerOpportunitiesAbroad content={copy.career}/><WhyChooseTaksheelaAbroad content={copy.whyTaksheela}/></>}
     <RelatedBlogsAbroad country={university.country}/>
-    <div id="university-faq" className="scroll-mt-40"><FAQSection items={universityDetailSample.faqs}/></div>
+    <div id="university-faq" className="scroll-mt-40"><FAQSection description={`Find answers to common questions about studying medicine at ${university.name}.`} items={universityDetailSample.faqs} /></div>
   </>;
 }

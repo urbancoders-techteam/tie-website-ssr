@@ -7,7 +7,7 @@ export default function BlogPopularList({ posts }: { posts: PopularPostItem[] })
   return (
     <aside>
       <div className="mb-5 flex items-center gap-2 text-xl font-black text-[#0B162C]">
-        <MdLocalFireDepartment className="h-6 w-6 text-[#00999E]" aria-hidden />
+        <MdLocalFireDepartment className="h-6 w-6 text-icon-accent" aria-hidden />
         Most Popular
       </div>
       <div className="space-y-3">

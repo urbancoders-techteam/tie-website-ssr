@@ -109,7 +109,7 @@ function VisaRequirements({
             className="mb-3 flex min-w-0 items-start gap-2.5 last:mb-0 lg:mb-2"
           >
             <MdCheckCircle
-              className="mt-0.5 h-[1.1rem] w-[1.1rem] shrink-0 text-[#00999e]"
+              className="mt-0.5 h-[1.1rem] w-[1.1rem] shrink-0 text-icon-accent"
               aria-hidden
             />
             <div className="flex min-w-0 flex-wrap gap-1.5 leading-relaxed">

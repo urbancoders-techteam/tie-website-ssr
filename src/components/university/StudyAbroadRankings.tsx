@@ -13,7 +13,7 @@ export default function StudyAbroadRankings({
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <header className="mb-6 text-center">
-          <p className="text-sm font-semibold text-[#087274]">{university}</p>
+          <p className="text-sm font-semibold text-primary-button">{university}</p>
           <h2
             id="rankings-heading"
             className="mt-1 text-3xl font-bold tracking-tight md:text-4xl"
@@ -42,7 +42,7 @@ export default function StudyAbroadRankings({
                 className="grid gap-2 py-5 sm:grid-cols-[11rem_1fr] sm:gap-5"
               >
                 <dt className="flex items-start gap-3 font-bold">
-                  <Icon aria-hidden className="mt-1 shrink-0 text-[#00777b]" />
+                  <Icon aria-hidden className="mt-1 shrink-0 text-icon-accent" />
                   {title}
                 </dt>
                 <dd className="max-w-prose leading-relaxed text-[#435f68]">
@@ -52,7 +52,7 @@ export default function StudyAbroadRankings({
             ))}
           </dl>
           <p className="flex items-start gap-2 mt-4 text-sm text-[#49616d]">
-            <FiInfo aria-hidden className="mt-0.5 shrink-0 text-[#00777b]" />
+            <FiInfo aria-hidden className="mt-0.5 shrink-0 text-icon-accent" />
             Verified ranking positions are currently unavailable for this
             profile.
           </p>

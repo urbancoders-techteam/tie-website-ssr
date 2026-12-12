@@ -46,7 +46,7 @@ const TabCard = ({ data }: { data: TabItem }) => {
           <li key={index} className="flex items-start gap-4">
             <Icon
               icon="material-symbols-light:check"
-              className="text-[#00999E] text-[22px] flex-shrink-0 mt-1"
+              className="text-icon-accent text-[22px] flex-shrink-0 mt-1"
             />
             <p className="text-base text-gray-800 leading-snug">{item}</p>
           </li>

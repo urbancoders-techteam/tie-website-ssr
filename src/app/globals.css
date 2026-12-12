@@ -6,6 +6,12 @@
 @import "../styles/blog-article-prose.css";
 @import "../styles/uk-country-page.css";
 
+@theme {
+  --color-icon-accent: #007c80;
+  --color-primary-button: #00999e;
+  --color-primary-button-hover: #007c80;
+}
+
 * {
   font-family: "Nunito", sans-serif;
 }

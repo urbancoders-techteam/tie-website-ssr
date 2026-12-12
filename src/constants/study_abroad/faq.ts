@@ -1,4 +1,4 @@
-import type { FAQItem } from "@/components/campaign/FAQSection";
+import type { FAQItem } from "@/components/FAQSection";
 
 /**
  * `/study-abroad` FAQ copy — questions match the approved layout (two columns in UI;

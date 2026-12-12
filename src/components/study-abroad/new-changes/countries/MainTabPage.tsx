@@ -1,5 +1,6 @@
 "use client";
 
+import type { StaticImageData } from "next/image";
 import ContainerWrapper from "@/components/ContainerWrapper";
 // import LetsStart from "@/components/immersion/LetsStart";
 import ModalTrigger from "@/components/ModalTrigger";
@@ -27,7 +28,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import SectionNav, { SECTION_NAV_HEIGHT } from "@/components/navigation/SectionNav";
 import CountryPageSidebar from "./components/CountryPageSidebar";
 import OtherDestination from "./components/OtherDestination";
-import FAQSection, { type FAQItem } from "@/components/campaign/FAQSection";
+import FAQSection, { type FAQItem } from "@/components/FAQSection";
 
 const LG_MEDIA_QUERY = "(min-width: 1024px)";
 const SCROLL_OFFSET_GAP = 8;
@@ -50,7 +51,7 @@ function useMediaQuery(query: string) {
 export type UkCountryPageData = {
   info?: { title: string; image: string; content: string };
   whyStudy?: Record<string, string>;
-  places?: { title: string; data?: Array<{ city: string; img: string }> };
+  places?: { title: string; data?: Array<{ city: string; img: string | StaticImageData }> };
   universties?: { heading: string };
   popular?: Array<{ id: number; Image: string; title: string; items: string[] }>;
   intake?: unknown;
@@ -357,7 +358,6 @@ export default function MainTabPage({
             {faqItems.length > 0 ? (
               <FAQSection
                 items={faqItems}
-                variant="abroad"
                 sectionId={countrySectionIds.faq}
                 sectionSlug={slug}
                 headingId={`${countrySectionIds.faq}-heading`}

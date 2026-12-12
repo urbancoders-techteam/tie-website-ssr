@@ -20,12 +20,12 @@ export default function StudyAbroadCampus({
           <div className="relative isolate flex flex-col items-start justify-center overflow-hidden bg-[#103544] p-6 text-white sm:p-8">
             <FiCompass
               aria-hidden
-              className="pointer-events-none absolute -right-12 -top-12 -z-10 size-48 text-[#1c4853]"
+              className="pointer-events-none absolute -right-12 -top-12 -z-10 size-48 text-icon-accent opacity-25"
               strokeWidth={0.65}
             />
             <h2
               id="campus-heading"
-              className="text-sm font-bold uppercase tracking-[0.15em] text-[#9de5d7]"
+              className="text-sm font-bold uppercase tracking-[0.15em] text-primary-button"
             >
               Campus locator
             </h2>
@@ -33,7 +33,7 @@ export default function StudyAbroadCampus({
               {name}
             </p>
             <p className="mt-3 flex items-center gap-2 text-[#d9eeeb]">
-              <FiMapPin aria-hidden />
+              <FiMapPin aria-hidden className="text-icon-accent" />
               {country}
             </p>
             <p className="mt-5 max-w-prose border-t border-white/20 pt-4 text-sm leading-relaxed text-[#d9eeeb]">
@@ -44,7 +44,7 @@ export default function StudyAbroadCampus({
               href={`https://www.google.com/maps/search/?api=1&query=${query}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-3 rounded-full bg-[#c0ede2] px-5 py-3 text-sm font-bold text-[#103544] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="mt-5 inline-flex items-center gap-3 rounded-full bg-primary-button px-5 py-3 text-sm font-bold text-white hover:bg-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               Open in Google Maps <FiArrowUpRight aria-hidden />
             </a>

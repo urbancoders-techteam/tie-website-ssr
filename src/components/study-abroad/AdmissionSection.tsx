@@ -25,7 +25,7 @@ export default function AdmissionSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <header className="overflow-hidden rounded-t-3xl bg-[#102e3c] text-white sm:grid sm:grid-cols-[3fr_2fr]">
           <div className="self-center p-6 sm:p-9">
-            <p className="text-sm font-semibold text-[#9de5d7]">{context}</p>
+            <p className="text-sm font-semibold text-primary-button">{context}</p>
             <h2
               id={`${id}-heading`}
               className="mt-2 text-3xl font-bold tracking-tight md:text-4xl"
@@ -73,7 +73,7 @@ export default function AdmissionSection({
                 )}
                 <span
                   aria-hidden
-                  className="absolute left-0 top-0 grid size-8 place-items-center rounded-full bg-[#d8f0ea] text-sm font-bold tabular-nums text-[#07645f] md:relative md:ring-4 md:ring-white"
+                  className="absolute left-0 top-0 grid size-8 place-items-center rounded-full bg-[#d8f0ea] text-sm font-bold tabular-nums text-primary-button md:relative md:ring-4 md:ring-white"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
@@ -90,7 +90,7 @@ export default function AdmissionSection({
             <ModalTrigger
               variant="custom"
               aria-label="Start your admission process"
-              className="inline-flex items-center gap-3 rounded-full bg-[#006d70] px-5 py-3 font-semibold text-white hover:bg-[#085559] focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="inline-flex items-center gap-3 rounded-full bg-primary-button px-5 py-3 font-semibold text-white hover:bg-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover"
             >
               Start your admission process <FiArrowUpRight aria-hidden />
             </ModalTrigger>

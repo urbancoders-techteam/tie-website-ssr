@@ -1,5 +1,6 @@
 "use client";
 
+import FAQSection from "@/components/FAQSection";
 import SectionNav, { SECTION_NAV_HEIGHT } from "@/components/navigation/SectionNav";
 
 import { useMemo, useState, type ReactNode } from "react";
@@ -29,7 +30,6 @@ import {
   GuidePathways,
   GuideStudentLife,
   GuideRelatedBlogs,
-  GuideFaqs,
 } from "./GuideMoreSections";
 import { useStickyChromeOffset } from "@/hooks/useStickyChromeOffset";
 import { countryWiseScholarshipContent } from "@/constants/study_abroad/countryWiseScholarship";
@@ -42,10 +42,12 @@ import {
   type GuideUniversity,
 } from "./types";
 import AdmissionSection from "@/components/study-abroad/AdmissionSection";
+import WhyChooseUsSection from "./WhyChooseUsSection";
+import RecruitersSection from "./RecruitersSection";
 import ScholarshipEnquiry from "./ScholarshipEnquiry";
 import styles from "./CountryGuide.module.css";
 
-const universityActionClass = "mt-5 inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full bg-[#006e73] px-5 py-2.5 text-left font-semibold text-white hover:bg-[#07565c] [overflow-wrap:anywhere]";
+const universityActionClass = "mt-5 inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-2.5 text-left font-semibold text-white hover:bg-primary-button-hover [overflow-wrap:anywhere]";
 
 export default function CountryGuide({
   data,
@@ -221,7 +223,7 @@ export default function CountryGuide({
           <header className="grid items-end gap-6 rounded-2xl bg-[#113744] p-6 text-white sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
             <div>
               <h2 id="country-glance-title" className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-                {country} <span className="text-[#a9e7d9]">at a glance</span>
+                {country} <span className="text-primary-button">at a glance</span>
               </h2>
               <p className="mt-3 max-w-prose text-base leading-relaxed text-[#deecee]">
                 Get familiar with your destination, explore popular study areas
@@ -232,14 +234,14 @@ export default function CountryGuide({
             {basics && (
               <dl className="grid gap-4 border-t border-white/25 pt-5 min-[420px]:grid-cols-2 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
                 <div>
-                  <dt className="flex items-center gap-2 text-sm font-semibold text-[#a9e7d9]">
-                    <FiMapPin aria-hidden /> {basics.capitalLabel ?? "Capital"}
+                  <dt className="flex items-center gap-2 text-sm font-semibold text-primary-button">
+                    <FiMapPin aria-hidden className="text-icon-accent" /> {basics.capitalLabel ?? "Capital"}
                   </dt>
                   <dd className="mt-1 text-xl font-bold leading-snug">{basics.capital}</dd>
                 </div>
                 <div>
-                  <dt className="flex items-center gap-2 text-sm font-semibold text-[#a9e7d9]">
-                    <FiCreditCard aria-hidden /> Currency
+                  <dt className="flex items-center gap-2 text-sm font-semibold text-primary-button">
+                    <FiCreditCard aria-hidden className="text-icon-accent" /> Currency
                   </dt>
                   <dd className="mt-1 text-xl font-bold leading-snug">{basics.currency}</dd>
                 </div>
@@ -255,7 +257,7 @@ export default function CountryGuide({
           <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14">
             <header>
               <h2 id="why-study-title" className="text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl">
-                Why study in <span className="text-[#007579]">{country}?</span>
+                Why study in <span className="text-primary-button">{country}?</span>
               </h2>
               <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">
                 Find a study experience that fits your goals. Explore what {country} offers and discuss your options with our counsellors.
@@ -263,9 +265,9 @@ export default function CountryGuide({
               <ModalTrigger
                 variant="custom"
                 aria-label={`Enquire about studying in ${country}`}
-                className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-[#006e73] underline decoration-[#8acdc5] underline-offset-4 hover:decoration-current"
+                className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-primary-button underline underline-offset-4 hover:text-primary-button-hover"
               >
-                Enquire Now <MdArrowForward aria-hidden />
+                Enquire Now <MdArrowForward aria-hidden className="text-icon-accent" />
               </ModalTrigger>
             </header>
             {reasons.length > 0 && (
@@ -285,7 +287,7 @@ export default function CountryGuide({
 
       <UniversityDirectory
         id={sectionId("universities")}
-        title={<>Universities to study in <span className="text-[#007479]">{country}</span></>}
+        title={<>Universities to study in <span className="text-primary-button">{country}</span></>}
         description="Choose a university to explore its programmes, admission information and campus details."
       >
           {selected ? (
@@ -345,7 +347,7 @@ export default function CountryGuide({
                   >
                     <UniversityThumbnail image={university.image} />
                     <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{university.universitySortName}</span>
-                    <MdArrowForward aria-hidden className="shrink-0 text-[#007479]" />
+                    <MdArrowForward aria-hidden className="shrink-0 text-icon-accent" />
                   </button>
                 ))}
               </div>
@@ -373,7 +375,7 @@ export default function CountryGuide({
                       <div aria-hidden className="h-14 sm:h-20" />
                     </>
                   )}
-                  <span className="flex items-center gap-2 text-sm font-semibold text-[#bcf0e5]"><FiMapPin aria-hidden />{country}</span>
+                  <span className="flex items-center gap-2 text-sm font-semibold text-primary-button"><FiMapPin className="text-icon-accent" aria-hidden />{country}</span>
                   <h3 id="guide-university-name" className="text-2xl font-bold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-3xl">{selected.universitySortName}</h3>
                 </header>
                 <div className="p-6 sm:p-8">
@@ -392,11 +394,11 @@ export default function CountryGuide({
                   </p>
                   {selected.detailHref ? (
                     <Link className={universityActionClass} href={selected.detailHref}>
-                      Check University Details <MdArrowForward aria-hidden />
+                      Check University Details <MdArrowForward aria-hidden className="shrink-0 text-icon-accent" />
                     </Link>
                   ) : (
                     <ModalTrigger variant="custom" className={universityActionClass} aria-label={`Enquire About ${selected.universitySortName}`}>
-                      Enquire About {selected.universitySortName} <MdArrowForward aria-hidden className="shrink-0" />
+                      Enquire About {selected.universitySortName} <MdArrowForward aria-hidden className="shrink-0 text-icon-accent" />
                     </ModalTrigger>
                   )}
                 </div>
@@ -432,7 +434,7 @@ export default function CountryGuide({
           }))}
           controls={
             <ModalTrigger variant="custom" aria-label="Check In-Demand Courses"
-              className="mt-6 self-start rounded-full bg-[#bceee3] px-5 py-3 font-bold text-[#123a41] hover:bg-white">
+              className="mt-6 self-start rounded-full bg-primary-button px-5 py-3 font-bold text-white hover:bg-primary-button-hover">
               Check In-Demand Courses
             </ModalTrigger>
           }
@@ -456,7 +458,7 @@ export default function CountryGuide({
             <p>Explore funding options for your studies. Eligibility, award amounts and application windows depend on the scholarship, institution and programme.</p>
             <p>Our counsellors can help you check which options fit your profile and prepare the required documents.</p>
             <ModalTrigger variant="custom" className={universityActionClass} aria-label={`Explore Scholarships in ${country}`}>
-              Explore Scholarships in {country} <MdArrowForward aria-hidden />
+              Explore Scholarships in {country} <MdArrowForward aria-hidden className="shrink-0 rounded-full bg-white p-0.5 text-icon-accent" />
             </ModalTrigger>
           </div>
         }
@@ -529,92 +531,23 @@ export default function CountryGuide({
         </UniversityDirectory>
       )}
 
-      {!!data.recruiter?.length &&
-        section(
-          "recruiters",
-          <>
-            <h2>
-              Popular <span>Recruiters</span>
-            </h2>
-            <div className={styles.recruiters}>
-              {data.recruiter.map((item, index) => (
-                <article
-                  className={styles.card}
-                  key={`${item.title[0]}-${index}`}
-                >
-                  {item.Image && (
-                    <Image
-                      src={item.Image}
-                      alt={item.title[0]}
-                      width={180}
-                      height={100}
-                    />
-                  )}
-                  <h3>{item.title[0]}</h3>
-                </article>
-              ))}
-            </div>
-          </>,
-        )}
-
-      {section("pathways", <GuidePathways country={country} />)}
-
-      {section("testimonials", <GuideTestimonials />)}
-
-      {section(
-        "why-us",
-        <div className={styles.whyUsLayout}>
-          <div>
-            <h2>
-              How <span>Taksheela</span> Can Help You Study in {country}
-            </h2>
-            <p>
-              Our counsellors help you explore study options and plan your
-              application journey, from choosing a programme to preparing for
-              your next steps abroad.
-            </p>
-            {cta("Talk to Our Counsellors")}
-          </div>
-          <div className={styles.whyUsCards}>
-            {[
-              [
-                "Counselling Sessions",
-                "Discuss your academic background, budget and goals with our counsellors.",
-              ],
-              [
-                "Admissions & Course Selection",
-                "Explore universities and programmes that align with your interests and qualifications.",
-              ],
-              [
-                "SOP & Documentation Review",
-                "Get guidance on preparing your statement of purpose and supporting documents.",
-              ],
-              [
-                "Scholarship Support",
-                "Explore funding opportunities and check their application requirements.",
-              ],
-              [
-                "Visa Application Support",
-                "Prepare for your visa application with guidance on the applicable process and documents.",
-              ],
-              [
-                "Pre- and Post-Admission Support",
-                "Plan your next steps after receiving an offer, including travel and accommodation considerations.",
-              ],
-            ].map(([title, text]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </div>,
-        true,
+      {!!data.recruiter?.length && (
+        <RecruitersSection id={sectionId("recruiters")} country={country} recruiters={data.recruiter} />
       )}
+
+      <GuidePathways id={sectionId("pathways")} country={country} />
+
+      <GuideTestimonials id={sectionId("testimonials")} />
+
+      <WhyChooseUsSection id={sectionId("why-us")} country={country} />
 
       {section("blogs", <GuideRelatedBlogs country={country} />)}
 
-      {!!data.faq?.length && section("faqs", <GuideFaqs items={data.faq} />)}
+      {!!data.faq?.length && (
+        <FAQSection sectionId={sectionId("faqs")} initialVisibleCount={0}
+          description={`Find answers to common questions about studying in ${country}.`}
+          items={data.faq.map(item => ({ question: item.title, answer: item.Desc }))} />
+      )}
       <LetsStart />
     </div>
   );

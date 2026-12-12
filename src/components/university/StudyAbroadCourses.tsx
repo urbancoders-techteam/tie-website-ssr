@@ -79,7 +79,7 @@ export default function StudyAbroadCourses({
         >
           <span
             aria-hidden="true"
-            className={`pointer-events-none col-start-1 row-start-1 rounded-full bg-[#bceee3] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out ${level === "Master’s" ? "translate-x-full" : "translate-x-0"}`}
+            className={`pointer-events-none col-start-1 row-start-1 rounded-full bg-primary-button motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out ${level === "Master’s" ? "translate-x-full" : "translate-x-0"}`}
           />
           {(["Bachelor’s", "Master’s"] as const).map((option, index) => (
             <button
@@ -87,7 +87,7 @@ export default function StudyAbroadCourses({
               type="button"
               aria-pressed={level === option}
               onClick={() => setLevel(option)}
-              className={`relative row-start-1 cursor-pointer rounded-full px-4 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${index === 0 ? "col-start-1" : "col-start-2"} ${level === option ? "text-[#123a41]" : "text-white hover:bg-white/10"}`}
+              className={`relative row-start-1 cursor-pointer rounded-full px-4 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${index === 0 ? "col-start-1" : "col-start-2"} ${level === option ? "text-white hover:bg-primary-button-hover" : "text-white hover:bg-white/10"}`}
             >
               {option}
             </button>

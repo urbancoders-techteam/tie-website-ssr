@@ -24,7 +24,7 @@ function UniversityEntry({
     <li className="min-w-0 border-b border-[#c4d9d4]">
       <Link
         href={`/universities/study-abroad/${encodeURIComponent(countrySlug)}/${encodeURIComponent(item.slug)}`}
-        className="group flex h-full items-center gap-4 py-4 text-[#102941] hover:text-[#006c70] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00777b] sm:gap-5"
+        className="group flex h-full items-center gap-4 py-4 text-[#102941] hover:text-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover sm:gap-5"
       >
         <UniversityThumbnail image={item.image} />
         <span className="min-w-0 flex-1">
@@ -37,7 +37,7 @@ function UniversityEntry({
         </span>
         <FiArrowRight
           aria-hidden
-          className="mr-1 shrink-0 text-[#007479] motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+          className="mr-1 shrink-0 text-icon-accent motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
         />
       </Link>
     </li>
@@ -58,7 +58,7 @@ export default function OtherStudyUniversities({
       id="other-universities"
       title={
         <>
-          Explore other <span className="text-[#007479]">universities</span>
+          Explore other <span className="text-primary-button">universities</span>
         </>
       }
       description={`Explore other universities in ${country} and compare your study options.`}
@@ -66,7 +66,7 @@ export default function OtherStudyUniversities({
         <ModalTrigger
           variant="custom"
           aria-label="Start your journey"
-          className="inline-flex min-h-11 items-center gap-3 rounded-full bg-[#0f3843] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#005e63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00777b]"
+          className="inline-flex min-h-11 items-center gap-3 rounded-full bg-primary-button px-5 py-2.5 text-sm font-bold text-white hover:bg-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover"
         >
           Start Your Journey <FiArrowRight aria-hidden />
         </ModalTrigger>

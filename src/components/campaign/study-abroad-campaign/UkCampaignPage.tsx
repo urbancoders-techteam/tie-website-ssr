@@ -1,5 +1,5 @@
 import { FaWhatsapp } from "react-icons/fa";
-import FAQSection from "@/components/campaign/FAQSection";
+import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 import { ukCampaignData } from "./campaign-data/ukCampaignData";
 import StudyAbroadConnectBand from "./custom-components/studyAbroadConnectBand";
@@ -56,7 +56,6 @@ export default function UkCampaignPage() {
           heading={data.faq.heading}
           sectionId={data.faq.sectionId}
           initialVisibleCount={data.faq.initialVisibleCount}
-          variant={data.faq.variant}
         />
       </main>
       <Footer theme={data.theme.footer} />

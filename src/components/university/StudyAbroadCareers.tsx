@@ -56,7 +56,7 @@ export default function StudyAbroadCareers({
               className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071e2e] via-[#0b293b]/75 to-transparent"
             />
             <div>
-              <p className="mb-3 text-sm font-semibold text-[#c3f5e9]">
+              <p className="mb-3 text-sm font-semibold text-primary-button">
                 {university}
               </p>
               <h2
@@ -64,7 +64,7 @@ export default function StudyAbroadCareers({
                 className="text-4xl font-bold leading-[1.05] tracking-tight text-white lg:text-5xl"
               >
                 Career outcomes{" "}
-                <span className="block text-[#96e3d2]">&amp; ROI</span>
+                <span className="block text-primary-button">&amp; ROI</span>
               </h2>
             </div>
           </header>
@@ -79,7 +79,7 @@ export default function StudyAbroadCareers({
                   className="grid gap-2 py-3.5 sm:grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] sm:items-center"
                 >
                   <dt className="flex items-center gap-3 font-bold">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-[#c3dcd4] bg-white text-[#08746f]">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-[#c3dcd4] bg-white text-icon-accent">
                       <Icon aria-hidden />
                     </span>
                     {name}
@@ -104,7 +104,7 @@ export default function StudyAbroadCareers({
         <aside className="mt-6 flex items-start gap-4 rounded-xl bg-[#deeee8] p-5 sm:items-center sm:px-7">
           <FiTrendingUp
             aria-hidden
-            className="mt-1 size-6 shrink-0 text-[#086d68] sm:mt-0"
+            className="mt-1 size-6 shrink-0 text-icon-accent sm:mt-0"
           />
           <div className="grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
             <h3 className="font-bold sm:row-span-2">Weigh the return</h3>

@@ -229,7 +229,7 @@ export default function MastersForIndian({
                 className="mb-2.5 flex items-start gap-2.5 text-[0.9375rem] leading-relaxed text-slate-500 last:mb-0 lg:mb-2 lg:text-[0.8125rem]"
               >
                 <MdCheckCircle
-                  className="mt-0.5 h-[1.15rem] w-[1.15rem] shrink-0 text-[#00999e]"
+                  className="mt-0.5 h-[1.15rem] w-[1.15rem] shrink-0 text-icon-accent"
                   aria-hidden
                 />
                 <span>{item}</span>

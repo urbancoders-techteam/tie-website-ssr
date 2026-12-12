@@ -10,6 +10,8 @@ import {
   MdFormatQuote,
   MdDescription,
 } from "react-icons/md";
+import { FiMinus, FiPlus } from "react-icons/fi";
+import ContainerWrapper from "@/components/ContainerWrapper";
 import ModalTrigger from "@/components/ModalTrigger";
 import { mapJsonData } from "@/constants/map";
 import { baseUrl } from "@/utils/config";
@@ -25,8 +27,6 @@ import { CountryDataTable } from "@/components/study-abroad/new-changes/countrie
 import UniversityDirectory from "@/components/university/UniversityDirectory";
 import UniversityImage from "@/components/university/UniversityImage";
 import Intake from "../Intake";
-import GuideCarousel from "./GuideCarousel";
-import styles from "./CountryGuide.module.css";
 import { useRelatedBlogs } from "@/hooks/useRelatedBlogs";
 import { excerptFrom } from "@/lib/blog/map";
 
@@ -35,7 +35,9 @@ const DestinationMap = dynamic(() => import("./DestinationMap"), {
   loading: () => <p role="status">Loading destinations map…</p>,
 });
 
-export function GuideTestimonials() {
+export function GuideTestimonials({ id }: { id: string }) {
+  const [active, setActive] = useState(0);
+  const [failedPhoto, setFailedPhoto] = useState<string>();
   const [reviews, setReviews] = useState<TestimonialViewModel[]>([]);
   const [status, setStatus] = useState("Loading student testimonials…");
   useEffect(() => {
@@ -64,42 +66,57 @@ export function GuideTestimonials() {
       });
     return () => controller.abort();
   }, []);
+  const review = reviews[active];
+  const controlClass = "grid size-11 place-items-center rounded-full border border-[#bbd8d0] bg-white text-icon-accent enabled:hover:bg-[#e4f4ef] disabled:opacity-35";
+
   return (
-    <>
-      <h2>
-        Students Say <span>About Us</span>
-      </h2>
-      <p>
-        Hear from students who have shared their experiences with Taksheela,
-        from choosing a course to preparing for their next chapter abroad.
-      </p>
-      {reviews.length ? (
-        <div className={styles.testimonials}>
-          <GuideCarousel label="student testimonials" controlsTop>
-            {reviews.map((review) => (
-              <article key={review.id} className={styles.review}>
-                <blockquote>
-                  <MdFormatQuote aria-hidden />
-                  <p>{review.paragraph}</p>
-                  <MdFormatQuote aria-hidden />
-                </blockquote>
-                <footer>
-                  <span className={styles.avatar}>
-                    {initialFromName(review.studentName)}
-                  </span>
-                  <div>
-                    <strong>{review.studentName}</strong>
-                    {review.university && <small>{review.university}</small>}
-                  </div>
-                </footer>
-              </article>
-            ))}
-          </GuideCarousel>
-        </div>
-      ) : (
-        <p role="status">{status}</p>
-      )}
-    </>
+    <section id={id} aria-labelledby={`${id}-title`} className="bg-[#f2f7f5] py-10 text-[#102941] md:py-14">
+      <ContainerWrapper>
+        <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id={`${id}-title`} className="text-3xl font-bold tracking-tight md:text-4xl">
+              Student <span className="text-primary-button">testimonials</span>
+            </h2>
+            <p className="mt-2 max-w-prose leading-relaxed text-[#455e70]">
+              Students share their experience with Taksheela, from choosing a course to preparing for life abroad.
+            </p>
+          </div>
+          {reviews.length > 1 && (
+            <div className="flex items-center gap-2">
+              <span className="mr-2 text-sm font-semibold tabular-nums text-[#455e70]">{active + 1} / {reviews.length}</span>
+              <button type="button" aria-label="Previous testimonial" aria-controls={`${id}-review`} disabled={active === 0}
+                onClick={() => setActive(active - 1)} className={controlClass}><MdArrowBack aria-hidden /></button>
+              <button type="button" aria-label="Next testimonial" aria-controls={`${id}-review`} disabled={active === reviews.length - 1}
+                onClick={() => setActive(active + 1)} className={controlClass}><MdArrowForward aria-hidden /></button>
+            </div>
+          )}
+        </header>
+        {review ? (
+          <figure id={`${id}-review`} aria-live="polite" aria-atomic="true"
+            className="grid overflow-hidden rounded-2xl border border-[#c9ded8] bg-white md:grid-cols-[minmax(14rem,1fr)_minmax(0,2.5fr)]">
+            <figcaption className="flex items-center gap-4 bg-[#103541] p-5 text-white md:flex-col md:items-start md:justify-center md:p-8">
+              <span aria-hidden className="relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-full bg-[#d7eee7] text-2xl font-bold text-icon-accent md:size-16">
+                {initialFromName(review.studentName)}
+                {review.studentImage && /^(https?:\/\/|\/(?!\/))/.test(review.studentImage) && failedPhoto !== review.studentImage && (
+                  <Image src={review.studentImage} alt="" fill sizes="64px" unoptimized className="object-cover"
+                    onError={() => setFailedPhoto(review.studentImage)} />
+                )}
+              </span>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
+                <p className="text-xl font-bold">{review.studentName}</p>
+                {review.university && <p className="mt-1 text-sm leading-relaxed text-[#d5e9e4]">{review.university}</p>}
+              </div>
+            </figcaption>
+            <blockquote className="min-w-0 self-center p-5 sm:p-8 lg:px-10">
+              <MdFormatQuote aria-hidden className="mb-2 size-9 text-icon-accent" />
+              <p className="max-w-prose whitespace-pre-line text-lg leading-relaxed [overflow-wrap:anywhere]">{review.paragraph}</p>
+            </blockquote>
+          </figure>
+        ) : (
+          <p role="status" className="rounded-2xl border border-[#c9ded8] bg-white p-6 text-[#455e70]">{status}</p>
+        )}
+      </ContainerWrapper>
+    </section>
   );
 }
 
@@ -198,7 +215,7 @@ export function GuideCosts({
     <section id={id} aria-labelledby="guide-cost-title" className="bg-[#f2f7f5] py-10 text-[#102941] md:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 id="guide-cost-title" className="text-3xl font-bold tracking-tight md:text-4xl">
-          Study &amp; living costs in <span className="text-[#007479]">{country}</span>
+          Study &amp; living costs in <span className="text-primary-button">{country}</span>
         </h2>
         <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">
           Plan for tuition and everyday living expenses. Your budget depends on your course, university, accommodation and lifestyle.
@@ -208,7 +225,7 @@ export function GuideCosts({
             <dl className="grid w-full gap-4 rounded-2xl bg-[#103541] p-6 text-white sm:p-8 lg:max-w-sm">
               {fees.map(item => (
                 <div key={item.title}>
-                  <dt className="font-semibold text-[#aee8db]">{item.title}</dt>
+                  <dt className="font-semibold text-primary-button">{item.title}</dt>
                   <dd className="mt-2 text-3xl font-bold tracking-tight [overflow-wrap:anywhere]">{item.cost}</dd>
                 </div>
               ))}
@@ -231,8 +248,8 @@ export function GuideCosts({
               <p className="mt-1 max-w-prose text-[#455e70]">Use your own tuition quote and monthly living budget to estimate a year of study. Calculator totals exclude travel, insurance and visa costs.</p>
             </div>
             <button type="button" aria-expanded={calculator} aria-controls="guide-budget" onClick={() => setCalculator(!calculator)}
-              className="inline-flex min-h-11 items-center gap-3 rounded-full bg-[#006e73] px-5 py-2 font-bold text-white hover:bg-[#07565c]">
-              {calculator ? "Close Calculator" : "Calculate Total Cost"} <MdArrowForward aria-hidden />
+              className="inline-flex min-h-11 items-center gap-3 rounded-full bg-primary-button px-5 py-2 font-bold text-white hover:bg-primary-button-hover">
+              {calculator ? "Close Calculator" : "Calculate Total Cost"} <MdArrowForward aria-hidden className="rounded-full bg-white p-0.5 text-icon-accent" />
             </button>
           </div>
           <div id="guide-budget" hidden={!calculator}>
@@ -286,7 +303,7 @@ export function GuideVisa({
           <aside className="rounded-2xl bg-[#edf6f2] p-5 sm:p-7">
             <h3 className="text-xl font-bold">Visa document checklist</h3>
             <ul className="mt-4 space-y-3">
-              {checklist.map(item => <li key={item} className="flex items-start gap-3 text-[#354f60]"><MdDescription aria-hidden className="mt-1 shrink-0 text-[#007479]" />{item}</li>)}
+              {checklist.map(item => <li key={item} className="flex items-start gap-3 text-[#354f60]"><MdDescription aria-hidden className="mt-1 shrink-0 text-icon-accent" />{item}</li>)}
             </ul>
           </aside>
         </div>
@@ -314,8 +331,8 @@ export function GuideOpportunities({ country }: { country: string }) {
   );
 }
 
-export function GuidePathways({ country }: { country: string }) {
-  const [active, setActive] = useState(0);
+export function GuidePathways({ id, country }: { id: string; country: string }) {
+  const [active, setActive] = useState<number | null>(0);
   const steps = [
     [
       "Study",
@@ -335,45 +352,52 @@ export function GuidePathways({ country }: { country: string }) {
     ],
   ];
   return (
-    <>
-      <h2>
-        PR and Long-Term <span>Career Pathway in {country}</span>
-      </h2>
-      <p>
-        Plan ahead for your future after graduation. Immigration and residence
-        options depend on your circumstances and current government
-        requirements. Explore the stages below and confirm the latest guidance
-        with the relevant authorities.
-      </p>
-      <div className={styles.pathwayLayout}>
-        <div className={styles.pathwaySteps}>
-          {steps.map(([title, description], index) => (
-            <div
-              className={active === index ? styles.pathwayActive : undefined}
-              key={title}
-            >
-              <button
-                type="button"
-                aria-expanded={active === index}
-                aria-controls={`pathway-panel-${index}`}
-                onClick={() => setActive(index)}
-              >
-                {title}
-              </button>
-              <div id={`pathway-panel-${index}`} hidden={active !== index}>
-                <p>{description}</p>
-              </div>
+    <section id={id} aria-labelledby={`${id}-title`} className="bg-white py-10 text-[#102941] md:py-14">
+      <ContainerWrapper>
+        <div className="grid overflow-hidden rounded-3xl border border-[#c9ded8] lg:grid-cols-[0.95fr_1.25fr]">
+          <header className="flex flex-col bg-[#103541] text-white">
+            <div className="relative min-h-36 flex-1 sm:min-h-44">
+              <Image src={realStudentsJourneysContent.gallery[3].src}
+                alt={realStudentsJourneysContent.gallery[3].alt} fill
+                sizes="(min-width: 1280px) 520px, (min-width: 1024px) 43vw, 100vw"
+                className="object-cover object-[center_35%]" />
             </div>
-          ))}
+            <h2 id={`${id}-title`} className="p-5 text-3xl font-bold leading-tight tracking-tight sm:p-7 md:text-4xl">
+              PR and Long-Term Career Pathway <span className="text-primary-button">in {country}</span>
+            </h2>
+          </header>
+          <div className="min-w-0 p-5 sm:p-7 lg:p-8">
+            <p className="mb-5 max-w-prose leading-relaxed text-[#455e70]">
+              Plan ahead for your future after graduation. Immigration and residence options depend on your circumstances and current government requirements. Explore the stages below and confirm the latest guidance with the relevant authorities.
+            </p>
+            <ol className="divide-y divide-[#d4e5e0] border-y border-[#d4e5e0]">
+              {steps.map(([title, description], index) => {
+                const expanded = active === index;
+                const panelId = `${id}-stage-${index}`;
+                return (
+                  <li key={title} className={expanded ? "bg-[#eff8f5]" : undefined}>
+                    <h3>
+                      <button type="button" aria-expanded={expanded} aria-controls={panelId}
+                        onClick={() => setActive(expanded ? null : index)}
+                        className="flex min-h-14 w-full cursor-pointer items-center gap-3 px-3 py-3 text-left font-bold hover:bg-[#f2f8f6] focus-visible:-outline-offset-2 sm:px-4">
+                        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full border border-[#bbd8d0] bg-white text-sm tabular-nums text-primary-button">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="flex-1">{title}</span>
+                        {expanded ? <FiMinus aria-hidden className="text-icon-accent" /> : <FiPlus aria-hidden className="text-icon-accent" />}
+                      </button>
+                    </h3>
+                    <p id={panelId} hidden={!expanded} className="pb-4 pl-14 pr-4 text-sm leading-relaxed text-[#455e70] sm:pl-[3.75rem]">
+                      {description}
+                    </p>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
         </div>
-        <Image
-          src={realStudentsJourneysContent.gallery[3].src}
-          alt={realStudentsJourneysContent.gallery[3].alt}
-          width={800}
-          height={560}
-        />
-      </div>
-    </>
+      </ContainerWrapper>
+    </section>
   );
 }
 
@@ -441,6 +465,7 @@ function GuidePhotoTopics({ id, title, accent, description, photo, items }: {
 }
 
 export function GuideRelatedBlogs({ country, searchTerm }: { country: string; searchTerm?: string }) {
+  const [expanded, setExpanded] = useState(false);
   const { posts, loading } = useRelatedBlogs(searchTerm || country);
   return (
     <>
@@ -452,70 +477,49 @@ export function GuideRelatedBlogs({ country, searchTerm }: { country: string; se
         universities and student life.
       </p>
       {posts.length ? (
-        <GuideCarousel label="related blogs">
-          {posts.map((post, index) => (
-            <article
-              className={styles.guideBlog}
-              key={`${post.slugUrl}-${index}`}
-            >
-              <Link href={post.slugUrl} className={styles.guideBlogImage}>
-                {post.image ? (
-                  <Image
-                    src={post.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 600px) 90vw, 33vw"
-                    unoptimized
-                  />
-                ) : (
-                  <span>Study in {country}</span>
-                )}
-              </Link>
-              <div>
-                {post.date && <time>{post.date}</time>}
-                <h3>
-                  <Link href={post.slugUrl}>{post.title}</Link>
-                </h3>
-                <p>{excerptFrom(post.description, 22)}</p>
-                <Link href={post.slugUrl} className={styles.guideBlogLink}>
-                  Read More <MdArrowForward aria-hidden />
-                </Link>
+        <div className="mt-6 grid items-start gap-6 md:grid-cols-2">
+          <Link href={posts[0].slugUrl} className="group block overflow-hidden rounded-2xl border border-[#cddedb] bg-[#eff7f5]">
+            {posts[0].image && (
+              <div className="relative aspect-[2/1]">
+                <Image src={posts[0].image} alt="" fill unoptimized sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
               </div>
-            </article>
-          ))}
-        </GuideCarousel>
+            )}
+            <div className="p-5 md:p-6">
+              {posts[0].date && <time className="text-sm text-slate-600">{posts[0].date}</time>}
+              <h3 className="mt-2 text-2xl font-bold group-hover:underline">{posts[0].title}</h3>
+              <p className="mt-2 text-slate-600">{excerptFrom(posts[0].description, 22)}</p>
+            </div>
+          </Link>
+          {posts.length > 1 && (
+            <div>
+              <ul className="divide-y divide-[#d3e3df] border-y border-[#d3e3df]">
+                {posts.slice(1, expanded ? undefined : 4).map((post, index) => (
+                  <li key={`${post.slugUrl}-${index}`}>
+                    <Link href={post.slugUrl} className="group flex items-center gap-4 py-4">
+                      {post.image && <Image src={post.image} alt="" width={112} height={84} unoptimized className="aspect-[4/3] w-20 shrink-0 rounded-lg object-cover sm:w-28" />}
+                      <div className="min-w-0 flex-1">
+                        {post.date && <time className="text-sm text-slate-600">{post.date}</time>}
+                        <h3 className="mt-1 font-bold leading-snug group-hover:underline">{post.title}</h3>
+                      </div>
+                      <MdArrowForward aria-hidden className="shrink-0 text-icon-accent" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              {posts.length > 4 && (
+                <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="mt-3 rounded-lg py-2 font-semibold text-primary-button underline">
+                  {expanded ? "Show fewer articles" : "Show more articles"}
+                </button>
+              )}
+            </div>
+          )}
+        </div>
       ) : (
         <p role="status">
           {loading ? "Loading articles…" : "No related articles available yet."}{" "}
           {!loading && <Link href="/blogs">Explore all blogs</Link>}
         </p>
       )}
-    </>
-  );
-}
-
-export function GuideFaqs({
-  items,
-}: {
-  items: { title: string; Desc: string }[];
-}) {
-  return (
-    <>
-      <h2>
-        Frequently Asked <span>Questions</span>
-      </h2>
-      <div className={styles.guideFaqs}>
-        {items.map((item, index) => (
-          <details key={`${item.title}-${index}`}>
-            <summary>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <strong>{item.title}</strong>
-              <b aria-hidden>+</b>
-            </summary>
-            <p>{item.Desc}</p>
-          </details>
-        ))}
-      </div>
     </>
   );
 }

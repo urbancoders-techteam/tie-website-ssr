@@ -1,4 +1,4 @@
-import FAQSection, { type FAQItem } from "@/components/campaign/FAQSection";
+import FAQSection, { type FAQItem } from "@/components/FAQSection";
 
 type BlogArticleFaqSectionProps = {
   items: FAQItem[];
@@ -10,8 +10,7 @@ export default function BlogArticleFaqSection({ items }: BlogArticleFaqSectionPr
   return (
     <FAQSection
       items={items}
-      embedded
-      hideHeading
+      initialVisibleCount={0}
       sectionId="blog-article-faq"
       headingId="blog-article-faq-heading"
     />

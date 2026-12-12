@@ -28,7 +28,7 @@ import TopTenUniversityAbroad from "@/components/mbbs/abroadCountries/TopTenUniv
 import WhyChooseMbbs from "@/components/mbbs/abroadCountries/WhyChooseMbbs";
 import WhyChooseTaksheelaAbroad from "@/components/mbbs/abroadCountries/WhyChooseTaksheelaAbroad";
 import AbroadMbbsCtaBanner from "@/components/mbbs/abroadCountries/AbroadMbbsCtaBanner";
-import FAQSection from "@/components/campaign/FAQSection";
+import FAQSection from "@/components/FAQSection";
 import LetsStart from "@/components/immersion/LetsStart";
 import {
   getAbroadFullPageCopy,
@@ -135,7 +135,7 @@ export default function Page() {
         sectionSlug={slugLower}
         redirectPath={`/mbbs/abroad/${slug}`}
       />
-      <div id="abroad-faq-section"><FAQSection items={abroadCopy.faq.items} variant="abroad" sectionSlug={slugLower} /></div>
+      <div id="abroad-faq-section"><FAQSection description={`Find answers to common questions about studying MBBS in ${countryTitle}.`} items={abroadCopy.faq.items} sectionSlug={slugLower} /></div>
 
       <LetsStart marginTop="mt-4" marginBottom="mb-8" />
     </>

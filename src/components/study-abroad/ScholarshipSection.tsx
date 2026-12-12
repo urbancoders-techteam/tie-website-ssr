@@ -23,7 +23,7 @@ export default function ScholarshipSection({
     >
       <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
         <header className="self-center">
-          <p className="text-sm font-semibold text-[#087274]">{context}</p>
+          <p className="text-sm font-semibold text-primary-button">{context}</p>
           <h2
             id={`${id}-title`}
             className="mt-1 text-3xl font-bold tracking-tight max-w-md md:text-5xl"
@@ -42,7 +42,7 @@ export default function ScholarshipSection({
                 className="grid grid-cols-[auto_1fr] gap-x-4 py-4 first:pt-0 last:pb-0"
               >
                 <div className="col-span-2 grid grid-cols-subgrid items-center text-lg font-bold">
-                  <span className="grid size-10 place-items-center rounded-xl border border-[#bdddd5] bg-white text-[#00777a]">
+                  <span className="grid size-10 place-items-center rounded-xl border border-[#bdddd5] bg-white text-icon-accent">
                     <Icon aria-hidden />
                   </span>
                   {title}
@@ -59,7 +59,7 @@ export default function ScholarshipSection({
 
         <div className="border-t-2 border-[#167e79] bg-[#eff7f4] px-5 py-5 sm:px-6 lg:col-span-2">
           <div className="flex items-center gap-3 ">
-            <FiAward aria-hidden className="text-2xl text-[#00777b]" />
+            <FiAward aria-hidden className="text-2xl text-icon-accent" />
             <h3 className="text-xl font-bold">Before you apply</h3>
           </div>
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]">
@@ -70,7 +70,7 @@ export default function ScholarshipSection({
               >
                 <FiCheck
                   aria-hidden
-                  className="mt-0.5 size-5 shrink-0 text-[#00777b]"
+                  className="mt-0.5 size-5 shrink-0 text-icon-accent"
                 />
                 {item}
               </li>

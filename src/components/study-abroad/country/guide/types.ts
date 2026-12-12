@@ -8,7 +8,7 @@ export type CountryGuideData = {
     heading: string;
     content?: { title: string; Image?: string }[];
   };
-  places?: { title: string; data?: { city: string; img: string }[] };
+  places?: { title: string; data?: { city: string; img: string | StaticImageData }[] };
   popular?: { Image: string; title: string; items: string[] }[];
   intake?: { title: string; listitem: string[] }[];
   cost?: { title: string; cost: string; image: string | StaticImageData }[];

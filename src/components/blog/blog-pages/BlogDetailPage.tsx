@@ -35,15 +35,7 @@ export default function BlogDetailPage({ blog, relatedBlogs = [] }: BlogDetailPa
               <div className="blog-detail-article mx-auto w-full min-w-0 max-w-4xl">
                 <BlogArticleContent html={articleHtml} />
                 {faqItems.length > 0 ? (
-                  <>
-                    <h2
-                      id="blog-article-faq-heading"
-                      className="mt-10 font-sans text-xl font-extrabold text-[#0B162C] sm:text-2xl"
-                    >
-                      Frequently Asked <span className="text-[#00999E]">Questions</span>
-                    </h2>
-                    <BlogArticleFaqSection items={faqItems} />
-                  </>
+                  <BlogArticleFaqSection items={faqItems} />
                 ) : null}
               </div>
 
