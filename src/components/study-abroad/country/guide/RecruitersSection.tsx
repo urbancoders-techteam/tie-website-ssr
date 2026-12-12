@@ -1,33 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { IconType } from "react-icons";
-import {
-  FaAmazon,
-  FaApple,
-  FaFacebookF,
-  FaGoogle,
-  FaMicrosoft,
-} from "react-icons/fa";
 import { FiMapPin } from "react-icons/fi";
-import { SiGoldmansachs } from "react-icons/si";
 import Image from "next/image";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import type { CountryGuideData } from "./types";
 
-const brandMarks: Record<string, IconType> = {
-  Google: FaGoogle,
-  Amazon: FaAmazon,
-  Microsoft: FaMicrosoft,
-  Apple: FaApple,
-  Facebook: FaFacebookF,
-  "Goldman Sachs": SiGoldmansachs,
-};
-
-function EmployerMark({ name, src, preferImage = false }: { name: string; src?: string; preferImage?: boolean }) {
+function EmployerMark({ name, src }: { name: string; src?: string }) {
   const [failedSource, setFailedSource] = useState<string>();
-  const Brand = brandMarks[name];
-  if (Brand && !preferImage) return <Brand className="size-8" />;
 
   if (src && src !== failedSource && /^(https?:\/\/|\/)/.test(src)) {
     return (
@@ -42,8 +22,6 @@ function EmployerMark({ name, src, preferImage = false }: { name: string; src?: 
       />
     );
   }
-
-  if (Brand) return <Brand className="size-8" />;
 
   const initials =
     name.match(/\(([^)]+)\)$/)?.[1] ??
@@ -102,7 +80,7 @@ export default function RecruitersSection({
                 aria-hidden
                 className="flex h-10 items-center text-icon-accent"
               >
-                <EmployerMark name={title[0]} src={src} preferImage={country.toLowerCase() === "usa"} />
+                <EmployerMark name={title[0]} src={src} />
               </span>
               <span className="text-base font-bold leading-snug [overflow-wrap:anywhere]">
                 {title[0]}

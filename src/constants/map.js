@@ -1,6 +1,6 @@
 import { imageBaseUrl, studyAbroadImageUrl } from "@/utils/config";
 
-const usa = imageBaseUrl + "country/UsaInfo.svg";
+const usa = studyAbroadImageUrl + "country/usa/USA%20banner.png";
 const uk = imageBaseUrl + "CountryBanner/uk.png";
 const Canada = studyAbroadImageUrl + "country/canada/Canada%20banner.png";
 const Ireland = studyAbroadImageUrl + "country/ireland/Ireland%20banner.png";
@@ -10,7 +10,7 @@ const Singapore = studyAbroadImageUrl + "country/singapore/Singapore%20banner.pn
 const dubai = studyAbroadImageUrl + "country/dubai/Dubai%20banner.png";
 const australia = studyAbroadImageUrl + "country/australia/Australia%20banner.png";
 const germany = imageBaseUrl + "CountryBanner/germany.png";
-const newzealand = imageBaseUrl + "CountryBanner/newzealand.png";
+const newzealand = studyAbroadImageUrl + "country/newzealand/newzeland%20banner.png";
 
 // about section
 const USAInfo = {
@@ -957,14 +957,14 @@ const NewZealandUniversities = {
 };
 
 // places to visit section
-import img from "../../public/images/philadelphia.svg";
-
-const usa2 = imageBaseUrl + "CountryPlaces/us/boston.png";
-const usa3 = imageBaseUrl + "CountryPlaces/us/newyork.png";
-const usa4 = imageBaseUrl + "CountryPlaces/us/losangeles.png";
-const usa5 = imageBaseUrl + "CountryPlaces/us/sanfrancisco.png";
-const usa6 = imageBaseUrl + "CountryPlaces/us/washington.png";
-const usa7 = imageBaseUrl + "CountryPlaces/us/chicago.png";
+const usaPlaceImage = (name) =>
+  `${studyAbroadImageUrl}country/usa/placesToStudy/${encodeURIComponent(name)}.png`;
+const usa2 = usaPlaceImage("Boston");
+const usa3 = usaPlaceImage("New York City");
+const usa4 = usaPlaceImage("Los Angeles");
+const usa5 = usaPlaceImage("San Francisco");
+const usa6 = usaPlaceImage("Washington");
+const usa7 = usaPlaceImage("Chicago");
 const ukPlace1 = imageBaseUrl + "CountryPlaces/uk/uk1.png";
 const ukPlace2 = imageBaseUrl + "CountryPlaces/uk/uk2.png";
 const ukPlace3 = imageBaseUrl + "CountryPlaces/uk/uk3.png";
@@ -1052,16 +1052,18 @@ const dubPlace5 = dubaiPlaceImage("Ajman");
 const dubPlace6 = dubaiPlaceImage("Ras Al Khaimah");
 const dubPlace7 = dubaiPlaceImage("Fujairah");
 const dubPlace8 = dubaiPlaceImage("Umm Al Quwain");
-const NZ1 = imageBaseUrl + "CountryPlaces/newzealand/NZ1.png";
-const NZ2 = imageBaseUrl + "CountryPlaces/newzealand/NZ2.png";
-const NZ3 = imageBaseUrl + "CountryPlaces/newzealand/NZ3.png";
-const NZ4 = imageBaseUrl + "CountryPlaces/newzealand/NZ4.png";
-const NZ5 = imageBaseUrl + "CountryPlaces/newzealand/NZ5.png";
-const NZ6 = imageBaseUrl + "CountryPlaces/newzealand/NZ6.png";
-const NZ7 = imageBaseUrl + "CountryPlaces/newzealand/NZ7.png";
-const NZ8 = imageBaseUrl + "CountryPlaces/newzealand/NZ8.png";
-const NZ9 = imageBaseUrl + "CountryPlaces/newzealand/NZ9.png";
-const NZ10 = imageBaseUrl + "CountryPlaces/newzealand/NZ10.png";
+const newZealandPlaceImage = (name) =>
+  `${studyAbroadImageUrl}country/newzealand/placesToStudy/${encodeURIComponent(name)}.webp`;
+const NZ1 = newZealandPlaceImage("Auckland");
+const NZ2 = newZealandPlaceImage("Wellington");
+const NZ3 = newZealandPlaceImage("Christchurch");
+const NZ4 = newZealandPlaceImage("Dunedin");
+const NZ5 = newZealandPlaceImage("Hamilton");
+const NZ6 = newZealandPlaceImage("Queenstown");
+const NZ7 = newZealandPlaceImage("Rotorua");
+const NZ8 = newZealandPlaceImage("Napier-Hastings");
+const NZ9 = newZealandPlaceImage("Taupo");
+const NZ10 = newZealandPlaceImage("Whangarei");
 
 const USAPlace = {
   title: "Popular Places to Study in the USA",
@@ -1092,7 +1094,7 @@ const USAPlace = {
     },
     {
       city: "Philadelphia",
-      img: img,
+      img: usaPlaceImage("Philadelphia"),
     },
   ],
 };
@@ -3163,16 +3165,18 @@ const dub7 = dubaiRecruiterImage("Etisalat");
 const dub8 = dubaiRecruiterImage("Majid Al Futtaim Group");
 const dub9 = dubaiRecruiterImage("Al-Futtaim Group");
 const dub10 = dubaiRecruiterImage("Emirates NBD");
-const nz1 = imageBaseUrl + "CountryRecruiter/newzealand/nz1.png";
-const nz2 = imageBaseUrl + "CountryRecruiter/newzealand/nz2.png";
-const nz3 = imageBaseUrl + "CountryRecruiter/newzealand/nz3.png";
-const nz4 = imageBaseUrl + "CountryRecruiter/newzealand/nz4.png";
-const nz5 = imageBaseUrl + "CountryRecruiter/newzealand/nz5.png";
-const nz6 = imageBaseUrl + "CountryRecruiter/newzealand/nz6.png";
-const nz7 = imageBaseUrl + "CountryRecruiter/newzealand/nz7.png";
-const nz8 = imageBaseUrl + "CountryRecruiter/newzealand/nz8.png";
-const nz9 = imageBaseUrl + "CountryRecruiter/newzealand/nz9.png";
-const nz10 = imageBaseUrl + "CountryRecruiter/newzealand/nz10.png";
+const newZealandRecruiterImage = (name) =>
+  `${studyAbroadImageUrl}country/newzealand/popularRecruiters/${encodeURIComponent(name)}.png`;
+const nz1 = newZealandRecruiterImage("Randstad");
+const nz2 = newZealandRecruiterImage("Hays");
+const nz3 = newZealandRecruiterImage("Apex Group");
+const nz4 = newZealandRecruiterImage("Michael Page");
+const nz5 = newZealandRecruiterImage("Robert Walters");
+const nz6 = newZealandRecruiterImage("Hudson");
+const nz7 = newZealandRecruiterImage("ManpowerGroup");
+const nz8 = newZealandRecruiterImage("SEEK");
+const nz9 = newZealandRecruiterImage("Recruitment Solutions");
+const nz10 = newZealandRecruiterImage("Kelly");
 
 const USARecruiter = [
   {
