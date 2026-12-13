@@ -252,7 +252,7 @@ export const kazakhstanAbroadEligibilityContent: AbroadEligibilityContent = {
   subtitle:
     "Requirements for students from India, Nepal, and Bangladesh — based on NMC guidelines, Kazakhstan Ministry of Education standards, and individual university requirements.",
   tabIndian: "IN Indian Students",
-  tabNpbd: "NP BD Nepal & Bangladesh",
+  tabNpbd: "Nepal & Bangladesh",
   indian: [
     {
       label: "Academic Background",

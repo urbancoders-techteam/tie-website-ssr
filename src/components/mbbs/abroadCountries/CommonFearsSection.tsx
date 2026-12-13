@@ -8,16 +8,10 @@ import {
   type AbroadFearsContent,
   type AbroadFearsItem,
 } from "@/constants/abroad/russiaAbroadConstent";
-import {
-  ABROAD_SECTION_ACCENT,
-  ABROAD_SECTION_EYEBROW,
-  ABROAD_SECTION_SUBTITLE,
-  ABROAD_SECTION_TITLE,
-} from "@/constants/abroadSectionTheme";
 
 interface CommonFearsSectionProps {
   country: AbroadCountry;
-  /** Full section copy from `*AbroadConstent` (e.g. `russiaAbroadFearsContent`). Defaults to `abroadDefaultFearsContent`. */
+  /** Full section copy from `*AbroadConstent`. Defaults to `abroadDefaultFearsContent`. */
   fears?: AbroadFearsContent;
 }
 
@@ -25,66 +19,95 @@ function interpolateCountryTitle(text: string, countryTitle: string) {
   return text.replace(/\{country\}/g, countryTitle);
 }
 
-function ListItem({ item }: { item: AbroadFearsItem }) {
+function FearList({
+  title,
+  items,
+  tone,
+}: {
+  title: string;
+  items: AbroadFearsItem[];
+  tone: "concern" | "solution";
+}) {
+  const styles =
+    tone === "concern"
+      ? {
+          border: "border-[#e8d2d6]",
+          bg: "bg-[#fff8f8]",
+          label: "text-[#b44b5a]",
+        }
+      : {
+          border: "border-[#c7e1dc]",
+          bg: "bg-[#f3faf7]",
+          label: "text-primary-button",
+        };
+
   return (
-    <div className="flex items-start gap-3">
-      <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center text-[20px]" aria-hidden>
-        {item.icon}
-      </span>
-      <div>
-        <p className="text-[#13243D] text-[18px] md:text-[20px] font-medium leading-[1.35]">{item.title}</p>
-        <p className="mt-1.5 text-[#596274] text-[15px] md:text-[16px] font-medium leading-[1.65]">
-          {item.description}
-        </p>
-      </div>
-    </div>
+    <article className={`rounded-2xl border ${styles.border} ${styles.bg} p-6 sm:p-7`}>
+      <p className={`text-xs font-bold uppercase tracking-[0.16em] ${styles.label}`}>
+        {title}
+      </p>
+      <ul className="mt-5 divide-y divide-[#d9e6e2]">
+        {items.map((item) => (
+          <li key={item.title} className="flex items-start gap-3 py-4 first:pt-0 last:pb-0">
+            <span aria-hidden className="mt-0.5 shrink-0 text-xl leading-none">
+              {item.icon}
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-lg font-bold leading-snug text-[#102941]">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-[#455e70]">
+                {item.description}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }
 
-export default function CommonFearsSection({ country, fears }: CommonFearsSectionProps) {
+export default function CommonFearsSection({
+  country,
+  fears,
+}: CommonFearsSectionProps) {
   const content = fears ?? abroadDefaultFearsContent;
   const section = content.section ?? abroadDefaultFearsSectionContent;
   const { title } = country;
 
   return (
-    <section className="bg-white py-8 md:py-10" id="common-fears-abroad">
+    <section
+      id="common-fears-abroad"
+      aria-labelledby="common-fears-title"
+      className="scroll-mt-36 bg-[#f7fbfa] py-10 md:py-14"
+    >
       <ContainerWrapper>
-        <div className="mx-auto max-w-7xl">
-          <div className="text-center">
-            <p className={ABROAD_SECTION_EYEBROW}>{interpolateCountryTitle(section.eyebrow, title)}</p>
-            <h2 className={ABROAD_SECTION_TITLE}>
-              {section.titleLead} {" "}
-              {title}
-              {section.titleMiddle}
-              <span className={ABROAD_SECTION_ACCENT}>{section.titleAccent}</span>
-              {section.titleTrail}
-            </h2>
-            <p className={ABROAD_SECTION_SUBTITLE}>{interpolateCountryTitle(section.subtitle, title)}</p>
-          </div>
+        <header className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
+            {interpolateCountryTitle(section.eyebrow, title)}
+          </p>
+          <h2
+            id="common-fears-title"
+            className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl"
+          >
+            {section.titleLead}
+            {title}
+            {section.titleMiddle}
+            <span className="text-primary-button">{section.titleAccent}</span>
+            {section.titleTrail}
+          </h2>
+          <p className="mt-3 leading-relaxed text-[#455e70]">
+            {interpolateCountryTitle(section.subtitle, title)}
+          </p>
+        </header>
 
-          <div className="mt-9 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <article className="rounded-2xl border border-[#EEDADF] bg-[#FFF7F8] px-6 py-6 md:px-7 md:py-7">
-              <p className="text-[12px] uppercase tracking-[0.16em] text-[#C05666] font-semibold">
-                ⚠️ {content.painTitle}
-              </p>
-              <div className="mt-5 space-y-6">
-                {content.painPoints.map((item) => (
-                  <ListItem key={item.title} item={item} />
-                ))}
-              </div>
-            </article>
-
-            <article className="rounded-2xl border border-[#D5ECDD] bg-[#F2FBF4] px-6 py-6 md:px-7 md:py-7">
-              <p className="text-[12px] uppercase tracking-[0.16em] text-[#31A464] font-semibold">
-                ✅ {content.solutionTitle}
-              </p>
-              <div className="mt-5 space-y-6">
-                {content.solutions.map((item) => (
-                  <ListItem key={item.title} item={item} />
-                ))}
-              </div>
-            </article>
-          </div>
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <FearList title={content.painTitle} items={content.painPoints} tone="concern" />
+          <FearList
+            title={content.solutionTitle}
+            items={content.solutions}
+            tone="solution"
+          />
         </div>
       </ContainerWrapper>
     </section>

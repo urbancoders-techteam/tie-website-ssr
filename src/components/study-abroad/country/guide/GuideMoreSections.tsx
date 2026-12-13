@@ -35,7 +35,14 @@ const DestinationMap = dynamic(() => import("./DestinationMap"), {
   loading: () => <p role="status">Loading destinations map…</p>,
 });
 
-export function GuideTestimonials({ id }: { id: string }) {
+export function GuideTestimonials({
+  id,
+  titleId,
+}: {
+  id: string;
+  titleId?: string;
+}) {
+  const headingId = titleId ?? `${id}-title`;
   const [active, setActive] = useState(0);
   const [failedPhoto, setFailedPhoto] = useState<string>();
   const [reviews, setReviews] = useState<TestimonialViewModel[]>([]);
@@ -70,11 +77,11 @@ export function GuideTestimonials({ id }: { id: string }) {
   const controlClass = "grid size-11 place-items-center rounded-full border border-[#bbd8d0] bg-white text-icon-accent enabled:hover:bg-[#e4f4ef] disabled:opacity-35";
 
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="bg-[#f2f7f5] py-10 text-[#102941] md:py-14">
+    <section id={id} aria-labelledby={headingId} className="scroll-mt-36 bg-[#f2f7f5] py-10 text-[#102941] md:py-14">
       <ContainerWrapper>
         <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id={`${id}-title`} className="text-3xl font-bold tracking-tight md:text-4xl">
+            <h2 id={headingId} className="text-3xl font-bold tracking-tight md:text-4xl">
               Student <span className="text-primary-button">testimonials</span>
             </h2>
             <p className="mt-2 max-w-prose leading-relaxed text-[#455e70]">
@@ -431,19 +438,29 @@ export function GuideStudentLife({ country }: { country: string }) {
   );
 }
 
-function GuidePhotoTopics({ id, title, accent, description, photo, items }: {
+export function GuidePhotoTopics({
+  id,
+  title,
+  accent,
+  description,
+  photo,
+  items,
+  titleId,
+}: {
   id: string;
   title: string;
   accent: string;
   description?: string;
   photo: { src: string; alt: string };
   items: [string, string][];
+  titleId?: string;
 }) {
+  const headingId = titleId ?? `${id}-heading`;
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-36 bg-white py-9 text-[#102941] md:py-14">
+    <section id={id} aria-labelledby={headingId} className="scroll-mt-36 bg-white py-9 text-[#102941] md:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 id={`${id}-heading`} className="border-b-2 border-[#1b494c] pb-6 text-3xl font-bold leading-tight tracking-tight md:text-[40px]">
-          {title} <span className="text-[#00767a]">{accent}</span>
+        <h2 id={headingId} className="border-b-2 border-[#1b494c] pb-6 text-3xl font-bold leading-tight tracking-tight md:text-[40px]">
+          {title} <span className="text-primary-button">{accent}</span>
         </h2>
         {description && <p className="mt-4 max-w-3xl leading-relaxed text-[#49626b]">{description}</p>}
         <div className="mt-6 grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-10">
@@ -451,9 +468,9 @@ function GuidePhotoTopics({ id, title, accent, description, photo, items }: {
             <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
           <div className="grid gap-x-8 sm:grid-cols-2">
-            {items.map(([title, text]) => (
-              <article key={title} className="border-t border-[#c9deda] py-5">
-                <h3 className="text-xl font-bold text-[#006e73]">{title}</h3>
+            {items.map(([itemTitle, text]) => (
+              <article key={itemTitle} className="border-t border-[#c9deda] py-5">
+                <h3 className="text-xl font-bold text-primary-button">{itemTitle}</h3>
                 <p className="mt-2 leading-relaxed text-[#49626b]">{text}</p>
               </article>
             ))}

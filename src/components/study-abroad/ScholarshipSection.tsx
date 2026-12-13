@@ -5,30 +5,36 @@ import { FiAward, FiBookOpen, FiCheck } from "react-icons/fi";
 export default function ScholarshipSection({
   id,
   context,
+  title = "Scholarships & funding",
+  titleId,
   intro,
   sources,
   requirements,
 }: {
   id: string;
   context: string;
+  title?: ReactNode;
+  titleId?: string;
   intro?: ReactNode;
   sources: { title: string; icon?: IconType; detail?: string }[];
   requirements: string[];
 }) {
+  const headingId = titleId ?? `${id}-title`;
+
   return (
     <section
       id={id}
-      aria-labelledby={`${id}-title`}
+      aria-labelledby={headingId}
       className="scroll-mt-36 bg-white py-10 text-[#102941] md:py-14"
     >
       <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr]">
         <header className="self-center">
           <p className="text-sm font-semibold text-primary-button">{context}</p>
           <h2
-            id={`${id}-title`}
-            className="mt-1 text-3xl font-bold tracking-tight max-w-md md:text-5xl"
+            id={headingId}
+            className="mt-1 max-w-md text-3xl font-bold tracking-tight md:text-5xl"
           >
-            Scholarships &amp; funding
+            {title}
           </h2>
           {intro}
         </header>
@@ -36,16 +42,16 @@ export default function ScholarshipSection({
         <div className="min-w-0">
           <h3 className="text-xl font-bold">Where to look for funding</h3>
           <ul className="mt-5 divide-y divide-[#ccdeda]">
-            {sources.map(({ icon: Icon = FiBookOpen, title, detail }) => (
+            {sources.map(({ icon: Icon = FiBookOpen, title: sourceTitle, detail }) => (
               <li
-                key={title}
+                key={sourceTitle}
                 className="grid grid-cols-[auto_1fr] gap-x-4 py-4 first:pt-0 last:pb-0"
               >
                 <div className="col-span-2 grid grid-cols-subgrid items-center text-lg font-bold">
                   <span className="grid size-10 place-items-center rounded-xl border border-[#bdddd5] bg-white text-icon-accent">
                     <Icon aria-hidden />
                   </span>
-                  {title}
+                  {sourceTitle}
                 </div>
                 {detail && (
                   <p className="col-start-2 text-sm leading-relaxed text-[#49616d]">
@@ -58,7 +64,7 @@ export default function ScholarshipSection({
         </div>
 
         <div className="border-t-2 border-[#167e79] bg-[#eff7f4] px-5 py-5 sm:px-6 lg:col-span-2">
-          <div className="flex items-center gap-3 ">
+          <div className="flex items-center gap-3">
             <FiAward aria-hidden className="text-2xl text-icon-accent" />
             <h3 className="text-xl font-bold">Before you apply</h3>
           </div>

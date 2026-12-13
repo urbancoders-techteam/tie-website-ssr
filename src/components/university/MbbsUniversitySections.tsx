@@ -1,10 +1,11 @@
 "use client";
 
+import GlanceSection, { glanceEnquiryClass } from "@/components/GlanceSection";
 import SectionNav from "@/components/navigation/SectionNav";
+import StudyAbroadOverview from "@/components/study-abroad/StudyAbroadOverview";
 
 import { useRef, useState } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
-import OverviewTestimonials from "@/components/mbbs/abroadCountries/OverviewTestimonials";
 import EligibilityCriteraAbroad from "@/components/mbbs/abroadCountries/EligibilityCriteraAbroad";
 import AdmissionProcessAbroad from "@/components/mbbs/abroadCountries/AdmissionProcessAbroad";
 import DocumentsRequiredAbroad from "@/components/mbbs/abroadCountries/DocumentsRequiredAbroad";
@@ -34,8 +35,35 @@ export default function MbbsUniversitySections({ university }: { university: Uni
   const country = { title: university.country, path: university.countryHref };
   return <>
     <SectionNav label="University page sections" historyMode="push" items={tabs.filter(([, id]) => copy || !["intake-period-heading", "mbbs-syllabus-heading", "top-universities", "career-opportunities-abroad", "why-taksheela-abroad"].includes(id)).map(([label, id]) => ({ label, id }))} />
-    <section id="overview" className="scroll-mt-40 bg-white py-14 md:py-20"><div className={`${wrap} grid items-start gap-10 lg:grid-cols-[2fr_1fr]`}><div><h2 className={title}>Overview of <span className="text-[#00999e]">{university.name}</span></h2><div className="mt-5 h-1 w-14 rounded bg-[#00999e]" />{sample.overview.map(p => <p key={p} className="mt-5 leading-relaxed text-slate-600">{p}</p>)}</div><OverviewTestimonials /></div></section>
-    <section id="quick-facts" className="scroll-mt-40 bg-gradient-to-br from-[#0b263c] to-[#008f91] py-14 text-white md:py-20"><div className={`${wrap} grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]`}><div><h2 className="text-3xl font-bold md:text-4xl">{university.name} <span className="text-teal-200">Quick Facts</span></h2><p className="mt-5 text-white/85">Explore key information and discuss your study options with our counsellors.</p><ModalTrigger variant="custom" className="mt-7 rounded-lg bg-white px-6 py-3 font-semibold text-[#007c80]">Talk to an Expert →</ModalTrigger></div><div className="grid grid-cols-2 gap-4">{sample.facts.map(f => <article key={f.label} className="rounded-xl bg-white p-6 text-slate-800"><span className="text-2xl">{f.icon}</span><h3 className="mt-3 font-bold text-[#007f83]">{f.label}</h3><p className="mt-2 text-sm">{f.value}</p></article>)}</div></div></section>
+    <StudyAbroadOverview
+      id="overview"
+      label="University overview"
+      title={university.name}
+      destination={university.country}
+      destinationHref="#city-glance"
+      image={university.image}
+      primaryLink={{ href: "#eligibility-criteria-abroad", label: "Check eligibility" }}
+      secondaryLink={{ href: "#admission-process-abroad", label: "Admission requirements" }}
+    >
+      <div className="space-y-3.5">
+        {sample.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </div>
+    </StudyAbroadOverview>
+    <GlanceSection
+      id="quick-facts"
+      titleId="quick-facts-title"
+      className="scroll-mt-36"
+      title={<>{university.name} <span className="text-primary-button">Quick Facts</span></>}
+      description="Explore key information and discuss your study options with our counsellors."
+      highlights={sample.facts.slice(0, 2).map((fact) => ({
+        label: fact.label,
+        value: fact.value,
+        icon: <span aria-hidden className="text-lg leading-none">{fact.icon}</span>,
+      }))}
+      rows={sample.facts.slice(2).map((fact) => ({ parameter: fact.label, details: fact.value }))}
+      tableCaption={`${university.name} quick facts`}
+      action={<ModalTrigger variant="custom" className={glanceEnquiryClass}>Talk to an Expert <FiArrowRight aria-hidden /></ModalTrigger>}
+    />
     <section id="why-choose" className="scroll-mt-40 py-14 md:py-20"><div className={wrap}><h2 className={title}>Why Choose <span className="text-[#00999e]">{university.name}</span></h2><p className="mt-5 text-slate-600">Explore the learning environment and support available to international students.</p><div className="mt-8 grid gap-8 lg:grid-cols-2"><div className="relative min-h-[320px] overflow-hidden rounded-2xl bg-[#102941]"><UniversityImage src={university.image} sizes="(max-width: 1024px) 100vw, 50vw" /></div><div className="max-h-[420px] space-y-4 overflow-y-auto rounded-2xl bg-[#edf8f7] p-5">{sample.reasons.map(r => <article key={r.title} className="rounded-xl border border-slate-200 bg-white p-6"><h3 className="text-xl font-bold text-[#102941]">{r.title}</h3><p className="mt-3 text-slate-600">{r.text}</p></article>)}</div></div></div></section>
     <section id="recognition" className="scroll-mt-40 bg-gradient-to-r from-[#091f35] to-[#07585c] py-14 text-white md:py-20"><div className={wrap}><h2 className="text-3xl font-bold md:text-4xl">Recognition &amp; Accreditation</h2><div className="mt-5 h-1 w-14 rounded bg-teal-200" /><p className="mt-5 max-w-4xl text-white/80">Explore the recognition and accreditation details relevant to {university.name}. Our counsellors can help you check the latest information for your programme.</p><div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">{["University accreditation", "Medical school directory", "National authorities", "International pathways"].map(item => <div key={item} className="flex min-h-28 items-center justify-center rounded-xl bg-white p-5 text-center font-bold text-[#12666a] shadow-sm">{item}</div>)}</div></div></section>
     <section id="compliance" className="scroll-mt-40 py-14 md:py-20"><div className={wrap}>

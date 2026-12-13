@@ -1,14 +1,83 @@
+import { MdArrowForward } from "react-icons/md";
 import ContainerWrapper from "@/components/ContainerWrapper";
+import ModalTrigger from "@/components/ModalTrigger";
 import type { AbroadCountry } from "./AbroadHeroSection";
-import { abroadDefaultWhyChooseMbbsContent, abroadDefaultWhyChooseMbbsSectionContent, type AbroadWhyChooseMbbsContent, type AbroadWhyChooseMbbsItem } from "@/constants/abroad/russiaAbroadConstent";
+import {
+  abroadDefaultWhyChooseMbbsContent,
+  abroadDefaultWhyChooseMbbsSectionContent,
+  type AbroadWhyChooseMbbsContent,
+  type AbroadWhyChooseMbbsItem,
+} from "@/constants/abroad/russiaAbroadConstent";
+
 export type { AbroadWhyChooseMbbsContent, AbroadWhyChooseMbbsItem };
-export default function WhyChooseMbbs({ country, content }: { country: AbroadCountry; content?: AbroadWhyChooseMbbsContent }) {
- const section = content?.section ?? abroadDefaultWhyChooseMbbsSectionContent;
- const reasons = content?.reasons?.length ? content.reasons : abroadDefaultWhyChooseMbbsContent;
- return <section id="why-choose-mbbs-abroad" className="bg-white py-8 md:py-10"><ContainerWrapper><div className="mx-auto max-w-7xl">
- <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00999e]">{section.eyebrow.replace(/\{country\}/g, country.title)}</p>
- <h2 className="mt-3 text-3xl font-bold leading-tight text-[#102941] md:text-4xl">{section.titleLead}<span className="text-[#00999e]">{country.title}</span> {section.titleTrail}</h2><div className="mt-5 h-1 w-14 rounded bg-[#00999e]"/>
- <p className="mt-5 max-w-5xl leading-relaxed text-[#52657a]">{section.subtitle.replace(/\{country\}/g, country.title)}</p>
- <div role="region" aria-label={`Reasons to study in ${country.title}`} tabIndex={0} className="mt-8 max-h-[490px] overflow-y-auto rounded-2xl bg-gradient-to-b from-[#f5faf9] to-[#e3f3f1] p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00999e] sm:p-6"><div className="grid gap-4 md:grid-cols-2">{reasons.map((reason, i) => <article key={`${reason.title}-${i}`} className="rounded-xl border border-[#dce8e7] bg-white p-5 shadow-sm sm:p-6"><h3 className="text-lg font-bold text-[#102d40]">{reason.title}</h3><p className="mt-3 text-sm leading-relaxed text-[#52657a] sm:text-base">{reason.description}</p></article>)}</div></div>
- </div></ContainerWrapper></section>;
+
+export default function WhyChooseMbbs({
+  country,
+  content,
+}: {
+  country: AbroadCountry;
+  content?: AbroadWhyChooseMbbsContent;
+}) {
+  const section = content?.section ?? abroadDefaultWhyChooseMbbsSectionContent;
+  const reasons = content?.reasons?.length
+    ? content.reasons
+    : abroadDefaultWhyChooseMbbsContent;
+  const eyebrow = section.eyebrow.replace(/\{country\}/g, country.title);
+  const subtitle = section.subtitle.replace(/\{country\}/g, country.title);
+
+  return (
+    <section
+      id="why-choose-mbbs-abroad"
+      aria-labelledby="why-choose-mbbs-title"
+      className="scroll-mt-36 bg-white py-10 md:py-14"
+    >
+      <ContainerWrapper>
+        <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14">
+          <header>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
+              {eyebrow}
+            </p>
+            <h2
+              id="why-choose-mbbs-title"
+              className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl"
+            >
+              {section.titleLead}
+              <span className="text-primary-button">{country.title}</span>{" "}
+              {section.titleTrail}
+            </h2>
+            <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">{subtitle}</p>
+            <ModalTrigger
+              variant="custom"
+              aria-label={`Enquire about MBBS in ${country.title}`}
+              className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-primary-button underline underline-offset-4 hover:text-primary-button-hover"
+            >
+              Enquire Now <MdArrowForward aria-hidden className="text-icon-accent" />
+            </ModalTrigger>
+          </header>
+          {reasons.length > 0 && (
+            <ul className="grid gap-x-8 sm:grid-cols-2">
+              {reasons.map((reason) => (
+                <li
+                  key={reason.title}
+                  className="border-t border-[#b9d7cf] py-4 sm:py-5"
+                >
+                  <h3 className="flex items-start gap-2 text-lg font-bold leading-snug text-[#102941]">
+                    {reason.icon && (
+                      <span aria-hidden className="mt-0.5 shrink-0 text-base">
+                        {reason.icon}
+                      </span>
+                    )}
+                    <span>{reason.title}</span>
+                  </h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#455e70]">
+                    {reason.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </ContainerWrapper>
+    </section>
+  );
 }

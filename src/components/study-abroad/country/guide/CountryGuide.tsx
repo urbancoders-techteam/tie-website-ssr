@@ -16,6 +16,8 @@ import CourseSection from "@/components/study-abroad/CourseSection";
 import UniversityDirectory, { UniversityThumbnail } from "@/components/university/UniversityDirectory";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import ModalTrigger from "@/components/ModalTrigger";
+import GlanceSection from "@/components/GlanceSection";
+import RelatedBlogsSection from "@/components/RelatedBlogsSection";
 import StudyAbroadOverview from "@/components/study-abroad/StudyAbroadOverview";
 import TwoColumnContent from "@/components/TwoColumnContent";
 import LetsStart from "@/components/immersion/LetsStart";
@@ -29,7 +31,6 @@ import {
   GuideOpportunities,
   GuidePathways,
   GuideStudentLife,
-  GuideRelatedBlogs,
 } from "./GuideMoreSections";
 import { useStickyChromeOffset } from "@/hooks/useStickyChromeOffset";
 import { countryWiseScholarshipContent } from "@/constants/study_abroad/countryWiseScholarship";
@@ -214,43 +215,17 @@ export default function CountryGuide({
         <p>{data.info?.content}</p>
       </StudyAbroadOverview>
 
-      <section
+      <GlanceSection
         id={sectionId("glance")}
-        aria-labelledby="country-glance-title"
-        className="bg-[#f3f8f7] py-8 text-[#102941] md:py-12"
-      >
-        <ContainerWrapper>
-          <header className="grid items-end gap-6 rounded-2xl bg-[#113744] p-6 text-white sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
-            <div>
-              <h2 id="country-glance-title" className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
-                {country} <span className="text-primary-button">at a glance</span>
-              </h2>
-              <p className="mt-3 max-w-prose text-base leading-relaxed text-[#deecee]">
-                Get familiar with your destination, explore popular study areas
-                and plan around the available intakes. Programme availability and
-                application dates vary by institution.
-              </p>
-            </div>
-            {basics && (
-              <dl className="grid gap-4 border-t border-white/25 pt-5 min-[420px]:grid-cols-2 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
-                <div>
-                  <dt className="flex items-center gap-2 text-sm font-semibold text-primary-button">
-                    <FiMapPin aria-hidden className="text-icon-accent" /> {basics.capitalLabel ?? "Capital"}
-                  </dt>
-                  <dd className="mt-1 text-xl font-bold leading-snug">{basics.capital}</dd>
-                </div>
-                <div>
-                  <dt className="flex items-center gap-2 text-sm font-semibold text-primary-button">
-                    <FiCreditCard aria-hidden className="text-icon-accent" /> Currency
-                  </dt>
-                  <dd className="mt-1 text-xl font-bold leading-snug">{basics.currency}</dd>
-                </div>
-              </dl>
-            )}
-          </header>
-          <CountryDataTable rows={studyFacts} />
-        </ContainerWrapper>
-      </section>
+        titleId="country-glance-title"
+        title={<>{country} <span className="text-primary-button">at a glance</span></>}
+        description="Get familiar with your destination, explore popular study areas and plan around the available intakes. Programme availability and application dates vary by institution."
+        highlights={basics ? [
+          { label: basics.capitalLabel ?? "Capital", value: basics.capital, icon: <FiMapPin aria-hidden className="text-icon-accent" /> },
+          { label: "Currency", value: basics.currency, icon: <FiCreditCard aria-hidden className="text-icon-accent" /> },
+        ] : undefined}
+        rows={studyFacts}
+      />
 
       <section id={sectionId("why-study")} aria-labelledby="why-study-title" className="bg-white py-10 md:py-14">
         <ContainerWrapper>
@@ -541,7 +516,12 @@ export default function CountryGuide({
 
       <WhyChooseUsSection id={sectionId("why-us")} country={country} />
 
-      {section("blogs", <GuideRelatedBlogs country={country} />)}
+      <RelatedBlogsSection
+        id={sectionId("blogs")}
+        label={country}
+        search={country}
+        description={`Explore articles about studying in ${country}, including courses, universities and student life.`}
+      />
 
       {!!data.faq?.length && (
         <FAQSection sectionId={sectionId("faqs")} initialVisibleCount={0}

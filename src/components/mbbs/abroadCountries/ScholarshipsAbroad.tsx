@@ -1,4 +1,57 @@
-import ContainerWrapper from "@/components/ContainerWrapper";
+import { FiAward, FiBookOpen, FiGlobe, FiHome } from "react-icons/fi";
+import type { IconType } from "react-icons";
 import ModalTrigger from "@/components/ModalTrigger";
+import ScholarshipSection from "@/components/study-abroad/ScholarshipSection";
 import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
-export default function ScholarshipsAbroad({content,sectionSlug}:{content:AbroadFullPageCopy["scholarships"];sectionSlug?:string}) {return <section id={sectionSlug?`scholarships-${sectionSlug}`:"scholarships-abroad"} aria-labelledby="scholarships-heading" className="bg-white py-14 md:py-20"><ContainerWrapper><div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[0.7fr_1.3fr]"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00999e]">{content.eyebrow}</p><h2 id="scholarships-heading" className="mt-3 text-3xl font-bold text-[#102941] md:text-4xl">{content.title}</h2><p className="mt-5 leading-relaxed text-[#52657a]">{content.subtitle}</p><ModalTrigger variant="custom" className="mt-7 rounded-lg bg-[#00999e] px-6 py-3 font-semibold text-white hover:bg-[#007f83]">Discuss Scholarship Options →</ModalTrigger></div><div className="space-y-6 rounded-2xl border border-[#d2e9e7] bg-[#f1f9f8] p-6 sm:p-8">{content.cards.map((card,i)=><article key={`${card.title}-${i}`}><h3 className="text-xl font-bold text-[#007f83]">{card.title}</h3><p className="mt-2 leading-relaxed text-[#52657a]">{card.description}</p><ul className="mt-2 space-y-1 text-sm leading-relaxed text-[#52657a]">{card.bullets.map((line,j)=><li key={j}>• {line}</li>)}</ul></article>)}</div></div></ContainerWrapper></section>;}
+import type { AbroadScholarshipIconKey } from "@/constants/abroad/russiaAbroadConstent";
+
+const iconByKey: Record<AbroadScholarshipIconKey, IconType> = {
+  building: FiHome,
+  graduation: FiAward,
+  books: FiBookOpen,
+  globe: FiGlobe,
+};
+
+export default function ScholarshipsAbroad({
+  content,
+  sectionSlug,
+}: {
+  content: AbroadFullPageCopy["scholarships"];
+  sectionSlug?: string;
+}) {
+  const requirements = content.cards.flatMap((card) => card.bullets).slice(0, 8);
+
+  return (
+    <ScholarshipSection
+      id={sectionSlug ? `scholarships-${sectionSlug}` : "scholarships-abroad"}
+      titleId="scholarships-heading"
+      context={content.eyebrow}
+      title={content.title}
+      intro={
+        <>
+          <p className="mt-3 max-w-md leading-relaxed text-[#455e70]">{content.subtitle}</p>
+          <ModalTrigger
+            variant="custom"
+            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-button px-5 py-2.5 font-semibold text-white hover:bg-primary-button-hover"
+          >
+            Discuss Scholarship Options
+          </ModalTrigger>
+        </>
+      }
+      sources={content.cards.map((card) => ({
+        title: card.title,
+        detail: card.description,
+        icon: iconByKey[card.iconKey] ?? FiAward,
+      }))}
+      requirements={
+        requirements.length
+          ? requirements
+          : [
+              "Check funding offered and documents required by the provider.",
+              "Confirm eligibility windows before you apply.",
+              "Discuss your shortlist with a counsellor.",
+            ]
+      }
+    />
+  );
+}
