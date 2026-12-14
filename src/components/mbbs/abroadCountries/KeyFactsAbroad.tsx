@@ -1,3 +1,46 @@
-import ContainerWrapper from "@/components/ContainerWrapper";
+import GlanceSection from "@/components/GlanceSection";
 import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
-export default function KeyFactsAbroad({content,sectionSlug}:{content:AbroadFullPageCopy["keyFacts"];sectionSlug?:string}) { return <section id={sectionSlug?`key-facts-${sectionSlug}`:"key-facts-abroad"} aria-labelledby="key-facts-heading" className="bg-gradient-to-br from-[#09283e] via-[#104a5b] to-[#008f91] py-14 text-white md:py-20"><ContainerWrapper><div className="mx-auto max-w-7xl"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8ce3d9]">{content.eyebrow}</p><h2 id="key-facts-heading" className="mt-3 text-3xl font-bold md:text-4xl">{content.titlePrimary} <span className="text-[#8ce3d9]">{content.titleAccent}</span></h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{content.items.map((item,i)=><article key={`${item.label}-${i}`} className="rounded-xl bg-[#f4fbfa] p-5"><h3 className="font-bold text-[#008b90]">{item.icon} {item.label}</h3><p className="mt-2 text-lg font-semibold text-[#304b5c]">{item.value}</p></article>)}</div></div></ContainerWrapper></section>; }
+
+export default function KeyFactsAbroad({
+  content,
+  sectionSlug,
+}: {
+  content: AbroadFullPageCopy["keyFacts"];
+  sectionSlug?: string;
+}) {
+  const highlights = content.items.slice(0, 2).map((item) => ({
+    label: item.label,
+    value: item.value,
+    icon: (
+      <span aria-hidden className="text-lg leading-none">
+        {item.icon}
+      </span>
+    ),
+  }));
+  const rows = content.items.slice(2).map((item) => ({
+    parameter: item.label,
+    details: item.value,
+  }));
+
+  return (
+    <GlanceSection
+      id={sectionSlug ? `key-facts-${sectionSlug}` : "key-facts-abroad"}
+      titleId="key-facts-heading"
+      className="scroll-mt-36"
+      title={
+        <>
+          {content.titlePrimary}{" "}
+          <span className="text-primary-button">{content.titleAccent}</span>
+        </>
+      }
+      description={
+        content.eyebrow
+          ? `${content.eyebrow}. Key details every student should review before applying.`
+          : "Key details every student should review before applying."
+      }
+      highlights={highlights}
+      rows={rows}
+      tableCaption={`${content.titlePrimary} ${content.titleAccent}`}
+    />
+  );
+}

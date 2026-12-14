@@ -124,7 +124,7 @@ export default function EligibilityCriteria() {
                     : "border-transparent text-[#7b879b] hover:text-[#35547c]"
                 }`}
               >
-                IN Indian Students
+                Indian Students
               </button>
               <button
                 type="button"

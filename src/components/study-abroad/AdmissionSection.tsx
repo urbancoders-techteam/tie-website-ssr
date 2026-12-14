@@ -56,24 +56,30 @@ export default function AdmissionSection({
           <ol
             className={
               steps.length > 4
-                ? "grid md:grid-cols-3 md:gap-y-8 md:[&>li:nth-child(3n)>.connector]:hidden"
-                : "grid md:grid-cols-4"
+                ? "grid md:grid-cols-3 md:gap-y-10"
+                : "grid md:grid-cols-4 md:gap-y-10"
             }
           >
             {steps.map((step, index) => (
               <li
                 key={step.title}
-                className="relative pb-6 pl-12 last:pb-0 md:pl-0 md:pr-6 md:pb-0 md:last:pr-0"
+                className="relative pb-6 pl-12 last:pb-0 md:px-4 md:pb-0 md:pl-4 md:text-center"
               >
+                {/* Mobile: vertical timeline between steps */}
                 {index < steps.length - 1 && (
                   <span
                     aria-hidden
-                    className="connector absolute bottom-0 left-4 top-8 w-px bg-[#a8d4ca] md:inset-x-8 md:top-4 md:h-px md:w-full"
+                    className="absolute bottom-0 left-4 top-8 w-px bg-[#a8d4ca] md:hidden"
                   />
                 )}
+                {/* Desktop: full-width track through each cell (incl. after 03 / last in row) */}
                 <span
                   aria-hidden
-                  className="absolute left-0 top-0 grid size-8 place-items-center rounded-full bg-[#d8f0ea] text-sm font-bold tabular-nums text-primary-button md:relative md:ring-4 md:ring-white"
+                  className="pointer-events-none absolute inset-x-0 top-4 hidden h-px bg-[#a8d4ca] md:block"
+                />
+                <span
+                  aria-hidden
+                  className="absolute left-0 top-0 z-10 grid size-8 place-items-center rounded-full bg-[#d8f0ea] text-sm font-bold tabular-nums text-primary-button md:relative md:mx-auto md:ring-4 md:ring-white"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>

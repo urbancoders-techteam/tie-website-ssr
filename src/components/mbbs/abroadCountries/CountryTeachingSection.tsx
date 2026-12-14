@@ -22,23 +22,22 @@ export default function CountryTeachingSection({
     <section
       id="teaching-methodology"
       aria-labelledby="teaching-methodology-heading"
-      className="bg-white py-14 md:py-20"
+      className="scroll-mt-36 bg-white py-10 md:py-14"
     >
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00999e]">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
             {content.eyebrow}
           </p>
           <h2
             id="teaching-methodology-heading"
-            className="mt-3 text-3xl font-bold leading-tight text-[#102941] md:text-4xl"
+            className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl"
           >
             {content.titlePrimary}{" "}
-            <span className="text-[#00999e]">{content.titleAccent}</span>
+            <span className="text-primary-button">{content.titleAccent}</span>
           </h2>
-          <div className="mt-5 h-1 w-14 rounded bg-[#00999e]" />
           {content.intro && (
-            <p className="mt-5 max-w-5xl leading-relaxed text-[#52657a]">
+            <p className="mt-3 max-w-5xl leading-relaxed text-[#455e70]">
               {content.intro}
             </p>
           )}
@@ -48,17 +47,17 @@ export default function CountryTeachingSection({
                 <article
                   key={`${item.title}-${index}`}
                   style={{ top: offset + 56 + index * 12 }}
-                  className="rounded-2xl border border-[#d7e8e7] bg-white p-6 shadow-md sm:p-8 lg:sticky"
+                  className="rounded-2xl border border-[#d7e8e7] bg-white p-6 sm:p-8 lg:sticky"
                 >
-                  <h3 className="text-xl font-bold text-[#007f83] sm:text-2xl">
+                  <h3 className="text-xl font-bold text-primary-button sm:text-2xl">
                     {item.title}
                   </h3>
-                  <p className="mt-4 leading-relaxed text-[#52657a]">
+                  <p className="mt-4 leading-relaxed text-[#455e70]">
                     {item.description}
                   </p>
                   <ModalTrigger
                     variant="custom"
-                    className="mt-6 rounded-lg bg-[#00999e] px-6 py-3 font-semibold text-white hover:bg-[#007f83]"
+                    className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary-button px-6 py-2.5 font-semibold text-white hover:bg-primary-button-hover"
                   >
                     Enquire Now <span aria-hidden>→</span>
                   </ModalTrigger>
@@ -85,13 +84,13 @@ export default function CountryTeachingSection({
                   key={i}
                   className="md:border-r md:border-[#cce6e4] md:pr-5 last:border-0"
                 >
-                  <p className="inline-block rounded-lg bg-[#00999e] px-3 py-1 text-sm font-bold text-white">
+                  <p className="inline-block rounded-full bg-primary-button px-3 py-1 text-sm font-bold text-white">
                     {group.map((y) => y.yearLabel).join(" – ")}
                   </p>
                   {group.map((year, index) => (
                     <div key={`${year.yearLabel}-${index}`} className="mt-3">
                       <h3 className="font-bold text-[#102941]">{year.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-[#52657a]">
+                      <p className="mt-1 text-sm leading-relaxed text-[#455e70]">
                         {year.description}
                       </p>
                     </div>

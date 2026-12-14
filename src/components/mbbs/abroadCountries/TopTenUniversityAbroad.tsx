@@ -131,7 +131,7 @@ export default function TopTenUniversityAbroad({
   const countrySlug = countrySlugs[content.cardWatermarkCode];
   const fees = selected?.stats.find((stat) => /fee|tuition/i.test(stat.label));
   return (
-    <section className="relative bg-white py-14 md:py-20" id="top-universities">
+    <section className="relative scroll-mt-36 bg-white py-10 md:py-14" id="top-universities">
       <div
         id="indiaCriteria"
         className="pointer-events-none absolute left-0 top-0 h-px w-px"
@@ -139,15 +139,14 @@ export default function TopTenUniversityAbroad({
       />
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#00999e]">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
             {content.eyebrow}
           </p>
-          <h2 className="mt-3 text-3xl font-bold leading-tight text-[#102941] md:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl">
             {content.titlePrimary}{" "}
-            <span className="text-[#00999e]">{content.titleAccent}</span>
+            <span className="text-primary-button">{content.titleAccent}</span>
           </h2>
-          <div className="mt-5 h-1 w-14 rounded bg-[#00999e]" />
-          <p className="mt-5 max-w-5xl leading-relaxed text-[#52657a]">
+          <p className="mt-3 max-w-5xl leading-relaxed text-[#455e70]">
             {content.intro}
           </p>
           {selected ? (
@@ -231,7 +230,7 @@ export default function TopTenUniversityAbroad({
                 {countrySlug && (
                   <Link
                     href={`/universities/mbbs/${countrySlug}/${selected.id}`}
-                    className="mt-6 inline-flex items-center gap-3 rounded-lg bg-[#00999e] px-6 py-3 font-semibold text-white transition hover:bg-[#007f83]"
+                    className="mt-6 inline-flex items-center gap-3 rounded-full bg-primary-button px-6 py-3 font-semibold text-white transition hover:bg-primary-button-hover"
                   >
                     Check University Details{" "}
                     <FaChevronRight aria-hidden className="text-xs" />

@@ -6,6 +6,7 @@ import HeadingTypography from "../Heading";
 import { baseUrl } from "@/utils/config";
 import WebinarSlider from "../slider/WebinarSlider";
 import { formatDate } from "@/utils/methods";
+import { toStableMediaUrl } from "@/utils/mediaUrl";
 import EventActions from "./EventActions";
 
 interface EventData {
@@ -26,18 +27,23 @@ const fetchEvents = async (): Promise<EventData[]> => {
       headers: {
         "Content-Type": "application/json",
       },
-      // event.image may be a pre-signed S3 URL; keep ISR window short enough to refresh.
+      // Images are normalized to stable public S3 URLs (signatures stripped).
       next: { revalidate: EVENT_FETCH_REVALIDATE_SECONDS },
     });
 
     if (!res.ok) throw new Error(`Events request failed: ${res.status}`);
     const json = await res.json();
-    return (json?.data || [])?.map((item: any) => ({
-      title: item.title,
-      description: item.description,
-      image: item.image,
-      date: formatDate(item.date),
-    }));
+    return (json?.data || [])
+      ?.map((item: any) => {
+        const image = toStableMediaUrl(item.image) ?? "";
+        return {
+          title: item.title,
+          description: item.description,
+          image,
+          date: formatDate(item.date),
+        };
+      })
+      .filter((item: EventData) => Boolean(item.image));
   } catch (error) {
     console.warn("Home events are currently unavailable.", error);
     return [];

@@ -242,7 +242,7 @@ export const georgiaAbroadEligibilityContent: AbroadEligibilityContent = {
   titleTrail: "for Indian Students",
   subtitle:
     "Requirements for students from India, Nepal, and Bangladesh — based on NMC (India) guidelines, NCEQE (Georgia) standards, and individual university policies.",
-  tabIndian: "IN Indian Students",
+  tabIndian: "Indian Students",
   tabNpbd: "Nepal & Bangladesh",
   indian: [
     {

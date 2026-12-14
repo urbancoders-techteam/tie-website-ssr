@@ -1,6 +1,5 @@
 import UniversityImage from "./UniversityImage";
 import MbbsUniversitySections from "./MbbsUniversitySections";
-import Link from "next/link";
 import ConsultationBanner from "@/components/ConsultationBanner";
 import ModalTrigger from "@/components/ModalTrigger";
 import StudyAbroadUniversityIntro from "./StudyAbroadUniversityIntro";
@@ -81,7 +80,17 @@ export default function UniversityDetailPage({ university }: { university: Unive
         secondaryHref={university.countryHref}
       />
       </>}
-      {isMbbs && <section className="bg-[#0b777b] px-5 py-8 text-center text-white"><h2 className="text-2xl font-bold md:text-3xl">Ready to start your journey?</h2><p className="mx-auto mt-3 max-w-2xl text-white/85">Talk to our team about your study options at {university.name}.</p><div className="mt-6 flex flex-wrap justify-center gap-4"><ModalTrigger variant="custom" className={button} text="Talk to Expert" /><Link href={university.countryHref} className={button}>Explore {university.country}</Link></div></section>}
+      {isMbbs && (
+        <ConsultationBanner
+          id="next-steps"
+          heading="Ready to start"
+          accent="your journey?"
+          description={`Talk to our team about your study options at ${university.name}.`}
+          primaryLabel="Talk to Expert"
+          secondaryLabel={`Explore ${university.country}`}
+          secondaryHref={university.countryHref}
+        />
+      )}
     </>
   );
 }

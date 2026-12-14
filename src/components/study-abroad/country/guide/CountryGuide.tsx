@@ -227,7 +227,7 @@ export default function CountryGuide({
         rows={studyFacts}
       />
 
-      <section id={sectionId("why-study")} aria-labelledby="why-study-title" className="bg-white py-10 md:py-14">
+      <section id={sectionId("why-study")} aria-labelledby="why-study-title" className="scroll-mt-36 bg-white py-10 md:py-14">
         <ContainerWrapper>
           <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14">
             <header>

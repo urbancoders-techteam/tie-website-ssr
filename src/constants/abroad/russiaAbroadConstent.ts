@@ -556,7 +556,7 @@ export const abroadDefaultEligibilityContent: AbroadEligibilityContent = {
   titleTrail: "",
   subtitle:
     "Requirements for students from India, Nepal and Bangladesh - based on NMC guidelines and university requirements.",
-  tabIndian: "IN Indian Students",
+  tabIndian: "Indian Students",
   tabNpbd: "Nepal & Bangladesh",
   indian: [
     {
@@ -661,7 +661,7 @@ export const russiaAbroadEligibilityContent: AbroadEligibilityContent = {
   titleTrail: "",
   subtitle:
     "Requirements for MBBS in Russia for Indian students, Nepali and Bangladeshi aspirants — based on NMC guidelines and university requirements.",
-  tabIndian: "IN Indian Students",
+  tabIndian: "Indian Students",
   tabNpbd: "Nepal & Bangladesh",
   indian: [
     {

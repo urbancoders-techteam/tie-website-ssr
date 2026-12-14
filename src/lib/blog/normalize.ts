@@ -1,4 +1,5 @@
 import type { ApiBlog } from "./types";
+import { toStableMediaUrl } from "@/utils/mediaUrl";
 
 /** Ensures API blog fields are always available on the detail page. */
 export function normalizeApiBlog(raw: Record<string, unknown> | null | undefined): ApiBlog | null {
@@ -8,7 +9,7 @@ export function normalizeApiBlog(raw: Record<string, unknown> | null | undefined
     title: String(raw.title ?? ""),
     description: String(raw.description ?? ""),
     slugUrl: String(raw.slugUrl ?? ""),
-    image: (raw.image as string | null) ?? null,
+    image: toStableMediaUrl((raw.image as string | null) ?? null) ?? null,
     date: raw.date as string | undefined,
     readTime: (raw.readTime as string | null) ?? null,
     categoryId: (raw.categoryId as string | null) ?? null,
