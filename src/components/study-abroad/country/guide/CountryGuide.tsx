@@ -3,7 +3,7 @@
 import FAQSection from "@/components/FAQSection";
 import SectionNav, { SECTION_NAV_HEIGHT } from "@/components/navigation/SectionNav";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -156,16 +156,6 @@ export default function CountryGuide({
   );
   const sectionId = (id: string) => `study-guide-${id}`;
 
-  function section(id: string, children: ReactNode, dark = false) {
-    return (
-      <section
-        id={sectionId(id)}
-        className={`${styles.section} ${dark ? styles.dark : ""} ${styles[`${id}Section`] ?? ""}`}
-      >
-        <ContainerWrapper>{children}</ContainerWrapper>
-      </section>
-    );
-  }
   function cta(text: string) {
     return (
       <ModalTrigger
