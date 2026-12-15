@@ -215,8 +215,9 @@ export const studyAbroadAfterWhatTaksheelaFilmstrip: StudyAbroadFilmstripItem[] 
     icon: "discussions",
   },
   {
-    src: studyAbroadImageUrl + "main-page/diparture-day.jpg",
-    alt: "University campus with historic brick building",
+    // S3 has no diparture-day.jpg / departure-day.jpg (403) — use a public main-page asset.
+    src: studyAbroadImageUrl + "main-page/bachlors-abroad.jpg",
+    alt: "Students preparing to study abroad on departure day",
     label: "Departure Day",
     icon: "departure",
   },
