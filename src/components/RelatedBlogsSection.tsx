@@ -1,131 +1,96 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight, FiBookOpen } from "react-icons/fi";
+import { MdChevronRight } from "react-icons/md";
 import { useRelatedBlogs } from "@/hooks/useRelatedBlogs";
-import { excerptFrom } from "@/lib/blog/map";
+import BlogsCarousel from "@/components/home/BlogsCarousel";
+
+const TEAL = "#00999E";
+const TITLE = "#0B162C";
 
 type Props = {
   id: string;
   titleId?: string;
-  /** Small teal label above the heading, e.g. country or university name. */
-  label: string;
+  /** Kept for call-site compatibility; section uses the home blogs header. */
+  label?: string;
   search: string;
   description?: string;
   emptyDescription?: string;
   className?: string;
+  heading?: string;
 };
 
 export default function RelatedBlogsSection({
   id,
   titleId = `${id}-title`,
-  label,
   search,
-  description = "Explore articles about courses, universities and student life.",
-  emptyDescription = "No related articles available yet. Browse the blog for study guides and student stories.",
+  emptyDescription = "No blogs or newsletters available at the moment.",
   className = "",
+  heading = "Latest Insights on Studying Abroad",
 }: Props) {
   const { posts, loading } = useRelatedBlogs(search);
-  const [lead, ...more] = posts;
+  const visiblePosts = posts.filter((post) => post.image);
 
   return (
     <section
       id={id}
       aria-labelledby={titleId}
-      className={`scroll-mt-36 bg-white py-10 text-[#102941] md:py-14 ${className}`}
+      className={`scroll-mt-36 w-full bg-white py-8 md:py-10 ${className}`}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-y border-[#c5dad6] py-6 sm:py-8">
-          <div className="min-w-0 max-w-2xl">
-            <p className="flex items-center gap-2 text-sm font-semibold text-primary-button">
-              <FiBookOpen aria-hidden className="shrink-0 text-icon-accent" /> {label}
-            </p>
-            <h2 id={titleId} className="mt-2 text-3xl font-bold tracking-tight md:text-[40px]">
-              Related blogs
-            </h2>
-            <p className="mt-2 leading-relaxed text-[#48636c]" role="status">
-              {loading ? "Loading articles…" : lead ? description : emptyDescription}
-            </p>
-          </div>
-          <Link
-            href="/blogs"
-            className="inline-flex min-h-11 items-center gap-3 rounded-full bg-primary-button px-5 py-2.5 font-bold text-white hover:bg-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover"
-          >
-            Explore all blogs <FiArrowRight aria-hidden />
-          </Link>
-        </header>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+        {loading ? (
+          <p className="py-10 text-center text-lg text-slate-600" role="status">
+            Loading articles…
+          </p>
+        ) : visiblePosts.length > 0 ? (
+          <>
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+              <div className="max-w-3xl">
+                <p
+                  className="text-center text-[0.65rem] font-semibold uppercase tracking-[0.28em] sm:text-xs lg:text-left"
+                  style={{ color: TEAL }}
+                >
+                  <span className="opacity-70" aria-hidden>
+                    —
+                  </span>{" "}
+                  BLOGS & NEWSLETTERS{" "}
+                  <span className="opacity-70" aria-hidden>
+                    —
+                  </span>
+                </p>
+                <h2
+                  id={titleId}
+                  className="mt-3 text-balance text-center text-2xl font-bold leading-tight sm:text-3xl md:text-[1.85rem] lg:text-left lg:text-[2rem]"
+                  style={{ color: TITLE }}
+                >
+                  {heading}
+                </h2>
+              </div>
+              <div className="flex justify-center lg:justify-end lg:shrink-0">
+                <Link
+                  href="/blogs"
+                  className="inline-flex items-center gap-0.5 rounded-lg border-2 px-5 py-2.5 text-sm font-semibold transition hover:bg-[#00999E]/5 sm:text-base"
+                  style={{ borderColor: TEAL, color: TEAL }}
+                >
+                  View All
+                  <MdChevronRight className="h-5 w-5" aria-hidden />
+                </Link>
+              </div>
+            </div>
 
-        {lead && (
-          <div className={`mt-7 grid items-start gap-8 ${more.length ? "lg:grid-cols-[1.25fr_1fr]" : "max-w-4xl"}`}>
-            <article>
-              <Link
-                href={lead.slugUrl}
-                className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-button-hover"
-              >
-                {lead.image && (
-                  <div className="relative mb-4 aspect-[5/2] overflow-hidden rounded-xl bg-[#edf5f2]">
-                    <Image
-                      src={lead.image}
-                      alt=""
-                      fill
-                      unoptimized
-                      sizes="(min-width: 1024px) 60vw, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                )}
-                {lead.date && <time className="text-sm text-[#526777]">{lead.date}</time>}
-                <h3 className="mt-1 text-2xl font-bold leading-tight [overflow-wrap:anywhere] group-hover:text-primary-button-hover md:text-3xl">
-                  {lead.title}
-                </h3>
-                {lead.description && (
-                  <p className="mt-2 max-w-prose leading-relaxed text-[#49626b] [overflow-wrap:anywhere]">
-                    {excerptFrom(lead.description, 22)}
-                  </p>
-                )}
-                <span className="mt-3 inline-flex items-center gap-2 font-semibold text-primary-button">
-                  Read article <FiArrowRight aria-hidden className="text-icon-accent" />
-                </span>
-              </Link>
-            </article>
-            {more.length > 0 && (
-              <ul className="divide-y divide-[#c5dad6] border-y border-[#c5dad6]">
-                {more.map((post, index) => (
-                  <li key={post.slugUrl + index}>
-                    <Link
-                      href={post.slugUrl}
-                      className="group flex items-center gap-4 py-4 focus-visible:outline-2 focus-visible:outline-primary-button-hover"
-                    >
-                      {post.image && (
-                        <span className="relative size-16 shrink-0 overflow-hidden rounded-md bg-[#edf5f2]">
-                          <Image
-                            src={post.image}
-                            alt=""
-                            fill
-                            sizes="64px"
-                            unoptimized
-                            className="object-cover"
-                          />
-                        </span>
-                      )}
-                      <div className="min-w-0 flex-1">
-                        {post.date && <time className="text-xs text-[#526777]">{post.date}</time>}
-                        <h3 className="text-lg font-bold leading-snug [overflow-wrap:anywhere] group-hover:text-primary-button-hover">
-                          {post.title}
-                        </h3>
-                        {post.description && (
-                          <p className="mt-1 text-sm leading-relaxed text-[#49626b] [overflow-wrap:anywhere]">
-                            {excerptFrom(post.description, 22)}
-                          </p>
-                        )}
-                      </div>
-                      <FiArrowRight aria-hidden className="shrink-0 text-icon-accent" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <BlogsCarousel posts={visiblePosts} />
+          </>
+        ) : (
+          <div className="py-10 text-center">
+            <p className="text-lg text-slate-600">{emptyDescription}</p>
+            <Link
+              href="/blogs"
+              className="mt-4 inline-flex items-center gap-0.5 text-sm font-semibold transition hover:opacity-80"
+              style={{ color: TEAL }}
+            >
+              Explore all blogs
+              <MdChevronRight className="h-5 w-5" aria-hidden />
+            </Link>
           </div>
         )}
       </div>

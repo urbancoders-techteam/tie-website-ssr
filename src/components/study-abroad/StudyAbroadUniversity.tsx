@@ -1,186 +1,125 @@
 "use client";
+
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
-import Image from "next/image";
 import React, { useState } from "react";
+import SafeImage from "@/components/SafeImage";
+import { webIconsUrl } from "@/utils/config";
 
 interface FeeStructureOption {
   englishProficiencyTest: string;
   approximateAnnualFees: string;
   eligibilityCriteria: string;
   courses: string;
-  file: string | null;
+  file?: string | null;
 }
 
 interface Props {
-  data: {
-    map(
-      arg0: (
-        option: {
-          courses:
-            | string
-            | number
-            | bigint
-            | boolean
-            | React.ReactElement<
-                unknown,
-                string | React.JSXElementConstructor<null>
-              >
-            | Iterable<React.ReactNode>
-            | Promise<
-                | string
-                | number
-                | bigint
-                | boolean
-                | React.ReactPortal
-                | React.ReactElement<
-                    unknown,
-                    string | React.JSXElementConstructor<null>
-                  >
-                | Iterable<React.ReactNode>
-                | null
-                | undefined
-              >
-            | null
-            | undefined;
-        },
-        idx: React.Key | null | undefined
-      ) => React.JSX.Element
-    ): React.ReactNode;
-    find(arg0: (opt: { courses: string }) => boolean): unknown;
-    feeStructure: FeeStructureOption[];
-  };
+  data?: FeeStructureOption[] | null;
 }
 
-const StudyAbroadFeeStructure: React.FC<Props> = ({ data }) => {
-  const nationalityOptions = data || [];
+const CARD_ICONS = {
+  eligibility: `${webIconsUrl}university_2.png`,
+  english: `${webIconsUrl}global_commuication.png`,
+  fees: `${webIconsUrl}money-transfer.png`,
+} as const;
 
+const StudyAbroadFeeStructure: React.FC<Props> = ({ data }) => {
+  const courseOptions = Array.isArray(data) ? data : [];
   const [selected, setSelected] = useState<FeeStructureOption | null>(null);
 
   return (
-    <div className="text-center py-12 px-4">
+    <div className="px-4 py-12 text-center">
       <select
-        className=" w-[400px]  p-3 border border-[#00999e] rounded-md focus:outline-none focus:ring-2 focus:ring-[#00999e]"
+        className="w-[400px] max-w-full rounded-md border border-[#00999e] p-3 focus:outline-none focus:ring-2 focus:ring-[#00999e]"
         onChange={(e) => {
-          const selectedOption = nationalityOptions.find(
-            (opt: { courses: string }) => opt.courses === e.target.value
-          );
-          setSelected(selectedOption as FeeStructureOption | null);
+          const selectedOption =
+            courseOptions.find((opt) => opt.courses === e.target.value) ?? null;
+          setSelected(selectedOption);
         }}
         value={selected?.courses || ""}
       >
         <option value="">Select a course</option>
-        {nationalityOptions.map(
-          (
-            option: {
-              courses:
-                | string
-                | number
-                | bigint
-                | boolean
-                | React.ReactElement<
-                    unknown,
-                    string | React.JSXElementConstructor<null>
-                  >
-                | Iterable<React.ReactNode>
-                | Promise<
-                    | string
-                    | number
-                    | bigint
-                    | boolean
-                    | React.ReactPortal
-                    | React.ReactElement<
-                        unknown,
-                        string | React.JSXElementConstructor<null>
-                      >
-                    | Iterable<React.ReactNode>
-                    | null
-                    | undefined
-                  >
-                | null
-                | undefined;
-            },
-            idx: React.Key | null | undefined
-          ) => (
-            <option key={idx} value={option?.courses as string}>
-              {option.courses}
-            </option>
-          )
-        )}
+        {courseOptions.map((option, idx) => (
+          <option key={`${option.courses}-${idx}`} value={option.courses}>
+            {option.courses}
+          </option>
+        ))}
       </select>
 
       {selected && (
         <>
-          {/* Dashed connector with arrow */}
-          <div className="relative h-10 my-6 flex items-center justify-center">
+          <div className="relative my-6 flex h-10 items-center justify-center">
             <div
-              className="absolute w-px h-full bg-[length:1px_8px] bg-repeat-y bg-gradient-to-b from-[#00999e] to-transparent"
+              className="absolute h-full w-px bg-repeat-y"
               style={{
                 backgroundImage:
                   "linear-gradient(to bottom, #00999E 50%, transparent 50%)",
+                backgroundSize: "1px 8px",
               }}
-            ></div>
+            />
             <ArrowDownwardIcon
-              className="absolute bottom-[-18px] text-icon-accent bg-white rounded-full p-1"
+              className="absolute bottom-[-18px] rounded-full bg-white p-1 text-icon-accent"
               style={{ fontSize: "28px" }}
             />
           </div>
 
-          {/* Card */}
-          <div className="flex  gap-4 flex-wrap">
-            <div className="bg-white border-2 border-[#00999e] rounded-xl flex flex-col justify-center  gap-10 shadow-xl w-[380px] mx-auto p-6 transition-all duration-300 items-center">
-              <Image
-                src={
-                  "https://tied-web-bkt.s3.ap-south-1.amazonaws.com/ChooseUsImg1.svg"
-                }
-                alt="Logo"
-                height={100}
-                width={100}
-              />
+          <div className="flex flex-wrap gap-4">
+            <div className="mx-auto flex w-[380px] max-w-full flex-col items-center justify-center gap-10 rounded-xl border-2 border-[#00999e] bg-white p-6 shadow-xl transition-all duration-300">
+              <div className="relative h-[100px] w-[100px] shrink-0">
+                <SafeImage
+                  src={CARD_ICONS.eligibility}
+                  alt="Eligibility criteria"
+                  fill
+                  className="object-contain"
+                  sizes="100px"
+                />
+              </div>
               <div>
-                <h3 className="text-xl font-semibold text-[#00999e] mb-2">
+                <h3 className="mb-2 text-xl font-semibold text-[#00999e]">
                   Eligibility Criteria
                 </h3>
-
-                <p className="text-sm text-gray-600 mb-4">
-                  {selected?.eligibilityCriteria}
+                <p className="mb-4 text-sm text-gray-600">
+                  {selected.eligibilityCriteria}
                 </p>
               </div>
             </div>
-            <div className="bg-white border-2 border-[#00999e] rounded-xl flex flex-col justify-center  gap-10 shadow-xl w-[380px] mx-auto p-6 transition-all duration-300 items-center">
-              <Image
-                src={
-                  "https://tied-web-bkt.s3.ap-south-1.amazonaws.com/ChooseUsImg2.svg"
-                }
-                alt="Logo"
-                height={100}
-                width={100}
-              />
+
+            <div className="mx-auto flex w-[380px] max-w-full flex-col items-center justify-center gap-10 rounded-xl border-2 border-[#00999e] bg-white p-6 shadow-xl transition-all duration-300">
+              <div className="relative h-[100px] w-[100px] shrink-0">
+                <SafeImage
+                  src={CARD_ICONS.english}
+                  alt="English proficiency test"
+                  fill
+                  className="object-contain"
+                  sizes="100px"
+                />
+              </div>
               <div>
-                <h3 className="text-xl font-semibold text-[#00999e] mb-2">
+                <h3 className="mb-2 text-xl font-semibold text-[#00999e]">
                   English Proficiency Test
                 </h3>
-
-                <p className="text-sm text-gray-600 mb-4">
-                  {selected?.englishProficiencyTest}
+                <p className="mb-4 text-sm text-gray-600">
+                  {selected.englishProficiencyTest}
                 </p>
               </div>
             </div>
-            <div className="bg-white border-2 border-[#00999e] rounded-xl flex flex-col justify-center  gap-10 shadow-xl w-[380px] mx-auto p-6 transition-all duration-300 items-center">
-              <Image
-                src={
-                  "https://tied-web-bkt.s3.ap-south-1.amazonaws.com/ChooseUsImg3.svg"
-                }
-                alt="Logo"
-                height={100}
-                width={100}
-              />
+
+            <div className="mx-auto flex w-[380px] max-w-full flex-col items-center justify-center gap-10 rounded-xl border-2 border-[#00999e] bg-white p-6 shadow-xl transition-all duration-300">
+              <div className="relative h-[100px] w-[100px] shrink-0">
+                <SafeImage
+                  src={CARD_ICONS.fees}
+                  alt="Approximate annual fees"
+                  fill
+                  className="object-contain"
+                  sizes="100px"
+                />
+              </div>
               <div>
-                <h3 className="text-xl font-semibold text-[#00999e] mb-2">
+                <h3 className="mb-2 text-xl font-semibold text-[#00999e]">
                   Approximate Annual Fees (INR)
                 </h3>
-
-                <p className="text-sm text-gray-600 mb-4">
-                  {selected?.approximateAnnualFees}
+                <p className="mb-4 text-sm text-gray-600">
+                  {selected.approximateAnnualFees}
                 </p>
               </div>
             </div>

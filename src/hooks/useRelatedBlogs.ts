@@ -14,16 +14,20 @@ export function useRelatedBlogs(search: string) {
       .then((result) => {
         if (!active) return;
         setPosts(
-          result.blogs.map((blog, index) => {
-            const post = mapApiBlogToPost(blog, index);
-            return {
-              title: post.title,
-              description: blog.description,
-              image: post.image || "",
-              slugUrl: blogHref(blog.slugUrl),
-              date: post.date,
-            };
-          }),
+          result.blogs
+            .map((blog, index) => {
+              const post = mapApiBlogToPost(blog, index);
+              return {
+                title: post.title,
+                description: blog.description,
+                image: post.image || "",
+                slugUrl: blogHref(blog.slugUrl),
+                date: post.date,
+                category: post.category,
+                readTime: post.readTime,
+              };
+            })
+            .filter((post) => post.image),
         );
       })
       .catch(() => {
