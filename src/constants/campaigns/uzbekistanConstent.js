@@ -1,16 +1,17 @@
 import { imageBaseUrl } from "@/utils/config";
 
-// ---------------------- University Images ----------------------
-const tma = `${imageBaseUrl}mbbsCollege/uzbekistan/campaign/university/tma.png`;
-const ssmi = `${imageBaseUrl}mbbsCollege/uzbekistan/campaign/university/ssmi.webp`;
-const asmi = `${imageBaseUrl}mbbsCollege/uzbekistan/campaign/university/asmi.png`;
-const bsmi = `${imageBaseUrl}mbbsCollege/uzbekistan/campaign/university/bsmi.webp`;
-const ksmi = `${imageBaseUrl}mbbsCollege/uzbekistan/campaign/university/ksmi.png`;
-const fsumf = `${imageBaseUrl}mbbsCollege/uzbekistan/campaign/university/fsu.jpeg`;
-const nsmi = `${imageBaseUrl}mbbsCollege/uzbekistan/campaign/university/nsmi.webp`;
-const tsumf = `${imageBaseUrl}mbbsCollege/uzbekistan/campaign/university/tsmu.webp`;
-const usumf = `${imageBaseUrl}mbbsCollege/uzbekistan/campaign/university/usu.webp`;
-const tpmi = `${imageBaseUrl}mbbsCollege/uzbekistan/campaign/university/tpmi.webp`;
+// Public S3 banners under mbbs/abroad/uzbekistan (campaign/university/* paths return 403).
+const uzBanner = (name) =>
+  `${imageBaseUrl}mbbs/abroad/uzbekistan/universityBanner/${encodeURIComponent(`${name}.png`)}`;
+
+const tmaTermez = uzBanner("Termez Branch — Tashkent State Medical University");
+const ssmi = uzBanner("Samarkand State Medical University");
+const asmi = uzBanner("Andijan State Medical Institute");
+const bsmi = uzBanner("Bukhara State Medical Institute");
+const fsumf = uzBanner("Fergana Medical Institute of Public Health");
+const tmaMain = uzBanner("Tashkent Medical Academy (TMA)");
+/** No dedicated public asset yet — reuse flagship campus so UI never shows a broken icon. */
+const uzFallback = tmaMain;
 
 
 // ---------------- Hero (campaign landing) ----------------
@@ -321,8 +322,8 @@ export const UZBEKISTAN_UNIVERSITIES = [
     founded: "2005 (Branch) / 1919 (Main)",
     city: "Termez",
     fees: "$3,500 – $5,000",
-    logoIndex: tma,
-    imageKey: tma,
+    logoIndex: tmaTermez,
+    imageKey: tmaTermez,
   },
   {
     id: "ssmi",
@@ -357,8 +358,8 @@ export const UZBEKISTAN_UNIVERSITIES = [
     founded: "~1976",
     city: "Nukus",
     fees: "$3,000 – $4,000",
-    logoIndex: ksmi,
-    imageKey: ksmi,
+    logoIndex: uzFallback,
+    imageKey: uzFallback,
   },
   {
     id: "fsumf",
@@ -375,8 +376,8 @@ export const UZBEKISTAN_UNIVERSITIES = [
     founded: "2019",
     city: "Namangan",
     fees: "$3,000 – $4,500",
-    logoIndex: nsmi,
-    imageKey: nsmi,
+    logoIndex: uzFallback,
+    imageKey: uzFallback,
   },
   {
     id: "tsumf",
@@ -384,8 +385,8 @@ export const UZBEKISTAN_UNIVERSITIES = [
     founded: "1919",
     city: "Tashkent",
     fees: "$4,000 – $6,000",
-    logoIndex: tsumf,
-    imageKey: tsumf,
+    logoIndex: tmaMain,
+    imageKey: tmaMain,
   },
   {
     id: "usumf",
@@ -393,8 +394,8 @@ export const UZBEKISTAN_UNIVERSITIES = [
     founded: "1992",
     city: "Urgench",
     fees: "$3,000 – $4,000",
-    logoIndex: usumf,
-    imageKey: usumf,
+    logoIndex: uzFallback,
+    imageKey: uzFallback,
   },
   {
     id: "tpmi",
@@ -402,8 +403,8 @@ export const UZBEKISTAN_UNIVERSITIES = [
     founded: "1972",
     city: "Tashkent",
     fees: "$3,500 – $5,500",
-    logoIndex: tpmi,
-    imageKey: tpmi,
+    logoIndex: uzFallback,
+    imageKey: uzFallback,
   },
 ];
 

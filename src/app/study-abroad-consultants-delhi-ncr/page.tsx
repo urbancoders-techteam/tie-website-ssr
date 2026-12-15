@@ -4,7 +4,6 @@ import Milestones from "@/components/study-abroad/Milestones";
 import Roadmap from "@/components/study-abroad/WorlClassEducationAssist";
 import TwoColumnContent from "@/components/TwoColumnContent";
 import FAQSection, { type FAQItem } from "@/components/FAQSection";
-import { studyAbroadImageUrl } from "@/utils/config";
 import { cardData, delhiNCRFAQ } from "@/constants/delhi-ncr";
 import React from "react";
 import ContainerWrapper from "@/components/ContainerWrapper";
@@ -135,7 +134,7 @@ export default function page() {
         <TwoColumnContent
          heading="Start Your Study Abroad Application with Confidence"
          headingAs="h2"
-          imageUrl={studyAbroadImageUrl + "explore-delhi.jpg"}
+          imageUrl="/images/photos8.jpg"
           bgColor={false}
           reverse={false}
         description={
