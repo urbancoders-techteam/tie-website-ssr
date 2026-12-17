@@ -5,7 +5,9 @@ import OtherDestinationsAbroad from "@/components/mbbs/abroadCountries/OtherDest
 import RelatedBlogsAbroad from "@/components/mbbs/abroadCountries/RelatedBlogsAbroad";
 import DocumentsRequiredAbroad from "@/components/mbbs/abroadCountries/DocumentsRequiredAbroad";
 
-import CustomAbroadHero from "@/components/custom-component/CustomAbroadHero";
+import SplitBanner, { splitBannerButtonClass } from "@/components/SplitBanner";
+import ModalTrigger from "@/components/ModalTrigger";
+import Link from "next/link";
 import CommonFearsSection from "@/components/mbbs/abroadCountries/CommonFearsSection";
 import AdmissionProcessAbroad from "@/components/mbbs/abroadCountries/AdmissionProcessAbroad";
 import EligibilityCriteraAbroad from "@/components/mbbs/abroadCountries/EligibilityCriteraAbroad";
@@ -16,7 +18,6 @@ import QuickFactsAbroad from "@/components/mbbs/abroadCountries/QuickFactsAbroad
 import ConsiderBeforeAbroad from "@/components/mbbs/abroadCountries/ConsiderBeforeAbroad";
 import CompleteComparissionAbroad from "@/components/mbbs/abroadCountries/CompleteComparissionAbroad";
 import CostBreakdownAbroad from "@/components/mbbs/abroadCountries/CostBreakdownAbroad";
-import RulesAndComplainsAbroad from "@/components/mbbs/abroadCountries/RulesAndComplainsAbroad";
 import MbbsSylabusAbroad from "@/components/mbbs/abroadCountries/MbbsSylabusAbroad";
 import OurStoriesAbroad from "@/components/mbbs/abroadCountries/OurStoriesAbroad";
 import AccomodationAndClimateAbroad from "@/components/mbbs/abroadCountries/AccomodationAndClimateAbroad";
@@ -45,16 +46,6 @@ const COUNTRY_TITLE_BY_SLUG: Record<string, string> = {
   uzbekistan: "Uzbekistan",
 };
 
-function getShortDescription(text: string, maxLength = 260) {
-  if (text.length <= maxLength) return text;
-  const clipped = text.slice(0, maxLength);
-  const lastSpace = clipped.lastIndexOf(" ");
-  if (lastSpace > 0) {
-    return `${clipped.slice(0, lastSpace).trimEnd()}...`;
-  }
-  return `${clipped.trimEnd()}...`;
-}
-
 export default function Page() {
   const params = useParams();
   const slug = params?.slug as string;
@@ -70,35 +61,33 @@ export default function Page() {
   const countryTitle = COUNTRY_TITLE_BY_SLUG[slugLower] ?? slug;
   const country = { title: countryTitle, path: `/mbbs/abroad/${slugLower}` };
   const heroBackgroundImage = abroadCopy.hero.backgroundImage;
-  const heroRightStat = abroadCopy.hero.rightStat ?? {
-    value: "100000+",
-    subtitle: `Students currently pursuing MBBS in ${countryTitle}`,
-  };
 
   return (
     <>
-      <CustomAbroadHero
-        backgroundImage={heroBackgroundImage ?? undefined}
-        backgroundImageAlt={`${countryTitle} university`}
+      <SplitBanner
         eyebrow={abroadCopy.hero.eyebrow}
-        title={<AbroadHeroHeadline headline={abroadCopy.hero.headline} />}
-        description={
-          abroadCopy.hero.descriptionMaxLength
-            ? getShortDescription(abroadCopy.hero.description, abroadCopy.hero.descriptionMaxLength)
-            : abroadCopy.hero.description
+        title={
+          <AbroadHeroHeadline
+            headline={abroadCopy.hero.headline}
+            accentClassName="text-[#00B2B8]"
+          />
         }
-        primaryCta={{
-          kind: "modal",
-          text: abroadCopy.hero.cta.primaryText,
-        }}
-        secondaryCta={{
-          kind: "link",
-          text: abroadCopy.hero.cta.secondaryText,
-          href: abroadCopy.hero.cta.secondaryHref,
-        }}
-        quickStats={abroadCopy.hero.quickStats}
-        rightStat={heroRightStat}
-        showRegisterForm
+        image={heroBackgroundImage}
+        fallbackSrc="/images/universityViewBanner.png"
+        imageAlt={`${countryTitle} university`}
+        stats={abroadCopy.hero.quickStats}
+        actions={
+          <>
+            <ModalTrigger
+              text={abroadCopy.hero.cta.primaryText}
+              variant="custom"
+              className={splitBannerButtonClass}
+            />
+            <Link href={abroadCopy.hero.cta.secondaryHref} className={splitBannerButtonClass}>
+              {abroadCopy.hero.cta.secondaryText}
+            </Link>
+          </>
+        }
       />
 
       <AbroadSectionNav />
@@ -111,7 +100,6 @@ export default function Page() {
       <DocumentsRequiredAbroad country={country} />
       <TopTenUniversityAbroad content={abroadCopy.topUniversities} />
       <ConsiderBeforeAbroad content={abroadCopy.consider} />
-      <RulesAndComplainsAbroad content={abroadCopy.regulatory} />
       <CostBreakdownAbroad content={abroadCopy.cost} />
       <IntakePeriodAbroad content={abroadCopy.intake} />
 

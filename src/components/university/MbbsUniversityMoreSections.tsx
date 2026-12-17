@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import FAQSection from "@/components/FAQSection";
 import GlanceSection from "@/components/GlanceSection";
@@ -10,27 +10,11 @@ import WhyChooseTaksheelaAbroad from "@/components/mbbs/abroadCountries/WhyChoos
 import { GuideTestimonials } from "@/components/study-abroad/country/guide/GuideMoreSections";
 import { getAbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
 import { universityDetailSample } from "@/constants/university/detailContent";
-import UniversityImage from "./UniversityImage";
 import type { UniversityDetail } from "./UniversityDetailPage";
 
 const wrap = "mx-auto max-w-7xl px-4 sm:px-6";
 const heading = "text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl";
 const sectionPad = "scroll-mt-36 py-10 md:py-14";
-
-const accommodation = [
-  {
-    title: "Location & Amenities",
-    text: "Explore accommodation options, facilities and travel arrangements with our counsellors before making your plans.",
-  },
-  {
-    title: "Food & Kitchen",
-    text: "Ask about kitchen access, meal options and nearby shops when choosing your accommodation.",
-  },
-  {
-    title: "Safety & Security",
-    text: "Check the security arrangements and support available at your chosen accommodation.",
-  },
-];
 
 const studentLife = [
   {
@@ -65,7 +49,6 @@ export default function MbbsUniversityMoreSections({
 }: {
   university: UniversityDetail;
 }) {
-  const [hostelTab, setHostelTab] = useState(0);
   const lifeRef = useRef<HTMLDivElement>(null);
   const copy = getAbroadFullPageCopy(university.country.toLowerCase());
   const scrollLife = (direction: number) => {
@@ -108,57 +91,6 @@ export default function MbbsUniversityMoreSections({
           }))}
         tableCaption={`${university.name} city glance`}
       />
-
-      <section id="hostel" className={`${sectionPad} bg-white`}>
-        <div className={wrap}>
-          <header className="max-w-3xl">
-            <h2 className={heading}>
-              Hostel &amp; Accommodation at{" "}
-              <span className="text-primary-button">{university.name}</span>
-            </h2>
-            <p className="mt-3 leading-relaxed text-[#455e70]">
-              Explore accommodation options and the facilities to consider when
-              planning your stay.
-            </p>
-          </header>
-          <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_1.4fr_1.4fr]">
-            <div
-              className="flex flex-col gap-3 rounded-2xl border border-[#c7e1dc] bg-[#eff8f5] p-4"
-              role="tablist"
-              aria-label="Accommodation information"
-            >
-              {accommodation.map((item, index) => (
-                <button
-                  key={item.title}
-                  type="button"
-                  role="tab"
-                  aria-selected={hostelTab === index}
-                  onClick={() => setHostelTab(index)}
-                  className={`rounded-full px-4 py-3 text-left font-semibold transition ${
-                    hostelTab === index
-                      ? "bg-primary-button text-white"
-                      : "bg-white text-[#102941] hover:bg-[#e4f4ef]"
-                  }`}
-                >
-                  {item.title}
-                </button>
-              ))}
-            </div>
-            <div className="relative min-h-[260px] overflow-hidden rounded-2xl bg-[#102941]">
-              <UniversityImage
-                src={university.image}
-                sizes="(max-width: 1024px) 100vw, 33vw"
-              />
-            </div>
-            <div
-              role="tabpanel"
-              className="flex min-h-[240px] items-center rounded-2xl border border-[#cddedb] bg-[#f7fbfa] p-7 text-lg leading-relaxed text-[#455e70]"
-            >
-              {accommodation[hostelTab].text}
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section id="student-life" className={`${sectionPad} bg-[#f2f7f5]`}>
         <div className={`${wrap} grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr]`}>

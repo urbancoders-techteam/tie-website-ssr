@@ -32,7 +32,6 @@ const tabs = [
   ["Syllabus", "mbbs-syllabus-heading"],
   ["Universities", "top-universities"],
   ["City Glance", "city-glance"],
-  ["Hostel", "hostel"],
   ["Student Life", "student-life"],
   ["Testimonials", "student-testimonials"],
   ["Climate", "university-climate"],

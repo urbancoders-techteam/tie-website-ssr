@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Slider from "react-slick";
 import Image from "next/image";
-import Link from "next/link";
+import BannerPill from "@/components/BannerPill";
 import ContainerWrapper from "../ContainerWrapper";
 import ModalTrigger from "@/components/ModalTrigger";
 import { baseUrl } from "@/utils/config";
@@ -141,21 +141,9 @@ function BannerSlide({ item, priority = false }: { item: BannerItem; priority?: 
       <div className="relative flex min-h-[620px] items-end px-0 pb-12 pt-[270px] sm:min-h-[660px] sm:pt-[300px] md:min-h-[var(--home-banner-height,calc(100dvh-280px))] md:items-center md:py-8">
         <ContainerWrapper className="w-full">
           <div className="relative w-full min-w-0 md:w-[53%] lg:w-[48%]">
-              {item.href ? (
-                <Link
-                  href={item.href}
-                  aria-label={`Explore ${category}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#00999E]/20 bg-white/75 px-4 py-1.5 text-xs font-bold tracking-wide text-[#007c80] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00999E]"
-                >
-                  <span className="inline-block h-2 w-2 rounded-full bg-[#00B2B8]" />
-                  {category}
-                </Link>
-              ) : (
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#00999E]/20 bg-white/75 px-4 py-1.5 text-xs font-bold tracking-wide text-[#007c80]">
-                  <span className="inline-block h-2 w-2 rounded-full bg-[#00B2B8]" />
-                  {category}
-                </div>
-              )}
+              <BannerPill href={item.href} ariaLabel={item.href ? `Explore ${category}` : undefined}>
+                {category}
+              </BannerPill>
 
               <div className="mt-4">
                 <BannerHeroTitle title={item.title} />

@@ -19,7 +19,7 @@ import ModalTrigger from "@/components/ModalTrigger";
 import GlanceSection from "@/components/GlanceSection";
 import RelatedBlogsSection from "@/components/RelatedBlogsSection";
 import StudyAbroadOverview from "@/components/study-abroad/StudyAbroadOverview";
-import TwoColumnContent from "@/components/TwoColumnContent";
+import SplitBanner, { splitBannerButtonClass } from "@/components/SplitBanner";
 import LetsStart from "@/components/immersion/LetsStart";
 import Places from "../Places";
 import {
@@ -172,18 +172,24 @@ export default function CountryGuide({
       className={styles.page}
       style={{ ["--guide-scroll-offset" as string]: `${offset + SECTION_NAV_HEIGHT + 8}px` }}
     >
-      <TwoColumnContent
-        heading={data.info?.title ?? `Study in ${country}`}
-        headingAs="h1"
-        imageUrl={data.info?.image ?? ""}
-        bgColor={false}
-        reverse
-        description={
+      <SplitBanner
+        eyebrow="Study Abroad"
+        title={data.info?.title ?? `Study in ${country}`}
+        description={data.info?.content}
+        image={data.info?.image}
+        fallbackSrc="/images/universityViewBanner.png"
+        imageAlt={data.info?.title ?? `Study in ${country}`}
+        actions={
           <>
-            <p>{data.info?.content}</p>
-            <div className="mt-6">
-              <ModalTrigger className="text-white" />
-            </div>
+            <ModalTrigger
+              variant="custom"
+              text="Free Consultation"
+              aria-label="Book a free consultation"
+              className={splitBannerButtonClass}
+            />
+            <Link href={`#${sectionId("universities")}`} className={splitBannerButtonClass}>
+              Explore Universities
+            </Link>
           </>
         }
       />

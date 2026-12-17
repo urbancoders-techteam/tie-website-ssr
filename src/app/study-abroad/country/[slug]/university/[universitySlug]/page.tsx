@@ -5,6 +5,7 @@ import ContainerWrapper from "@/components/ContainerWrapper";
 import HeadingTypography from "@/components/Heading";
 import LetsStart from "@/components/immersion/LetsStart";
 import ModalTrigger from "@/components/ModalTrigger";
+import SplitBanner, { splitBannerButtonClass } from "@/components/SplitBanner";
 import StudyAbroadFeeStructure from "@/components/study-abroad/StudyAbroadUniversity";
 import TestPackages from "@/components/test/TestPackages";
 import { baseUrl, imageBaseUrl, studyAbroadImageUrl } from "@/utils/config";
@@ -137,25 +138,22 @@ export default function UniversityDetailPage() {
   ];
   return (
     <>
-      {/* Banner */}
-      <div
-        className="relative bg-cover h-[80vh] bg-center w-full mb-10"
-        style={{
-          backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(${university.bgBanner})`,
-        }}
-      >
-        <ContainerWrapper>
-          <div className="flex  items-center justify-center w-full h-[80vh]  px-4">
-            {/* Left Side (Text + CTA) */}
-            <div className="w-full text-white text-center md:text-left">
-              <span className="text-4xl font-bold">{university?.name}</span>
-
-              {/* CTA button */}
-              <ModalTrigger />
-            </div>
-          </div>
-        </ContainerWrapper>
-      </div>
+      <SplitBanner
+        eyebrow={`Study Abroad · ${slug}`}
+        title={university?.name}
+        description={[university?.location, university?.type].filter((item) => item && item !== "N/A").join(" · ")}
+        image={university?.bgBanner}
+        fallbackSrc="/images/universityViewBanner.png"
+        imageAlt={university?.name || "University"}
+        actions={
+          <ModalTrigger
+            variant="custom"
+            text="Free Consultation"
+            aria-label="Book a free consultation"
+            className={splitBannerButtonClass}
+          />
+        }
+      />
 
       {/* University Details */}
       <ContainerWrapper className="py-12">

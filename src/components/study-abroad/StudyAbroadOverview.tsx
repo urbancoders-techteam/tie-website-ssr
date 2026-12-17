@@ -82,11 +82,8 @@ export default function StudyAbroadOverview({
                 {primaryLink.label} <FiArrowRight aria-hidden />
               </a>
               {secondaryLink && (
-                <a
-                  href={secondaryLink.href}
-                  className="font-semibold text-primary-button underline underline-offset-4 hover:text-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-4"
-                >
-                  {secondaryLink.label}
+                <a href={secondaryLink.href} className={overviewActionClass}>
+                  {secondaryLink.label} <FiArrowRight aria-hidden />
                 </a>
               )}
             </div>

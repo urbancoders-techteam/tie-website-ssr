@@ -10,17 +10,50 @@
   --color-icon-accent: #007c80;
   --color-primary-button: #00999e;
   --color-primary-button-hover: #007c80;
+
+  /* Readable type scale. Labels and body copy were sitting at 12–14px. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.6;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.7;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.6;
 }
 
 * {
   font-family: "Nunito", sans-serif;
 }
 
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
 body {
   font-family: "Nunito", sans-serif;
   font-optical-sizing: auto;
+  font-size: 1.0625rem;
+  line-height: 1.7;
   font-weight: 400;
   font-style: normal;
+  color: #24343c;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+p,
+li {
+  line-height: 1.7;
 }
 
 /* globals.css */
