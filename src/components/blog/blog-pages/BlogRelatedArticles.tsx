@@ -1,7 +1,7 @@
 import { blogHref } from "@/lib/blog/map";
 import type { ApiBlog } from "@/lib/blog/types";
 import { formatDate } from "@/utils/methods";
-import Image from "next/image";
+import SafeImage from "@/components/SafeImage";
 import Link from "next/link";
 import { MdDescription } from "react-icons/md";
 
@@ -50,13 +50,12 @@ export default function BlogRelatedArticles({
               >
                 <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-slate-100 sm:h-[3.75rem] sm:w-[3.75rem]">
                   {blog.image ? (
-                    <Image
+                    <SafeImage
                       src={blog.image}
                       alt=""
                       fill
                       className="object-cover transition duration-300 group-hover:scale-105"
                       sizes="60px"
-                      unoptimized
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#0B162C] via-[#174D5A] to-[#00999E] px-1 text-center text-[0.55rem] font-extrabold uppercase leading-tight tracking-wide text-white">

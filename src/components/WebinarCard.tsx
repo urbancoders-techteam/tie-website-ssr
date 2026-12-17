@@ -2,8 +2,8 @@
 
 import { Icon } from "@iconify/react";
 import moment from "moment";
-import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import SafeImage from "@/components/SafeImage";
 
 interface WebinarCardProps {
   data: {
@@ -50,12 +50,12 @@ const WebinarCard: React.FC<WebinarCardProps> = ({
     >
       <div>
         <div className="relative w-full h-60">
-          <Image
+          <SafeImage
             src={data?.image}
-            alt="event"
+            alt={data?.title || "Event"}
             fill
-            unoptimized
             className="object-cover rounded-t-lg"
+            sizes="360px"
           />
         </div>
 

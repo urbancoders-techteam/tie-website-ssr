@@ -6,6 +6,7 @@ import HeadingTypography from "../Heading";
 import { baseUrl } from "@/utils/config";
 import WebinarSlider from "../slider/WebinarSlider";
 import { formatDate } from "@/utils/methods";
+import { toStableMediaUrl } from "@/utils/mediaUrl";
 import EventActions from "./EventActions";
 
 interface EventData {
@@ -25,7 +26,7 @@ const fetchEvents = async (): Promise<EventData[]> => {
       headers: {
         "Content-Type": "application/json",
       },
-      // event.image may be a pre-signed S3 URL; keep ISR window short enough to refresh.
+      // Signatures are stripped below, so the cached payload can outlive the S3 URL.
       next: { revalidate: EVENT_FETCH_REVALIDATE_SECONDS },
     });
 
@@ -33,7 +34,7 @@ const fetchEvents = async (): Promise<EventData[]> => {
     return (json?.data || [])?.map((item: any) => ({
       title: item.title,
       description: item.description,
-      image: item.image,
+      image: toStableMediaUrl(item.image) ?? "",
       date: formatDate(item.date),
     }));
   } catch (error) {

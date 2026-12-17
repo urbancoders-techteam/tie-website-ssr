@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import SafeImage from "@/components/SafeImage";
 
 const TEAL = "#00999E";
 const TITLE = "#0B162C";
@@ -47,13 +47,12 @@ export default function BlogsCarousel({ posts }: { posts: BlogPostHome[] }) {
               className="group flex w-[min(88vw,340px)] shrink-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-1 hover:border-[#00999E] hover:shadow-[0_12px_40px_-16px_rgba(0,153,158,0.35)] lg:w-[min(32vw,360px)]"
             >
               <Link href={href} className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-slate-100">
-                <Image
+                <SafeImage
                   src={post.image}
                   alt={post.title}
                   fill
                   className="object-cover transition duration-300 ease-out group-hover:scale-[1.02]"
                   sizes="(max-width: 1024px) 88vw, 360px"
-                  unoptimized
                 />
               </Link>
               <div className="flex flex-1 flex-col p-4 sm:p-5">

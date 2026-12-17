@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { MdAccessTime, MdArrowForward } from "react-icons/md";
 
+import SafeImage from "@/components/SafeImage";
 import type { BlogPost } from "@/lib/blog/types";
 
 export default function BlogCard({
@@ -22,13 +22,12 @@ export default function BlogCard({
       <Link href={post.href} className="block">
         {post.image ? (
           <div className={`relative w-full overflow-hidden bg-slate-100 ${imageHeight}`}>
-            <Image
+            <SafeImage
               src={post.image}
               alt={post.title}
               fill
               className="object-cover transition duration-500 group-hover:scale-105"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              unoptimized
             />
           </div>
         ) : (
