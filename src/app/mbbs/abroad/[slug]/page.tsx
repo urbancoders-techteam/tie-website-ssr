@@ -21,7 +21,6 @@ import CostBreakdownAbroad from "@/components/mbbs/abroadCountries/CostBreakdown
 import MbbsSylabusAbroad from "@/components/mbbs/abroadCountries/MbbsSylabusAbroad";
 import OurStoriesAbroad from "@/components/mbbs/abroadCountries/OurStoriesAbroad";
 import AccomodationAndClimateAbroad from "@/components/mbbs/abroadCountries/AccomodationAndClimateAbroad";
-import KeyFactsAbroad from "@/components/mbbs/abroadCountries/KeyFactsAbroad";
 import ScholarshipsAbroad from "@/components/mbbs/abroadCountries/ScholarshipsAbroad";
 import EducationLoanAbroad from "@/components/mbbs/abroadCountries/EducationLoanAbroad";
 import CareerOpportunitiesAbroad from "@/components/mbbs/abroadCountries/CareerOpportunitiesAbroad";
@@ -111,7 +110,6 @@ export default function Page() {
       <OtherDestinationsAbroad currentSlug={slugLower} />
       <RelatedBlogsAbroad country={countryTitle} />
       <AccomodationAndClimateAbroad content={abroadCopy.accommodation} />
-      <KeyFactsAbroad content={abroadCopy.keyFacts} sectionSlug={slugLower} />
       <ScholarshipsAbroad content={abroadCopy.scholarships} sectionSlug={slugLower} />
       <EducationLoanAbroad content={abroadCopy.educationLoan} sectionSlug={slugLower} />
 

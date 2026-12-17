@@ -6,6 +6,13 @@ import { useStickyChromeOffset } from "@/hooks/useStickyChromeOffset";
 
 export const SECTION_NAV_HEIGHT = 45;
 
+/** Land on the section, not a heading inside it, so the eyebrow stays visible. */
+function scrollAnchor(id: string) {
+  const node = document.getElementById(id);
+  if (!node) return null;
+  return node.closest("section") ?? node;
+}
+
 type SectionNavProps = {
   label: string;
   items: readonly { id: string; label: string }[];
@@ -34,10 +41,10 @@ export default function SectionNav({
     let frame = 0;
     const update = () => {
       frame = 0;
-      const threshold = top + SECTION_NAV_HEIGHT + 50;
+      const threshold = top + SECTION_NAV_HEIGHT + 24;
       let current = items[0]?.id;
       for (const { id } of items) {
-        const target = document.getElementById(id);
+        const target = scrollAnchor(id);
         if (target && target.getBoundingClientRect().top <= threshold)
           current = id;
       }
@@ -77,7 +84,7 @@ export default function SectionNav({
                 event.altKey
               )
                 return;
-              const target = document.getElementById(id);
+              const target = scrollAnchor(id);
               if (!target) return;
               event.preventDefault();
               if (onNavigate) {
@@ -93,8 +100,7 @@ export default function SectionNav({
                   target.getBoundingClientRect().top +
                   window.scrollY -
                   top -
-                  SECTION_NAV_HEIGHT -
-                  8,
+                  SECTION_NAV_HEIGHT,
                 behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
                   .matches
                   ? "auto"

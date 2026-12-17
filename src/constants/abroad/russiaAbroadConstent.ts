@@ -893,6 +893,11 @@ export const russiaAbroadAdmissionProcessContent: AbroadAdmissionProcessContent 
 
 // --- Consider before choosing (ConsiderBeforeAbroad) --------------------------------
 
+export type AbroadConsiderPoint = {
+  title: string;
+  description: string;
+};
+
 export type AbroadConsiderBeforeContent = {
   eyebrow: string;
   title: string;
@@ -901,30 +906,50 @@ export type AbroadConsiderBeforeContent = {
   advantages: string[];
   challengesTitle: string;
   challenges: string[];
+  /** When set, these titled points replace the advantages and challenges lists. */
+  points?: AbroadConsiderPoint[];
 };
 
 export const russiaAbroadConsiderBeforeContent: AbroadConsiderBeforeContent = {
   eyebrow: "Honest assessment",
-  title: "Things to Consider Before Choosing Russia",
+  title: "Things to Consider While Applying for MBBS in Russia",
   subtitle:
-    "An unbiased view of the genuine advantages and real challenges — so you make a fully informed decision.",
+    "While planning to pursue an MBBS in Russia, consider the key details and factors that influence your decision and help you prepare for the journey ahead. Here are some major points to consider while planning your MBBS abroad in Russia:",
   advantagesTitle: "Strong Advantages",
-  advantages: [
-    "MBBS fees in Russia for Indian students are often 3–5× lower than Indian private medical colleges, with state-subsidised tuition at many public universities.",
-    "No donation or capitation — merit-based admission to universities listed under NMC's current guidelines.",
-    "50+ NMC-compliant options; degrees recognised for FMGE/NExT when other requirements are met.",
-    "100000+ Indian students in Russia (MEA parliamentary data, 2025) — established peer communities in major cities.",
-    "English-medium 6-year programmes structured to align with NMC norms for abroad MBBS.",
-    "Long clinical tradition and exposure in large teaching hospitals for hands-on training.",
-  ],
+  advantages: [],
   challengesTitle: "Genuine Challenges",
-  challenges: [
-    "Cold winters, especially in northern cities — a real lifestyle adjustment for students from warmer regions.",
-    "Overall FMGE pass rate for graduates from Russia was ~29.5% in 2024 — outcomes vary significantly by university and preparation.",
-    "Russian language becomes essential for patient interaction in clinical years (typically Years 3–6).",
-    "Syllabus and exam patterns differ from Indian boards — disciplined self-study and licensing-focused prep matter.",
-    "Tuition and living costs in foreign currency — families should plan for exchange-rate movement.",
-    "Distance from home and cultural adaptation; MBBS abroad is a multi-year commitment, not a shortcut.",
+  challenges: [],
+  points: [
+    {
+      title: "NMC Guidelines for Indian Students",
+      description:
+        "According to the latest guidelines from India's National Medical Commission (NMC), the MBBS course must be fully taught in English with a duration of at least 54 months (4.5 years), followed by a year of clinical experience as an internship (without taking a drop in between).",
+    },
+    {
+      title: "Learn About Geographical Differences",
+      description:
+        "Russia has a colder climate than India's relatively overall tropical climate. Culturally speaking, Russia has a more reserved cultural environment than India's socially driven atmosphere. Learning basic Russian will help in daily interactions with locals and patients during the clinical rotations (internship).",
+    },
+    {
+      title: "Validity of the MBBS Degree",
+      description:
+        "According to the NMC, all Indian MBBS graduates must have degrees recognised by the Russian government as a “Primary Medical Qualification”, allowing them to register in Russia and appear for the medical licensing examination in India.",
+    },
+    {
+      title: "Accreditation List for the University",
+      description:
+        "Verifying whether the shortlisted universities are listed in the World Directory of Medical Schools (WDOMS) and recognised by the ECFMG can help Indian students who might pursue their further medical education (postgraduate) or careers in other countries after graduation.",
+    },
+    {
+      title: "Entrance Exams & Eligibility",
+      description:
+        "Many Russian universities do not require an international student to clear an entrance exam for an MBBS course. However, all Indian applicants must have a NEET-UG qualification (valid for 3 years) and meet the eligibility criteria.",
+    },
+    {
+      title: "Financial Considerations",
+      description:
+        "It is important to evaluate the overall cost of education to pursue the MBBS in Russia, which includes accommodation and general living expenses. Please note that the cost of living varies across Russian cities; some offer cost-effective living with fairly good living standards.",
+    },
   ],
 };
 
@@ -978,11 +1003,6 @@ export const russiaAbroadCostBreakdownContent: AbroadCostBreakdownContent = {
   tuitionColSixYear: "6-Year Total",
   tuitionRows: [
     {
-      university: "Sechenov University",
-      annualTuition: "~$10,000 (₹8.4L)",
-      sixYearTotal: "~₹50L",
-    },
-    {
       university: "Kazan State Medical University (KSMU)",
       annualTuition: "~$5,650 (₹4.7L)",
       sixYearTotal: "~₹28–42L",
@@ -993,6 +1013,21 @@ export const russiaAbroadCostBreakdownContent: AbroadCostBreakdownContent = {
       sixYearTotal: "~₹45–52L",
     },
     {
+      university: "Russian National Research Medical University",
+      annualTuition: "~$8,800 (₹7.3L)",
+      sixYearTotal: "~₹50L",
+    },
+    {
+      university: "Moscow State Medical University",
+      annualTuition: "~₹4–5.5L",
+      sixYearTotal: "~₹24–33L",
+    },
+    {
+      university: "Sechenov University",
+      annualTuition: "~$10,000 (₹8.4L)",
+      sixYearTotal: "~₹50L",
+    },
+    {
       university: "Northern State Medical University (NSMU)",
       annualTuition: "~₹3–4L",
       sixYearTotal: "~₹18–24L",
@@ -1001,6 +1036,21 @@ export const russiaAbroadCostBreakdownContent: AbroadCostBreakdownContent = {
       university: "Tver State Medical University",
       annualTuition: "~₹3.5–4.5L",
       sixYearTotal: "~₹21–27L",
+    },
+    {
+      university: "Saint Petersburg State Pediatric Medical University",
+      annualTuition: "~$6,100 (₹5.0L)",
+      sixYearTotal: "~₹44L",
+    },
+    {
+      university: "Bashkir State Medical University",
+      annualTuition: "~$4,500 (₹3.7L)",
+      sixYearTotal: "~₹34L",
+    },
+    {
+      university: "Irkutsk State Medical University",
+      annualTuition: "~$4,300 (₹3.6L)",
+      sixYearTotal: "~₹33L",
     },
   ],
   livingTableTitle: "Living Expense",
@@ -1013,19 +1063,49 @@ export const russiaAbroadCostBreakdownContent: AbroadCostBreakdownContent = {
       annual: "₹36,000–72,000",
     },
     {
-      item: "Food (Indian mess + groceries)",
-      monthly: "₹4,000–7,000",
-      annual: "₹48,000–84,000",
+      item: "Indian mess",
+      monthly: "₹2,500–4,500",
+      annual: "₹30,000–54,000",
     },
     {
-      item: "Local transport & mobile",
-      monthly: "₹1,500–3,000",
-      annual: "₹18,000–36,000",
+      item: "Groceries",
+      monthly: "₹1,500–2,500",
+      annual: "₹18,000–30,000",
     },
     {
-      item: "Winter clothing & misc.",
-      monthly: "₹2,000–4,000 (avg.)",
-      annual: "₹24,000–48,000",
+      item: "Local transport",
+      monthly: "₹1,000–2,000",
+      annual: "₹12,000–24,000",
+    },
+    {
+      item: "Mobile & internet",
+      monthly: "₹500–1,000",
+      annual: "₹6,000–12,000",
+    },
+    {
+      item: "Winter clothing",
+      monthly: "₹800–1,500",
+      annual: "₹9,600–18,000",
+    },
+    {
+      item: "Books & study supplies",
+      monthly: "₹400–800",
+      annual: "₹4,800–9,600",
+    },
+    {
+      item: "Health insurance",
+      monthly: "₹300–600",
+      annual: "₹3,600–7,200",
+    },
+    {
+      item: "Laundry & personal care",
+      monthly: "₹300–700",
+      annual: "₹3,600–8,400",
+    },
+    {
+      item: "Miscellaneous",
+      monthly: "₹200–400",
+      annual: "₹2,400–4,800",
     },
   ],
   summaryCardTitle: "Total 6-Year Cost (Budget University)",

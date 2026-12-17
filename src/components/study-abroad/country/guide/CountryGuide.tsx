@@ -10,13 +10,12 @@ import {
   MdArrowForward,
 } from "react-icons/md";
 import { CountryDataTable } from "@/components/study-abroad/new-changes/countries/components/countrySectionUi";
-import { FiMapPin, FiCreditCard, FiFileText } from "react-icons/fi";
+import { FiMapPin, FiFileText } from "react-icons/fi";
 import ScholarshipSection from "@/components/study-abroad/ScholarshipSection";
 import CourseSection from "@/components/study-abroad/CourseSection";
 import UniversityDirectory, { UniversityThumbnail } from "@/components/university/UniversityDirectory";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import ModalTrigger from "@/components/ModalTrigger";
-import GlanceSection from "@/components/GlanceSection";
 import RelatedBlogsSection from "@/components/RelatedBlogsSection";
 import StudyAbroadOverview from "@/components/study-abroad/StudyAbroadOverview";
 import SplitBanner, { splitBannerButtonClass } from "@/components/SplitBanner";
@@ -103,34 +102,9 @@ export default function CountryGuide({
     "Departmental and Research Funding",
     "Need-Based Financial Support",
   ];
-  const studyFacts = [
-    [
-      "Popular Study Areas",
-      data.popular
-        ?.slice(0, 3)
-        .map((item) => item.title)
-        .join(", "),
-    ],
-    ["Student Cities", data.places?.data?.map((item) => item.city).join(", ")],
-    [
-      "Intakes",
-      data.intake
-        ?.find((item) => item.title.toLowerCase() === "intake")
-        ?.listitem.join(" · "),
-    ],
-    [
-      "Application Windows",
-      data.intake
-        ?.find((item) => item.title.toLowerCase().includes("applications"))
-        ?.listitem.join(" · "),
-    ],
-  ]
-    .filter((row): row is [string, string] => Boolean(row[1]))
-    .map(([parameter, details]) => ({ parameter, details }));
   const tabs = useMemo(
     () => [
       ["overview", "Overview"],
-      ["glance", "Glance"],
       ["why-study", "Why Study"],
       ["universities", "Universities"],
       ...(data.popular?.length ? [["courses", "Top Courses"]] : []),
@@ -210,18 +184,6 @@ export default function CountryGuide({
       >
         <p>{data.info?.content}</p>
       </StudyAbroadOverview>
-
-      <GlanceSection
-        id={sectionId("glance")}
-        titleId="country-glance-title"
-        title={<>{country} <span className="text-primary-button">at a glance</span></>}
-        description="Get familiar with your destination, explore popular study areas and plan around the available intakes. Programme availability and application dates vary by institution."
-        highlights={basics ? [
-          { label: basics.capitalLabel ?? "Capital", value: basics.capital, icon: <FiMapPin aria-hidden className="text-icon-accent" /> },
-          { label: "Currency", value: basics.currency, icon: <FiCreditCard aria-hidden className="text-icon-accent" /> },
-        ] : undefined}
-        rows={studyFacts}
-      />
 
       <section id={sectionId("why-study")} aria-labelledby="why-study-title" className="scroll-mt-36 bg-white py-10 md:py-14">
         <ContainerWrapper>

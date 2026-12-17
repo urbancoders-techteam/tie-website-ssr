@@ -52,27 +52,6 @@ export default function CostBreakdownAbroad({
             >
               Talk to our Counsellor <FiArrowRight aria-hidden />
             </ModalTrigger>
-            <dl className="mt-8 grid gap-4 rounded-2xl bg-[#103541] p-6 text-white sm:p-8">
-              {content.summaryLines.map((line) => (
-                <div key={line.label}>
-                  <dt className="font-semibold text-primary-button">{line.label}</dt>
-                  <dd className="mt-1 text-2xl font-bold tracking-tight [overflow-wrap:anywhere]">
-                    {line.value}
-                  </dd>
-                </div>
-              ))}
-              <div className="border-t border-white/20 pt-4">
-                <dt className="font-semibold text-primary-button">
-                  {content.summaryTotalLabel}
-                </dt>
-                <dd className="mt-1 text-2xl font-bold tracking-tight">
-                  {content.summaryTotalValue}
-                </dd>
-              </div>
-              <p className="text-sm leading-relaxed text-white/80">
-                {content.summaryFootnote}
-              </p>
-            </dl>
           </div>
 
           <div className="min-w-0">

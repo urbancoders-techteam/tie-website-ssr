@@ -91,16 +91,16 @@ export default function AdmissionSection({
                 </p>
               </li>
             ))}
+            <li className="flex items-end justify-start pb-6 md:justify-center md:px-4 md:pb-0">
+              <ModalTrigger
+                variant="custom"
+                aria-label="Start your admission process"
+                className="inline-flex items-center gap-3 rounded-full bg-primary-button px-5 py-3 font-semibold text-white hover:bg-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover"
+              >
+                Start your admission process <FiArrowUpRight aria-hidden />
+              </ModalTrigger>
+            </li>
           </ol>
-          <div className="mt-6 border-t border-[#dce8e4] pt-5">
-            <ModalTrigger
-              variant="custom"
-              aria-label="Start your admission process"
-              className="inline-flex items-center gap-3 rounded-full bg-primary-button px-5 py-3 font-semibold text-white hover:bg-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover"
-            >
-              Start your admission process <FiArrowUpRight aria-hidden />
-            </ModalTrigger>
-          </div>
         </div>
       </div>
     </section>

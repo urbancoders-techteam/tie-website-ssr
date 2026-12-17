@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import FAQSection from "@/components/FAQSection";
-import GlanceSection from "@/components/GlanceSection";
 import RelatedBlogsAbroad from "@/components/mbbs/abroadCountries/RelatedBlogsAbroad";
 import CareerOpportunitiesAbroad from "@/components/mbbs/abroadCountries/CareerOpportunitiesAbroad";
 import WhyChooseTaksheelaAbroad from "@/components/mbbs/abroadCountries/WhyChooseTaksheelaAbroad";
@@ -35,15 +34,6 @@ const studentLife = [
   },
 ];
 
-const cityFacts = [
-  ["City", "Ask our counsellors"],
-  ["Country", ""],
-  ["Connectivity", "Details on request"],
-  ["Local life", "Details on request"],
-  ["Attractions", "Details on request"],
-  ["Time zone", "Details on request"],
-] as const;
-
 export default function MbbsUniversityMoreSections({
   university,
 }: {
@@ -61,37 +51,6 @@ export default function MbbsUniversityMoreSections({
 
   return (
     <>
-      <GlanceSection
-        id="city-glance"
-        titleId="city-glance-title"
-        className="scroll-mt-36"
-        title={
-          <>
-            City at a <span className="text-primary-button">Glance</span>
-          </>
-        }
-        description={`Get to know the location of ${university.name} and plan your journey to ${university.country}.`}
-        highlights={[
-          {
-            label: "Country",
-            value: university.country,
-            icon: <span aria-hidden className="text-lg">🌍</span>,
-          },
-          {
-            label: "City",
-            value: "Ask our counsellors",
-            icon: <span aria-hidden className="text-lg">📍</span>,
-          },
-        ]}
-        rows={cityFacts
-          .filter(([label]) => label !== "Country" && label !== "City")
-          .map(([label, value]) => ({
-            parameter: label,
-            details: value || university.country,
-          }))}
-        tableCaption={`${university.name} city glance`}
-      />
-
       <section id="student-life" className={`${sectionPad} bg-[#f2f7f5]`}>
         <div className={`${wrap} grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr]`}>
           <header>

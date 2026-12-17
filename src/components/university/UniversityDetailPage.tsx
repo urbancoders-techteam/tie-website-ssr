@@ -1,7 +1,8 @@
 import MbbsUniversitySections from "./MbbsUniversitySections";
 import ConsultationBanner from "@/components/ConsultationBanner";
 import ModalTrigger from "@/components/ModalTrigger";
-import SplitBanner, { splitBannerButtonClass } from "@/components/SplitBanner";
+import SplitBanner from "@/components/SplitBanner";
+import { splitBannerButtonClass } from "@/components/splitBannerButton";
 import StudyAbroadUniversityIntro from "./StudyAbroadUniversityIntro";
 import StudyAbroadAdmission from "./StudyAbroadAdmission";
 import StudyAbroadFaqs from "./StudyAbroadFaqs";
@@ -48,7 +49,7 @@ export default function UniversityDetailPage({ university }: { university: Unive
                 <FiDownload aria-hidden /> Brochure
               </a>
             ) : (
-              <button type="button" disabled title="Brochure coming soon" className={`${splitBannerButtonClass} cursor-not-allowed opacity-65`}>
+              <button type="button" disabled title="Brochure coming soon" className={splitBannerButtonClass}>
                 <FiDownload aria-hidden /> Brochure <span className="sr-only">coming soon</span>
               </button>
             )}

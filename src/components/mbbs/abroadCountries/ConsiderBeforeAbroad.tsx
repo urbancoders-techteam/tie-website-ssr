@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { FiArrowRight, FiChevronDown, FiChevronRight } from "react-icons/fi";
+import { FiArrowRight, FiChevronDown, FiChevronRight, FiChevronUp } from "react-icons/fi";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import ModalTrigger from "@/components/ModalTrigger";
 import type { AbroadConsiderBeforeContent } from "@/constants/abroad/russiaAbroadConstent";
@@ -12,18 +12,20 @@ export default function ConsiderBeforeAbroad({
 }: {
   content: AbroadConsiderBeforeContent;
 }) {
-  const items = [
-    ...content.advantages.map((description, index) => ({
-      title: `${content.advantagesTitle} ${index + 1}`,
-      description,
-      icon: "✦",
-    })),
-    ...content.challenges.map((description, index) => ({
-      title: `${content.challengesTitle} ${index + 1}`,
-      description,
-      icon: "◎",
-    })),
-  ];
+  const items = content.points?.length
+    ? content.points.map((point) => ({ ...point, icon: "✦" }))
+    : [
+        ...content.advantages.map((description, index) => ({
+          title: `${content.advantagesTitle} ${index + 1}`,
+          description,
+          icon: "✦",
+        })),
+        ...content.challenges.map((description, index) => ({
+          title: `${content.challengesTitle} ${index + 1}`,
+          description,
+          icon: "◎",
+        })),
+      ];
   const [activeIndex, setActiveIndex] = useState(0);
   const active = items[activeIndex] ?? items[0];
   const halfway = Math.ceil(items.length / 2);
@@ -55,7 +57,11 @@ export default function ConsiderBeforeAbroad({
             </span>
             <span className="flex-1">{item.title}</span>
             {selected ? (
-              <FiChevronDown aria-hidden />
+              index < halfway ? (
+                <FiChevronDown aria-hidden />
+              ) : (
+                <FiChevronUp aria-hidden />
+              )
             ) : (
               <FiChevronRight aria-hidden />
             )}
@@ -72,7 +78,7 @@ export default function ConsiderBeforeAbroad({
     >
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
-          <header className="max-w-3xl">
+          <header>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
               {content.eyebrow}
             </p>

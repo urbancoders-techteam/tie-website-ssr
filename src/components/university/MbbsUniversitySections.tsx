@@ -31,7 +31,6 @@ const tabs = [
   ["MBBS Intakes", "intake-period-heading"],
   ["Syllabus", "mbbs-syllabus-heading"],
   ["Universities", "top-universities"],
-  ["City Glance", "city-glance"],
   ["Student Life", "student-life"],
   ["Testimonials", "student-testimonials"],
   ["Climate", "university-climate"],
@@ -97,7 +96,7 @@ export default function MbbsUniversitySections({
         label="University overview"
         title={university.name}
         destination={university.country}
-        destinationHref="#city-glance"
+        destinationHref={university.countryHref}
         image={university.image}
         primaryLink={{ href: "#eligibility-criteria-abroad", label: "Check eligibility" }}
         secondaryLink={{ href: "#admission-process-abroad", label: "Admission requirements" }}
