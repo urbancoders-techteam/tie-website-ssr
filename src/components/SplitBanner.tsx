@@ -116,7 +116,7 @@ export default function SplitBanner({
                 {title}
               </h1>
               {description ? (
-                <div className="-mt-1 line-clamp-4 max-w-xl text-sm leading-relaxed text-[#385762] sm:text-base">
+                <div className="-mt-1 line-clamp-4 max-w-xl text-[1.0625rem] leading-relaxed text-[#385762] sm:text-[1.1875rem]">
                   {description}
                 </div>
               ) : null}

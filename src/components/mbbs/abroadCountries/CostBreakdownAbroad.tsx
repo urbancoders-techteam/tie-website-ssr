@@ -31,19 +31,20 @@ export default function CostBreakdownAbroad({
       className="scroll-mt-36 bg-[#f2f7f5] py-10 text-[#102941] md:py-14"
     >
       <ContainerWrapper>
-        <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-12">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
+            <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+              <span aria-hidden className="h-px w-8 bg-current" />
               {content.eyebrow}
             </p>
             <h2
               id="cost-breakdown-heading"
-              className="mt-3 text-3xl font-bold leading-tight tracking-tight md:text-4xl"
+              className="mt-3 type-section-title"
             >
               {content.titlePrimary}{" "}
               <span className="text-primary-button">{content.titleAccent}</span>
             </h2>
-            <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">
+            <p className="type-section-copy mt-3 max-w-prose text-[#455e70]">
               {content.subtitle}
             </p>
             <ModalTrigger
@@ -54,8 +55,8 @@ export default function CostBreakdownAbroad({
             </ModalTrigger>
           </div>
 
-          <div className="min-w-0">
-            <div className="flex flex-wrap gap-3" aria-label="Cost category">
+          <div className="flex min-w-0 flex-col lg:h-0 lg:min-h-full">
+            <div className="flex shrink-0 flex-wrap gap-3" aria-label="Cost category">
               {(["tuition", "living"] as const).map((value) => (
                 <button
                   key={value}
@@ -72,15 +73,15 @@ export default function CostBreakdownAbroad({
                 </button>
               ))}
             </div>
-            <div className="mt-5 overflow-hidden rounded-[0.875rem] border border-slate-200 bg-white">
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[480px] border-collapse text-left text-sm sm:text-[0.9375rem]">
+            <div className="mt-5 min-h-0 flex-1 overflow-hidden rounded-[0.875rem] border border-slate-200 bg-white max-lg:max-h-96">
+              <div className="h-full overflow-auto [scrollbar-color:#8fd4cc_transparent] [scrollbar-width:thin]">
+                <table className="w-full min-w-[480px] border-collapse text-left text-base leading-relaxed">
                   <caption className="sr-only">
                     {tab === "tuition"
                       ? content.tuitionTableTitle
                       : content.livingTableTitle}
                   </caption>
-                  <thead className="bg-[#002147] text-white">
+                  <thead className="sticky top-0 z-10 bg-primary-button text-white">
                     <tr>
                       {columns.map((column) => (
                         <th
@@ -117,11 +118,6 @@ export default function CostBreakdownAbroad({
                 </table>
               </div>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-[#49626b]">
-              {content.summaryCardTitle}. Indicative figures — confirm the
-              latest amounts with our counsellors for your shortlisted
-              universities.
-            </p>
           </div>
         </div>
       </ContainerWrapper>

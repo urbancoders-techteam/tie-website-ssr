@@ -34,6 +34,7 @@ export default function StudyAbroadAdmission({
       context={university}
       title="Your admission process"
       steps={steps}
+      animated
     />
   );
 }

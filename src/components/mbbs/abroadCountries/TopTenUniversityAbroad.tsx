@@ -13,15 +13,15 @@ import type {
 function QuickComparisonTable({ block }: { block: QuickComparisonBlock }) {
   return (
     <div className="mt-14 md:mt-16">
-      <h3 className="text-center font-serif text-[22px] font-semibold leading-snug text-[#143C83] md:text-[26px]">
+      <h3 className="text-center text-[1.3125rem] font-bold leading-snug text-[#102941]">
         {block.title}
       </h3>
       <div className="mt-6 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white shadow-[0_10px_40px_rgba(15,23,42,0.08)]">
         <div className="overflow-x-auto [-webkit-overflow-scrolling:touch]">
-          <table className="min-w-[760px] w-full border-collapse text-left text-[13px] md:min-w-0 md:text-sm">
+          <table className="min-w-[760px] w-full border-collapse text-left text-base leading-relaxed md:min-w-0">
             <caption className="sr-only">{block.title}</caption>
             <thead>
-              <tr className="bg-[#143C83] text-white">
+              <tr className="bg-primary-button text-white">
                 <th
                   scope="col"
                   className="whitespace-nowrap px-3 py-3.5 font-semibold md:px-4"
@@ -64,12 +64,15 @@ function QuickComparisonTable({ block }: { block: QuickComparisonBlock }) {
               {block.rows.map((row, i) => (
                 <tr
                   key={`${row.university}-${i}`}
-                  className={i % 2 === 0 ? "bg-white" : "bg-[#F7F9FC]"}
+                  className={`transition-colors duration-200 hover:bg-[#eef8f6] ${i % 2 === 0 ? "bg-white" : "bg-[#f7fbfa]"}`}
                 >
                   <th
                     scope="row"
-                    className="whitespace-nowrap px-3 py-3 font-semibold text-[#143C83] md:px-4"
+                    className="sticky left-0 z-10 whitespace-nowrap bg-inherit px-3 py-3 font-semibold text-primary-button md:px-4"
                   >
+                    <span className="mr-2 text-sm font-bold tracking-[0.12em] text-[#8ec9c4]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     {row.university}
                   </th>
                   <td className="whitespace-nowrap px-3 py-3 text-[#374151] md:px-4">
@@ -103,7 +106,7 @@ function QuickComparisonTable({ block }: { block: QuickComparisonBlock }) {
           </table>
         </div>
       </div>
-      <p className="mx-auto mt-4 max-w-3xl text-center text-[11px] leading-relaxed text-[#6B7280] md:text-xs">
+      <p className="mx-auto mt-4 max-w-3xl text-center text-base leading-relaxed text-[#455e70]">
         {block.disclaimer}
       </p>
     </div>
@@ -139,23 +142,24 @@ export default function TopTenUniversityAbroad({
       />
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
+          <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+            <span aria-hidden className="h-px w-8 bg-current" />
             {content.eyebrow}
           </p>
-          <h2 className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl">
+          <h2 className="mt-3 type-section-title text-[#102941]">
             {content.titlePrimary}{" "}
             <span className="text-primary-button">{content.titleAccent}</span>
           </h2>
-          <p className="mt-3 max-w-5xl leading-relaxed text-[#455e70]">
+          <p className="type-section-copy mt-3 max-w-5xl text-[#455e70]">
             {content.intro}
           </p>
           {selected ? (
-            <div className="mt-9 grid items-start gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+            <div className="mt-9 grid items-stretch gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
               <div
                 role="region"
                 aria-label="Choose a university"
                 tabIndex={0}
-                className="max-h-[620px] overflow-y-auto rounded-xl border border-[#dce8eb] bg-[#f7faf9] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00999e]"
+                className="overflow-y-auto rounded-xl border border-[#dce8eb] bg-[#f7faf9] max-lg:max-h-[620px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00999e] lg:h-0 lg:min-h-full"
               >
                 {content.universities.map((university) => (
                   <button
@@ -174,7 +178,7 @@ export default function TopTenUniversityAbroad({
                     >
                       {university.abbreviation?.slice(0, 4) || "UNI"}
                     </span>
-                    <span className="min-w-0 flex-1 font-semibold">
+                    <span className="min-w-0 flex-1 text-base font-semibold leading-snug">
                       {university.name}
                     </span>
                     <FaChevronRight className="shrink-0 text-xs" aria-hidden />
@@ -208,7 +212,7 @@ export default function TopTenUniversityAbroad({
                   ].map((stat) => (
                     <div
                       key={stat.label}
-                      className="flex justify-between gap-2 rounded-lg border border-[#e0e9e9] bg-white px-3 py-3 text-sm"
+                      className="flex justify-between gap-2 rounded-lg border border-[#e0e9e9] bg-white px-3 py-3 text-base"
                     >
                       <dt className="font-semibold text-[#52657a]">
                         {stat.label}
@@ -219,10 +223,10 @@ export default function TopTenUniversityAbroad({
                     </div>
                   ))}
                 </dl>
-                <h3 className="mt-5 text-2xl font-bold text-[#007f83]">
+                <h3 className="mt-5 text-[1.3125rem] font-bold leading-snug text-[#102941]">
                   {selected.name}
                 </h3>
-                <div className="mt-3 space-y-2 text-sm leading-relaxed text-[#52657a] sm:text-base">
+                <div className="mt-1.5 space-y-2 text-base leading-relaxed text-[#455e70]">
                   {selected.description.map((paragraph, i) => (
                     <p key={i}>{paragraph}</p>
                   ))}

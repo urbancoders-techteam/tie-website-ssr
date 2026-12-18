@@ -35,7 +35,7 @@ export default function OverviewAbroad({ country, overview, mediaImageSrc }: Ove
   const paragraphs = overview?.paragraphs?.length
     ? overview.paragraphs
     : getOverviewParagraphs(country);
-  const visible = expanded ? paragraphs : paragraphs.slice(0, 2);
+  const visible = expanded ? paragraphs : paragraphs.slice(0, 1);
 
   return (
     <StudyAbroadOverview
@@ -54,7 +54,7 @@ export default function OverviewAbroad({ country, overview, mediaImageSrc }: Ove
           <p key={index}>{paragraph}</p>
         ))}
       </div>
-      {paragraphs.length > 2 && (
+      {paragraphs.length > 1 && (
         <button
           type="button"
           onClick={() => setExpanded((open) => !open)}

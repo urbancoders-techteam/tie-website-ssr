@@ -9,61 +9,66 @@ export default function EducationLoanAbroad({
   content: AbroadFullPageCopy["educationLoan"];
   sectionSlug?: string;
 }) {
-  const cards = [content.nationalised, content.privateNbfc, content.support];
-
   return (
     <section
       id={sectionSlug ? `education-loan-${sectionSlug}` : "education-loan-abroad"}
       aria-labelledby="education-loan-heading"
-      className="scroll-mt-36 bg-white py-10 text-[#102941] md:py-14"
+      className="scroll-mt-36 bg-white pt-10 pb-4 text-[#102941] md:pt-14 md:pb-4"
     >
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
           <header className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
+            <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+              <span aria-hidden className="h-px w-8 bg-current" />
               {content.eyebrow}
             </p>
             <h2
               id="education-loan-heading"
-              className="mt-3 text-3xl font-bold tracking-tight md:text-4xl"
+              className="mt-3 type-section-title"
             >
               {content.title}
             </h2>
             {content.intro && (
-              <p className="mt-3 leading-relaxed text-[#455e70]">{content.intro}</p>
+              <p className="type-section-copy mt-3 text-[#455e70]">{content.intro}</p>
             )}
           </header>
-          <ul className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-            {cards.map((card) => (
+          <ul className="mt-8 grid items-stretch gap-5 sm:grid-cols-2">
+            {[content.nationalised, content.privateNbfc].map((card) => (
               <li
                 key={card.title}
-                className="border-t border-[#b9d7cf] py-5"
+                className="flex h-full flex-col rounded-3xl border border-[#d5ebe6] bg-[#f7fbfa] p-5 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(16,41,65,0.06)] sm:p-6"
               >
-                <h3 className="text-lg font-bold leading-snug text-[#102941]">
+                <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">
                   {card.title}
                 </h3>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#455e70]">
+                <p className="mt-1.5 text-base leading-relaxed text-[#455e70]">
                   {card.description}
                 </p>
-                {"bullets" in card && Array.isArray(card.bullets) && (
-                  <ul className="mt-4 space-y-2">
-                    {card.bullets.map((line) => (
-                      <li
-                        key={line}
-                        className="flex items-start gap-2 text-sm leading-relaxed text-[#455e70]"
-                      >
-                        <FiCheck
-                          aria-hidden
-                          className="mt-0.5 size-4 shrink-0 text-icon-accent"
-                        />
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                <ul className="mt-4 flex-1 space-y-2">
+                  {card.bullets.map((line) => (
+                    <li
+                      key={line}
+                      className="flex items-start gap-2 text-base leading-relaxed text-[#455e70]"
+                    >
+                      <FiCheck
+                        aria-hidden
+                        className="mt-0.5 size-4 shrink-0 text-icon-accent"
+                      />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
+          <article className="rounded-2xl border border-[#d5ebe6] bg-[#f6fbfa] px-5 py-5 sm:px-6">
+            <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">
+              {content.support.title}
+            </h3>
+            <p className="mt-1.5 text-base leading-relaxed text-[#455e70]">
+              {content.support.description}
+            </p>
+          </article>
         </div>
       </ContainerWrapper>
     </section>

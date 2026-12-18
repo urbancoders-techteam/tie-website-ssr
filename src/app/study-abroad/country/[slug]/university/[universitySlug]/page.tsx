@@ -2,7 +2,6 @@
 "use client";
 
 import ContainerWrapper from "@/components/ContainerWrapper";
-import HeadingTypography from "@/components/Heading";
 import LetsStart from "@/components/immersion/LetsStart";
 import ModalTrigger from "@/components/ModalTrigger";
 import SplitBanner, { splitBannerButtonClass } from "@/components/SplitBanner";
@@ -15,6 +14,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { FiArrowRight } from "react-icons/fi";
 
 const canadaRecruiterImages: Record<string, string> = {
   "toronto dominion bank (td)": "Toronto Dominion Bank",
@@ -53,7 +53,6 @@ export default function UniversityDetailPage() {
 
   const [university, setUniversity] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  console.log("university", university);
 
   useEffect(() => {
     const fetchUniversity = async () => {
@@ -155,195 +154,164 @@ export default function UniversityDetailPage() {
         }
       />
 
-      {/* University Details */}
-      <ContainerWrapper className="py-12">
-        <HeadingTypography content="University Details" textAlign="center" />
-        <div className="flex justify-center items-center w-full flex-wrap px-4 gap-5 py-10">
-          {universityDetails?.map((item, index) => {
-            const CardContent = (
-              <div
-                key={index}
-                className={`flex flex-col items-center justify-center text-center p-4 w-[250px] h-[220px] ${
-                  item.url ? "hover:bg-gray-100" : ""
-                } border md:border-gray-300 rounded-md transition`}
-              >
-                <div className={`relative mb-2 ${slug?.toLowerCase() === "canada" ? "w-[75px] h-[75px]" : "w-[50px] h-[50px]"}`}>
+      <section className="bg-[#f3f8f7] py-8 text-[#102941] md:py-10">
+        <ContainerWrapper>
+          <h2 className="type-section-title">
+            University <span className="text-primary-button">Details</span>
+          </h2>
+          <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {universityDetails.map((item) => {
+              const icon = (
+                <span className="relative size-12 shrink-0">
                   <Image
                     src={slug?.toLowerCase() === "canada"
                       ? `${studyAbroadImageUrl}country/canada/university/University%20Details/${encodeURIComponent(item.title === "Website" ? "Wbsite" : item.title)}.png`
                       : item.image}
-                    alt={item?.title || "University image"}
+                    alt=""
                     fill
-                    className="object-contain rounded-md"
+                    className="object-contain"
                   />
-                </div>
-                <div className="mt-2 text-center">
-                  <h3 className="text-lg font-semibold max-w-[250px] break-words">
-                    {item?.title || "No Title"}
-                  </h3>
-                  <p className="text-sm text-gray-700 max-w-[250px] break-words">
-                    {item?.subtitle || "No Subtitle"}
-                  </p>
-                </div>
-              </div>
-            );
-
-            return item.url ? (
-              <Link
-                key={index}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {CardContent}
-              </Link>
-            ) : (
-              <div key={index}>{CardContent}</div>
-            );
-          })}
-        </div>
-      </ContainerWrapper>
-
-      {/* why */}
-      <section className="bg-[#effdff] py-12 text-center">
-        <ContainerWrapper>
-          <HeadingTypography
-            content={`Why Choose ${university.name}?`}
-            textAlign="center"
-          />
-
-          <div className="flex flex-wrap justify-evenly gap-8 my-10 text-center">
-            {university?.why?.map((item: any) => (
-              <div key={item._id} className="flex flex-col items-center w-64">
-                <div className="w-36 h-36 rounded-full border-2 border-[#00999e] bg-white flex items-center justify-center shadow-md">
-                  <span className="text-lg font-semibold text-[#00999e] text-center px-4">
-                    {item?.insideTitle}
+                </span>
+              );
+              const body = (
+                <>
+                  {icon}
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-primary-button">{item.title}</span>
+                    <span className="mt-1 block text-base font-semibold leading-snug text-[#102941] [overflow-wrap:anywhere]">{item.subtitle}</span>
                   </span>
+                </>
+              );
+              return item.url ? (
+                <Link key={item.id} href={item.url} target="_blank" rel="noopener noreferrer" className="flex h-full items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#d5ebe6] transition hover:bg-[#f6fbfa]">
+                  {body}
+                </Link>
+              ) : (
+                <div key={item.id} className="flex h-full items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-[#d5ebe6]">
+                  {body}
                 </div>
-                <p className="mt-4 text-sm text-gray-800 px-2">
-                  {item?.outsideTitle}
-                </p>
-              </div>
-            ))}
+              );
+            })}
+          </dl>
+        </ContainerWrapper>
+      </section>
 
-            {/* ModalTrigger centered */}
-            <div className="w-full  flex justify-center">
-              <ModalTrigger />
-            </div>
+      <section className="bg-white py-8 text-[#102941] md:py-10">
+        <ContainerWrapper>
+          <h2 className="type-section-title">
+            Why choose <span className="text-primary-button">{String(university.name).trim()}?</span>
+          </h2>
+          <ul className="mt-8 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {university?.why?.map((item: any, index: number) => (
+              <li key={item._id} className="flex h-full flex-col rounded-3xl bg-[#f7fbfa] p-5 ring-1 ring-[#d5ebe6] sm:p-6">
+                <span className="text-sm font-bold tracking-[0.14em] text-primary-button">{String(index + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 text-[1.3125rem] font-bold leading-snug text-[#102941]">{item?.insideTitle}</h3>
+                <p className="mt-2 flex-1 text-base leading-relaxed text-[#455e70]">{item?.outsideTitle}</p>
+              </li>
+            ))}
+          </ul>
+          <ModalTrigger
+            variant="custom"
+            text="Talk to our Counsellor"
+            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-button px-5 py-2.5 font-semibold text-white hover:bg-primary-button-hover"
+          />
+        </ContainerWrapper>
+      </section>
+
+      <section className="bg-[#f3f8f7] py-8 text-[#102941] md:py-10">
+        <ContainerWrapper>
+          <h2 className="type-section-title">
+            Eligibility and <span className="text-primary-button">fee structure</span>
+          </h2>
+          <div className="mt-8">
+            <StudyAbroadFeeStructure data={university?.feeStructure} />
           </div>
         </ContainerWrapper>
       </section>
 
-      {/* Eligibility and Fee Structure of some popular courses */}
-      <ContainerWrapper className="py-12">
-        <HeadingTypography
-          content="Eligibility and Fee Structure of some popular courses"
-          textAlign="center"
-        />
-         <StudyAbroadFeeStructure data={university?.feeStructure} />
-        
-      </ContainerWrapper>
+      <section className="bg-white py-8 md:py-10">
+        <ContainerWrapper>
+          <TestPackages PackageData={university.scholarShip || []} Scholarship={"Scholarship"} />
+        </ContainerWrapper>
+      </section>
 
-      {/* Scholarship */}
-      <ContainerWrapper className="py-12">
-   
-
-      <TestPackages PackageData={university.scholarShip || []} Scholarship={'Scholarship'}/>
-
-      </ContainerWrapper>
-
-      {/* Popular Recruiters */}
-      <section className="bg-[#effdff] py-12 text-center">
-        <ContainerWrapper className="py-12">
-          <HeadingTypography content="Popular Recruiters" textAlign="center" />
-          <div className="flex justify-center items-center w-full flex-wrap px-4 gap-5 py-10">
-            {university?.popularRecruiters?.map((item: any, index: number) => {
+      <section className="bg-[#f3f8f7] py-8 text-[#102941] md:py-10">
+        <ContainerWrapper>
+          <h2 className="type-section-title">
+            Popular <span className="text-primary-button">recruiters</span>
+          </h2>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {university?.popularRecruiters?.map((item: any) => {
               const canadaImage = typeof item?.name === "string"
                 ? canadaRecruiterImages[item.name.trim().toLowerCase()]
                 : undefined;
-              const CardContent = (
-                <div
-                  key={index}
-                  className="w-[230px] h-[280px] bg-white rounded-md shadow-xl hover:bg-[#effdff] transition cursor-pointer flex flex-col justify-center items-center text-center no-underline"
-                >
-                  <div className="relative w-[100px] h-[100px] mb-2">
+              const card = (
+                <span className="flex h-full flex-col items-center rounded-3xl bg-white p-5 text-center ring-1 ring-[#d5ebe6] transition hover:bg-[#f6fbfa]">
+                  <span className="relative size-20">
                     <Image
                       src={slug?.toLowerCase() === "canada" && canadaImage
                         ? `${studyAbroadImageUrl}country/canada/university/Popular%20Recruiters/${encodeURIComponent(canadaImage)}.png`
                         : item?.logo}
-                      alt={item?.name || "University image"}
+                      alt=""
                       fill
-                      className="object-contain rounded-md"
+                      className="object-contain"
                     />
-                  </div>
-                  <div className="mt-2 text-center">
-                    <h3 className="text-lg font-semibold max-w-[250px] break-words text-[#00999e]">
-                      {item?.name || "No Title"}
-                    </h3>
-                  </div>
-                </div>
+                  </span>
+                  <span className="mt-3 text-[1.0625rem] font-bold leading-snug text-[#102941] [overflow-wrap:anywhere]">{item?.name || "Recruiter"}</span>
+                </span>
               );
-
-              return item.url ? (
-                <Link
-                  key={index}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {CardContent}
-                </Link>
-              ) : (
-                <div key={index}>{CardContent}</div>
+              return (
+                <li key={item?.name} className="h-full">
+                  {item.url ? (
+                    <Link href={item.url} target="_blank" rel="noopener noreferrer" className="block h-full">{card}</Link>
+                  ) : card}
+                </li>
               );
             })}
-          </div>
+          </ul>
         </ContainerWrapper>
       </section>
 
-      {/* know more */}
-      <ContainerWrapper className="py-12">
-        <HeadingTypography content="Know More" textAlign="center" />
-        <div className="flex flex-wrap justify-center gap-6 mt-10">
-          {university?.knowMore?.map((item: any) => {
-            const canadaImage = typeof item?.label === "string"
-              ? canadaKnowMoreImages[item.label.trim().toLowerCase()]
-              : undefined;
-            const image = slug?.toLowerCase() === "canada" && canadaImage
-              ? `${studyAbroadImageUrl}country/canada/university/Know%20More/${encodeURIComponent(canadaImage)}.png`
-              : item?.image;
-            return (
-              <Link
-                key={item?._id}
-                href={item?.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-[250px] h-[250px] bg-white rounded-md shadow-xl hover:bg-[#effdff] transition cursor-pointer flex flex-col justify-center items-center text-center no-underline"
-              >
-                <div className="w-full px-2 mb-4">
-                  <h3 className="text-xl font-semibold text-teal-600">
-                    {item?.label}
-                  </h3>
-                </div>
-
-                {image && (
-                  <div className="relative  mb-2">
-                    <Image
-                      src={image}
-                      alt={item?.label || "University image"}
-                      width={100}
-                      height={100}
-                    />
-                  </div>
-                )}
-              </Link>
-            );
-          })}
-        </div>
-      </ContainerWrapper>
-      <ContainerWrapper className="pb-12 text-center">
-        <ModalTrigger />
-      </ContainerWrapper>
+      <section className="bg-white py-8 text-[#102941] md:py-10">
+        <ContainerWrapper>
+          <h2 className="type-section-title">
+            Know <span className="text-primary-button">more</span>
+          </h2>
+          <ul className="mt-8 grid gap-4 md:grid-cols-2">
+            {university?.knowMore?.map((item: any) => {
+              const canadaImage = typeof item?.label === "string"
+                ? canadaKnowMoreImages[item.label.trim().toLowerCase()]
+                : undefined;
+              const image = slug?.toLowerCase() === "canada" && canadaImage
+                ? `${studyAbroadImageUrl}country/canada/university/Know%20More/${encodeURIComponent(canadaImage)}.png`
+                : item?.image;
+              return (
+                <li key={item?._id}>
+                  <Link
+                    href={item?.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-full items-center gap-4 rounded-2xl bg-[#f7fbfa] p-4 ring-1 ring-[#d5ebe6] transition hover:bg-white"
+                  >
+                    {image && (
+                      <span className="relative size-14 shrink-0">
+                        <Image src={image} alt="" fill className="object-contain" />
+                      </span>
+                    )}
+                    <span className="min-w-0 flex-1 text-[1.3125rem] font-bold leading-snug text-[#102941]">{item?.label}</span>
+                    <FiArrowRight aria-hidden className="shrink-0 text-primary-button" />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <ModalTrigger
+            variant="custom"
+            text="Talk to our Counsellor"
+            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-button px-5 py-2.5 font-semibold text-white hover:bg-primary-button-hover"
+          />
+        </ContainerWrapper>
+      </section>
       <LetsStart />
     </>
   );

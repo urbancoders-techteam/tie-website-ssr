@@ -1352,8 +1352,8 @@ export const russiaAbroadCompleteComparisonContent: AbroadCompleteComparisonCont
   blockHeading: "Russia · India · Bangladesh · Philippines — MBBS snapshot",
   colParameter: "Parameter",
   colFeatured: "RU MBBS in Russia",
-  colIndiaGovt: "IN India (Govt. College)",
-  colIndiaPrivate: "IN India (Private College)",
+  colIndiaGovt: "🇮🇳 IN India (Govt. College)",
+  colIndiaPrivate: "🇮🇳 IN India (Private College)",
   colBangladesh: "🇧🇩 BD Bangladesh",
   colPhilippines: "🇵🇭 PH Philippines",
   rows: [

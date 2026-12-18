@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
   FiBriefcase,
@@ -35,21 +38,48 @@ export default function StudyAbroadCareers({
 }: {
   university: string;
 }) {
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [phase, setPhase] = useState<"idle" | "wait" | "play">("idle");
+
+  useEffect(() => {
+    const node = boardRef.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPhase("play");
+          observer.disconnect();
+          return;
+        }
+        setPhase((current) => (current === "play" ? current : "wait"));
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       id="roi"
       aria-labelledby="careers-heading"
       className="scroll-mt-36 bg-[#f2f7f5] py-9 text-[#102941] md:py-14"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+      <div
+        ref={boardRef}
+        data-phase={phase}
+        className="career-board mx-auto max-w-7xl px-4 sm:px-6"
+      >
         <div className="grid gap-7 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-12">
-          <header className="relative isolate flex min-h-56 items-end overflow-hidden rounded-2xl bg-[#102e3c] p-6 sm:p-8">
+          <header className="career-panel relative isolate flex min-h-56 items-end overflow-hidden rounded-2xl bg-[#102e3c] p-6 sm:p-8">
             <Image
               src="/images/blog-hero-preview.jpg"
               alt=""
               fill
               sizes="(min-width: 1280px) 460px, (min-width: 1024px) 39vw, 100vw"
-              className="-z-20 object-cover object-center"
+              className="career-photo -z-20 object-cover object-center"
             />
             <div
               aria-hidden
@@ -69,17 +99,18 @@ export default function StudyAbroadCareers({
             </div>
           </header>
           <div className="min-w-0 self-center">
-            <h3 className="mb-3 text-2xl font-bold tracking-tight">
+            <h3 className="career-kicker mb-3 text-2xl font-bold tracking-tight">
               Example career paths
             </h3>
             <dl className="divide-y divide-[#c9dcd6] border-y border-[#c9dcd6]">
-              {fields.map(({ name, roles, icon: Icon }) => (
+              {fields.map(({ name, roles, icon: Icon }, index) => (
                 <div
                   key={name}
-                  className="grid gap-2 py-3.5 sm:grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] sm:items-center"
+                  className="career-row grid gap-2 rounded-xl py-3.5 sm:grid-cols-[minmax(0,.85fr)_minmax(0,1fr)] sm:items-center"
+                  style={{ ["--i" as string]: index }}
                 >
-                  <dt className="flex items-center gap-3 font-bold">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-[#c3dcd4] bg-white text-icon-accent">
+                  <dt className="career-name flex items-center gap-3 font-bold">
+                    <span className="career-icon grid size-9 shrink-0 place-items-center rounded-lg border border-[#c3dcd4] bg-white text-icon-accent">
                       <Icon aria-hidden />
                     </span>
                     {name}
@@ -101,7 +132,7 @@ export default function StudyAbroadCareers({
             </dl>
           </div>
         </div>
-        <aside className="mt-6 flex items-start gap-4 rounded-xl bg-[#deeee8] p-5 sm:items-center sm:px-7">
+        <aside className="career-note mt-6 flex items-start gap-4 rounded-xl bg-[#deeee8] p-5 sm:items-center sm:px-7">
           <FiTrendingUp
             aria-hidden
             className="mt-1 size-6 shrink-0 text-icon-accent sm:mt-0"

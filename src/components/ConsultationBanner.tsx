@@ -25,10 +25,10 @@ export default function ConsultationBanner({
     >
       <div className="mx-auto grid max-w-7xl px-5 sm:px-6 md:grid-cols-[1.2fr_1fr] md:gap-8 lg:gap-16">
         <div className="min-w-0 self-center py-5 sm:py-6 lg:py-7">
-          <h2 id={`${id}-heading`} className="max-w-[22ch] text-3xl font-bold leading-[1.08] tracking-tight lg:text-4xl">
+          <h2 id={`${id}-heading`} className="max-w-[22ch] type-section-title">
             {heading} <span className="inline-block text-primary-button">{accent}</span>
           </h2>
-          <p className="mt-3 max-w-prose text-pretty leading-relaxed text-[#395765] [overflow-wrap:anywhere]">
+          <p className="type-section-copy mt-4 max-w-prose text-pretty text-[#455e70] [overflow-wrap:anywhere]">
             {description}
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">

@@ -49,27 +49,32 @@ export default function GlanceSection({
           className={`grid gap-6 rounded-2xl bg-[#113744] p-6 text-white sm:p-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12 ${action ? "items-start" : "items-end"}`}
         >
           <div className="min-w-0">
-            <h2 id={titleId} className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+            <h2 id={titleId} className="type-section-title">
               {title}
             </h2>
-            <p className="mt-3 max-w-prose text-base leading-relaxed text-[#deecee]">{description}</p>
+            <p className="type-section-copy mt-3 max-w-prose text-[#deecee]">{description}</p>
             {action}
           </div>
           {!!highlights?.length && (
             <dl className="grid min-w-0 gap-4 border-t border-white/25 pt-5 min-[420px]:grid-cols-2 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
               {highlights.map((item) => (
                 <div key={item.label} className="min-w-0">
-                  <dt className="flex items-center gap-2 text-sm font-semibold text-primary-button">
+                  <dt className="flex items-center gap-2 text-base font-semibold text-primary-button">
                     {item.icon}
                     <span className="min-w-0">{item.label}</span>
                   </dt>
-                  <dd className="mt-1 text-xl font-bold leading-snug [overflow-wrap:anywhere]">{item.value}</dd>
+                  <dd className="mt-1 text-[1.3125rem] font-bold leading-snug [overflow-wrap:anywhere]">{item.value}</dd>
                 </div>
               ))}
             </dl>
           )}
         </header>
-        <CountryDataTable rows={rows} caption={tableCaption} />
+        <CountryDataTable
+          rows={rows}
+          caption={tableCaption}
+          headerClassName="bg-primary-button"
+          className="mt-6 shadow-[0_16px_40px_rgba(16,41,65,0.06)]"
+        />
       </ContainerWrapper>
     </section>
   );

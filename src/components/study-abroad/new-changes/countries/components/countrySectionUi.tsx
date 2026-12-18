@@ -88,7 +88,13 @@ type CountryDataTableProps = {
   className?: string;
 };
 
-export function CountryDataTable({ rows, caption, className, headers = ["Parameter", "Details"] }: CountryDataTableProps) {
+export function CountryDataTable({
+  rows,
+  caption,
+  className,
+  headers = ["Parameter", "Details"],
+  headerClassName = "bg-[#002147]",
+}: CountryDataTableProps & { headerClassName?: string }) {
   if (!rows.length) return null;
 
   return (
@@ -100,19 +106,19 @@ export function CountryDataTable({ rows, caption, className, headers = ["Paramet
       )}
     >
       <div className="overflow-x-auto [-webkit-overflow-scrolling:touch]">
-        <table className="w-full min-w-full border-collapse text-sm leading-normal sm:min-w-[520px] sm:text-[0.9375rem] lg:min-w-0 lg:text-[0.8125rem] lg:leading-snug">
+        <table className="w-full min-w-full border-collapse text-base leading-relaxed sm:min-w-[520px] lg:min-w-0">
           {caption && <caption className="sr-only">{caption}</caption>}
-          <thead className="bg-[#002147]">
+          <thead className={headerClassName}>
             <tr>
               <th
                 scope="col"
-                className="px-[0.85rem] py-3 text-left text-sm font-bold text-white sm:px-[1.15rem] sm:py-[0.9rem] lg:px-[0.7rem] lg:py-[0.55rem] lg:text-xs"
+                className="px-[0.85rem] py-3 text-left text-base font-bold text-white sm:px-[1.15rem] sm:py-[0.9rem]"
               >
                 {headers[0]}
               </th>
               <th
                 scope="col"
-                className="px-[0.85rem] py-3 text-left text-sm font-bold text-white sm:px-[1.15rem] sm:py-[0.9rem] lg:px-[0.7rem] lg:py-[0.55rem] lg:text-xs"
+                className="px-[0.85rem] py-3 text-left text-base font-bold text-white sm:px-[1.15rem] sm:py-[0.9rem]"
               >
                 {headers[1]}
               </th>
@@ -122,12 +128,12 @@ export function CountryDataTable({ rows, caption, className, headers = ["Paramet
             {rows.map((row) => (
               <tr
                 key={row.parameter}
-                className="border-b border-[#e8edf2] last:border-0 even:bg-[#f4f8fb] odd:bg-white"
+                className="border-b border-[#e8edf2] transition-colors duration-200 last:border-0 even:bg-[#f7fbfa] odd:bg-white hover:bg-[#eef8f6]"
               >
-                <td className="w-[42%] px-[0.85rem] py-3 align-top font-medium text-[#64748b] sm:w-[38%] sm:px-[1.15rem] sm:py-[0.95rem] lg:w-[36%] lg:px-[0.7rem] lg:py-[0.55rem]">
+                <td className="w-[42%] px-[0.85rem] py-3 align-top font-medium text-[#64748b] sm:w-[38%] sm:px-[1.15rem] sm:py-[0.95rem] lg:w-[36%]">
                   {row.parameter}
                 </td>
-                <td className="px-[0.85rem] py-3 align-top text-[#334155] sm:px-[1.15rem] sm:py-[0.95rem] lg:px-[0.7rem] lg:py-[0.55rem]">
+                <td className="px-[0.85rem] py-3 align-top text-[#334155] sm:px-[1.15rem] sm:py-[0.95rem]">
                   {row.details}
                 </td>
               </tr>

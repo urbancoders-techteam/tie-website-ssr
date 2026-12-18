@@ -1,8 +1,8 @@
 "use client";
 
-import useMediaQuery from "@mui/material/useMediaQuery";
 import Link from "next/link";
-import { Fragment, useId, useState, type ReactNode } from "react";
+import Tooltip from "@mui/material/Tooltip";
+import { Fragment, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { MdChevronRight } from "react-icons/md";
 import ContainerWrapper from "./ContainerWrapper";
 
@@ -71,6 +71,45 @@ function renderAnswer(
   );
 }
 
+function QuestionLabel({ question }: { question: string }) {
+  const textRef = useRef<HTMLSpanElement>(null);
+  const [truncated, setTruncated] = useState(false);
+
+  useLayoutEffect(() => {
+    const el = textRef.current;
+    if (!el) return;
+    const measure = () => setTruncated(el.scrollWidth > el.clientWidth + 1);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [question]);
+
+  return (
+    <Tooltip
+      title={question}
+      arrow
+      placement="top"
+      disableHoverListener={!truncated}
+      disableFocusListener={!truncated}
+      disableTouchListener={!truncated}
+      slotProps={{
+        tooltip: {
+          sx: { maxWidth: 360, fontSize: "0.875rem", lineHeight: 1.45 },
+        },
+      }}
+    >
+      <span
+        ref={textRef}
+        className="min-w-0 flex-1 truncate text-[15px] font-medium leading-snug sm:text-[16px]"
+        style={{ color: TITLE }}
+      >
+        {question}
+      </span>
+    </Tooltip>
+  );
+}
+
 function Answer({ item }: { item: FAQItem }) {
   return (
     <>
@@ -130,11 +169,6 @@ type FAQSectionProps = {
   initialVisibleCount?: number;
 };
 
-// The first three questions sit beside the introduction, then alternate columns.
-function isLeftQuestion(index: number) {
-  return index >= 3 && index % 2 === 1;
-}
-
 export default function FAQSection({
   items,
   heading = "Frequently Asked Questions",
@@ -149,7 +183,6 @@ export default function FAQSection({
   headingId,
   initialVisibleCount = 8,
 }: FAQSectionProps) {
-  const isDesktop = useMediaQuery("(min-width: 64rem)");
   const baseId = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
@@ -158,6 +191,66 @@ export default function FAQSection({
   const visibleItems =
     canExpand && !showAll ? items.slice(0, initialVisibleCount) : items;
   const titleId = headingId ?? `${baseId}-heading`;
+  const introRef = useRef<HTMLDivElement>(null);
+  const introContentRef = useRef<HTMLDivElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [fitCount, setFitCount] = useState(visibleItems.length);
+
+  useLayoutEffect(() => {
+    const intro = introContentRef.current;
+    const board = boardRef.current;
+    if (!intro || !board) return;
+
+    const measure = () => {
+      const cards = [...board.querySelectorAll<HTMLElement>("[data-faq-card]")];
+      const wide = window.matchMedia("(min-width: 1024px)").matches;
+      if (!wide || cards.length === 0) {
+        setFitCount(cards.length);
+        return;
+      }
+
+      const shell = introRef.current;
+      const shellStyle = shell ? getComputedStyle(shell) : null;
+      const introH =
+        intro.getBoundingClientRect().height +
+        (shellStyle ? parseFloat(shellStyle.paddingTop) + parseFloat(shellStyle.paddingBottom) : 0);
+      const sample =
+        cards.find((card) => card.querySelector("button")?.getAttribute("aria-expanded") !== "true") ??
+        cards[0];
+      const button = sample.querySelector("button");
+      const sampleStyle = getComputedStyle(sample);
+      const slot = button
+        ? button.getBoundingClientRect().height +
+          parseFloat(sampleStyle.borderTopWidth) +
+          parseFloat(sampleStyle.borderBottomWidth)
+        : sample.getBoundingClientRect().height;
+      const gap = parseFloat(getComputedStyle(board).rowGap) || 6;
+      let used = 0;
+      let best = 1;
+      let bestDiff = Number.POSITIVE_INFINITY;
+      for (let index = 0; index < cards.length; index += 1) {
+        used += (index === 0 ? 0 : gap) + slot;
+        const diff = Math.abs(used - introH);
+        if (diff < bestDiff || (diff === bestDiff && index + 1 > best)) {
+          bestDiff = diff;
+          best = index + 1;
+        }
+        if (used > introH && diff > bestDiff) break;
+      }
+      setFitCount((current) => (current === best ? current : best));
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(intro);
+    observer.observe(board);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [visibleItems.length, description, heading]);
+
   if (!items.length) return null;
 
   const cards = visibleItems.map((item, index) => {
@@ -167,6 +260,7 @@ export default function FAQSection({
     return (
       <div
         key={qId}
+        data-faq-card
         className={`rounded-xl border transition-colors duration-150 ${
           isOpen
             ? "border-icon-accent bg-[#f3faf8]"
@@ -181,12 +275,7 @@ export default function FAQSection({
           aria-controls={aId}
           onClick={() => setOpenIndex(isOpen ? null : index)}
         >
-          <span
-            className="min-w-0 flex-1 text-sm font-semibold leading-snug sm:text-base"
-            style={{ color: TITLE }}
-          >
-            {item.question}
-          </span>
+            <QuestionLabel question={item.question} />
           <span
             className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#e6f3f0] text-icon-accent transition-transform duration-200"
             style={{
@@ -221,7 +310,7 @@ export default function FAQSection({
           }`}
         >
           <div className="min-h-0 overflow-hidden">
-            <div className="mx-4 border-t border-[#d4e4e1] py-3 text-sm leading-relaxed text-slate-600">
+            <div className="mx-4 border-t border-[#d4e4e1] py-3 text-[0.875rem] leading-relaxed text-slate-600">
               <Answer item={item} />
             </div>
           </div>
@@ -237,54 +326,57 @@ export default function FAQSection({
       aria-labelledby={titleId}
     >
       <ContainerWrapper>
-        <div className="grid grid-cols-1 items-start gap-y-1.5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-12 xl:gap-x-14">
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <div className="mb-4 flex flex-col rounded-2xl bg-[#eef7f5] p-5 sm:p-6 lg:mb-2">
-              <p
-                className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-primary-button sm:text-xs"
-              >
-                <span className="opacity-70" aria-hidden>
-                  —
-                </span>{" "}
-                {eyebrow}{" "}
-                <span className="opacity-70" aria-hidden>
-                  —
-                </span>
-              </p>
-              <h2
-                id={titleId}
-                className="mt-2.5 text-balance text-2xl font-bold leading-tight sm:text-3xl md:text-[1.75rem] lg:text-[1.85rem]"
-                style={{ color: TITLE }}
-              >
-                {heading}
-              </h2>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600">
-                {description}
-              </p>
-              <Link
-                href={cta.href}
-                className="mt-6 inline-flex w-fit items-center gap-1 rounded-full bg-primary-button px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-button-hover"
-              >
-                {cta.label}
-                <MdChevronRight
-                  className="h-[18px] w-[18px] shrink-0"
-                  aria-hidden
-                />
-              </Link>
+        <div
+          ref={boardRef}
+          className="grid grid-cols-1 items-start gap-1.5 lg:grid-cols-2 lg:gap-x-12 xl:gap-x-14"
+        >
+          <div ref={introRef} className="mb-4 flex flex-col rounded-2xl bg-[#eef7f5] p-5 sm:p-6 lg:mb-0 lg:self-stretch">
+            <div ref={introContentRef} className="flex flex-col">
+            <p className="text-[12px] font-semibold uppercase tracking-[0.2em] text-primary-button">
+              <span className="opacity-70" aria-hidden>
+                —
+              </span>{" "}
+              {eyebrow}{" "}
+              <span className="opacity-70" aria-hidden>
+                —
+              </span>
+            </p>
+            <h2
+              id={titleId}
+              className="mt-2.5 text-balance text-[28px] font-bold leading-[1.15] sm:text-[30px]"
+              style={{ color: TITLE }}
+            >
+              {heading}
+            </h2>
+            <p className="mt-3 max-w-md text-[14px] font-normal leading-relaxed text-slate-600">
+              {description}
+            </p>
+            <Link
+              href={cta.href}
+              className="mt-6 inline-flex w-fit items-center gap-1 rounded-full bg-primary-button px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-primary-button-hover"
+            >
+              {cta.label}
+              <MdChevronRight
+                className="h-[18px] w-[18px] shrink-0"
+                aria-hidden
+              />
+            </Link>
             </div>
-
-            {isDesktop && cards.filter((_, index) => isLeftQuestion(index))}
           </div>
-          <div className="flex min-w-0 flex-col gap-1.5">
-            {isDesktop
-              ? cards.filter((_, index) => !isLeftQuestion(index))
-              : cards}
-          </div>
+          <div className="flex min-w-0 flex-col gap-1.5">{cards.slice(0, fitCount)}</div>
+          {cards.slice(fitCount).map((card, index) => (
+            <div
+              key={`faq-rest-${index}`}
+              className={index % 2 === 0 ? "min-w-0 lg:col-start-1" : "min-w-0 lg:col-start-2"}
+            >
+              {card}
+            </div>
+          ))}
           {canExpand && (
             <button
               type="button"
               aria-expanded={showAll}
-              className="mt-3 justify-self-start rounded-lg lg:col-span-2 px-4 py-2 text-sm font-semibold text-primary-button underline"
+              className="mt-3 justify-self-start rounded-lg px-4 py-2 text-[0.875rem] font-semibold text-primary-button underline lg:col-span-2"
               onClick={() => {
                 if (
                   showAll &&

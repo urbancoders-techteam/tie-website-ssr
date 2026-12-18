@@ -9,11 +9,10 @@ import Link from "next/link";
 import {
   MdArrowForward,
 } from "react-icons/md";
-import { CountryDataTable } from "@/components/study-abroad/new-changes/countries/components/countrySectionUi";
 import { FiMapPin, FiFileText } from "react-icons/fi";
 import ScholarshipSection from "@/components/study-abroad/ScholarshipSection";
 import CourseSection from "@/components/study-abroad/CourseSection";
-import UniversityDirectory, { UniversityThumbnail } from "@/components/university/UniversityDirectory";
+import { UniversityThumbnail } from "@/components/university/UniversityDirectory";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import ModalTrigger from "@/components/ModalTrigger";
 import RelatedBlogsSection from "@/components/RelatedBlogsSection";
@@ -185,44 +184,60 @@ export default function CountryGuide({
         <p>{data.info?.content}</p>
       </StudyAbroadOverview>
 
-      <section id={sectionId("why-study")} aria-labelledby="why-study-title" className="scroll-mt-36 bg-white py-10 md:py-14">
+      <section id={sectionId("why-study")} aria-labelledby="why-study-title" className="scroll-mt-36 bg-white py-8 md:py-10">
         <ContainerWrapper>
-          <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-14">
-            <header>
-              <h2 id="why-study-title" className="text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <header className="max-w-2xl">
+              <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+                <span aria-hidden className="h-px w-8 bg-current" />
+                Why this destination
+              </p>
+              <h2 id="why-study-title" className="mt-3 type-section-title text-[#102941]">
                 Why study in <span className="text-primary-button">{country}?</span>
               </h2>
-              <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">
+              <p className="type-section-copy mt-3 text-[#455e70]">
                 Find a study experience that fits your goals. Explore what {country} offers and discuss your options with our counsellors.
               </p>
-              <ModalTrigger
-                variant="custom"
-                aria-label={`Enquire about studying in ${country}`}
-                className="mt-3 inline-flex min-h-11 items-center gap-2 font-bold text-primary-button underline underline-offset-4 hover:text-primary-button-hover"
-              >
-                Enquire Now <MdArrowForward aria-hidden className="text-icon-accent" />
-              </ModalTrigger>
             </header>
-            {reasons.length > 0 && (
-              <ul className="grid gap-x-8 sm:grid-cols-2">
-                {reasons.map((title) => (
-                  <li key={title} className="border-t border-[#b9d7cf] py-4 sm:py-5">
-                    <h3 className="text-lg font-bold leading-snug text-[#102941]">{title}</h3>
-                    <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#455e70]">{reasonDescription(title, country)}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <ModalTrigger
+              variant="custom"
+              aria-label={`Enquire about studying in ${country}`}
+              className="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full bg-primary-button px-5 py-2.5 font-semibold text-white hover:bg-primary-button-hover"
+            >
+              Enquire Now <MdArrowForward aria-hidden />
+            </ModalTrigger>
           </div>
+          {reasons.length > 0 && (
+            <ol className="mt-8 border-t border-[#d5ebe6] sm:grid sm:grid-cols-2 sm:gap-x-12">
+              {reasons.map((title, index) => (
+                <li key={title} className="grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 border-b border-[#d5ebe6] py-5 sm:py-6">
+                  <span className="pt-1 text-sm font-bold tabular-nums tracking-[0.14em] text-primary-button">{String(index + 1).padStart(2, "0")}</span>
+                  <div className="min-w-0">
+                    <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">{title}</h3>
+                    <p className="mt-1.5 text-base leading-relaxed text-[#455e70]">{reasonDescription(title, country)}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
           <ScholarshipEnquiry country={country} slug={slug} />
         </ContainerWrapper>
       </section>
 
-      <UniversityDirectory
-        id={sectionId("universities")}
-        title={<>Universities to study in <span className="text-primary-button">{country}</span></>}
-        description="Choose a university to explore its programmes, admission information and campus details."
-      >
+      <section id={sectionId("universities")} aria-labelledby="guide-universities-title" className="scroll-mt-36 bg-[#f7fbfa] py-8 text-[#102941] md:py-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <header className="max-w-3xl">
+            <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+              <span aria-hidden className="h-px w-8 bg-current" />
+              Shortlist
+            </p>
+            <h2 id="guide-universities-title" className="mt-3 type-section-title">
+              Universities to study in <span className="text-primary-button">{country}</span>
+            </h2>
+            <p className="type-section-copy mt-3 text-[#455e70]">
+              Choose a university to explore its programmes, admission information and campus details.
+            </p>
+          </header>
           {selected ? (
             <div className="mt-5 grid items-start gap-5 md:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] md:gap-9">
               <label className="block min-w-0 text-sm font-semibold text-[#294653] md:hidden">
@@ -349,7 +364,8 @@ export default function CountryGuide({
               {cta("Get University Guidance")}
             </div>
           )}
-      </UniversityDirectory>
+        </div>
+      </section>
 
       {!!data.popular?.length && (
         <CourseSection
@@ -407,34 +423,37 @@ export default function CountryGuide({
         steps={admissionSteps}
       />
 
-      <section id={sectionId("documents")} aria-labelledby="guide-documents-title" className="bg-white py-10 text-[#102941] md:py-14">
+      <section id={sectionId("documents")} aria-labelledby="guide-documents-title" className="scroll-mt-36 bg-[#f3f8f7] py-8 text-[#102941] md:py-10">
         <ContainerWrapper>
-          <header className="max-w-3xl">
-            <h2 id="guide-documents-title" className="text-3xl font-bold tracking-tight md:text-4xl">
-              Application documents for <span className="text-[#007479]">{country}</span>
-            </h2>
-            <p className="mt-3 leading-relaxed text-[#455e70]">
-              Indian students can use this checklist to prepare a university application. Confirm the documents your chosen programme requires.
-            </p>
-          </header>
-          <div className="mt-7 grid gap-6 border-y border-[#ccdfd9] py-6 md:grid-cols-[1fr_1fr_1.3fr] md:gap-0">
-            {applicationDocumentGroups.map(({ title, documents }) => (
-              <div key={title} className="min-w-0 md:border-l md:border-[#ccdfd9] md:px-6 md:first:border-0 md:first:pl-0">
-                <h3 className="text-lg font-bold text-[#106664]">{title}</h3>
-                <ul className="mt-3 grid gap-3">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <header className="max-w-3xl">
+              <h2 id="guide-documents-title" className="type-section-title">
+                Application documents for <span className="text-primary-button">{country}</span>
+              </h2>
+              <p className="type-section-copy mt-3 text-[#455e70]">
+                Indian students can use this checklist to prepare a university application. Confirm the documents your chosen programme requires.
+              </p>
+            </header>
+            <ModalTrigger variant="custom" className={universityActionClass} aria-label={`Contact ${country} Admission Experts`}>
+              Contact {country} Admission Experts <MdArrowForward aria-hidden className="shrink-0" />
+            </ModalTrigger>
+          </div>
+          <div className="mt-8 grid items-stretch gap-4 md:grid-cols-3">
+            {applicationDocumentGroups.map(({ title, documents }, index) => (
+              <article key={title} className="flex h-full flex-col rounded-3xl bg-white p-5 ring-1 ring-[#d5ebe6] sm:p-6">
+                <p className="text-sm font-bold tracking-[0.14em] text-primary-button">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 text-[1.3125rem] font-bold leading-snug text-[#102941]">{title}</h3>
+                <ul className="mt-3">
                   {documents.map(document => (
-                    <li key={document} className="flex items-start gap-3 leading-relaxed text-[#354f60]">
-                      <FiFileText aria-hidden className="mt-1 shrink-0 text-[#49827b]" />
+                    <li key={document} className="flex items-start gap-3 border-b border-dashed border-[#d5ebe6] py-2.5 text-base leading-relaxed text-[#455e70] last:border-b-0">
+                      <FiFileText aria-hidden className="mt-1 shrink-0 text-primary-button" />
                       {document}
                     </li>
                   ))}
                 </ul>
-              </div>
+              </article>
             ))}
           </div>
-          <ModalTrigger variant="custom" className={universityActionClass} aria-label={`Contact ${country} Admission Experts`}>
-            Contact {country} Admission Experts <MdArrowForward aria-hidden className="shrink-0" />
-          </ModalTrigger>
         </ContainerWrapper>
       </section>
 
@@ -450,18 +469,41 @@ export default function CountryGuide({
       <GuideOpportunities country={country} />
 
       {!!data.post?.length && (
-        <UniversityDirectory
-          id={sectionId("career")}
-          title={<>Career Opportunities in <span className="text-[#00767a]">{country}</span></>}
-          description="Explore the career fields below as you plan your next step. Earnings vary by experience, qualifications, employer and location."
-        >
-          <CountryDataTable
-            caption={`Fields and indicative average annual salaries in ${country} (INR)`}
-            headers={["Field", "Average annual salary (INR)"]}
-            rows={data.post.map(({ Field, Salary }) => ({ parameter: Field, details: String(Salary ?? "") }))}
-            className="[&_tbody_td:last-child]:tabular-nums"
-          />
-        </UniversityDirectory>
+        <section id={sectionId("career")} aria-labelledby="guide-career-title" className="scroll-mt-36 bg-[#f6fbfa] py-8 text-[#102941] md:py-10">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <header className="max-w-3xl">
+              <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+                <span aria-hidden className="h-px w-8 bg-current" />
+                After graduation
+              </p>
+              <h2 id="guide-career-title" className="mt-3 type-section-title">
+                Career opportunities in <span className="text-primary-button">{country}</span>
+              </h2>
+              <p className="type-section-copy mt-3 text-[#455e70]">
+                Explore the career fields below as you plan your next step. Earnings vary by experience, qualifications, employer and location.
+              </p>
+            </header>
+            <div className="mt-8 overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-[#d5ebe6]">
+              <table className="w-full text-left">
+                <caption className="sr-only">Fields and indicative average annual salaries in {country} (INR)</caption>
+                <thead>
+                  <tr className="text-sm font-semibold text-[#5d7680]">
+                    <th scope="col" className="px-5 py-3 font-semibold sm:px-6">Field</th>
+                    <th scope="col" className="px-5 py-3 text-right font-semibold sm:px-6">Average annual salary (INR)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.post.map(({ Field, Salary }) => (
+                    <tr key={Field} className="border-t border-[#e4f1ee]">
+                      <th scope="row" className="px-5 py-4 font-bold text-[#102941] sm:px-6">{Field}</th>
+                      <td className="px-5 py-4 text-right font-semibold tabular-nums text-[#455e70] sm:px-6">{String(Salary ?? "")}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
       )}
 
       {!!data.recruiter?.length && (

@@ -50,7 +50,7 @@ export default function RecruitersSection({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="bg-[#f2f7f5] py-9 text-[#102941] md:py-12"
+      className="scroll-mt-36 bg-[#f6fbfa] py-8 text-[#102941] md:py-10"
     >
       <ContainerWrapper>
         <header className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
@@ -60,7 +60,7 @@ export default function RecruitersSection({
             </p>
             <h2
               id={`${id}-title`}
-              className="text-3xl font-bold leading-tight tracking-tight md:text-4xl"
+              className="type-section-title"
             >
               Popular <span className="text-primary-button">Recruiters</span>
             </h2>

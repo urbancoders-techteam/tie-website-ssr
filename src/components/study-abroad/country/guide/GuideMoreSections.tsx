@@ -23,7 +23,6 @@ import {
 } from "@/utils/testimonialWeb";
 import { realStudentsJourneysContent } from "@/constants/study_abroad/realStudentsJourneys";
 import type { CountryGuideData } from "./types";
-import { CountryDataTable } from "@/components/study-abroad/new-changes/countries/components/countrySectionUi";
 import UniversityDirectory from "@/components/university/UniversityDirectory";
 import UniversityImage from "@/components/university/UniversityImage";
 import Intake from "../Intake";
@@ -81,10 +80,10 @@ export function GuideTestimonials({
       <ContainerWrapper>
         <header className="mb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id={headingId} className="text-3xl font-bold tracking-tight md:text-4xl">
+            <h2 id={headingId} className="type-section-title">
               Student <span className="text-primary-button">testimonials</span>
             </h2>
-            <p className="mt-2 max-w-prose leading-relaxed text-[#455e70]">
+            <p className="type-section-copy mt-2 max-w-prose text-[#455e70]">
               Students share their experience with Taksheela, from choosing a course to preparing for life abroad.
             </p>
           </div>
@@ -110,13 +109,13 @@ export function GuideTestimonials({
                 )}
               </span>
               <div className="min-w-0 [overflow-wrap:anywhere]">
-                <p className="text-xl font-bold">{review.studentName}</p>
-                {review.university && <p className="mt-1 text-sm leading-relaxed text-[#d5e9e4]">{review.university}</p>}
+                <p className="text-[1.3125rem] font-bold leading-snug">{review.studentName}</p>
+                {review.university && <p className="mt-1 text-base leading-relaxed text-[#d5e9e4]">{review.university}</p>}
               </div>
             </figcaption>
             <blockquote className="min-w-0 self-center p-5 sm:p-8 lg:px-10">
               <MdFormatQuote aria-hidden className="mb-2 size-9 text-icon-accent" />
-              <p className="max-w-prose whitespace-pre-line text-lg leading-relaxed [overflow-wrap:anywhere]">{review.paragraph}</p>
+              <p className="type-section-copy max-w-prose whitespace-pre-line text-[#102941] [overflow-wrap:anywhere]">{review.paragraph}</p>
             </blockquote>
           </figure>
         ) : (
@@ -135,13 +134,17 @@ export function GuideIntakes({
   country: string;
 }) {
   return (
-    <section id="study-guide-intakes" aria-labelledby="guide-intakes-title" className="bg-[#f2f7f5] py-10 text-[#102941] md:py-14">
+    <section id="study-guide-intakes" aria-labelledby="guide-intakes-title" className="scroll-mt-36 bg-white py-8 text-[#102941] md:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <header className="mb-6">
-          <h2 id="guide-intakes-title" className="text-3xl font-bold tracking-tight md:text-4xl">
-            Intakes in <span className="text-[#007479]">{country}</span>
+        <header className="mb-6 max-w-3xl">
+          <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+            <span aria-hidden className="h-px w-8 bg-current" />
+            When to apply
+          </p>
+          <h2 id="guide-intakes-title" className="mt-3 type-section-title">
+            Intakes in <span className="text-primary-button">{country}</span>
           </h2>
-          <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">
+          <p className="type-section-copy mt-3 max-w-prose text-[#455e70]">
             Compare study periods and application windows, then confirm deadlines for your chosen programme.
           </p>
         </header>
@@ -219,29 +222,42 @@ export function GuideCosts({
   const expenses = (data.cost ?? []).filter(item => !/tuition/i.test(item.title));
   const inputClass = "mt-1 block min-h-11 w-full rounded-lg border border-[#94b6af] bg-white px-3 text-base text-[#102941]";
   return (
-    <section id={id} aria-labelledby="guide-cost-title" className="bg-[#f2f7f5] py-10 text-[#102941] md:py-14">
+    <section id={id} aria-labelledby="guide-cost-title" className="scroll-mt-36 bg-[#f3f8f7] py-8 text-[#102941] md:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 id="guide-cost-title" className="text-3xl font-bold tracking-tight md:text-4xl">
-          Study &amp; living costs in <span className="text-primary-button">{country}</span>
-        </h2>
-        <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">
-          Plan for tuition and everyday living expenses. Your budget depends on your course, university, accommodation and lifestyle.
-        </p>
-        <div className="mt-7 flex flex-col items-start gap-6 lg:flex-row lg:gap-10">
+        <header className="max-w-3xl">
+          <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+            <span aria-hidden className="h-px w-8 bg-current" />
+            Plan your budget
+          </p>
+          <h2 id="guide-cost-title" className="mt-3 type-section-title">
+            Study &amp; living costs in <span className="text-primary-button">{country}</span>
+          </h2>
+          <p className="type-section-copy mt-3 text-[#455e70]">
+            Plan for tuition and everyday living expenses. Your budget depends on your course, university, accommodation and lifestyle.
+          </p>
+        </header>
+        <div className="mt-8 grid items-start gap-4 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-5">
           {fees.length > 0 && (
-            <dl className="grid w-full gap-4 rounded-2xl bg-[#103541] p-6 text-white sm:p-8 lg:max-w-sm">
+            <dl className="grid gap-px overflow-hidden rounded-[1.5rem] bg-[#d5ebe6]">
               {fees.map(item => (
-                <div key={item.title}>
-                  <dt className="font-semibold text-primary-button">{item.title}</dt>
-                  <dd className="mt-2 text-3xl font-bold tracking-tight [overflow-wrap:anywhere]">{item.cost}</dd>
+                <div key={item.title} className="bg-[#102941] px-6 py-6 text-white sm:px-7">
+                  <dt className="text-sm font-semibold text-[#9ee8e0]">{item.title}</dt>
+                  <dd className="mt-2 text-[1.75rem] font-bold leading-tight tracking-tight [overflow-wrap:anywhere]">{item.cost}</dd>
                 </div>
               ))}
             </dl>
           )}
           {expenses.length > 0 && (
-            <div className="w-full min-w-0 flex-1">
-              <h3 className="text-xl font-bold">Living expenses</h3>
-              <CountryDataTable headers={["Expense", "Indicative cost (INR)"]} rows={expenses.map(item => ({parameter: item.title, details: item.cost}))} />
+            <div className="min-w-0 overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-[#d5ebe6]">
+              <h3 className="border-b border-[#e4f1ee] px-5 py-4 text-[1.3125rem] font-bold sm:px-6">Living expenses</h3>
+              <dl>
+                {expenses.map(item => (
+                  <div key={item.title} className="flex items-baseline justify-between gap-4 border-b border-[#e4f1ee] px-5 py-4 last:border-b-0 sm:px-6">
+                    <dt className="font-semibold text-[#102941]">{item.title}</dt>
+                    <dd className="shrink-0 text-right font-bold tabular-nums text-[#455e70]">{item.cost}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           )}
         </div>
@@ -296,21 +312,34 @@ export function GuideVisa({
     "Supporting documents for your application",
   ];
   return (
-    <section id="study-guide-visa" aria-labelledby="guide-visa-title" className="bg-white py-10 text-[#102941] md:py-14">
+    <section id="study-guide-visa" aria-labelledby="guide-visa-title" className="scroll-mt-36 bg-white py-8 text-[#102941] md:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 id="guide-visa-title" className="text-3xl font-bold tracking-tight md:text-4xl">Student visa application for <span className="text-[#007479]">{country}</span></h2>
-        <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">Use the steps below to organise your application. Confirm the current checklist for your circumstances with the relevant immigration authority before submitting.</p>
-        <div className="mt-7 grid items-start gap-7 md:grid-cols-[3fr_2fr] md:gap-12">
-          <div>
-            <h3 className="text-xl font-bold">Application steps</h3>
-            <ol className="mt-3 divide-y divide-[#ccdfd9] border-y border-[#ccdfd9]">
-              {data.visa?.data.map((step,index) => <li key={step} className="flex items-baseline gap-4 py-4"><span aria-hidden className="text-sm font-bold tabular-nums text-[#007479]">{String(index+1).padStart(2,"0")}</span><span className="font-semibold leading-relaxed">{step}</span></li>)}
-            </ol>
-          </div>
-          <aside className="rounded-2xl bg-[#edf6f2] p-5 sm:p-7">
-            <h3 className="text-xl font-bold">Visa document checklist</h3>
-            <ul className="mt-4 space-y-3">
-              {checklist.map(item => <li key={item} className="flex items-start gap-3 text-[#354f60]"><MdDescription aria-hidden className="mt-1 shrink-0 text-icon-accent" />{item}</li>)}
+        <header className="max-w-3xl">
+          <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+            <span aria-hidden className="h-px w-8 bg-current" />
+            Before you travel
+          </p>
+          <h2 id="guide-visa-title" className="mt-3 type-section-title">Student visa application for <span className="text-primary-button">{country}</span></h2>
+          <p className="type-section-copy mt-3 text-[#455e70]">Use the steps below to organise your application. Confirm the current checklist for your circumstances with the relevant immigration authority before submitting.</p>
+        </header>
+        <div className="mt-8 grid items-start gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-5">
+          <ol className="overflow-hidden rounded-[1.5rem] bg-[#f7fbfa] ring-1 ring-[#d5ebe6]">
+            {data.visa?.data.map((step, index) => (
+              <li key={step} className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 border-b border-[#e4f1ee] px-5 py-4 last:border-b-0 sm:px-6">
+                <span aria-hidden className="grid size-8 place-items-center rounded-full bg-white text-sm font-bold tabular-nums text-primary-button ring-1 ring-[#d5ebe6]">{String(index + 1).padStart(2, "0")}</span>
+                <span className="pt-1 font-semibold leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
+          <aside className="rounded-[1.5rem] bg-[#102941] p-5 text-white sm:p-6">
+            <h3 className="text-[1.3125rem] font-bold">Visa document checklist</h3>
+            <ul className="mt-4">
+              {checklist.map(item => (
+                <li key={item} className="flex items-start gap-3 border-b border-white/10 py-3 text-[#d5e4ea] last:border-b-0">
+                  <MdDescription aria-hidden className="mt-0.5 shrink-0 text-[#9ee8e0]" />
+                  {item}
+                </li>
+              ))}
             </ul>
           </aside>
         </div>
@@ -328,6 +357,8 @@ export function GuideOpportunities({ country }: { country: string }) {
       accent={`Opportunities in ${country}`}
       description="Plan your next step beyond graduation by exploring career support, potential employers and the work permissions relevant to your circumstances."
       photo={realStudentsJourneysContent.gallery[3]}
+      ruled={false}
+      className="scroll-mt-36 bg-white py-8 text-[#102941] md:py-10"
       items={[
         ["Career Planning", "Use your university’s careers service to explore roles, improve your CV and prepare for interviews."],
         ["Build Professional Connections", "Attend employer events, connect with alumni and learn about the skills valued in your chosen field."],
@@ -359,7 +390,7 @@ export function GuidePathways({ id, country }: { id: string; country: string }) 
     ],
   ];
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="bg-white py-10 text-[#102941] md:py-14">
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-36 bg-white py-8 text-[#102941] md:py-10">
       <ContainerWrapper>
         <div className="grid overflow-hidden rounded-3xl border border-[#c9ded8] lg:grid-cols-[0.95fr_1.25fr]">
           <header className="flex flex-col bg-[#103541] text-white">
@@ -428,13 +459,28 @@ export function GuideStudentLife({ country }: { country: string }) {
     ],
   ];
   return (
-    <GuidePhotoTopics
-      id="study-guide-student-life"
-      title="Student Life"
-      accent={`in ${country}`}
-      photo={realStudentsJourneysContent.gallery[2]}
-      items={items}
-    />
+    <section id="study-guide-student-life" aria-labelledby="study-guide-student-life-heading" className="scroll-mt-36 bg-[#f3f8f7] py-8 text-[#102941] md:py-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <header className="max-w-2xl">
+          <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+            <span aria-hidden className="h-px w-8 bg-current" />
+            Everyday
+          </p>
+          <h2 id="study-guide-student-life-heading" className="mt-3 type-section-title">
+            Student life <span className="text-primary-button">in {country}</span>
+          </h2>
+        </header>
+        <ol className="mt-8 grid gap-px overflow-hidden rounded-[1.5rem] bg-[#d5ebe6] sm:grid-cols-2 lg:grid-cols-4">
+          {items.map(([itemTitle, text], index) => (
+            <li key={itemTitle} className="flex h-full flex-col bg-[#f7fbfa] p-5 sm:p-6">
+              <span className="text-sm font-bold tracking-[0.14em] text-primary-button">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="mt-3 text-[1.25rem] font-bold leading-snug">{itemTitle}</h3>
+              <p className="mt-2 text-base leading-relaxed text-[#455e70]">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
 
@@ -446,6 +492,9 @@ export function GuidePhotoTopics({
   photo,
   items,
   titleId,
+  className = "scroll-mt-36 bg-white py-9 text-[#102941] md:py-14",
+  framed = false,
+  ruled = true,
 }: {
   id: string;
   title: string;
@@ -454,24 +503,27 @@ export function GuidePhotoTopics({
   photo: { src: string; alt: string };
   items: [string, string][];
   titleId?: string;
+  className?: string;
+  framed?: boolean;
+  ruled?: boolean;
 }) {
   const headingId = titleId ?? `${id}-heading`;
   return (
-    <section id={id} aria-labelledby={headingId} className="scroll-mt-36 bg-white py-9 text-[#102941] md:py-14">
+    <section id={id} aria-labelledby={headingId} className={className}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 id={headingId} className="border-b-2 border-[#1b494c] pb-6 text-3xl font-bold leading-tight tracking-tight md:text-[40px]">
+        <h2 id={headingId} className={ruled ? "border-b-2 border-[#1b494c] pb-6 type-section-title" : "type-section-title"}>
           {title} <span className="text-primary-button">{accent}</span>
         </h2>
-        {description && <p className="mt-4 max-w-3xl leading-relaxed text-[#49626b]">{description}</p>}
-        <div className="mt-6 grid gap-6 lg:grid-cols-[2fr_3fr] lg:gap-10">
-          <div className="relative aspect-[2/1] overflow-hidden rounded-2xl lg:aspect-auto">
-            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw" className="object-cover" />
+        {description && <p className="type-section-copy mt-4 max-w-prose text-[#455e70]">{description}</p>}
+        <div className={`mt-6 grid items-stretch gap-6 ${framed ? "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8" : "lg:grid-cols-[2fr_3fr] lg:gap-10"}`}>
+          <div className={`relative overflow-hidden rounded-3xl ${framed ? "min-h-72 lg:min-h-full" : "aspect-[2/1] lg:aspect-auto"}`}>
+            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1280px) 480px, (min-width: 1024px) 40vw, 100vw" className="object-cover transition duration-700 ease-out hover:scale-[1.04]" />
           </div>
-          <div className="grid gap-x-8 sm:grid-cols-2">
+          <div className="grid content-start gap-x-8 sm:grid-cols-2">
             {items.map(([itemTitle, text]) => (
-              <article key={itemTitle} className="border-t border-[#c9deda] py-5">
-                <h3 className="text-xl font-bold text-primary-button">{itemTitle}</h3>
-                <p className="mt-2 leading-relaxed text-[#49626b]">{text}</p>
+              <article key={itemTitle} className="h-full border-t border-[#c9deda] py-5">
+                <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">{itemTitle}</h3>
+                <p className="mt-1.5 text-base leading-relaxed text-[#455e70]">{text}</p>
               </article>
             ))}
           </div>

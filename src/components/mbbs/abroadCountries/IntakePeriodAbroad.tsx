@@ -27,7 +27,7 @@ function TimelineCard({
         >
           {card.icon}
         </span>
-        <h3 className="text-xl font-bold text-primary-button">{card.title}</h3>
+        <h3 className="text-[1.3125rem] font-bold leading-snug text-primary-button">{card.title}</h3>
       </div>
       <h4 className="mt-7 font-bold text-[#102941]">Application Timeline</h4>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -37,14 +37,14 @@ function TimelineCard({
               ●
             </span>
             <div>
-              <p className="font-semibold text-[#102941]">{row.value}</p>
-              <p className="mt-1 text-sm text-[#455e70]">{row.label}</p>
+              <p className="text-base font-semibold text-[#102941]">{row.value}</p>
+              <p className="mt-1 text-base leading-relaxed text-[#455e70]">{row.label}</p>
             </div>
           </li>
         ))}
       </ul>
       {card.footerNote && (
-        <p className="mt-6 border-t border-[#cfe4e4] pt-4 text-sm leading-relaxed text-[#455e70]">
+        <p className="mt-6 border-t border-[#cfe4e4] pt-4 text-base leading-relaxed text-[#455e70]">
           {card.footerNote}
         </p>
       )}
@@ -67,17 +67,18 @@ export default function IntakePeriodAbroad({
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
           <header className="mb-6">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
+            <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+              <span aria-hidden className="h-px w-8 bg-current" />
               {content.eyebrow}
             </p>
             <h2
               id="intake-period-heading"
-              className="mt-3 text-3xl font-bold tracking-tight md:text-4xl"
+              className="mt-3 type-section-title"
             >
               {content.titlePrimary}{" "}
               <span className="text-primary-button">{content.titleAccent}</span>
             </h2>
-            <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">
+            <p className="type-section-copy mt-3 max-w-prose text-[#455e70]">
               Explore the available intake periods and application milestones.
               Dates and availability may vary by university.
             </p>
@@ -88,7 +89,7 @@ export default function IntakePeriodAbroad({
           </div>
           {showPlanningNote && (
             <aside className="mt-7 rounded-2xl border-l-[6px] border-primary-button bg-[#eaf8f4] p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-[#102941]">
+              <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">
                 Planning your application
               </h3>
               <p className="mt-3 leading-relaxed text-[#455e70]">

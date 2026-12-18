@@ -21,17 +21,17 @@ export default function RulesAndComplainsAbroad({
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
           <header className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
+            <p className="type-eyebrow text-primary-button">
               {content.eyebrow}
             </p>
             <h2
               id="regulatory-framework-heading"
-              className="mt-3 text-3xl font-bold tracking-tight text-[#102941] md:text-4xl"
+              className="mt-3 type-section-title text-[#102941]"
             >
               {content.titlePrimary}{" "}
               <span className="text-primary-button">{content.titleAccent}</span>
             </h2>
-            <p className="mt-3 leading-relaxed text-[#455e70]">{content.subtitle}</p>
+            <p className="type-section-copy mt-3 text-[#455e70]">{content.subtitle}</p>
           </header>
 
           <article className="mt-8 rounded-2xl border-l-[6px] border-primary-button bg-[#eaf8f4] p-6 md:p-8">

@@ -6,7 +6,6 @@ import { useRelatedBlogs } from "@/hooks/useRelatedBlogs";
 import BlogsCarousel from "@/components/home/BlogsCarousel";
 
 const TEAL = "#00999E";
-const TITLE = "#0B162C";
 
 type Props = {
   id: string;
@@ -35,7 +34,7 @@ export default function RelatedBlogsSection({
     <section
       id={id}
       aria-labelledby={titleId}
-      className={`scroll-mt-36 w-full bg-white py-8 md:py-10 ${className}`}
+      className={`scroll-mt-36 w-full bg-white pt-8 pb-4 md:pt-10 ${className}`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
         {loading ? (
@@ -46,22 +45,13 @@ export default function RelatedBlogsSection({
           <>
             <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
               <div className="max-w-3xl">
-                <p
-                  className="text-center text-[0.65rem] font-semibold uppercase tracking-[0.28em] sm:text-xs lg:text-left"
-                  style={{ color: TEAL }}
-                >
-                  <span className="opacity-70" aria-hidden>
-                    —
-                  </span>{" "}
-                  BLOGS & NEWSLETTERS{" "}
-                  <span className="opacity-70" aria-hidden>
-                    —
-                  </span>
+                <p className="flex items-center justify-center gap-3 type-eyebrow text-primary-button lg:justify-start">
+                  <span aria-hidden className="h-px w-8 bg-current" />
+                  Blogs & Newsletters
                 </p>
                 <h2
                   id={titleId}
-                  className="mt-3 text-balance text-center text-2xl font-bold leading-tight sm:text-3xl md:text-[1.85rem] lg:text-left lg:text-[2rem]"
-                  style={{ color: TITLE }}
+                  className="mt-3 text-balance text-center type-section-title text-[#102941] lg:text-left"
                 >
                   {heading}
                 </h2>

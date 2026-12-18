@@ -903,8 +903,8 @@ export const kazakhstanAbroadCompleteComparisonContent: AbroadCompleteComparison
       "Kazakhstan · India — key parameters · Bangladesh & Philippines (reference)",
     colParameter: "Parameter",
     colFeatured: "🇰🇿 MBBS in Kazakhstan",
-    colIndiaGovt: "IN India (Govt. College)",
-    colIndiaPrivate: "IN India (Private College)",
+    colIndiaGovt: "🇮🇳 IN India (Govt. College)",
+    colIndiaPrivate: "🇮🇳 IN India (Private College)",
     colBangladesh: "🇧🇩 BD Bangladesh",
     colPhilippines: "🇵🇭 PH Philippines",
     rows: [

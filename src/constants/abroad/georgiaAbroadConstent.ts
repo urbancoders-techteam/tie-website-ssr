@@ -895,8 +895,8 @@ export const georgiaAbroadCompleteComparisonContent: AbroadCompleteComparisonCon
   blockHeading: "Georgia · India — key parameters · Bangladesh & Philippines (reference)",
   colParameter: "Parameter",
   colFeatured: "🇬🇪 MBBS in Georgia",
-  colIndiaGovt: "IN India (Govt. College)",
-  colIndiaPrivate: "IN India (Private College)",
+  colIndiaGovt: "🇮🇳 IN India (Govt. College)",
+  colIndiaPrivate: "🇮🇳 IN India (Private College)",
   colBangladesh: "🇧🇩 BD Bangladesh",
   colPhilippines: "🇵🇭 PH Philippines",
   rows: [

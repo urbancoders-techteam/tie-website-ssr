@@ -20,20 +20,21 @@ export default function MbbsSylabusAbroad({
       className="bg-gradient-to-br from-[#09283e] via-[#104a5b] to-[#008f91] py-8 text-white md:py-10"
     >
       <ContainerWrapper>
-        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#8ce3d9]">
+        <div className="mx-auto grid min-w-0 max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div className="min-w-0">
+            <p className="flex items-center gap-3 type-eyebrow text-[#8ce3d9]">
+              <span aria-hidden className="h-px w-8 bg-current" />
               {content.eyebrow}
             </p>
             <h2
               id="mbbs-syllabus-heading"
-              className="mt-3 text-3xl font-bold leading-tight md:text-4xl"
+              className="mt-3 type-section-title"
             >
               {content.titlePrimary}{" "}
               <span className="text-[#8ce3d9]">{content.titleAccent}</span>
             </h2>
             <div className="mt-5 h-1 w-14 rounded bg-[#8ce3d9]" />
-            <p className="mt-5 leading-relaxed text-white/85">
+            <p className="type-section-copy mt-5 text-white/85">
               {content.subtitle}
             </p>
             <ModalTrigger
@@ -44,22 +45,23 @@ export default function MbbsSylabusAbroad({
             </ModalTrigger>
           </div>
           {year && (
-            <div className="rounded-2xl border border-white/25 bg-[#0a2a40]/50 p-4 sm:p-6">
+            <div className="min-w-0 rounded-2xl border border-white/25 bg-[#0a2a40]/50 p-4 sm:p-6">
               <article
+                key={year.yearLabel}
                 aria-live="polite"
-                className="min-h-[250px] rounded-xl bg-white p-6 text-[#102941] sm:p-8"
+                className="motion-rise min-h-[250px] rounded-xl bg-white p-6 text-[#102941] sm:p-8"
               >
-                <p className="text-sm font-bold uppercase tracking-wider text-[#008b90]">
+                <p className="type-eyebrow text-[#008b90]">
                   {year.yearLabel}
                 </p>
-                <h3 className="mt-2 text-2xl font-bold">{year.title}</h3>
-                <p className="mt-5 leading-relaxed text-[#52657a]">
+                <h3 className="mt-2 text-[1.3125rem] font-bold leading-snug">{year.title}</h3>
+                <p className="mt-1.5 text-base leading-relaxed text-[#455e70]">
                   {year.description}
                 </p>
                 {year.subjectTags?.length ? (
                   <ul className="mt-5 grid gap-2 sm:grid-cols-2">
                     {year.subjectTags.map((tag) => (
-                      <li key={tag} className="text-sm text-[#344b5c]">
+                      <li key={tag} className="text-base leading-relaxed text-[#455e70]">
                         <span className="mr-2 text-[#00999e]">✓</span>
                         {tag}
                       </li>
@@ -67,8 +69,25 @@ export default function MbbsSylabusAbroad({
                   </ul>
                 ) : null}
               </article>
-              <div className="mt-5 flex items-center justify-end gap-3">
-                <span className="mr-auto text-sm text-white/75">
+              <div className="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {content.years.map((item, yearIndex) => (
+                  <button
+                    key={item.yearLabel}
+                    type="button"
+                    aria-pressed={yearIndex === index}
+                    onClick={() => setIndex(yearIndex)}
+                    className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-bold tracking-[0.12em] transition ${
+                      yearIndex === index
+                        ? "bg-white text-[#007f83]"
+                        : "bg-white/10 text-white hover:bg-white/20"
+                    }`}
+                  >
+                    {item.yearLabel}
+                  </button>
+                ))}
+              </div>
+              <div className="mt-4 flex items-center justify-end gap-3">
+                <span className="mr-auto text-base text-white/75">
                   {index + 1} / {content.years.length}
                 </span>
                 <button
@@ -107,9 +126,9 @@ export default function MbbsSylabusAbroad({
               >
                 📚
               </span>
-              <h3 className="text-2xl font-bold">Curriculum Highlights</h3>
+              <h3 className="text-[1.3125rem] font-bold leading-snug">Curriculum Highlights</h3>
             </div>
-            <p className="mt-4 leading-relaxed text-[#52657a]">
+            <p className="mt-1.5 text-base leading-relaxed text-[#455e70]">
               Explore the programme&apos;s academic subjects and practical
               training. Course structure and requirements vary by university;
               our counsellors can help you find the latest details.

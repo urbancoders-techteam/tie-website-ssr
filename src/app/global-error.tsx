@@ -39,7 +39,7 @@ export default function GlobalError({
           background: "#F7FCFD",
           color: "#0B162C",
           fontFamily:
-            "Nunito, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif",
+            "Roboto, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif",
         }}
       >
         <main style={{ maxWidth: 480, textAlign: "center" }}>

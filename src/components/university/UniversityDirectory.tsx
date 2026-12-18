@@ -2,11 +2,17 @@ import type { ReactNode } from "react";
 import { FiBookOpen } from "react-icons/fi";
 import UniversityImage from "./UniversityImage";
 
-export function UniversityThumbnail({ image }: { image?: string }) {
+export function UniversityThumbnail({
+  image,
+  className = "",
+}: {
+  image?: string;
+  className?: string;
+}) {
   return (
     <span
       aria-hidden
-      className="relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#d8ede7] text-icon-accent sm:size-16"
+      className={`relative grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg bg-[#d8ede7] text-icon-accent sm:size-16 ${className}`}
     >
       <FiBookOpen size={24} />
       <UniversityImage src={image ?? ""} sizes="64px" fallbackSrc={null} />
@@ -38,11 +44,11 @@ export default function UniversityDirectory({
           <div className="min-w-0">
             <h2
               id={`${id}-heading`}
-              className="text-3xl font-bold leading-tight tracking-tight md:text-[40px]"
+              className="type-section-title"
             >
               {title}
             </h2>
-            {description && <p className="mt-2 leading-relaxed text-[#49626b]">{description}</p>}
+            {description && <p className="type-section-copy mt-3 text-[#455e70]">{description}</p>}
           </div>
           {action}
         </header>

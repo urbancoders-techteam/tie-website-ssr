@@ -13,7 +13,7 @@
   overflow-x: clip;
   container-type: inline-size;
   container-name: blog-prose;
-  font-family: "Nunito", sans-serif;
+  font-family: "Roboto", sans-serif;
 }
 
 @media (min-width: 1024px) {
@@ -40,7 +40,7 @@
   --blog-block-space: 2rem;
 
   color: #334155;
-  font-family: "Nunito", sans-serif;
+  font-family: "Roboto", sans-serif;
   font-size: var(--blog-text);
   line-height: 1.85;
   width: 100%;
@@ -112,7 +112,7 @@
   dt,
   dd
 ) {
-  font-family: "Nunito", sans-serif !important;
+  font-family: "Roboto", sans-serif !important;
 }
 
 .blog-article-prose :where(h1, h2, h3, h4, h5, h6) {

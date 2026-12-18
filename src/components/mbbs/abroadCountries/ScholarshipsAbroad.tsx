@@ -29,7 +29,7 @@ export default function ScholarshipsAbroad({
       title={content.title}
       intro={
         <>
-          <p className="mt-3 max-w-md leading-relaxed text-[#455e70]">{content.subtitle}</p>
+          <p className="type-section-copy mt-4 max-w-prose text-[#455e70]">{content.subtitle}</p>
           <ModalTrigger
             variant="custom"
             className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-button px-5 py-2.5 font-semibold text-white hover:bg-primary-button-hover"

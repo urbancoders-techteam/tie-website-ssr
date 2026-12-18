@@ -61,10 +61,11 @@ export default function StudyAbroadCourses({
     <CourseSection
       id="courses"
       context={universityName}
-      title="Courses & fees"
+      title="Courses"
       intro="Explore example subjects by degree level. Check programme availability with the university."
-      tuitionNote="Choose a subject to enquire about current fees and course length."
       listLabel={`${level} subject areas`}
+      animated
+      comfortable
       subjects={subjects.map(({ name, icon, bachelor, master }) => ({
         name,
         icon,
@@ -75,7 +76,7 @@ export default function StudyAbroadCourses({
         <div
           role="group"
           aria-label="Degree level"
-          className="mt-6 grid w-fit max-w-full grid-cols-2 rounded-full border border-white/25 bg-black/15 p-1"
+          className="grid w-full grid-cols-2 rounded-full border border-white/25 bg-black/15 p-1.5"
         >
           <span
             aria-hidden="true"
@@ -87,7 +88,7 @@ export default function StudyAbroadCourses({
               type="button"
               aria-pressed={level === option}
               onClick={() => setLevel(option)}
-              className={`relative row-start-1 cursor-pointer rounded-full px-4 py-2 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${index === 0 ? "col-start-1" : "col-start-2"} ${level === option ? "text-white hover:bg-primary-button-hover" : "text-white hover:bg-white/10"}`}
+              className={`relative row-start-1 cursor-pointer rounded-full px-5 py-2.5 text-base font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${index === 0 ? "col-start-1" : "col-start-2"} ${level === option ? "text-white hover:bg-primary-button-hover" : "text-white hover:bg-white/10"}`}
             >
               {option}
             </button>

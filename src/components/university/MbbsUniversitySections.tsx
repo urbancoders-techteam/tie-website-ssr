@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
-import GlanceSection, { glanceEnquiryClass } from "@/components/GlanceSection";
+import { useState } from "react";
+import { FiArrowRight } from "react-icons/fi";
+import ContainerWrapper from "@/components/ContainerWrapper";
 import SectionNav from "@/components/navigation/SectionNav";
 import StudyAbroadOverview from "@/components/study-abroad/StudyAbroadOverview";
 import EligibilityCriteraAbroad from "@/components/mbbs/abroadCountries/EligibilityCriteraAbroad";
@@ -40,9 +40,10 @@ const tabs = [
   ["FAQs", "university-faq"],
 ] as const;
 
-const wrap = "mx-auto max-w-7xl px-4 sm:px-6";
-const title = "text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl";
-const sectionPad = "scroll-mt-36 py-10 md:py-14";
+const title = "type-section-title text-[#102941]";
+const sectionPad = "scroll-mt-36 py-8 md:py-10";
+const enquiryClass =
+  "inline-flex min-h-11 w-fit shrink-0 items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-2.5 font-semibold text-white transition hover:bg-primary-button-hover";
 const complianceItems = [
   { title: "Course duration", text: "Check the programme duration and clinical training requirements." },
   { title: "Medium of instruction", text: "Confirm the language of instruction for your chosen programme." },
@@ -56,17 +57,6 @@ export default function MbbsUniversitySections({
 }: {
   university: UniversityDetail;
 }) {
-  const complianceRef = useRef<HTMLDivElement>(null);
-  const scrollCompliance = (direction: number) => {
-    const container = complianceRef.current;
-    const card = container?.querySelector<HTMLElement>("article");
-    if (container && card) {
-      container.scrollBy({
-        left: direction * (card.offsetWidth + 16),
-        behavior: "smooth",
-      });
-    }
-  };
   const [feeYear, setFeeYear] = useState<"first" | "sixth">("first");
   const copy = getAbroadFullPageCopy(university.country.toLowerCase());
   const country = { title: university.country, path: university.countryHref };
@@ -108,221 +98,175 @@ export default function MbbsUniversitySections({
         </div>
       </StudyAbroadOverview>
 
-      <GlanceSection
-        id="quick-facts"
-        titleId="quick-facts-title"
-        className="scroll-mt-36"
-        title={
-          <>
-            {university.name}{" "}
-            <span className="text-primary-button">Quick Facts</span>
-          </>
-        }
-        description="Explore key information and discuss your study options with our counsellors."
-        highlights={sample.facts.slice(0, 2).map((fact) => ({
-          label: fact.label,
-          value: fact.value,
-          icon: (
-            <span aria-hidden className="text-lg leading-none">
-              {fact.icon}
-            </span>
-          ),
-        }))}
-        rows={sample.facts
-          .slice(2)
-          .map((fact) => ({ parameter: fact.label, details: fact.value }))}
-        tableCaption={`${university.name} quick facts`}
-        action={
-          <ModalTrigger variant="custom" className={glanceEnquiryClass}>
-            Talk to an Expert <FiArrowRight aria-hidden />
-          </ModalTrigger>
-        }
-      />
-
-      <section id="why-choose" className={`${sectionPad} bg-white`}>
-        <div className={`${wrap} grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12`}>
-          <div>
-            <h2 className={title}>
-              Why Choose{" "}
-              <span className="text-primary-button">{university.name}</span>
-            </h2>
-            <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">
-              Explore the learning environment and support available to
-              international students.
-            </p>
-            <div className="relative mt-6 min-h-[260px] overflow-hidden rounded-2xl bg-[#102941] lg:min-h-[320px]">
-              <UniversityImage
-                src={university.image}
-                sizes="(max-width: 1024px) 100vw, 40vw"
-              />
-            </div>
-          </div>
-          <ul>
-            {sample.reasons.map((reason) => (
-              <li key={reason.title} className="border-t border-[#b9d7cf] py-4 sm:py-5">
-                <h3 className="text-lg font-bold leading-snug text-[#102941]">
-                  {reason.title}
-                </h3>
-                <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#455e70]">
-                  {reason.text}
+      <section id="quick-facts" aria-labelledby="quick-facts-title" className={`${sectionPad} bg-[#f3f8f7]`}>
+        <ContainerWrapper>
+          <div className="overflow-hidden rounded-[1.75rem] bg-white shadow-[0_18px_50px_rgba(16,41,65,0.06)] ring-1 ring-[#d5ebe6]">
+            <div className="flex flex-col gap-6 px-6 py-7 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl">
+                <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+                  <span aria-hidden className="h-px w-8 bg-current" />
+                  At a glance
                 </p>
-              </li>
-            ))}
-          </ul>
-        </div>
+                <h2 id="quick-facts-title" className={`mt-3 ${title}`}>
+                  {university.name} <span className="text-primary-button">Quick Facts</span>
+                </h2>
+                <p className="type-section-copy mt-3 text-[#455e70]">
+                  Explore key information and discuss your study options with our counsellors.
+                </p>
+              </div>
+              <ModalTrigger variant="custom" className={enquiryClass}>
+                Talk to an Expert <FiArrowRight aria-hidden />
+              </ModalTrigger>
+            </div>
+            <dl className="grid gap-px border-t border-[#e6f1ee] bg-[#e6f1ee] sm:grid-cols-2 lg:grid-cols-4">
+              {sample.facts.map((fact) => (
+                <div key={fact.label} className="bg-white px-5 py-5 sm:px-6">
+                  <dt className="flex items-center gap-2 text-sm font-semibold text-primary-button">
+                    <span aria-hidden className="text-lg leading-none">{fact.icon}</span>
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-2 text-[1.3125rem] font-bold leading-snug text-[#102941]">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </ContainerWrapper>
       </section>
 
-      <section id="recognition" className={`${sectionPad} bg-[#f2f7f5]`}>
-        <div className={wrap}>
+      <section id="why-choose" className={`${sectionPad} bg-white`}>
+        <ContainerWrapper>
+          <div className="grid items-stretch gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
+            <div className="flex flex-col">
+              <h2 className={title}>
+                Why Choose <span className="text-primary-button">{university.name}</span>
+              </h2>
+              <p className="type-section-copy mt-3 max-w-prose text-[#455e70]">
+                Explore the learning environment and support available to international students.
+              </p>
+              <div className="relative mt-6 min-h-64 flex-1 overflow-hidden rounded-[1.5rem] bg-[#102941]">
+                <UniversityImage src={university.image} sizes="(max-width: 1024px) 100vw, 40vw" />
+              </div>
+            </div>
+            <ol className="grid content-start gap-4">
+              {sample.reasons.map((reason, index) => (
+                <li key={reason.title} className="rounded-3xl bg-[#f7fbfa] p-5 ring-1 ring-[#d5ebe6] sm:p-6">
+                  <p className="text-sm font-bold tracking-[0.14em] text-primary-button">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-2 text-[1.3125rem] font-bold leading-snug text-[#102941]">{reason.title}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-[#455e70]">{reason.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </ContainerWrapper>
+      </section>
+
+      <section id="recognition" className={`${sectionPad} bg-[#f3f8f7]`}>
+        <ContainerWrapper>
           <header className="max-w-3xl">
             <h2 className={title}>Recognition &amp; Accreditation</h2>
-            <p className="mt-3 leading-relaxed text-[#455e70]">
-              Explore the recognition and accreditation details relevant to{" "}
-              {university.name}. Our counsellors can help you check the latest
-              information for your programme.
+            <p className="type-section-copy mt-3 text-[#455e70]">
+              Explore the recognition and accreditation details relevant to {university.name}. Our counsellors can help you check the latest information for your programme.
             </p>
           </header>
-          <ul className="mt-7 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-px overflow-hidden rounded-3xl bg-[#d5ebe6] sm:grid-cols-2 lg:grid-cols-4">
             {[
               "University accreditation",
               "Medical school directory",
               "National authorities",
               "International pathways",
-            ].map((item) => (
-              <li
-                key={item}
-                className="border-t border-[#b9d7cf] py-5 text-lg font-bold text-[#102941]"
-              >
-                {item}
+            ].map((item, index) => (
+              <li key={item} className="bg-white p-5 sm:p-6">
+                <span className="text-sm font-bold tracking-[0.14em] text-primary-button">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-[1.3125rem] font-bold leading-snug text-[#102941]">{item}</h3>
               </li>
             ))}
           </ul>
-        </div>
+        </ContainerWrapper>
       </section>
 
       <section id="compliance" className={`${sectionPad} bg-white`}>
-        <div className={wrap}>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-3xl">
-              <h2 className={title}>
-                NMC Compliance for{" "}
-                <span className="text-primary-button">{university.name}</span>
-              </h2>
-              <p className="mt-3 leading-relaxed text-[#455e70]">
-                Review the applicable requirements for your chosen programme and
-                future registration with our counsellors.
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                aria-label="Previous compliance requirements"
-                onClick={() => scrollCompliance(-1)}
-                className="grid size-11 place-items-center rounded-full border border-[#bbd8d0] bg-white text-icon-accent hover:bg-[#e4f4ef]"
-              >
-                <FiArrowLeft size={18} />
-              </button>
-              <button
-                type="button"
-                aria-label="Next compliance requirements"
-                onClick={() => scrollCompliance(1)}
-                className="grid size-11 place-items-center rounded-full border border-[#bbd8d0] bg-white text-icon-accent hover:bg-[#e4f4ef]"
-              >
-                <FiArrowRight size={18} />
-              </button>
-            </div>
+        <ContainerWrapper>
+          <div className="max-w-3xl">
+            <h2 className={title}>
+              NMC Compliance for <span className="text-primary-button">{university.name}</span>
+            </h2>
+            <p className="type-section-copy mt-3 text-[#455e70]">
+              Review the applicable requirements for your chosen programme and future registration with our counsellors.
+            </p>
           </div>
-          <div
-            ref={complianceRef}
-            role="region"
-            aria-label="NMC compliance requirements"
-            tabIndex={0}
-            className="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:thin]"
-          >
-            {complianceItems.map((item) => (
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+            {complianceItems.map((item, index) => (
               <article
                 key={item.title}
-                className="flex min-h-[200px] w-[85%] shrink-0 snap-start flex-col rounded-2xl border border-[#cbe9e9] bg-[#f6fbfa] p-6 sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
+                className={`flex h-full flex-col rounded-3xl bg-[#f7fbfa] p-5 ring-1 ring-[#d5ebe6] sm:p-6 ${index < 3 ? "lg:col-span-2" : "lg:col-span-3"}`}
               >
-                <h3 className="text-xl font-bold text-[#102941]">{item.title}</h3>
-                <p className="mt-4 leading-relaxed text-[#455e70]">{item.text}</p>
+                <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">{item.title}</h3>
+                <p className="mt-2 flex-1 text-base leading-relaxed text-[#455e70]">{item.text}</p>
               </article>
             ))}
           </div>
-          <div className="mt-8 rounded-xl border-l-4 border-primary-button bg-[#eff8f5] p-6">
-            <h3 className="text-xl font-bold text-[#102941]">Our Commitment</h3>
-            <p className="mt-2 text-[#455e70]">
-              Our team can help you find current information and understand the
-              requirements for your study plans.
+          <div className="mt-4 rounded-3xl bg-[#102941] px-6 py-5 text-white sm:px-7">
+            <h3 className="text-[1.3125rem] font-bold">Our Commitment</h3>
+            <p className="mt-2 max-w-3xl text-base leading-relaxed text-[#d7ece9]">
+              Our team can help you find current information and understand the requirements for your study plans.
             </p>
           </div>
-        </div>
+        </ContainerWrapper>
       </section>
 
-      <section id="fees" className={`${sectionPad} bg-[#f2f7f5]`}>
-        <div className={`${wrap} grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr]`}>
-          <div>
-            <h2 className={title}>
-              {university.name}{" "}
-              <span className="text-primary-button">Fees</span>
-            </h2>
-            <p className="mt-3 leading-relaxed text-[#455e70]">
-              Plan your studies with a breakdown of tuition and living expenses.
-              Contact our team for the latest university-specific figures.
-            </p>
-            <ModalTrigger
-              variant="custom"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-button px-5 py-2.5 font-semibold text-white hover:bg-primary-button-hover"
-            >
-              Get a Cost Breakdown <FiArrowRight aria-hidden />
-            </ModalTrigger>
-          </div>
-          <div>
-            <div className="flex flex-wrap gap-3" aria-label="Select fee year">
-              {(
-                [
+      <section id="fees" className={`${sectionPad} bg-[#f3f8f7]`}>
+        <ContainerWrapper>
+          <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+            <div>
+              <h2 className={title}>
+                {university.name} <span className="text-primary-button">Fees</span>
+              </h2>
+              <p className="type-section-copy mt-3 text-[#455e70]">
+                Plan your studies with a breakdown of tuition and living expenses. Contact our team for the latest university-specific figures.
+              </p>
+              <ModalTrigger variant="custom" className={`${enquiryClass} mt-6`}>
+                Get a Cost Breakdown <FiArrowRight aria-hidden />
+              </ModalTrigger>
+            </div>
+            <div className="overflow-hidden rounded-[1.5rem] bg-white ring-1 ring-[#d5ebe6]">
+              <div className="flex flex-wrap gap-2 border-b border-[#e6f1ee] px-5 py-4" aria-label="Select fee year">
+                {([
                   ["first", "1st Year"],
                   ["sixth", "6th Year"],
-                ] as const
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  onClick={() => setFeeYear(value)}
-                  aria-pressed={feeYear === value}
-                  className={`rounded-full border px-5 py-2.5 font-bold transition ${
-                    feeYear === value
-                      ? "border-primary-button bg-primary-button text-white"
-                      : "border-[#91b8b1] bg-white text-[#216168] hover:bg-[#e9f5f4]"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
+                ] as const).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => setFeeYear(value)}
+                    aria-pressed={feeYear === value}
+                    className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+                      feeYear === value
+                        ? "bg-primary-button text-white"
+                        : "bg-[#f3faf8] text-[#216168] hover:bg-[#e7f4f1]"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <dl>
+                {["Tuition fee", "Hostel fee", "Food and living", "Other expenses"].map((item) => (
+                  <div key={item} className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#e6f1ee] px-5 py-4 last:border-b-0">
+                    <dt className="font-semibold text-[#102941]">{item}</dt>
+                    <dd className="text-base text-[#455e70]">Details available on request</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="px-5 py-4 text-sm leading-relaxed text-[#49626b]">
+                Fees vary by university and academic year. Please contact our team for the current {feeYear === "first" ? "first" : "sixth"}-year breakdown.
+              </p>
             </div>
-            <div className="mt-5 space-y-3">
-              {[
-                "Tuition fee",
-                "Hostel fee",
-                "Food and living",
-                "Other expenses",
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="flex flex-wrap justify-between gap-2 rounded-xl border border-[#cddedb] bg-white px-5 py-4 text-[#102941]"
-                >
-                  <span className="font-semibold">{item}</span>
-                  <span className="text-[#64748b]">Details available on request</span>
-                </div>
-              ))}
-            </div>
-            <p className="mt-5 text-sm leading-relaxed text-[#49626b]">
-              Fees vary by university and academic year. Please contact our team
-              for the current {feeYear === "first" ? "first" : "sixth"}-year
-              breakdown.
-            </p>
           </div>
-        </div>
+        </ContainerWrapper>
       </section>
 
       <EligibilityCriteraAbroad country={country} />

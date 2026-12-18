@@ -6,22 +6,21 @@ import ContainerWrapper from "@/components/ContainerWrapper";
 import ModalTrigger from "@/components/ModalTrigger";
 import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
 
+type CompareKey = "indiaGovt" | "indiaPrivate" | "bangladesh" | "philippines";
+
 export default function CompleteComparissionAbroad({
   content,
 }: {
   content: AbroadFullPageCopy["comparison"];
 }) {
-  const [index, setIndex] = useState(0);
-  const [column, setColumn] = useState<
-    "indiaGovt" | "indiaPrivate" | "bangladesh" | "philippines"
-  >("indiaGovt");
-  const row = content.rows[index];
+  const [column, setColumn] = useState<CompareKey>("indiaGovt");
   const options = [
-    { key: "indiaGovt", label: content.colIndiaGovt },
-    { key: "indiaPrivate", label: content.colIndiaPrivate },
-    { key: "bangladesh", label: content.colBangladesh },
-    { key: "philippines", label: content.colPhilippines },
-  ] as const;
+    { key: "indiaGovt" as const, label: content.colIndiaGovt },
+    { key: "indiaPrivate" as const, label: content.colIndiaPrivate },
+    { key: "bangladesh" as const, label: content.colBangladesh },
+    { key: "philippines" as const, label: content.colPhilippines },
+  ];
+  const selected = options.find((option) => option.key === column) ?? options[0];
 
   return (
     <section
@@ -32,83 +31,77 @@ export default function CompleteComparissionAbroad({
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
           <header className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
+            <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+              <span aria-hidden className="h-px w-8 bg-current" />
               {content.eyebrow}
             </p>
             <h2
               id="complete-comparison-heading"
-              className="mt-3 text-3xl font-bold tracking-tight text-[#102941] md:text-4xl"
+              className="mt-3 type-section-title text-[#102941]"
             >
               {content.titlePrimary}{" "}
               <span className="text-primary-button">{content.titleAccent}</span>
             </h2>
-            <p className="mt-3 leading-relaxed text-[#455e70]">{content.subtitle}</p>
+            <p className="type-section-copy mt-3 text-[#455e70]">{content.subtitle}</p>
           </header>
 
-          {row && (
-            <div className="mt-8 grid items-start gap-4 lg:grid-cols-[0.6fr_1fr_1fr]">
-              <div>
-                <h3 className="rounded-xl bg-[#103541] p-4 font-bold text-white">
-                  {content.colParameter}
-                </h3>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
-                  {content.rows.map((item, i) => (
-                    <button
-                      type="button"
-                      key={`${item.parameter}-${i}`}
-                      aria-pressed={index === i}
-                      onClick={() => setIndex(i)}
-                      className={`rounded-full border px-4 py-3 text-left font-semibold transition ${
-                        index === i
-                          ? "border-primary-button bg-primary-button text-white"
-                          : "border-[#dce8e7] bg-[#f8faf9] text-[#344b5c] hover:bg-[#edf7f5]"
-                      }`}
-                    >
-                      {item.parameter}
-                    </button>
-                  ))}
-                </div>
+          <div
+            className="mt-8 flex flex-wrap gap-2"
+            role="tablist"
+            aria-label="Compare with"
+          >
+            {options.map((option) => {
+              const active = option.key === column;
+              return (
+                <button
+                  key={option.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setColumn(option.key)}
+                  className={`rounded-full border px-4 py-2.5 text-base font-semibold transition ${
+                    active
+                      ? "border-primary-button bg-primary-button text-white"
+                      : "border-[#d5ebe6] bg-[#f6fbfa] text-[#216168] hover:bg-[#e7f6f3]"
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-5 overflow-hidden rounded-3xl border border-[#d5ebe6] bg-white shadow-[0_16px_40px_rgba(16,41,65,0.05)]">
+            <div className="grid text-white md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)_minmax(0,1fr)]">
+              <div className="hidden items-center bg-[#102941] px-5 py-4 text-base font-bold md:flex">
+                {content.colParameter}
               </div>
-              <div>
-                <h3 className="rounded-xl bg-[#103541] p-4 font-bold text-white">
-                  {content.colFeatured}
-                </h3>
-                <article
-                  aria-live="polite"
-                  className="mt-3 min-h-48 rounded-2xl border border-[#dce8e7] bg-[#f7faf9] p-6 leading-relaxed text-[#344b5c]"
-                >
-                  <span className="mr-2 text-icon-accent">✓</span>
-                  {row.featured}
-                </article>
+              <div className="flex items-center bg-primary-button px-5 py-4 text-[1.3125rem] font-bold leading-snug">
+                {content.colFeatured}
               </div>
-              <div>
-                <label className="sr-only" htmlFor="comparison-destination">
-                  Compare with
-                </label>
-                <select
-                  id="comparison-destination"
-                  value={column}
-                  onChange={(event) =>
-                    setColumn(event.target.value as typeof column)
-                  }
-                  className="w-full rounded-xl bg-[#103541] p-4 font-bold text-white"
-                >
-                  {options.map((option) => (
-                    <option key={option.key} value={option.key}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-                <article
-                  aria-live="polite"
-                  className="mt-3 min-h-48 rounded-2xl border border-[#dce8e7] bg-[#f7faf9] p-6 leading-relaxed text-[#344b5c]"
-                >
-                  <span className="mr-2 text-icon-accent">✓</span>
-                  {row[column]}
-                </article>
+              <div className="flex items-center bg-[#102941] px-5 py-4 text-[1.3125rem] font-bold leading-snug">
+                {selected.label}
               </div>
             </div>
-          )}
+            {content.rows.map((row) => (
+              <article
+                key={row.parameter}
+                className={`border-t border-[#e3efec] md:grid md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)_minmax(0,1fr)] ${
+                  row.isSummaryRow ? "bg-[#f3faf8]" : ""
+                }`}
+              >
+                <h3 className="px-5 py-4 text-[1.3125rem] font-bold leading-snug text-[#102941]">
+                  {row.parameter}
+                </h3>
+                <p className="bg-[#f6fbfa] px-5 py-4 text-base leading-relaxed text-[#24343c] md:bg-transparent">
+                  {row.featured}
+                </p>
+                <p className="px-5 py-4 text-base leading-relaxed text-[#455e70]">
+                  {row[column]}
+                </p>
+              </article>
+            ))}
+          </div>
 
           <div className="mt-8">
             <ModalTrigger

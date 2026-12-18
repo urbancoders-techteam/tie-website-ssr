@@ -26,18 +26,19 @@ export default function CountryTeachingSection({
     >
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
+          <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+            <span aria-hidden className="h-px w-8 bg-current" />
             {content.eyebrow}
           </p>
           <h2
             id="teaching-methodology-heading"
-            className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl"
+            className="mt-3 type-section-title text-[#102941]"
           >
             {content.titlePrimary}{" "}
             <span className="text-primary-button">{content.titleAccent}</span>
           </h2>
           {content.intro && (
-            <p className="mt-3 max-w-5xl leading-relaxed text-[#455e70]">
+            <p className="type-section-copy mt-3 max-w-5xl text-[#455e70]">
               {content.intro}
             </p>
           )}
@@ -49,10 +50,10 @@ export default function CountryTeachingSection({
                   style={{ top: offset + 56 + index * 12 }}
                   className="rounded-2xl border border-[#d7e8e7] bg-white p-6 sm:p-8 lg:sticky"
                 >
-                  <h3 className="text-xl font-bold text-primary-button sm:text-2xl">
+                  <h3 className="text-[1.3125rem] font-bold leading-snug text-primary-button">
                     {item.title}
                   </h3>
-                  <p className="mt-4 leading-relaxed text-[#455e70]">
+                  <p className="mt-1.5 text-base leading-relaxed text-[#455e70]">
                     {item.description}
                   </p>
                   <ModalTrigger
@@ -84,13 +85,13 @@ export default function CountryTeachingSection({
                   key={i}
                   className="md:border-r md:border-[#cce6e4] md:pr-5 last:border-0"
                 >
-                  <p className="inline-block rounded-full bg-primary-button px-3 py-1 text-sm font-bold text-white">
+                  <p className="inline-block rounded-full bg-primary-button px-3 py-1 text-base font-bold text-white">
                     {group.map((y) => y.yearLabel).join(" – ")}
                   </p>
                   {group.map((year, index) => (
                     <div key={`${year.yearLabel}-${index}`} className="mt-3">
-                      <h3 className="font-bold text-[#102941]">{year.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-[#455e70]">
+                      <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">{year.title}</h3>
+                      <p className="mt-1.5 text-base leading-relaxed text-[#455e70]">
                         {year.description}
                       </p>
                     </div>

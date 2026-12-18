@@ -11,9 +11,11 @@ export default function CareerOpportunitiesAbroad({
     <GuidePhotoTopics
       id="career-opportunities-abroad"
       titleId="career-opportunities-heading"
+      className="scroll-mt-36 bg-white pt-4 pb-10 text-[#102941] md:pb-14"
       title={content.titlePrimary}
       accent={content.titleAccent}
       description={content.intro}
+      framed
       photo={realStudentsJourneysContent.gallery[3]}
       items={content.items.map(
         (item) => [item.title, item.description] as [string, string],

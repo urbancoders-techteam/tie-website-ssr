@@ -79,16 +79,17 @@ export default function ConsiderBeforeAbroad({
       <ContainerWrapper>
         <div className="mx-auto max-w-7xl">
           <header>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
+            <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+              <span aria-hidden className="h-px w-8 bg-current" />
               {content.eyebrow}
             </p>
             <h2
               id="consider-before-heading"
-              className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl"
+              className="mt-3 type-section-title text-[#102941]"
             >
               {content.title}
             </h2>
-            <p className="mt-3 leading-relaxed text-[#455e70]">{content.subtitle}</p>
+            <p className="type-section-copy mt-3 text-[#455e70]">{content.subtitle}</p>
           </header>
 
           {active && (
@@ -108,8 +109,8 @@ export default function ConsiderBeforeAbroad({
                   />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold sm:text-2xl">{active.title}</h3>
-                  <p className="mt-3 leading-relaxed text-white/90">
+                  <h3 className="text-[1.3125rem] font-bold leading-snug">{active.title}</h3>
+                  <p className="mt-1.5 text-base leading-relaxed text-white/90">
                     {active.description}
                   </p>
                 </div>

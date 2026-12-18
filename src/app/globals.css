@@ -7,6 +7,11 @@
 @import "../styles/uk-country-page.css";
 
 @theme {
+  --font-sans: "Roboto", sans-serif;
+  --font-roboto: "Roboto", sans-serif;
+  --font-poppins: "Roboto", sans-serif;
+  --font-nunito: "Roboto", sans-serif;
+
   --color-icon-accent: #007c80;
   --color-primary-button: #00999e;
   --color-primary-button-hover: #007c80;
@@ -23,7 +28,7 @@
 }
 
 * {
-  font-family: "Nunito", sans-serif;
+  font-family: "Roboto", sans-serif;
 }
 
 html {
@@ -32,7 +37,7 @@ html {
 }
 
 body {
-  font-family: "Nunito", sans-serif;
+  font-family: "Roboto", sans-serif;
   font-optical-sizing: auto;
   font-size: 1.0625rem;
   line-height: 1.7;
@@ -40,6 +45,7 @@ body {
   font-style: normal;
   color: #24343c;
 }
+
 
 h1,
 h2,
@@ -53,6 +59,34 @@ h6 {
 
 p,
 li {
+  line-height: 1.7;
+}
+
+/* Section header used across country and university pages.
+   Change these three classes to retune every matching block. */
+.type-eyebrow {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.type-section-title {
+  font-size: calc(1.875rem + 1px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+@media (min-width: 1024px) {
+  .type-section-title {
+    font-size: calc(2.25rem + 1px);
+  }
+}
+
+.type-section-copy {
+  font-size: 1.125rem;
   line-height: 1.7;
 }
 
@@ -416,4 +450,656 @@ li {
 .blog-related-slider ul.slick-dots li.slick-active button::before {
   opacity: 1;
   color: #00999e;
+}
+
+/* Pointer on every real control. Explicit utilities such as
+   cursor-not-allowed, cursor-wait, and cursor-grab still apply. */
+@layer utilities {
+  a[href]:not(.cursor-not-allowed):not(.cursor-wait):not(.cursor-grab),
+  button:not(:disabled):not(.cursor-not-allowed):not(.cursor-wait):not(.cursor-grab),
+  summary,
+  label,
+  select:not(:disabled):not(.cursor-not-allowed),
+  area[href],
+  [role="button"]:not([aria-disabled="true"]):not(.cursor-not-allowed):not(.cursor-wait),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="link"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"]:not([aria-disabled="true"]),
+  [role="checkbox"]:not([aria-disabled="true"]),
+  [role="radio"]:not([aria-disabled="true"]),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled),
+  input[type="reset"]:not(:disabled),
+  input[type="file"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@keyframes section-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.motion-rise {
+  animation: section-rise 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-rise {
+    animation: none;
+  }
+}
+
+@keyframes scholarship-in {
+  from {
+    opacity: 0.45;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes scholarship-line {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes scholarship-pop {
+  from {
+    opacity: 0.4;
+    scale: 0.72;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.scholarship-in,
+.scholarship-line,
+.scholarship-pop {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+  animation-timeline: view();
+}
+
+.scholarship-in {
+  animation-name: scholarship-in;
+  animation-range: entry 0% cover 28%;
+}
+
+.scholarship-line {
+  transform-origin: left center;
+  animation-name: scholarship-line;
+  animation-range: entry 8% cover 36%;
+}
+
+.scholarship-pop {
+  animation-name: scholarship-pop;
+  animation-range: entry 10% cover 34%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scholarship-in,
+  .scholarship-line,
+  .scholarship-pop {
+    animation: none;
+  }
+}
+
+@keyframes step-copy-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes step-ring {
+  from {
+    box-shadow: 0 0 0 0 rgba(0, 153, 158, 0.35);
+  }
+  to {
+    box-shadow: 0 0 0 12px rgba(0, 153, 158, 0);
+  }
+}
+
+.step-track[data-phase="wait"] .step-line {
+  scale: 0 1;
+}
+
+.step-track[data-phase="wait"] .step-mark,
+.step-track[data-phase="wait"] .step-copy {
+  opacity: 0;
+}
+
+.step-track[data-phase="play"] .step-line {
+  transform-origin: left center;
+  animation: scholarship-line 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.step-track[data-phase="play"] .step-mark {
+  animation:
+    scholarship-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both,
+    step-ring 0.7s ease-out both;
+  animation-delay: calc(0.16s + var(--i) * 0.16s), calc(0.2s + var(--i) * 0.16s);
+}
+
+.step-track[data-phase="play"] .step-copy {
+  animation: step-copy-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(0.26s + var(--i) * 0.16s);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .step-track > li {
+    transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .step-track > li:hover {
+    translate: 0 -4px;
+  }
+
+  .step-track .step-mark {
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  .step-track > li:hover .step-mark {
+    background-color: #00999e;
+    color: #fff;
+  }
+
+  .step-track .step-copy {
+    transition: color 0.35s ease;
+  }
+
+  .step-track > li:hover .step-copy {
+    color: #102941;
+  }
+
+  .career-panel .career-photo {
+    transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .career-panel:hover .career-photo {
+    scale: 1.05;
+  }
+
+  .career-row {
+    transition:
+      background-color 0.3s ease,
+      translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .career-row:hover {
+    translate: 0 -3px;
+    background-color: #fff;
+  }
+
+  .career-icon {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease;
+  }
+
+  .career-row:hover .career-icon {
+    background-color: #00999e;
+    border-color: #00999e;
+    color: #fff;
+  }
+
+  .career-row:hover .career-name {
+    color: #00999e;
+  }
+
+  .career-note {
+    transition:
+      translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s ease;
+  }
+
+  .career-note:hover {
+    translate: 0 -3px;
+    background-color: #d3ebe4;
+  }
+
+  .uni-card {
+    transition:
+      translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease;
+  }
+
+  .uni-card:hover {
+    translate: 6px 0;
+    box-shadow: 0 12px 28px rgba(16, 41, 65, 0.08);
+  }
+
+  .uni-rule {
+    scale: 0 1;
+    transition: scale 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .uni-card:hover .uni-rule {
+    scale: 1 1;
+  }
+
+  .uni-mark,
+  .uni-thumb {
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .uni-card:hover .uni-mark {
+    background-color: #00999e;
+    color: #fff;
+    box-shadow: 0 0 0 1px #00999e;
+  }
+
+  .uni-card:hover .uni-thumb {
+    background-color: #00999e;
+    color: #fff;
+  }
+
+  .uni-thumb img {
+    transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .uni-card:hover .uni-thumb img {
+    scale: 1.08;
+  }
+
+  .uni-card:hover .uni-name {
+    color: #00999e;
+  }
+
+  .uni-arrow {
+    transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .uni-card:hover .uni-arrow {
+    translate: 4px 0;
+  }
+
+  .admit-board .admit-photo {
+    transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .admit-board .admit-head:hover .admit-photo {
+    scale: 1.05;
+  }
+
+  .admit-board .admit-mark {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .admit-board .admit-step:hover .admit-mark {
+    background-color: #00999e;
+    color: #fff;
+  }
+
+  .admit-board .admit-copy h3 {
+    transition: color 0.3s ease;
+  }
+
+  .admit-board .admit-step:hover .admit-copy h3 {
+    color: #00999e;
+  }
+
+  .overview-board .overview-photo img {
+    transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .overview-board .overview-photo:hover img {
+    scale: 1.05;
+  }
+
+  .overview-board .overview-arrow {
+    transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .overview-board a:hover .overview-arrow {
+    translate: 4px 0;
+  }
+}
+
+@keyframes rank-from-left {
+  from {
+    opacity: 0.35;
+    translate: -22px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes rank-from-right {
+  from {
+    opacity: 0.35;
+    translate: 22px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes rank-axis-grow {
+  from {
+    scale: 1 0;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes rank-note-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.rank-board[data-phase="wait"] .rank-panel-left {
+  opacity: 0;
+  translate: -22px 0;
+}
+
+.rank-board[data-phase="wait"] .rank-panel-right {
+  opacity: 0;
+  translate: 22px 0;
+}
+
+.rank-board[data-phase="wait"] .rank-axis {
+  scale: 1 0;
+}
+
+.rank-board[data-phase="wait"] .rank-note,
+.rank-board[data-phase="wait"] .rank-icon {
+  opacity: 0;
+}
+
+.rank-board[data-phase="play"] .rank-panel-left {
+  animation: rank-from-left 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.rank-board[data-phase="play"] .rank-panel-right {
+  animation: rank-from-right 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s backwards;
+}
+
+.rank-board[data-phase="play"] .rank-axis {
+  transform-origin: top center;
+  animation: rank-axis-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.08s backwards;
+}
+
+.rank-board[data-phase="play"] .rank-icon {
+  animation: scholarship-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.22s backwards;
+}
+
+.rank-board[data-phase="play"] .rank-panel-right .rank-icon {
+  animation-delay: 0.36s;
+}
+
+.rank-board[data-phase="play"] .rank-rule {
+  transform-origin: left center;
+  animation: scholarship-line 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s backwards;
+}
+
+.rank-board[data-phase="play"] .rank-panel-right .rank-rule {
+  animation-delay: 0.42s;
+}
+
+.rank-board[data-phase="play"] .rank-note {
+  animation: rank-note-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
+}
+
+.career-board[data-phase="wait"] .career-panel {
+  opacity: 0;
+  translate: -22px 0;
+}
+
+.career-board[data-phase="wait"] .career-kicker,
+.career-board[data-phase="wait"] .career-row,
+.career-board[data-phase="wait"] .career-note {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+.career-board[data-phase="play"] .career-panel {
+  animation: rank-from-left 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.career-board[data-phase="play"] .career-kicker {
+  animation: rank-note-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.career-board[data-phase="play"] .career-row {
+  animation: rank-note-in 0.5s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.12s + var(--i) * 0.09s) backwards;
+}
+
+.career-board[data-phase="play"] .career-icon {
+  animation: scholarship-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.16s + var(--i) * 0.09s) backwards;
+}
+
+.career-board[data-phase="play"] .career-note {
+  animation: rank-note-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;
+}
+
+.uni-board[data-phase="wait"] .uni-head,
+.uni-board[data-phase="wait"] .uni-card {
+  opacity: 0;
+  translate: 0 14px;
+}
+
+.uni-board[data-phase="play"] .uni-head {
+  animation: rank-note-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.uni-board[data-phase="play"] .uni-card {
+  animation: rank-note-in 0.5s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.08s + var(--i) * 0.06s) backwards;
+}
+
+.uni-board[data-phase="play"] .uni-mark {
+  animation: scholarship-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.12s + var(--i) * 0.06s) backwards;
+}
+
+.admit-board[data-phase="wait"] .admit-head {
+  opacity: 0;
+  translate: -22px 0;
+}
+
+.admit-board[data-phase="wait"] .admit-line,
+.admit-board[data-phase="wait"] .admit-spine {
+  scale: 0 1;
+}
+
+.admit-board[data-phase="wait"] .admit-spine {
+  scale: 1 0;
+}
+
+.admit-board[data-phase="wait"] .admit-mark,
+.admit-board[data-phase="wait"] .admit-copy,
+.admit-board[data-phase="wait"] .admit-action {
+  opacity: 0;
+}
+
+.admit-board[data-phase="play"] .admit-head {
+  animation: rank-from-left 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.admit-board[data-phase="play"] .admit-line {
+  transform-origin: left center;
+  animation: scholarship-line 0.55s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.16s + var(--i) * 0.12s) backwards;
+}
+
+.admit-board[data-phase="play"] .admit-spine {
+  transform-origin: top center;
+  animation: rank-axis-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.16s + var(--i) * 0.12s) backwards;
+}
+
+.admit-board[data-phase="play"] .admit-mark {
+  animation: scholarship-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.22s + var(--i) * 0.12s) backwards;
+}
+
+.admit-board[data-phase="play"] .admit-copy {
+  animation: rank-note-in 0.45s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(0.3s + var(--i) * 0.12s) backwards;
+}
+
+.admit-board[data-phase="play"] .admit-action {
+  animation: rank-note-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.72s backwards;
+}
+
+.overview-board[data-phase="wait"] .overview-photo {
+  opacity: 0;
+  translate: -22px 0;
+}
+
+.overview-board[data-phase="wait"] .overview-copy {
+  opacity: 0;
+  translate: 0 14px;
+}
+
+.overview-board[data-phase="play"] .overview-photo {
+  animation: rank-from-left 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.overview-board[data-phase="play"] .overview-copy {
+  animation: rank-note-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rank-board[data-phase="wait"] .rank-panel-left,
+  .rank-board[data-phase="wait"] .rank-panel-right,
+  .rank-board[data-phase="wait"] .rank-axis,
+  .rank-board[data-phase="wait"] .rank-note,
+  .rank-board[data-phase="wait"] .rank-icon {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  .rank-board[data-phase="play"] .rank-panel-left,
+  .rank-board[data-phase="play"] .rank-panel-right,
+  .rank-board[data-phase="play"] .rank-axis,
+  .rank-board[data-phase="play"] .rank-icon,
+  .rank-board[data-phase="play"] .rank-rule,
+  .rank-board[data-phase="play"] .rank-note {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step-track[data-phase="wait"] .step-line,
+  .step-track[data-phase="wait"] .step-mark,
+  .step-track[data-phase="wait"] .step-copy {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .step-track[data-phase="play"] .step-line,
+  .step-track[data-phase="play"] .step-mark,
+  .step-track[data-phase="play"] .step-copy {
+    animation: none;
+  }
+
+  .career-board[data-phase="wait"] .career-panel,
+  .career-board[data-phase="wait"] .career-kicker,
+  .career-board[data-phase="wait"] .career-row,
+  .career-board[data-phase="wait"] .career-note {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .career-board[data-phase="play"] .career-panel,
+  .career-board[data-phase="play"] .career-kicker,
+  .career-board[data-phase="play"] .career-row,
+  .career-board[data-phase="play"] .career-icon,
+  .career-board[data-phase="play"] .career-note {
+    animation: none;
+  }
+
+  .uni-board[data-phase="wait"] .uni-head,
+  .uni-board[data-phase="wait"] .uni-card {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .uni-board[data-phase="play"] .uni-head,
+  .uni-board[data-phase="play"] .uni-card,
+  .uni-board[data-phase="play"] .uni-mark {
+    animation: none;
+  }
+
+  .admit-board[data-phase="wait"] .admit-head,
+  .admit-board[data-phase="wait"] .admit-mark,
+  .admit-board[data-phase="wait"] .admit-copy,
+  .admit-board[data-phase="wait"] .admit-action {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .admit-board[data-phase="wait"] .admit-line,
+  .admit-board[data-phase="wait"] .admit-spine {
+    scale: 1;
+  }
+
+  .admit-board[data-phase="play"] .admit-head,
+  .admit-board[data-phase="play"] .admit-line,
+  .admit-board[data-phase="play"] .admit-spine,
+  .admit-board[data-phase="play"] .admit-mark,
+  .admit-board[data-phase="play"] .admit-copy,
+  .admit-board[data-phase="play"] .admit-action {
+    animation: none;
+  }
+
+  .overview-board[data-phase="wait"] .overview-photo,
+  .overview-board[data-phase="wait"] .overview-copy {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .overview-board[data-phase="play"] .overview-photo,
+  .overview-board[data-phase="play"] .overview-copy {
+    animation: none;
+  }
 }

@@ -71,16 +71,16 @@ function EligibilityForm({ destination }: { destination: string }) {
   }
 
   const field =
-    "w-full rounded-lg border border-[#91b8b1] bg-white px-4 py-3 text-sm text-[#102941] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-button";
+    "w-full rounded-lg border border-[#91b8b1] bg-white px-4 py-3 text-base text-[#102941] placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-button";
 
   return (
     <form
       onSubmit={submit}
-      className="rounded-2xl border border-[#c7e1dc] bg-[#eff8f5] p-6 sm:p-8"
+      className="h-full rounded-2xl border border-[#c7e1dc] bg-[#eff8f5] p-6 sm:p-8"
       aria-label="Free eligibility check"
     >
-      <h3 className="text-2xl font-bold text-[#102941]">Free Eligibility Check</h3>
-      <p className="mt-2 text-sm text-[#455e70]">
+      <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">Free Eligibility Check</h3>
+      <p className="mt-2 text-base leading-relaxed text-[#455e70]">
         Share your details and our counsellors will get in touch.
       </p>
       <div className="mt-6 grid gap-3">
@@ -100,7 +100,7 @@ function EligibilityForm({ destination }: { destination: string }) {
           ))}
         </select>
         <input className={field} name="score" type="number" min="0" max="720" aria-label="NEET score if available" placeholder="NEET Score (0–720), if available" />
-        <label className="mt-2 flex items-start gap-2 text-sm text-[#455e70]">
+        <label className="mt-2 flex items-start gap-2 text-base text-[#455e70]">
           <input type="checkbox" required className="mt-1 accent-primary-button" />
           <span>
             I agree to the{" "}
@@ -141,27 +141,28 @@ export default function EligibilityCriteraAbroad({
     <section
       id="eligibility-criteria-abroad"
       aria-labelledby="eligibility-criteria-title"
-      className="scroll-mt-36 bg-white py-10 md:py-14"
+      className="scroll-mt-36 bg-white pt-4 pb-10 md:pb-14"
     >
       <ContainerWrapper>
-        <div className="mx-auto grid max-w-7xl items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <EligibilityForm destination={country.title} />
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-button">
+          <div className="flex min-h-0 flex-col lg:h-0 lg:min-h-full">
+            <p className="flex shrink-0 items-center gap-3 type-eyebrow text-primary-button">
+              <span aria-hidden className="h-px w-8 bg-current" />
               {content.eyebrow.replace(/\{country\}/g, country.title)}
             </p>
             <h2
               id="eligibility-criteria-title"
-              className="mt-3 text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl"
+              className="mt-3 shrink-0 type-section-title text-[#102941]"
             >
               {content.titleLead}
               <span className="text-primary-button">{country.title}</span>{" "}
               {content.titleTrail}
             </h2>
-            <p className="mt-3 leading-relaxed text-[#455e70]">
+            <p className="type-section-copy mt-3 shrink-0 text-[#455e70]">
               {content.subtitle.replace(/\{country\}/g, country.title)}
             </p>
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="mt-6 flex shrink-0 flex-wrap gap-2">
               {(["indian", "npbd"] as const).map((value) => (
                 <button
                   type="button"
@@ -178,34 +179,36 @@ export default function EligibilityCriteraAbroad({
                 </button>
               ))}
             </div>
-            <ul className="mt-4">
-              {content[tab].map((row) => (
-                <li key={row.label} className="border-t border-[#b9d7cf] py-4">
-                  <h3 className="text-lg font-bold text-[#102941]">{row.label}</h3>
-                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-[#455e70]">
-                    {row.value}
+            <div className="mt-4 min-h-0 flex-1 overflow-y-auto overscroll-contain pr-2 max-lg:max-h-[28rem] [scrollbar-color:#8fd4cc_transparent] [scrollbar-width:thin]">
+              <ul>
+                {content[tab].map((row) => (
+                  <li key={row.label} className="border-t border-[#b9d7cf] py-4">
+                    <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">{row.label}</h3>
+                    <p className="mt-1.5 text-base leading-relaxed text-[#455e70]">
+                      {row.value}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+              {content.specialNotes.map((note) => (
+                <details
+                  key={note.code}
+                  className="mt-3 rounded-xl border border-[#c7e1dc] p-4 text-[#455e70]"
+                >
+                  <summary className="cursor-pointer font-semibold text-[#102941]">
+                    {note.heading}: {note.title}
+                  </summary>
+                  <ul className="mt-3 list-inside list-disc space-y-2 text-base leading-relaxed">
+                    {note.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-3 text-base leading-relaxed">
+                    <strong>{note.footerTitle}</strong> {note.footerText}
                   </p>
-                </li>
+                </details>
               ))}
-            </ul>
-            {content.specialNotes.map((note) => (
-              <details
-                key={note.code}
-                className="mt-3 rounded-xl border border-[#c7e1dc] p-4 text-[#455e70]"
-              >
-                <summary className="cursor-pointer font-semibold text-[#102941]">
-                  {note.heading}: {note.title}
-                </summary>
-                <ul className="mt-3 list-inside list-disc space-y-2 text-sm">
-                  {note.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-                <p className="mt-3 text-sm">
-                  <strong>{note.footerTitle}</strong> {note.footerText}
-                </p>
-              </details>
-            ))}
+            </div>
           </div>
         </div>
       </ContainerWrapper>

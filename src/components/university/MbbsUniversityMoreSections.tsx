@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import FAQSection from "@/components/FAQSection";
+import ContainerWrapper from "@/components/ContainerWrapper";
 import RelatedBlogsAbroad from "@/components/mbbs/abroadCountries/RelatedBlogsAbroad";
 import CareerOpportunitiesAbroad from "@/components/mbbs/abroadCountries/CareerOpportunitiesAbroad";
 import WhyChooseTaksheelaAbroad from "@/components/mbbs/abroadCountries/WhyChooseTaksheelaAbroad";
@@ -11,9 +10,8 @@ import { getAbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry
 import { universityDetailSample } from "@/constants/university/detailContent";
 import type { UniversityDetail } from "./UniversityDetailPage";
 
-const wrap = "mx-auto max-w-7xl px-4 sm:px-6";
-const heading = "text-3xl font-bold leading-tight tracking-tight text-[#102941] md:text-4xl";
-const sectionPad = "scroll-mt-36 py-10 md:py-14";
+const heading = "type-section-title text-[#102941]";
+const sectionPad = "scroll-mt-36 py-8 md:py-10";
 
 const studentLife = [
   {
@@ -39,64 +37,31 @@ export default function MbbsUniversityMoreSections({
 }: {
   university: UniversityDetail;
 }) {
-  const lifeRef = useRef<HTMLDivElement>(null);
   const copy = getAbroadFullPageCopy(university.country.toLowerCase());
-  const scrollLife = (direction: number) => {
-    const el = lifeRef.current;
-    const card = el?.querySelector<HTMLElement>("article");
-    if (el && card) {
-      el.scrollBy({ left: direction * (card.offsetWidth + 16), behavior: "smooth" });
-    }
-  };
 
   return (
     <>
-      <section id="student-life" className={`${sectionPad} bg-[#f2f7f5]`}>
-        <div className={`${wrap} grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr]`}>
-          <header>
+      <section id="student-life" className={`${sectionPad} bg-[#f3f8f7]`}>
+        <ContainerWrapper>
+          <header className="max-w-3xl">
             <h2 className={heading}>
-              Student Life at{" "}
-              <span className="text-primary-button">{university.name}</span>
+              Student Life at <span className="text-primary-button">{university.name}</span>
             </h2>
-            <p className="mt-3 leading-relaxed text-[#455e70]">
-              Discover the campus experience, study resources and community
-              available to international students.
+            <p className="type-section-copy mt-3 text-[#455e70]">
+              Discover the campus experience, study resources and community available to international students.
             </p>
-            <div className="mt-5 flex gap-2">
-              <button
-                type="button"
-                aria-label="Previous student life cards"
-                onClick={() => scrollLife(-1)}
-                className="grid size-11 place-items-center rounded-full border border-[#bbd8d0] bg-white text-icon-accent hover:bg-[#e4f4ef]"
-              >
-                <FiArrowLeft />
-              </button>
-              <button
-                type="button"
-                aria-label="Next student life cards"
-                onClick={() => scrollLife(1)}
-                className="grid size-11 place-items-center rounded-full border border-[#bbd8d0] bg-white text-icon-accent hover:bg-[#e4f4ef]"
-              >
-                <FiArrowRight />
-              </button>
-            </div>
           </header>
-          <div
-            ref={lifeRef}
-            tabIndex={0}
-            aria-label="Student life information"
-            className="flex snap-x gap-4 overflow-x-auto pb-2 [scrollbar-width:thin]"
-          >
-            {studentLife.map((item) => (
-              <article
-                key={item.title}
-                className="min-h-[230px] w-[85%] shrink-0 snap-start rounded-2xl border border-[#cddedb] bg-white p-6 text-[#102941] sm:w-[calc((100%-1rem)/2)]"
-              >
-                <h3 className="text-xl font-bold">{item.title}</h3>
-                <ul className="mt-5 space-y-3 text-[#455e70]">
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {studentLife.map((item, index) => (
+              <article key={item.title} className="flex h-full flex-col rounded-3xl bg-white p-5 ring-1 ring-[#d5ebe6] sm:p-6">
+                <p className="text-sm font-bold tracking-[0.14em] text-primary-button">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h3 className="mt-2 text-[1.3125rem] font-bold leading-snug text-[#102941]">{item.title}</h3>
+                <ul className="mt-3 space-y-2 text-base text-[#455e70]">
                   {item.points.map((point) => (
                     <li key={point} className="flex gap-2">
-                      <span className="text-icon-accent">•</span>
+                      <span aria-hidden className="text-primary-button">•</span>
                       {point}
                     </li>
                   ))}
@@ -104,23 +69,23 @@ export default function MbbsUniversityMoreSections({
               </article>
             ))}
           </div>
-        </div>
+        </ContainerWrapper>
       </section>
 
       <GuideTestimonials id="student-testimonials" />
 
       <section id="university-climate" className={`${sectionPad} bg-white`}>
-        <div className={wrap}>
+        <ContainerWrapper>
           <header className="max-w-3xl">
             <h2 className={heading}>
               Weather at a <span className="text-primary-button">Glance</span>
             </h2>
-            <p className="mt-3 leading-relaxed text-[#455e70]">
+            <p className="type-section-copy mt-3 text-[#455e70]">
               Prepare for seasonal changes and check the local forecast before
               travelling to {university.country}.
             </p>
           </header>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid items-stretch gap-4 md:grid-cols-2">
             {[
               {
                 icon: "☀️",
@@ -137,7 +102,7 @@ export default function MbbsUniversityMoreSections({
             ].map((item) => (
               <article
                 key={item.name}
-                className={`rounded-2xl border p-7 ${item.style}`}
+                className={`flex h-full flex-col rounded-3xl border p-6 sm:p-7 ${item.style}`}
               >
                 <h3 className="text-2xl font-bold text-[#102941]">
                   {item.icon} {item.name}
@@ -149,7 +114,7 @@ export default function MbbsUniversityMoreSections({
               </article>
             ))}
           </div>
-        </div>
+        </ContainerWrapper>
       </section>
 
       {copy && (

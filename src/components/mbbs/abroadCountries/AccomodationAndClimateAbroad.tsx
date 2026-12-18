@@ -31,26 +31,26 @@ export default function AccomodationAndClimateAbroad({
       <section
         id="climate-conditions"
         aria-labelledby="climate-conditions-heading"
-        className="scroll-mt-36 bg-[#f7fbfa] py-10 md:py-14"
+        className="scroll-mt-36 bg-[#f7fbfa] pt-6 pb-4"
       >
         <ContainerWrapper>
           <div className="mx-auto max-w-7xl">
             <header className="max-w-3xl">
               <h2
                 id="climate-conditions-heading"
-                className="text-3xl font-bold tracking-tight text-[#102941] md:text-4xl"
+                className="type-section-title text-[#102941]"
               >
                 {content.climate.title}
               </h2>
-              <p className="mt-3 leading-relaxed text-[#455e70]">
+              <p className="type-section-copy mt-3 text-[#455e70]">
                 {content.climate.intro}
               </p>
             </header>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div className="mt-8 grid items-stretch gap-4 md:grid-cols-2">
               {seasons.map((season) => (
                 <article
                   key={season}
-                  className={`rounded-2xl border p-6 sm:p-8 ${
+                  className={`flex h-full flex-col rounded-3xl border p-6 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(16,41,65,0.06)] sm:p-8 ${
                     season === "Summer"
                       ? "border-[#f4dec5] bg-[#fff8ef]"
                       : "border-[#c6e5ee] bg-[#f3f9fd]"
@@ -60,18 +60,18 @@ export default function AccomodationAndClimateAbroad({
                     <span aria-hidden className="text-3xl">
                       {season === "Summer" ? "☀️" : "❄️"}
                     </span>
-                    <h3 className="text-xl font-bold text-[#102941]">
+                    <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">
                       {season} Season
                     </h3>
                   </div>
-                  <ul className="mt-6 space-y-3">
+                  <ul className="mt-5 flex flex-1 flex-col">
                     {seasonRows(season).map((row, i) => (
                       <li
                         key={`${row.label}-${i}`}
-                        className="text-sm leading-relaxed text-[#455e70] sm:text-base"
+                        className="flex items-baseline justify-between gap-4 border-b border-[#102941]/10 py-2.5 text-base leading-relaxed text-[#455e70] last:border-b-0"
                       >
-                        <strong className="text-[#102941]">{row.label}: </strong>
-                        {row.value}
+                        <span className="font-semibold text-[#102941]">{row.label}</span>
+                        <span className="shrink-0 text-right">{row.value}</span>
                       </li>
                     ))}
                   </ul>
@@ -79,7 +79,7 @@ export default function AccomodationAndClimateAbroad({
               ))}
             </div>
             {otherRows.length > 0 && (
-              <details className="mt-5 rounded-xl border border-[#c7e1dc] bg-white p-5 text-[#455e70]">
+              <details className="mt-5 rounded-xl border border-[#c7e1dc] bg-white p-5 text-base leading-relaxed text-[#455e70]">
                 <summary className="cursor-pointer font-semibold text-[#102941]">
                   Other seasons
                 </summary>
@@ -93,7 +93,7 @@ export default function AccomodationAndClimateAbroad({
                 </ul>
               </details>
             )}
-            <div className="mt-5 rounded-xl border-l-4 border-primary-button bg-[#eaf8f4] p-5 text-[#455e70]">
+            <div className="mt-5 rounded-xl border-l-4 border-primary-button bg-[#eaf8f4] p-5 text-base leading-relaxed text-[#455e70]">
               <strong className="text-[#102941]">
                 {content.climate.tipLabel}:{" "}
               </strong>

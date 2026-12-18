@@ -79,52 +79,49 @@ export default function WhyChooseUsSection({
     <section
       id={id}
       aria-labelledby={headingId}
-      className="scroll-mt-36 bg-white py-10 text-[#102941] md:py-14"
+      className="scroll-mt-36 bg-white py-8 text-[#102941] md:py-10"
     >
       <ContainerWrapper>
-        <header className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-[#c7e1dc] bg-[#eff8f5] p-5 sm:p-8">
-          <div className="max-w-2xl">
-            <h2
-              id={headingId}
-              className="text-balance text-3xl font-bold leading-tight tracking-tight md:text-4xl"
-            >
+        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+          <header className="lg:sticky lg:top-36">
+            <p className="flex items-center gap-3 type-eyebrow text-primary-button">
+              <span aria-hidden className="h-px w-8 bg-current" />
+              With you
+            </p>
+            <h2 id={headingId} className="mt-3 text-balance type-section-title">
               {title ?? (
                 <>
-                  How <span className="text-primary-button">Taksheela</span> Can
-                  Help You Study in {country}
+                  How <span className="text-primary-button">Taksheela</span> can
+                  help you study in {country}
                 </>
               )}
             </h2>
-            <p className="mt-3 max-w-prose leading-relaxed text-[#455e70]">
+            <p className="type-section-copy mt-3 text-[#455e70]">
               {description ??
                 "Our counsellors help you explore study options and plan your application journey, from choosing a programme to preparing for your next steps abroad."}
             </p>
-          </div>
-          <ModalTrigger
-            variant="custom"
-            aria-label={ctaLabel}
-            text={ctaLabel}
-            className="min-h-11 rounded-full bg-primary-button px-5 py-2.5 font-bold text-white transition-colors hover:bg-primary-button-hover"
-          />
-        </header>
-        <ul className="mt-3 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map(({ title: itemTitle, description: itemDescription, icon }) => (
-            <li
-              key={itemTitle}
-              className="flex items-start gap-3 border-b border-[#cbdfda] py-5 sm:py-6"
-            >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#edf6f3] text-icon-accent">
-                {icon ?? <FiCompass aria-hidden className="size-5" />}
-              </span>
-              <div>
-                <h3 className="text-lg font-bold leading-snug">{itemTitle}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#455e70]">
-                  {itemDescription}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+            <ModalTrigger
+              variant="custom"
+              aria-label={ctaLabel}
+              text={ctaLabel}
+              className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary-button px-5 py-2.5 font-bold text-white hover:bg-primary-button-hover"
+            />
+          </header>
+          <ol className="divide-y divide-[#d5ebe6] border-y border-[#d5ebe6]">
+            {items.map(({ title: itemTitle, description: itemDescription, icon }, index) => (
+              <li key={itemTitle} className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-start gap-3 py-5 sm:gap-4">
+                <span className="pt-2 text-sm font-bold tabular-nums tracking-[0.14em] text-primary-button">{String(index + 1).padStart(2, "0")}</span>
+                <span className="grid size-10 place-items-center rounded-xl bg-[#f3faf8] text-primary-button ring-1 ring-[#d5ebe6]">
+                  {icon ?? <FiCompass aria-hidden className="size-5" />}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-[1.25rem] font-bold leading-snug">{itemTitle}</h3>
+                  <p className="mt-1 text-base leading-relaxed text-[#455e70]">{itemDescription}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </ContainerWrapper>
     </section>
   );

@@ -2,7 +2,6 @@ import Link from "next/link";
 import SafeImage from "@/components/SafeImage";
 
 const TEAL = "#00999E";
-const TITLE = "#0B162C";
 
 export type BlogPostHome = {
   image: string;
@@ -35,7 +34,7 @@ export default function BlogsCarousel({ posts }: { posts: BlogPostHome[] }) {
       <div
         role="region"
         aria-label="Latest blog posts"
-        className="blogs-home-scroller flex w-full flex-nowrap gap-4 overflow-x-auto overflow-y-visible py-2 pb-8 sm:gap-5 sm:pb-10"
+        className="blogs-home-scroller flex w-full flex-nowrap gap-4 overflow-x-auto overflow-y-visible pt-2 pb-3 sm:gap-5"
       >
         {posts.map((post, index) => {
           const excerpt = excerptFrom(post.description);
@@ -56,24 +55,20 @@ export default function BlogsCarousel({ posts }: { posts: BlogPostHome[] }) {
                 />
               </Link>
               <div className="flex flex-1 flex-col p-4 sm:p-5">
-                <p
-                  className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] sm:text-xs"
-                  style={{ color: TEAL }}
-                >
+                <p className="type-eyebrow text-primary-button">
                   {post.category || "Blog"}
                 </p>
                 <h3
-                  className="mt-2 line-clamp-3 text-base font-bold leading-snug sm:text-lg"
-                  style={{ color: TITLE }}
+                  className="mt-2 line-clamp-3 text-[1.3125rem] font-bold leading-snug text-[#102941]"
                 >
                   <Link href={href} className="hover:text-[#00999E]">
                     {post.title}
                   </Link>
                 </h3>
-                <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
+                <p className="mt-2 line-clamp-3 flex-1 text-base leading-relaxed text-[#455e70]">
                   {excerpt}
                 </p>
-                <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3 text-sm">
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-3 text-base">
                   <span className="shrink-0 text-slate-500">
                     {post.readTime || (post.date ? post.date : "Read")}
                   </span>
