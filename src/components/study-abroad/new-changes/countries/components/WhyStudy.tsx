@@ -1,24 +1,11 @@
 "use client";
 
-import ModalTrigger from "@/components/ModalTrigger";
+import StudyReasons from "@/components/StudyReasons";
 import React from "react";
-import {
-  MdBolt,
-  MdFlight,
-  MdOutlineSchool,
-  MdPublic,
-  MdScience,
-  MdWorkOutline,
-} from "react-icons/md";
-import { SectionIntro, SectionTitle, sectionShell } from "./countrySectionUi";
+import { sectionShell } from "./countrySectionUi";
 
 export type WhyStudyCardIcon =
-  | "graduation"
-  | "bolt"
-  | "flight"
-  | "globe"
-  | "briefcase"
-  | "science";
+  "graduation" | "bolt" | "flight" | "globe" | "briefcase" | "science";
 
 export type WhyStudyCard = {
   icon: WhyStudyCardIcon;
@@ -64,9 +51,12 @@ function highlightText(text: string, phrases: string[]) {
         if (part) out.push(part);
         if (idx < parts.length - 1) {
           out.push(
-            <strong key={`${phrase}-${i}-${idx}`} className="font-bold text-[#007f83]">
+            <strong
+              key={`${phrase}-${i}-${idx}`}
+              className="font-bold text-[#007f83]"
+            >
               {phrase}
-            </strong>
+            </strong>,
           );
         }
       });
@@ -74,27 +64,6 @@ function highlightText(text: string, phrases: string[]) {
     });
   });
   return nodes;
-}
-
-function CardIcon({ type }: { type: WhyStudyCardIcon }) {
-  const className = "h-7 w-7 lg:h-[1.35rem] lg:w-[1.35rem]";
-  switch (type) {
-    case "bolt":
-      return <MdBolt className={`${className} text-amber-500`} aria-hidden />;
-    case "flight":
-      return <MdFlight className={`${className} text-sky-600`} aria-hidden />;
-    case "globe":
-      return <MdPublic className={`${className} text-emerald-600`} aria-hidden />;
-    case "briefcase":
-      return <MdWorkOutline className={`${className} text-amber-800`} aria-hidden />;
-    case "science":
-      return <MdScience className={`${className} text-violet-600`} aria-hidden />;
-    case "graduation":
-    default:
-      return (
-        <MdOutlineSchool className={`${className} text-icon-accent`} aria-hidden />
-      );
-  }
 }
 
 export default function WhyStudy({
@@ -108,48 +77,35 @@ export default function WhyStudy({
 }: WhyStudyProps) {
   if (!cards.length) return null;
 
-  const featuredIndex = cards.findIndex((c) => c.featured);
+  const headingId = `${id}-heading`;
+  const [lead, destination, trail] = title.split(/(?<= in )(.+?)(?= for |\?)/);
 
   return (
-    <section id={id} className={sectionShell(className)}>
-      <SectionTitle>{title}</SectionTitle>
-
-      {intro.length > 0 && (
-        <SectionIntro className="mt-3 lg:mt-3">
-          {intro.map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
-        </SectionIntro>
-      )}
-
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-4 lg:grid-cols-3 lg:gap-[0.65rem]">
-        {cards.map((card, index) => {
-          const isFeatured =
-            card.featured || (featuredIndex === -1 && index === 0);
-
-          return (
-            <article
-              key={card.title}
-              className={`rounded-[0.875rem] border bg-white px-[1.15rem] py-5 transition-[border-color,box-shadow] duration-200 lg:px-3 lg:py-[0.85rem] ${
-                isFeatured
-                  ? "border-[#00999e] shadow-[0_0_0_1px_rgba(0,153,158,0.15)]"
-                  : "border-slate-200"
-              }`}
-            >
-              <div className="mb-[0.85rem] flex h-10 w-10 items-center justify-center lg:mb-2 lg:h-8 lg:w-8">
-                <CardIcon type={card.icon} />
-              </div>
-              <h3 className="text-[1rem] font-bold leading-snug text-[#002147] lg:text-[0.875rem]">
-                {card.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#64748b] lg:mt-[0.35rem] lg:text-xs lg:leading-normal">
-                {card.description}
-              </p>
-            </article>
-          );
-        })}
-      </div>
-
+    <section
+      id={id}
+      aria-labelledby={headingId}
+      className={sectionShell(className)}
+    >
+      <StudyReasons
+        headingId={headingId}
+        eyebrow="Why this destination"
+        heading={
+          <>
+            {lead}
+            <span className="text-primary-button">{destination}</span>
+            {trail}
+          </>
+        }
+        subtitle={intro[0]}
+        reasons={cards}
+        enquiryLabel={cta.buttonText}
+        buttonText={cta.buttonText.replace(/\s*→$/, "")}
+      />
+      {intro.slice(1).map((paragraph) => (
+        <p key={paragraph} className="mt-4 text-base text-[#455e70]">
+          {paragraph}
+        </p>
+      ))}
       <div className="mt-5 flex overflow-hidden rounded-xl border border-[#cbecef] bg-[#f0fafb] lg:mt-[0.85rem]">
         <div className="w-[5px] shrink-0 bg-[#00999e]" aria-hidden />
         <p className="px-[1.15rem] py-4 text-[0.9375rem] leading-[1.7] text-slate-600 lg:px-[0.85rem] lg:py-3 lg:text-[0.8125rem] lg:leading-snug">
@@ -169,11 +125,6 @@ export default function WhyStudy({
           <p className="mt-2 text-[0.9375rem] leading-relaxed text-white/90 lg:mt-[0.35rem] lg:text-[0.8125rem]">
             {cta.subtext}
           </p>
-          <ModalTrigger
-            variant="custom"
-            text={cta.buttonText}
-            className="!mt-[1.15rem] inline-flex !items-center !justify-center !gap-1.5 !rounded-full !border-0 !bg-[#3dd9de] !px-[1.35rem] !py-[0.7rem] !text-sm !font-bold !text-[#002147] !shadow-none transition-[background,transform] duration-150 hover:!bg-[#5ee4e8] lg:!mt-3 lg:!px-4 lg:!py-[0.55rem] lg:!text-[0.8125rem]"
-          />
         </div>
       </div>
     </section>

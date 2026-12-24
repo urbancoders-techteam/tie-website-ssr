@@ -4,8 +4,33 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import { baseUrl } from "@/utils/config";
-import { FiAward } from "react-icons/fi";
-import styles from "./CountryGuide.module.css";
+import { FiArrowRight, FiCalendar, FiChevronDown, FiGlobe, FiLoader, FiMail, FiMapPin, FiUser } from "react-icons/fi";
+import styles from "./ScholarshipEnquiry.module.css";
+
+function ScholarshipMedal() {
+  return (
+    <svg viewBox="0 0 320 140" className={styles.art} aria-hidden="true">
+      <g fill="none" stroke="#75decd" opacity=".35">
+        <ellipse cx="160" cy="76" rx="145" ry="32" transform="rotate(-12 160 76)" strokeDasharray="4 5" />
+        <circle cx="160" cy="145" r="132" />
+        <circle cx="160" cy="145" r="116" />
+      </g>
+      <g className={styles.medal}>
+        <path fill="#36dfc4" d="M131 77l-19 55 20-9 10 14 18-54 18 54 10-14 20 9-19-55Z" />
+        <path fill="#0e9e98" d="M131 77l-9 26 24 11 14-31 14 31 24-11-9-26Z" />
+        <circle cx="160" cy="60" r="46" fill="#e79632" />
+        <circle cx="160" cy="56" r="45" fill="#ffcb60" stroke="#ffe69f" strokeWidth="3" />
+        <circle cx="160" cy="56" r="36" fill="#ffdc83" stroke="#eaa039" strokeWidth="2" />
+        <path fill="#d47c1a" stroke="#d47c1a" strokeWidth="4" strokeLinejoin="round" d="m160 34 7 15 17 2-13 12 4 17-15-9-15 9 4-17-13-12 17-2Z" />
+        <path fill="#fff7ca" d="m160 31 8 16 18 2-13 13 3 17-16-9-16 9 3-17-13-13 18-2Z" />
+      </g>
+      <g fill="#ffdc83" className={styles.sparkles}>
+        <path d="M75 26q1 13 11 14-10 1-11 14-1-13-11-14 10-1 11-14M241 61q1 13 11 14-10 1-11 14-1-13-11-14 10-1 11-14" />
+        <circle cx="98" cy="86" r="4" /><circle cx="222" cy="27" r="3" />
+      </g>
+    </svg>
+  );
+}
 
 export default function ScholarshipEnquiry({
   country,
@@ -77,62 +102,75 @@ export default function ScholarshipEnquiry({
       aria-label="Scholarship eligibility enquiry"
     >
       <header className={styles.enquiryIntro}>
-        <FiAward aria-hidden size={28} />
-        <h3>Check Your Scholarship Eligibility</h3>
-        <p>Share your details for guidance from our counsellors.</p>
+        <h3>Check your <span>scholarship eligibility</span></h3>
+        <p>Our counsellors can help you explore scholarships for your studies in {country}.</p>
+        <ScholarshipMedal />
       </header>
       <fieldset disabled={submitting}>
         <label>
           Your name
-          <input name="name" autoComplete="name" required />
+          <span className={styles.field}>
+            <FiUser aria-hidden />
+            <input name="name" autoComplete="name" placeholder="Full name" required />
+          </span>
         </label>
         <label>
           Phone number
-          <span className={styles.phone}>
-            <span>+91</span>
+          <span className={styles.field}>
+            <span className={styles.prefix}>+91</span>
             <input name="phone" type="tel" inputMode="numeric" autoComplete="tel-national"
-              aria-label="Your 10-digit phone number" pattern="[0-9]{10}" maxLength={10} required />
+              placeholder="10 digits" aria-label="Your 10-digit phone number" pattern="[0-9]{10}" maxLength={10} required />
           </span>
         </label>
         <label>
           Email address
-          <input name="email" type="email" autoComplete="email" required />
+          <span className={styles.field}>
+            <FiMail aria-hidden />
+            <input name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+          </span>
         </label>
         <label>
           Your city
-          <input name="city" autoComplete="address-level2" required />
+          <span className={styles.field}>
+            <FiMapPin aria-hidden />
+            <input name="city" autoComplete="address-level2" placeholder="City name" required />
+          </span>
         </label>
         <label>
           Study destination
-          <input value={country} readOnly />
+          <span className={styles.field}>
+            <FiGlobe aria-hidden />
+            <input value={country} readOnly />
+          </span>
         </label>
         <label>
           12th passing year
-          <select name="year" defaultValue="" required>
-            <option value="" disabled>Select year</option>
-            {Array.from({ length: 18 }, (_, i) => currentYear + 2 - i).map(
-              (year) => <option key={year}>{year}</option>,
-            )}
-          </select>
-        </label>
-        <label className={styles.consent}>
-          <input type="checkbox" required />
-          <span>
-            I agree to the{" "}
-            <a href="/terms-and-conditions" target="_blank" rel="noreferrer">
-              Terms and Conditions
-            </a>
-            .
+          <span className={styles.field}>
+            <FiCalendar aria-hidden />
+            <select name="year" defaultValue="" required>
+              <option value="" disabled>Select year</option>
+              {Array.from({ length: 18 }, (_, i) => currentYear + 2 - i).map(
+                (year) => <option key={year}>{year}</option>,
+              )}
+            </select>
+            <FiChevronDown aria-hidden />
           </span>
         </label>
-        {error && (
-          <p role="alert" className={styles.error}>
-            {error}
-          </p>
-        )}
-        <button type="submit" className={styles.cta}>
-          {submitting ? "Submitting…" : "Check Your Eligibility"}
-        </button>
+        {error && <p role="alert" className={styles.error}>{error}</p>}
+        <div className={styles.actions}>
+          <label className={styles.consent}>
+            <input type="checkbox" required />
+            <span>
+              I agree to the{" "}
+              <a href="/terms-and-conditions" target="_blank" rel="noreferrer">
+                Terms and Conditions
+              </a>.
+            </span>
+          </label>
+          <button type="submit" className={styles.cta}>
+            {submitting ? <>Submitting… <FiLoader aria-hidden /></> : <>Check my eligibility <FiArrowRight aria-hidden /></>}
+          </button>
+        </div>
       </fieldset>
     </form>
   );

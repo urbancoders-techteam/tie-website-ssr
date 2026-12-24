@@ -1,63 +1,81 @@
+import {
+  FiBookOpen,
+  FiCalendar,
+  FiClock,
+  FiGlobe,
+  FiMail,
+  FiMapPin,
+  FiSend,
+  FiUnlock,
+  FiZap,
+} from "react-icons/fi";
+import type { IconType } from "react-icons";
 import ContainerWrapper from "@/components/ContainerWrapper";
+import IntakeCard, {
+  monthOf,
+  seasonOf,
+} from "@/components/study-abroad/country/IntakeCard";
+import intakeStyles from "@/components/study-abroad/country/Intake.module.css";
 import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
 
-type IntakeCard = AbroadFullPageCopy["intake"]["primaryCard"];
+type IntakeContent = AbroadFullPageCopy["intake"];
+type IntakeCardContent = IntakeContent["primaryCard"];
 
-function TimelineCard({
-  card,
-  secondary,
-}: {
-  card: IntakeCard;
-  secondary?: boolean;
-}) {
-  return (
-    <article
-      className={`rounded-2xl border p-6 sm:p-8 ${
-        secondary
-          ? "border-[#c7e1dc] bg-[#eff8f5]"
-          : "border-[#cddedb] bg-white"
-      }`}
-    >
-      <div className="flex items-center gap-4">
-        <span
-          aria-hidden
-          className={`flex h-14 w-14 items-center justify-center rounded-xl text-2xl ${
-            secondary ? "bg-[#d7f2e8]" : "bg-[#e4f4ef]"
-          }`}
-        >
-          {card.icon}
-        </span>
-        <h3 className="text-[1.3125rem] font-bold leading-snug text-primary-button">{card.title}</h3>
-      </div>
-      <h4 className="mt-7 font-bold text-[#102941]">Application Timeline</h4>
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-        {card.rows.map((row, index) => (
-          <li key={`${row.label}-${index}`} className="flex gap-3">
-            <span aria-hidden className="mt-1 text-icon-accent">
-              ●
-            </span>
-            <div>
-              <p className="text-base font-semibold text-[#102941]">{row.value}</p>
-              <p className="mt-1 text-base leading-relaxed text-[#455e70]">{row.label}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      {card.footerNote && (
-        <p className="mt-6 border-t border-[#cfe4e4] pt-4 text-base leading-relaxed text-[#455e70]">
-          {card.footerNote}
-        </p>
-      )}
-    </article>
-  );
+const rowIcons: [RegExp, IconType][] = [
+  [/deadline/i, FiClock],
+  [/open|window/i, FiUnlock],
+  [/letter|offer|admission/i, FiMail],
+  [/visa/i, FiGlobe],
+  [/class|begin/i, FiBookOpen],
+  [/depart/i, FiSend],
+  [/availab/i, FiMapPin],
+  [/tip/i, FiZap],
+];
+const iconFor = (label: string) =>
+  rowIcons.find(([pattern]) => pattern.test(label))?.[1] ?? FiCalendar;
+
+const capitalise = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1);
+
+/** Adapts an MBBS intake card ("September Intake (Primary)", "Secondary intake — limited", …) to the shared IntakeCard. */
+function toCardProps(card: IntakeCardContent, role: "Primary" | "Secondary") {
+  const valueOf = (pattern: RegExp) =>
+    card.rows.find((row) => pattern.test(row.label))?.value ?? "";
+  const month =
+    monthOf(card.title) ??
+    monthOf(valueOf(/intake period/i)) ??
+    monthOf(valueOf(/class|begin/i));
+
+  const qualifier = (
+    card.title.match(/\(([^)]+)\)/)?.[1] ??
+    card.title.split(/\s[—–-]\s/)[1] ??
+    ""
+  ).trim();
+  const extra =
+    qualifier && qualifier.toLowerCase() !== role.toLowerCase()
+      ? capitalise(qualifier)
+      : "";
+
+  return {
+    label: month ?? card.title.replace(/\s*intake.*$/i, ""),
+    badge: extra ? `${role} · ${extra}` : role,
+    season: seasonOf(qualifier) ?? (month ? seasonOf(month) : undefined),
+    intro: card.rows.find((row) => /overview/i.test(row.label))?.value,
+    rows: card.rows
+      .filter((row) => !/overview/i.test(row.label))
+      .map((row) => ({
+        label: row.label,
+        value: row.value,
+        icon: iconFor(row.label),
+      })),
+    note: card.footerNote,
+  };
 }
 
 export default function IntakePeriodAbroad({
   content,
-  showPlanningNote = true,
 }: {
-  content: AbroadFullPageCopy["intake"];
-  showPlanningNote?: boolean;
+  content: IntakeContent;
 }) {
   return (
     <section
@@ -71,10 +89,7 @@ export default function IntakePeriodAbroad({
               <span aria-hidden className="h-px w-8 bg-current" />
               {content.eyebrow}
             </p>
-            <h2
-              id="intake-period-heading"
-              className="mt-3 type-section-title"
-            >
+            <h2 id="intake-period-heading" className="mt-3 type-section-title">
               {content.titlePrimary}{" "}
               <span className="text-primary-button">{content.titleAccent}</span>
             </h2>
@@ -83,20 +98,10 @@ export default function IntakePeriodAbroad({
               Dates and availability may vary by university.
             </p>
           </header>
-          <div className="grid gap-5 md:grid-cols-2">
-            <TimelineCard card={content.primaryCard} />
-            <TimelineCard card={content.secondaryCard} secondary />
-          </div>
-          {showPlanningNote && (
-            <aside className="mt-7 rounded-2xl border-l-[6px] border-primary-button bg-[#eaf8f4] p-6 sm:p-8">
-              <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">
-                Planning your application
-              </h3>
-              <p className="mt-3 leading-relaxed text-[#455e70]">
-                {content.primaryCard.footerNote} {content.secondaryCard.footerNote}
-              </p>
-            </aside>
-          )}
+          <ul aria-label="MBBS intake schedule" className={intakeStyles.grid}>
+            <IntakeCard {...toCardProps(content.primaryCard, "Primary")} />
+            <IntakeCard {...toCardProps(content.secondaryCard, "Secondary")} />
+          </ul>
         </div>
       </ContainerWrapper>
     </section>

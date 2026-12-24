@@ -1,16 +1,17 @@
-import { FiAward, FiBookOpen, FiGlobe, FiHome } from "react-icons/fi";
-import type { IconType } from "react-icons";
-import ModalTrigger from "@/components/ModalTrigger";
-import ScholarshipSection from "@/components/study-abroad/ScholarshipSection";
+import CountryScholarships from "@/components/study-abroad/country/guide/CountryScholarships";
 import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
-import type { AbroadScholarshipIconKey } from "@/constants/abroad/russiaAbroadConstent";
 
-const iconByKey: Record<AbroadScholarshipIconKey, IconType> = {
-  building: FiHome,
-  graduation: FiAward,
-  books: FiBookOpen,
-  globe: FiGlobe,
-};
+/** "Scholarships for MBBS in Russia" → "Scholarships for" + accent "MBBS in Russia". */
+function splitTitle(title: string) {
+  const at = title.search(/\s(for|in)\s/i);
+  if (at < 0) return title;
+  const cut = title.indexOf(" ", at + 1) + 1;
+  return (
+    <>
+      {title.slice(0, cut).trim()} <span>{title.slice(cut)}</span>
+    </>
+  );
+}
 
 export default function ScholarshipsAbroad({
   content,
@@ -19,39 +20,28 @@ export default function ScholarshipsAbroad({
   content: AbroadFullPageCopy["scholarships"];
   sectionSlug?: string;
 }) {
-  const requirements = content.cards.flatMap((card) => card.bullets).slice(0, 8);
+  const country =
+    content.title.match(/\bin\s+(.+)$/i)?.[1]?.trim() ?? "your destination";
 
   return (
-    <ScholarshipSection
+    <CountryScholarships
       id={sectionSlug ? `scholarships-${sectionSlug}` : "scholarships-abroad"}
       titleId="scholarships-heading"
-      context={content.eyebrow}
-      title={content.title}
-      intro={
-        <>
-          <p className="type-section-copy mt-4 max-w-prose text-[#455e70]">{content.subtitle}</p>
-          <ModalTrigger
-            variant="custom"
-            className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-button px-5 py-2.5 font-semibold text-white hover:bg-primary-button-hover"
-          >
-            Discuss Scholarship Options
-          </ModalTrigger>
-        </>
-      }
-      sources={content.cards.map((card) => ({
-        title: card.title,
+      country={country}
+      eyebrow={content.eyebrow}
+      title={splitTitle(content.title)}
+      description={content.subtitle}
+      ctaLabel="Discuss Scholarship Options"
+      scholarships={content.cards.map((card) => ({
+        name: card.title,
         detail: card.description,
-        icon: iconByKey[card.iconKey] ?? FiAward,
       }))}
-      requirements={
-        requirements.length
-          ? requirements
-          : [
-              "Check funding offered and documents required by the provider.",
-              "Confirm eligibility windows before you apply.",
-              "Discuss your shortlist with a counsellor.",
-            ]
-      }
+      tasks={[
+        "Check eligibility for your category, merit and nationality.",
+        "Confirm the university is NMC-listed before accepting any award.",
+        "Keep attested marksheets, NEET scorecard and admission letter ready.",
+        "Confirm the application deadline with the granting body.",
+      ]}
     />
   );
 }

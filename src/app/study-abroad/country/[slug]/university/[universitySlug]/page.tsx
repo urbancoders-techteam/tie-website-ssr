@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import EngagementPopup from "@/components/EngagementPopup";
+import PageAchievement from "@/components/PageAchievement";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import LetsStart from "@/components/immersion/LetsStart";
 import ModalTrigger from "@/components/ModalTrigger";
@@ -313,6 +315,14 @@ export default function UniversityDetailPage() {
         </ContainerWrapper>
       </section>
       <LetsStart />
+      <EngagementPopup
+        variant="study-university"
+        destination={university?.name}
+      />
+      <PageAchievement
+        variant="study-university"
+        destination={university?.name}
+      />
     </>
   );
 }

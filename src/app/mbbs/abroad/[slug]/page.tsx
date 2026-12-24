@@ -20,7 +20,7 @@ import CompleteComparissionAbroad from "@/components/mbbs/abroadCountries/Comple
 import CostBreakdownAbroad from "@/components/mbbs/abroadCountries/CostBreakdownAbroad";
 import MbbsSylabusAbroad from "@/components/mbbs/abroadCountries/MbbsSylabusAbroad";
 import OurStoriesAbroad from "@/components/mbbs/abroadCountries/OurStoriesAbroad";
-import AccomodationAndClimateAbroad from "@/components/mbbs/abroadCountries/AccomodationAndClimateAbroad";
+import ClimateAbroad from "@/components/mbbs/abroadCountries/ClimateAbroad";
 import ScholarshipsAbroad from "@/components/mbbs/abroadCountries/ScholarshipsAbroad";
 import EducationLoanAbroad from "@/components/mbbs/abroadCountries/EducationLoanAbroad";
 import CareerOpportunitiesAbroad from "@/components/mbbs/abroadCountries/CareerOpportunitiesAbroad";
@@ -36,6 +36,8 @@ import {
 } from "@/constants/abroad/abroadFullPageRegistry";
 import { useParams, notFound } from "next/navigation";
 import AbroadHeroHeadline from "@/components/mbbs/abroadCountries/AbroadHeroHeadline";
+import EngagementPopup from "@/components/EngagementPopup";
+import PageAchievement from "@/components/PageAchievement";
 
 const COUNTRY_TITLE_BY_SLUG: Record<string, string> = {
   russia: "Russia",
@@ -102,14 +104,18 @@ export default function Page() {
       <CostBreakdownAbroad content={abroadCopy.cost} />
       <IntakePeriodAbroad content={abroadCopy.intake} />
 
-      <CountryTeachingSection content={abroadCopy.teaching} syllabus={abroadCopy.syllabus} />
+      <CountryTeachingSection content={abroadCopy.teaching} />
 
       <MbbsSylabusAbroad content={abroadCopy.syllabus} />
       <CompleteComparissionAbroad content={abroadCopy.comparison} />
       <OurStoriesAbroad content={abroadCopy.stories} sectionSlug={slugLower} />
       <OtherDestinationsAbroad currentSlug={slugLower} />
       <RelatedBlogsAbroad country={countryTitle} />
-      <AccomodationAndClimateAbroad content={abroadCopy.accommodation} />
+      <ClimateAbroad
+        id="climate-conditions"
+        headingId="climate-conditions-heading"
+        content={abroadCopy.accommodation.climate}
+      />
       <ScholarshipsAbroad content={abroadCopy.scholarships} sectionSlug={slugLower} />
       <EducationLoanAbroad content={abroadCopy.educationLoan} sectionSlug={slugLower} />
 
@@ -124,6 +130,8 @@ export default function Page() {
       <div id="abroad-faq-section"><FAQSection description={`Find answers to common questions about studying MBBS in ${countryTitle}.`} items={abroadCopy.faq.items} sectionSlug={slugLower} /></div>
 
       <LetsStart marginTop="mt-4" marginBottom="mb-8" />
+      <EngagementPopup variant="mbbs-country" destination={countryTitle} />
+      <PageAchievement variant="mbbs-country" destination={countryTitle} />
     </>
   );
 }

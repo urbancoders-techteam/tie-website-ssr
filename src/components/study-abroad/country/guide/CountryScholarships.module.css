@@ -1,0 +1,165 @@
+.layout {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(24px, 3vw, 48px);
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: clamp(24px, 3vw, 44px);
+  padding-bottom: 12px;
+  color: white;
+  border-radius: 28px;
+  background: radial-gradient(ellipse at 55% 96%, #0c636b, transparent 62%), linear-gradient(135deg,#102941,#0d3446);
+}
+.hero h2 { color: white; }
+.hero h2 span { display: block; color: #85eee0; }
+.description { color: #dcebee; margin: 16px 0 24px; line-height: 1.65; }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  text-align: left;
+  background: #83efdc;
+  color: #102941;
+  border-radius: 28px;
+  font-weight: 700;
+  transition: transform .2s, background .2s, box-shadow .2s;
+}
+.cta svg { flex-shrink: 0; transition: transform .2s; }
+.cta:is(:hover,:focus-visible) {
+  transform: translateY(-3px);
+  background: #baffec;
+  box-shadow: 0 8px 24px #5cfdda36;
+}
+.cta:is(:hover,:focus-visible) svg { transform: translateX(4px); }
+.art { width: 116%; max-width: 490px; align-self: center; margin-top: auto; padding-top: 12px; }
+.cap { animation: float 2.3s ease-in-out 2 alternate; }
+.stars { transform-origin: center; animation: sparkle 1.1s ease-in-out 4 alternate; }
+.hero:hover .cap { animation: fly 1.8s ease-in-out infinite alternate; }
+.hero:hover .stars { animation-iteration-count: infinite; }
+.content { min-width: 0; align-self: center; }
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.heading h3 { font-size: 1.32rem; font-weight: 700; letter-spacing: -.025em; }
+.heading span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .875rem;
+  color: #006f70;
+  font-weight: 600;
+}
+.options { display: grid; gap: 10px; margin: 16px 0 24px; }
+.options button {
+  width: 100%;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: center;
+  text-align: left;
+  padding: 14px 18px;
+  border: 1px solid #d5e5e6;
+  border-radius: 16px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: transform .2s, box-shadow .2s, border-color .2s, background .2s;
+}
+.options button .num {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: #e4f7f4;
+  color: #007172;
+  font-size: .9rem;
+  border-radius: 12px;
+  transition: transform .25s, background .2s, color .2s;
+}
+.optionText small {
+  display: block;
+  margin-top: 4px;
+  font-size: .9375rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #455e70;
+}
+.options button svg { font-size: 21px; color: #43707a; transition: transform .2s; }
+.options button[aria-pressed=true] { border-color: #39b3a9; background: #effbf9; }
+.options button[aria-pressed=true] svg { fill: currentColor; color: #007678; animation: pop .32s ease-out; }
+.options button:is(:hover,:focus-visible) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px #0b505314;
+  border-color: #3daea7;
+}
+.options button:is(:hover,:focus-visible) .num { transform: rotate(-8deg); color: white; background: #007678; }
+.options button:hover svg { transform: scale(1.12); }
+.layout button:active { transform: scale(.985); }
+.layout button:focus-visible, .checklist input:focus-visible + span { outline: 3px solid #118ac3; outline-offset: 3px; }
+.checklist { background: #f0f8f7; padding: 20px 24px 14px; border-radius: 20px; }
+.track { height: 5px; background: #d4e8e6; margin: 12px 0 8px; border-radius: 5px; overflow: hidden; }
+.track div { height: 100%; background: #008282; transform-origin: left; transition: transform .35s ease-out; }
+.checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  position: relative;
+  padding: 9px 0;
+  color: #365366;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.checklist input { position: absolute; opacity: 0; }
+.checklist label span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  background: white;
+  border: 1.5px solid #729a9b;
+  border-radius: 6px;
+  transition: background .2s, transform .2s;
+}
+.checklist label:hover span { transform: scale(1.1); border-color: #007678; }
+.checklist label svg { opacity: 0; stroke-width: 3; }
+.checklist input:checked + span { background: #007678; color: white; border-color: transparent; }
+.checklist input:checked + span svg { opacity: 1; animation: pop .3s ease-out; }
+@keyframes pop { 0% { transform: scale(.6); } 65% { transform: scale(1.25); } }
+@keyframes float { to { transform: translateY(-9px); } }
+@keyframes fly { to { transform: translate(9px,-12px) rotate(4deg); transform-origin: center; } }
+@keyframes sparkle { to { opacity: .55; transform: scale(.94); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(26px); } }
+@supports (animation-timeline: view()) {
+  .hero, .options li, .checklist {
+    animation: arrive linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .hero { position: relative; padding-bottom: 28px; padding-right: 40%; }
+  .art { position: absolute; width: 44%; right: 0; top: 50%; transform: translateY(-50%); }
+}
+@media (max-width: 640px) {
+  .hero { padding: 24px 22px 8px; }
+  .art { width: 96%; position: static; transform: none; max-width: 320px; }
+  .options button { gap: 10px; padding: 12px; font-size: 1rem; }
+  .heading h3 { font-size: 1.15rem; }
+  .checklist { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layout * { animation: none !important; transition: none !important; }
+}

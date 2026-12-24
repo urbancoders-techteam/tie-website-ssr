@@ -120,7 +120,7 @@ export default function StudyAbroadRankings({
             className="rank-axis relative z-10 hidden w-px origin-top justify-self-center bg-[#9dccc4] lg:col-start-2 lg:row-start-1 lg:row-span-1 lg:block lg:h-auto lg:self-stretch"
           />
         </div>
-        <p className="rank-note mt-4 flex items-center gap-2 text-sm leading-none text-[#49616d]">
+        <p className="rank-note mt-4 flex items-center gap-2 text-base leading-none text-[#49616d]">
           <FiInfo aria-hidden className="size-4 shrink-0 text-primary-button" />
           Verified ranking positions are currently unavailable for this profile.
         </p>

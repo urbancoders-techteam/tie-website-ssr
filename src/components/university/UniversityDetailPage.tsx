@@ -73,7 +73,7 @@ export default function UniversityDetailPage({ university }: { university: Unive
       <StudyAbroadCampus name={university.name} country={university.country} />
 
       <StudyAbroadFaqs university={university.name} items={content.faqs} />
-      <OtherStudyUniversities country={university.country} countrySlug={university.countrySlug ?? ""} universities={university.otherUniversities ?? []} />
+      <OtherStudyUniversities current={university.name} country={university.country} countrySlug={university.countrySlug ?? ""} universities={university.otherUniversities ?? []} />
 
       <StudyAbroadBlogs university={university.name} />
       <ConsultationBanner

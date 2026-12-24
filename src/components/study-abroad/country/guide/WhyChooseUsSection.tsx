@@ -83,7 +83,7 @@ export default function WhyChooseUsSection({
     >
       <ContainerWrapper>
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
-          <header className="lg:sticky lg:top-36">
+          <header className="lg:sticky lg:top-[calc(var(--guide-scroll-offset)_+_16px)]">
             <p className="flex items-center gap-3 type-eyebrow text-primary-button">
               <span aria-hidden className="h-px w-8 bg-current" />
               With you

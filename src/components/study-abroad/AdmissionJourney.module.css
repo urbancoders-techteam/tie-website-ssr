@@ -1,0 +1,1228 @@
+/* Shared "Flight to campus" admission journey (MBBS + study abroad, country + university) */
+
+.section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  scroll-margin-top: 9rem;
+  padding-block: 3rem;
+  color: #102941;
+  background:
+    radial-gradient(circle at 1px 1px, #10294114 1px, transparent 1.5px) 0 0 /
+      22px 22px,
+    #edf5f3;
+}
+.section::before,
+.section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.section::before {
+  width: 420px;
+  height: 420px;
+  top: -140px;
+  right: -80px;
+  background: #b9ece4;
+}
+.section::after {
+  width: 360px;
+  height: 360px;
+  bottom: -160px;
+  left: -100px;
+  background: #ffe2b8;
+}
+@media (min-width: 768px) {
+  .section {
+    padding-block: 4.5rem;
+  }
+}
+
+.wrap {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* ---------- Header ---------- */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-inline: 10px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-primary-button);
+}
+.eyebrowLine {
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+}
+.lede {
+  margin-top: 0.5rem;
+  max-width: 38rem;
+  color: #455e70;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 100%;
+  padding: 0.6rem 1.1rem 0.6rem 0.9rem;
+  border: 1px solid #cfe3de;
+  border-radius: 999px;
+  background: #ffffffcc;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px #1029410d;
+  font-size: 0.9375rem;
+  color: #455e70;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.status b {
+  color: #102941;
+  font-weight: 700;
+}
+.statusText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: tickIn 0.4s ease both;
+}
+.statusDot {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f0a531;
+}
+.statusDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: ping 1.6s ease-out infinite;
+}
+.statusDot[data-done] {
+  background: var(--color-primary-button);
+}
+@keyframes tickIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes ping {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ---------- Flight track ---------- */
+.track {
+  --pos: 100%;
+  position: relative;
+  display: none;
+  height: 92px;
+  margin-top: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .track {
+    display: block;
+  }
+}
+.rail,
+.railFill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 3px;
+}
+.rail {
+  right: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #a8d4ca 0 8px,
+    transparent 8px 15px
+  );
+}
+.railFill {
+  width: var(--pos);
+  background: linear-gradient(90deg, #7fd3c8, var(--color-primary-button));
+  box-shadow: 0 0 12px #00999e66;
+  transition: width 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.node,
+.endpoint {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+.node {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #a8d4ca;
+  background: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #5b8f86;
+  transition:
+    background 0.35s,
+    color 0.35s,
+    border-color 0.35s,
+    scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.node[data-reached] {
+  border-color: var(--color-primary-button);
+  background: var(--color-primary-button);
+  color: #fff;
+}
+.node[data-current] {
+  scale: 1.22;
+  box-shadow: 0 0 0 6px #00999e26;
+}
+.node[data-current]::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--color-primary-button);
+  animation: ping 1.4s ease-out infinite;
+}
+.endpoint {
+  width: 44px;
+  height: 44px;
+  font-size: 1.15rem;
+  color: #102e3c;
+  background: #fff;
+  box-shadow: 0 6px 16px #10294118;
+  transition:
+    background 0.4s,
+    color 0.4s,
+    scale 0.4s;
+}
+.home {
+  left: 0;
+}
+.campus {
+  left: 100%;
+}
+.campus[data-reached] {
+  background: #102e3c;
+  color: #ffce67;
+  scale: 1.12;
+  animation: landed 0.7s ease;
+}
+@keyframes landed {
+  40% {
+    scale: 1.3;
+    box-shadow: 0 0 0 10px #ffce6733;
+  }
+}
+.plane {
+  position: absolute;
+  top: 50%;
+  left: var(--pos);
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  margin: -42px 0 0 -23px;
+  transition: left 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  pointer-events: none;
+}
+.plane svg {
+  width: 100%;
+  height: 100%;
+  fill: #102e3c;
+  rotate: 90deg;
+  filter: drop-shadow(0 8px 6px #10294133);
+  animation: bob 2.4s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    translate: 0 -5px;
+  }
+}
+.cloud {
+  position: absolute;
+  width: 74px;
+  height: 22px;
+  border-radius: 22px;
+  background: #fff;
+  opacity: 0.75;
+  animation: drift 18s linear infinite alternate;
+}
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+.cloud::before {
+  width: 30px;
+  height: 30px;
+  left: 12px;
+  top: -14px;
+}
+.cloud::after {
+  width: 22px;
+  height: 22px;
+  left: 36px;
+  top: -9px;
+}
+@keyframes drift {
+  to {
+    transform: translateX(80px);
+  }
+}
+
+/* ---------- Step cards ---------- */
+.grid {
+  display: grid;
+  margin-top: 1.75rem;
+  row-gap: 20px;
+}
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(var(--cols, 4), 1fr);
+    margin-top: 0.5rem;
+    row-gap: 28px;
+  }
+  .grid[data-many] .banner {
+    height: 140px;
+  }
+}
+@media (max-width: 639px) {
+  .grid[data-many] .banner {
+    height: 128px;
+  }
+}
+.cell {
+  padding-inline: 10px;
+  display: flex;
+}
+
+.plan {
+  --tint: #d8f6f5;
+  --accent: #00999e;
+  --deep: #07585c;
+}
+.docs {
+  --tint: #fff0d4;
+  --accent: #ef9f27;
+  --deep: #7a4e0b;
+}
+.submit {
+  --tint: #e0edff;
+  --accent: #3d7be0;
+  --deep: #1d4a8f;
+}
+.offer {
+  --tint: #ffe5e0;
+  --accent: #ec6656;
+  --deep: #8e3226;
+}
+.talk {
+  --tint: #eee8ff;
+  --accent: #7c5ce0;
+  --deep: #47308f;
+}
+.check {
+  --tint: #e2eeff;
+  --accent: #3d7be0;
+  --deep: #1d4a8f;
+}
+.pay {
+  --tint: #ddf5e6;
+  --accent: #22a35a;
+  --deep: #13603a;
+}
+.visa {
+  --tint: #e6e7ff;
+  --accent: #5b5fd6;
+  --deep: #2e318a;
+}
+.travel {
+  --tint: #dbf3f8;
+  --accent: #0891b2;
+  --deep: #0c4f62;
+}
+.arrive {
+  --tint: #d8f6f5;
+  --accent: #00999e;
+  --deep: #07585c;
+}
+.campus {
+  --tint: #fff0d4;
+  --accent: #e08a1e;
+  --deep: #7a4e0b;
+}
+
+.card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #dce9ea;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 6px 20px #10294109;
+  transition:
+    transform 0.4s cubic-bezier(0.34, 1.4, 0.64, 1),
+    box-shadow 0.4s,
+    border-color 0.4s;
+}
+/* cursor spotlight */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    260px circle at var(--mx) var(--my),
+    color-mix(in srgb, var(--accent) 14%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+/* accent bar that grows along the bottom */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 40%, #fff)
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.card[data-current] {
+  transform: translateY(-8px);
+  border-color: color-mix(in srgb, var(--accent) 55%, #fff);
+  box-shadow: 0 22px 40px -12px color-mix(in srgb, var(--deep) 35%, transparent);
+}
+.card[data-current]::before {
+  opacity: 1;
+}
+.card[data-current]::after,
+.card[data-done]::after {
+  transform: scaleX(1);
+}
+
+.banner {
+  position: relative;
+  height: 158px;
+  background: linear-gradient(165deg, var(--tint) 30%, #fffdf7);
+  overflow: hidden;
+}
+.scene,
+.sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.scene {
+  padding-top: 10px;
+}
+.scene * {
+  transform-box: fill-box;
+}
+.sparkles path {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.45;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+@keyframes twinkle {
+  50% {
+    transform: scale(0.4) rotate(45deg);
+    opacity: 0.1;
+  }
+}
+.chip {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #ffffffe0;
+  color: var(--deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px #10294110;
+}
+.chipCheck {
+  width: 0;
+  opacity: 0;
+  stroke-width: 3.5;
+  transition:
+    width 0.3s,
+    opacity 0.3s;
+}
+.card[data-done] .chipCheck {
+  width: 13px;
+  opacity: 1;
+}
+.card[data-done] .chip {
+  background: var(--accent);
+  color: #fff;
+}
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 1.4rem 1.5rem;
+}
+.body h3 {
+  font-size: 1.3125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  transition: color 0.3s;
+}
+.card[data-current] h3 {
+  color: var(--deep);
+}
+.body > p {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #455e70;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+.tags li {
+  padding: 3px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, #fff);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  font-weight: 600;
+  color: var(--deep);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    transform 0.3s,
+    border-color 0.3s;
+  transition-delay: calc(var(--t, 0) * 40ms);
+}
+.tags li:nth-child(2) {
+  --t: 1;
+}
+.tags li:nth-child(3) {
+  --t: 2;
+}
+.card[data-current] .tags li {
+  background: var(--tint);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+
+/* ---------- Scene motion (on current / hover) ---------- */
+.scene g,
+.scene path,
+.scene rect,
+.scene circle {
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.4s;
+}
+/* Plan */
+.map {
+  transform-origin: center;
+}
+.pin {
+  transform-origin: bottom center;
+}
+.needle {
+  transform-origin: center;
+}
+.routePath {
+  animation: march 1.2s linear infinite paused;
+}
+.pulse {
+  transform-origin: center;
+  animation: pulse 1.6s ease-out infinite;
+}
+@keyframes march {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+@keyframes pulse {
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+.card[data-current] .routePath {
+  animation-play-state: running;
+}
+.card[data-current] .pin {
+  animation: pinDrop 0.9s ease infinite alternate;
+}
+.card[data-current] .needle {
+  transform: rotate(205deg);
+}
+.card[data-current] .map {
+  transform: scale(1.04);
+}
+@keyframes pinDrop {
+  from {
+    transform: translateY(-8px) scaleY(1.05);
+  }
+  to {
+    transform: translateY(0) scaleY(0.94);
+  }
+}
+/* Docs */
+.sheetBack,
+.sheetMid,
+.passport {
+  transform-origin: bottom center;
+}
+.badge {
+  transform-origin: center;
+  transform: scale(0);
+}
+.card[data-current] .sheetBack {
+  transform: translate(-14px, 2px) rotate(-12deg);
+}
+.card[data-current] .sheetMid {
+  transform: translate(-4px, -6px) rotate(-3deg);
+}
+.card[data-current] .passport {
+  transform: translate(8px, -6px) rotate(8deg);
+}
+.card[data-current] .badge,
+.card[data-done] .badge {
+  transform: scale(1);
+  transition-delay: 0.15s;
+}
+/* Submit */
+.progress {
+  transform-origin: left center;
+  transform: scaleX(0.2);
+}
+.trail {
+  opacity: 0;
+}
+.card[data-current] .progress,
+.card[data-done] .progress {
+  transform: scaleX(1);
+  transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.card[data-current] .trail {
+  opacity: 1;
+  animation: march 0.8s linear infinite;
+}
+.card[data-current] .paperPlane {
+  animation: fly 1.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes fly {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(34px, -26px) rotate(-8deg);
+    opacity: 0;
+  }
+  56% {
+    transform: translate(-18px, 14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+/* Offer */
+.letter {
+  transform: translateY(10px);
+}
+.seal {
+  transform-origin: center;
+  transform: scale(0.6);
+  opacity: 0.6;
+}
+.confetti {
+  opacity: 0;
+  transform-origin: center;
+}
+.card[data-current] .letter,
+.card[data-done] .letter {
+  transform: translateY(-14px);
+}
+.card[data-current] .seal,
+.card[data-done] .seal {
+  transform: scale(1) rotate(-15deg);
+  opacity: 1;
+  transition-delay: 0.2s;
+}
+.card[data-current] .confetti {
+  animation: burst 1.4s cubic-bezier(0.2, 0.7, 0.3, 1) var(--d) infinite;
+}
+@keyframes burst {
+  0% {
+    transform: translate(0, 0) scale(0);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(200deg);
+    opacity: 0;
+  }
+}
+
+/* Talk */
+.bubbleA {
+  transform-origin: bottom left;
+}
+.bubbleB {
+  transform-origin: bottom right;
+  transform: scale(0.92);
+}
+.card[data-current] .bubbleA {
+  transform: translate(-4px, -4px) rotate(-3deg);
+}
+.card[data-current] .bubbleB,
+.card[data-done] .bubbleB {
+  transform: scale(1);
+}
+.card[data-current] .dot {
+  animation: typing 1s ease-in-out var(--d) infinite;
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-6px);
+  }
+}
+/* Check */
+.tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.card[data-current] .tick,
+.card[data-done] .tick {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.45s ease calc(0.15s + var(--d));
+}
+.board {
+  transform-origin: bottom center;
+}
+.card[data-current] .board {
+  transform: rotate(-4deg);
+}
+.card[data-current] .lens {
+  animation: scan 2.2s ease-in-out infinite;
+}
+@keyframes scan {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  40% {
+    transform: translate(-38px, -40px);
+  }
+  70% {
+    transform: translate(-30px, -10px);
+  }
+}
+/* Pay */
+.receipt {
+  transform: translateY(26px);
+}
+.bankCard {
+  transform-origin: bottom left;
+}
+.coin {
+  opacity: 0;
+  transform: translateY(-46px);
+}
+.card[data-current] .receipt,
+.card[data-done] .receipt {
+  transform: translateY(0);
+}
+.card[data-current] .bankCard {
+  transform: rotate(-6deg) translateX(-4px);
+}
+.card[data-current] .coin {
+  animation: coinDrop 1.5s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+.card[data-done] .coin {
+  opacity: 1;
+  transform: none;
+}
+@keyframes coinDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+  15% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Visa */
+.stamp {
+  transform-origin: center;
+  transform: scale(1.3);
+  opacity: 0;
+}
+.stamper {
+  transform: translateY(-30px);
+  opacity: 0;
+}
+.card[data-current] .stamper {
+  animation: press 1.8s ease-in-out infinite;
+}
+.card[data-current] .stamp,
+.card[data-done] .stamp {
+  transform: scale(1) rotate(-14deg);
+  opacity: 1;
+  transition-delay: 0.35s;
+}
+@keyframes press {
+  0% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  35%,
+  45% {
+    transform: translateY(26px);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+}
+/* Travel */
+.runway {
+  animation: march 0.6s linear infinite paused;
+}
+.suitcase {
+  transform-origin: bottom center;
+}
+.card[data-current] .runway {
+  animation-play-state: running;
+}
+.card[data-current] .suitcase {
+  animation: roll 0.9s ease-in-out infinite alternate;
+}
+.card[data-current] .takeoff {
+  animation: climb 2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes roll {
+  to {
+    transform: rotate(-4deg) translateY(-3px);
+  }
+}
+@keyframes climb {
+  0% {
+    transform: translate(-40px, 34px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    transform: translate(14px, -10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(40px, -30px);
+    opacity: 0;
+  }
+}
+/* Arrive */
+.sun {
+  transform-origin: center;
+}
+.card[data-current] .landing {
+  animation: land 2.2s cubic-bezier(0.3, 0, 0.4, 1) infinite;
+}
+.card[data-current] .sun {
+  transform: scale(1.15);
+}
+@keyframes land {
+  0% {
+    transform: translate(-36px, -20px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    transform: translate(16px, 14px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(28px, 20px);
+    opacity: 0;
+  }
+}
+/* Campus */
+.column {
+  transform-origin: bottom center;
+}
+.cap {
+  transform-origin: center;
+}
+.card[data-current] .column {
+  animation: rise 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d) backwards;
+}
+.card[data-current] .cap {
+  animation: toss 1.4s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+@keyframes toss {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-14px) rotate(-200deg);
+  }
+}
+
+/* ---------- Boarding-pass CTA ---------- */
+.ticket {
+  --notch: #edf5f3;
+  position: relative;
+  display: grid;
+  margin: 2.25rem 10px 0;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 90% -20%, #00999e55, transparent 45%),
+    linear-gradient(120deg, #102e3c, #14394b);
+  box-shadow: 0 22px 44px -18px #102e3c99;
+}
+@media (min-width: 768px) {
+  .ticket {
+    grid-template-columns: 1fr auto;
+  }
+}
+.ticketMain {
+  padding: 1.5rem 1.5rem 1.25rem;
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .ticketMain {
+    padding: 1.75rem 2.25rem;
+  }
+}
+.ticketLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7fd3c8;
+}
+.route {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.route > div:not(.flight) {
+  min-width: 0;
+}
+.route span {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9fb8c4;
+}
+.route strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dest {
+  text-align: right;
+}
+@media (max-width: 639px) {
+  .route {
+    gap: 0.6rem;
+  }
+  .route strong {
+    white-space: normal;
+    font-size: 1.0625rem;
+  }
+  .flight {
+    min-width: 36px;
+  }
+}
+.flight {
+  position: relative;
+  flex: 1;
+  min-width: 70px;
+  height: 28px;
+}
+.flightLine {
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 2px dashed #ffffff40;
+}
+.flightPlane {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  fill: #ffce67;
+  rotate: 90deg;
+  animation: cruise 4.5s ease-in-out infinite;
+}
+@keyframes cruise {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 26px);
+    opacity: 0;
+  }
+}
+.stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  border-top: 2px dashed #ffffff30;
+}
+@media (min-width: 768px) {
+  .stub {
+    align-items: center;
+    padding: 1.5rem 2.25rem;
+    border-top: 0;
+    border-left: 2px dashed #ffffff30;
+  }
+  /* ticket notches */
+  .stub::before,
+  .stub::after {
+    content: "";
+    position: absolute;
+    left: -14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--notch);
+  }
+  .stub::before {
+    top: -13px;
+  }
+  .stub::after {
+    bottom: -13px;
+  }
+}
+.stub p {
+  font-size: 0.875rem;
+  color: #9fb8c4;
+}
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  overflow: hidden;
+  padding: 0.5rem 0.5rem 0.5rem 1.4rem;
+  border-radius: 999px;
+  background: var(--color-primary-button);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -8px #00999eaa;
+  transition:
+    background 0.3s,
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+/* light sweep */
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, #ffffff55, transparent);
+  transform: skewX(-20deg);
+  animation: sheen 3.6s ease-in-out infinite;
+}
+@keyframes sheen {
+  0%,
+  60% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+.ctaIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-primary-button-hover);
+  font-size: 1.1rem;
+}
+.ctaIcon svg {
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.cta:hover {
+  background: var(--color-primary-button-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px #00999ecc;
+}
+.cta:hover .ctaIcon svg {
+  animation: launch 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+@keyframes launch {
+  49% {
+    transform: translate(140%, -140%);
+  }
+  50% {
+    transform: translate(-140%, 140%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+.cta:focus-visible {
+  outline: 2px solid #7fd3c8;
+  outline-offset: 3px;
+}
+
+/* ---------- Scroll-in choreography ---------- */
+.wrap[data-phase="wait"] .head,
+.wrap[data-phase="wait"] .track,
+.wrap[data-phase="wait"] .cell,
+.wrap[data-phase="wait"] .ticket {
+  opacity: 0;
+}
+.wrap[data-phase="play"] .head {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+}
+.wrap[data-phase="play"] .track {
+  animation: fadeIn 0.6s ease 0.25s backwards;
+}
+.wrap[data-phase="play"] .cell {
+  animation: rise 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  animation-delay: calc(0.35s + var(--i) * 0.12s);
+}
+.wrap[data-phase="play"] .ticket {
+  animation: rise 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  animation-delay: calc(0.5s + var(--n, 4) * 0.12s);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section *,
+  .section *::before,
+  .section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

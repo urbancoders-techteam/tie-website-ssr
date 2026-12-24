@@ -1,0 +1,164 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 20px;
+}
+.card {
+  --sky: #d8f6f5;
+  --sun: #ffce67;
+  --tree: #38b5a6;
+  --green: #167878;
+  --ink: #07585c;
+  background: white;
+  border-radius: 22px;
+  border: 1px solid #dce9ea;
+  box-shadow: 0 6px 20px #10294109;
+  overflow: hidden;
+  transition: transform .32s ease, box-shadow .32s, border-color .32s;
+}
+.fall {
+  --sky: #ffebd4;
+  --tree: #ea7543;
+  --green: #be5429;
+  --ink: #8f3915;
+}
+.spring {
+  --sky: #dbf6ed;
+  --tree: #f893aa;
+  --green: #25866e;
+  --ink: #12604c;
+}
+.summer {
+  --sky: #d9f1ff;
+  --tree: #8ac65d;
+  --green: #087c85;
+  --ink: #135572;
+  --sun: #ffbf39;
+}
+.winter {
+  --sky: #e5ebff;
+  --tree: #85a7e1;
+  --green: #4a659a;
+  --ink: #324878;
+  --sun: #fff;
+}
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 164px;
+  padding: 24px;
+  background: linear-gradient(165deg, var(--sky) 32%, #fffdf4);
+}
+.scene {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: min(100%, 455px);
+  height: auto;
+  overflow: visible;
+  z-index: -1;
+}
+.banner h3 {
+  color: #102941;
+  font-size: 1.52rem;
+  line-height: 1.12;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  max-width: 6em;
+}
+.banner h3 span {
+  display: table;
+  margin-bottom: 10px;
+  background: #ffffffd9;
+  padding: 6px 11px;
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  border-radius: 22px;
+}
+.card { display: flex; flex-direction: column; }
+.card dl { padding: 0 24px; }
+.intro {
+  padding: 20px 24px 4px;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #455e70;
+}
+.note {
+  position: relative;
+  margin: auto 24px 24px;
+  padding: 14px 16px 14px 20px;
+  border-radius: 14px;
+  background: var(--sky);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.55;
+  overflow: hidden;
+  transition: transform .3s ease;
+}
+.note::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--green);
+}
+.row { position: relative; padding: 18px 0 18px 56px; }
+.row + .row { border-top: 1px dashed #cbdcde; }
+.row dt { font-size: .95rem; color: #486275; font-weight: 500; }
+.row dt svg {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  border-radius: 13px;
+  background: var(--sky);
+  color: var(--ink);
+  transition: transform .25s, background .25s, color .25s;
+}
+.row dd { margin-top: 3px; font-size: 1.125rem; font-weight: 650; line-height: 1.35; color: #102941; }
+.sun, .clouds, .birds, .tree { transition: transform .65s ease; }
+.tree { transform-origin: bottom center; transform-box: fill-box; }
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--green);
+    box-shadow: 0 16px 32px #122f4417;
+  }
+  .card:hover .sun { transform: translateY(-14px); }
+  .card:hover .birds { transform: translate(-34px,-9px); }
+  .card:hover .clouds { transform: translateX(16px); }
+  .card:hover .tree { animation: sway 1.4s ease-in-out infinite alternate; }
+  .row:hover svg { transform: rotate(-7deg) scale(1.08); background: var(--ink); color: white; }
+}
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
+@keyframes reveal { from { opacity: 0; translate: 0 24px; } }
+@keyframes sunrise { from { transform: translateY(68px); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card, .sun {
+      animation: reveal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+    }
+    .sun { animation-name: sunrise; animation-range: entry 0% entry 100%; }
+  }
+}
+@media (max-width: 680px) {
+  .banner { padding: 18px; min-height: 145px; }
+  .banner h3 { font-size: 1.35rem; }
+  .card dl { padding: 0 18px; }
+  .intro { padding-inline: 18px; }
+  .note { margin-inline: 18px; margin-bottom: 18px; }
+  .row { padding-block: 14px; }
+  .row dt svg { top: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .card * { transition: none !important; animation: none !important; }
+}

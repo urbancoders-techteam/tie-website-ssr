@@ -689,89 +689,16 @@ li {
     background-color: #d3ebe4;
   }
 
-  .uni-card {
-    transition:
-      translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.35s ease;
-  }
 
-  .uni-card:hover {
-    translate: 6px 0;
-    box-shadow: 0 12px 28px rgba(16, 41, 65, 0.08);
-  }
 
-  .uni-rule {
-    scale: 0 1;
-    transition: scale 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  }
 
-  .uni-card:hover .uni-rule {
-    scale: 1 1;
-  }
 
-  .uni-mark,
-  .uni-thumb {
-    transition:
-      background-color 0.3s ease,
-      color 0.3s ease,
-      box-shadow 0.3s ease;
-  }
 
-  .uni-card:hover .uni-mark {
-    background-color: #00999e;
-    color: #fff;
-    box-shadow: 0 0 0 1px #00999e;
-  }
 
-  .uni-card:hover .uni-thumb {
-    background-color: #00999e;
-    color: #fff;
-  }
 
-  .uni-thumb img {
-    transition: scale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
 
-  .uni-card:hover .uni-thumb img {
-    scale: 1.08;
-  }
 
-  .uni-card:hover .uni-name {
-    color: #00999e;
-  }
 
-  .uni-arrow {
-    transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .uni-card:hover .uni-arrow {
-    translate: 4px 0;
-  }
-
-  .admit-board .admit-photo {
-    transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .admit-board .admit-head:hover .admit-photo {
-    scale: 1.05;
-  }
-
-  .admit-board .admit-mark {
-    transition: background-color 0.3s ease, color 0.3s ease;
-  }
-
-  .admit-board .admit-step:hover .admit-mark {
-    background-color: #00999e;
-    color: #fff;
-  }
-
-  .admit-board .admit-copy h3 {
-    transition: color 0.3s ease;
-  }
-
-  .admit-board .admit-step:hover .admit-copy h3 {
-    color: #00999e;
-  }
 
   .overview-board .overview-photo img {
     transition: scale 0.7s cubic-bezier(0.22, 1, 0.36, 1);
@@ -919,75 +846,8 @@ li {
   animation: rank-note-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.5s backwards;
 }
 
-.uni-board[data-phase="wait"] .uni-head,
-.uni-board[data-phase="wait"] .uni-card {
-  opacity: 0;
-  translate: 0 14px;
-}
 
-.uni-board[data-phase="play"] .uni-head {
-  animation: rank-note-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
 
-.uni-board[data-phase="play"] .uni-card {
-  animation: rank-note-in 0.5s cubic-bezier(0.22, 1, 0.36, 1)
-    calc(0.08s + var(--i) * 0.06s) backwards;
-}
-
-.uni-board[data-phase="play"] .uni-mark {
-  animation: scholarship-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1)
-    calc(0.12s + var(--i) * 0.06s) backwards;
-}
-
-.admit-board[data-phase="wait"] .admit-head {
-  opacity: 0;
-  translate: -22px 0;
-}
-
-.admit-board[data-phase="wait"] .admit-line,
-.admit-board[data-phase="wait"] .admit-spine {
-  scale: 0 1;
-}
-
-.admit-board[data-phase="wait"] .admit-spine {
-  scale: 1 0;
-}
-
-.admit-board[data-phase="wait"] .admit-mark,
-.admit-board[data-phase="wait"] .admit-copy,
-.admit-board[data-phase="wait"] .admit-action {
-  opacity: 0;
-}
-
-.admit-board[data-phase="play"] .admit-head {
-  animation: rank-from-left 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-.admit-board[data-phase="play"] .admit-line {
-  transform-origin: left center;
-  animation: scholarship-line 0.55s cubic-bezier(0.22, 1, 0.36, 1)
-    calc(0.16s + var(--i) * 0.12s) backwards;
-}
-
-.admit-board[data-phase="play"] .admit-spine {
-  transform-origin: top center;
-  animation: rank-axis-grow 0.45s cubic-bezier(0.22, 1, 0.36, 1)
-    calc(0.16s + var(--i) * 0.12s) backwards;
-}
-
-.admit-board[data-phase="play"] .admit-mark {
-  animation: scholarship-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1)
-    calc(0.22s + var(--i) * 0.12s) backwards;
-}
-
-.admit-board[data-phase="play"] .admit-copy {
-  animation: rank-note-in 0.45s cubic-bezier(0.22, 1, 0.36, 1)
-    calc(0.3s + var(--i) * 0.12s) backwards;
-}
-
-.admit-board[data-phase="play"] .admit-action {
-  animation: rank-note-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.72s backwards;
-}
 
 .overview-board[data-phase="wait"] .overview-photo {
   opacity: 0;
@@ -1058,39 +918,6 @@ li {
     animation: none;
   }
 
-  .uni-board[data-phase="wait"] .uni-head,
-  .uni-board[data-phase="wait"] .uni-card {
-    opacity: 1;
-    translate: 0 0;
-  }
-
-  .uni-board[data-phase="play"] .uni-head,
-  .uni-board[data-phase="play"] .uni-card,
-  .uni-board[data-phase="play"] .uni-mark {
-    animation: none;
-  }
-
-  .admit-board[data-phase="wait"] .admit-head,
-  .admit-board[data-phase="wait"] .admit-mark,
-  .admit-board[data-phase="wait"] .admit-copy,
-  .admit-board[data-phase="wait"] .admit-action {
-    opacity: 1;
-    translate: 0 0;
-  }
-
-  .admit-board[data-phase="wait"] .admit-line,
-  .admit-board[data-phase="wait"] .admit-spine {
-    scale: 1;
-  }
-
-  .admit-board[data-phase="play"] .admit-head,
-  .admit-board[data-phase="play"] .admit-line,
-  .admit-board[data-phase="play"] .admit-spine,
-  .admit-board[data-phase="play"] .admit-mark,
-  .admit-board[data-phase="play"] .admit-copy,
-  .admit-board[data-phase="play"] .admit-action {
-    animation: none;
-  }
 
   .overview-board[data-phase="wait"] .overview-photo,
   .overview-board[data-phase="wait"] .overview-copy {

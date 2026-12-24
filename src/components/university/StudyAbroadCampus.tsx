@@ -36,7 +36,7 @@ export default function StudyAbroadCampus({
               <FiMapPin aria-hidden className="text-icon-accent" />
               {country}
             </p>
-            <p className="mt-5 max-w-prose border-t border-white/20 pt-4 text-sm leading-relaxed text-[#d9eeeb]">
+            <p className="mt-5 max-w-prose border-t border-white/20 pt-4 text-base leading-relaxed text-[#d9eeeb]">
               Check the campus address for your programme before planning your
               visit.
             </p>
@@ -44,7 +44,7 @@ export default function StudyAbroadCampus({
               href={`https://www.google.com/maps/search/?api=1&query=${query}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-3 rounded-full bg-primary-button px-5 py-3 text-sm font-bold text-white hover:bg-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="mt-5 inline-flex items-center gap-3 rounded-full bg-primary-button px-5 py-3 text-base font-bold text-white hover:bg-primary-button-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               Open in Google Maps <FiArrowUpRight aria-hidden />
             </a>

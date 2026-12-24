@@ -1,3 +1,4 @@
+import { FiBookOpen, FiFolder, FiUser } from "react-icons/fi";
 import type { StaticImageData } from "next/image";
 
 export type CountryGuideData = {
@@ -106,18 +107,28 @@ export const admissionSteps = [
 export const applicationDocumentGroups = [
   {
     title: "Identity",
-    documents: ["Valid passport", "Passport-size photo"],
+    icon: FiUser,
+    documents: [
+      "Valid passport",
+      "Passport-size photo",
+      "Proof of address (if required)",
+    ],
   },
   {
     title: "Academic records",
-    documents: ["Academic transcripts", "Language test results (if required)"],
+    icon: FiBookOpen,
+    documents: [
+      "Academic transcripts",
+      "Language test results (if required)",
+      "References or recommendation letters",
+    ],
   },
   {
     title: "Supporting documents",
+    icon: FiFolder,
     documents: [
       "Statement of Purpose (SOP)",
       "CV / Resume",
-      "References or Letters of Recommendation (LORs)",
       "Portfolio (where required)",
     ],
   },

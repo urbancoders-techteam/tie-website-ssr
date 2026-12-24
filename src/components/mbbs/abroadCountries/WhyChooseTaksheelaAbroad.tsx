@@ -1,6 +1,52 @@
+"use client";
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from "react";
+import type { IconType } from "react-icons";
+import {
+  LuArrowUpRight,
+  LuBadgeCheck,
+  LuCheck,
+  LuFileCheck,
+  LuGlobe,
+  LuGraduationCap,
+  LuHeadset,
+  LuHeartHandshake,
+  LuPlane,
+  LuScale,
+  LuSearchCheck,
+  LuShieldCheck,
+  LuWallet,
+} from "react-icons/lu";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import ModalTrigger from "@/components/ModalTrigger";
 import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
+import styles from "./WhyChooseTaksheelaAbroad.module.css";
+
+const tones = ["teal", "blue", "amber", "violet", "coral", "green"] as const;
+
+// First match wins; tested against the title.
+const icons: [RegExp, IconType][] = [
+  [/commission|bias|unbiased/i, LuScale],
+  [/fee|remit|payment|loan/i, LuWallet],
+  [/visa|travel|flight/i, LuPlane],
+  [/fmge|next|exam|prep/i, LuGraduationCap],
+  [/document|paperwork|admission|compliance/i, LuFileCheck],
+  [/data|shortlist|transparent|verif|nmc/i, LuSearchCheck],
+  [/ground|representative|local|city/i, LuGlobe],
+  [/arrival|care|welfare|support/i, LuHeartHandshake],
+  [/counsel|specialist|advisor|expert/i, LuHeadset],
+];
+
+const iconFor = (title: string) =>
+  icons.find(([rule]) => rule.test(title))?.[1] ?? LuBadgeCheck;
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function WhyChooseTaksheelaAbroad({
   content,
@@ -9,64 +55,138 @@ export default function WhyChooseTaksheelaAbroad({
   content: AbroadFullPageCopy["whyTaksheela"];
   sectionSlug?: string;
 }) {
+  const items = content.items;
+  const [active, setActive] = useState<number | null>(null);
+  const [phase, setPhase] = useState<"idle" | "wait" | "play">("idle");
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
+    setPhase("wait");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setPhase("play");
+        observer.disconnect();
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const trackSpot = (e: PointerEvent<HTMLElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - box.top}px`);
+  };
+
   return (
     <section
       id={sectionSlug ? `why-taksheela-${sectionSlug}` : "why-taksheela-abroad"}
       aria-labelledby="why-taksheela-heading"
-      className="scroll-mt-36 bg-[#f3f8f7] pt-8 pb-10 text-[#102941] md:pt-10 md:pb-12"
+      className={styles.section}
     >
       <ContainerWrapper>
-        <header className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-3 type-eyebrow text-primary-button">
-              <span aria-hidden className="h-px w-8 bg-current" />
-              {content.eyebrow}
-            </p>
-            <h2 id="why-taksheela-heading" className="mt-3 text-balance type-section-title">
-              {content.titlePrimary}{" "}
-              <span className="text-primary-button">{content.titleAccent}</span>
-            </h2>
-            <p className="type-section-copy mt-3 text-[#455e70]">{content.subtitle}</p>
-          </div>
-          <ModalTrigger
-            variant="custom"
-            aria-label="Talk to Our Counsellors"
-            text="Talk to Our Counsellors"
-            className="min-h-11 shrink-0 rounded-full bg-primary-button px-5 py-2.5 font-bold text-white transition-colors hover:bg-primary-button-hover"
-          />
-        </header>
+        <div ref={rootRef} data-phase={phase} className={styles.layout}>
+          {/* Promise panel */}
+          <div className={styles.panel}>
+            <div className={styles.panelInner}>
+              <p className={`${styles.eyebrow} type-eyebrow`}>
+                <span aria-hidden className={styles.eyebrowLine} />
+                {content.eyebrow}
+              </p>
+              <h2
+                id="why-taksheela-heading"
+                className="type-section-title mt-3 text-balance"
+              >
+                {content.titlePrimary}{" "}
+                <span className={styles.accent}>{content.titleAccent}</span>
+              </h2>
+              <p className={styles.lede}>{content.subtitle}</p>
 
-        <ol className="mt-10 grid items-stretch gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {content.items.map((item, index) => (
-            <li
-              key={item.title}
-              className="group relative flex h-full flex-col last:[&_.step-line]:hidden lg:[&:nth-child(3n)_.step-line]:hidden"
-            >
-              <span
-                aria-hidden
-                className="step-line pointer-events-none absolute top-6 left-6 hidden h-px w-[calc(100%+1rem)] bg-[#b7e4dc] lg:block"
-              />
-              <div className="relative z-10 flex">
-                <span className="grid size-12 place-items-center rounded-full bg-white text-sm font-bold tracking-[0.14em] text-primary-button ring-2 ring-primary-button ring-offset-4 ring-offset-[#f3f8f7] transition duration-300 group-hover:bg-primary-button group-hover:text-white">
-                  {String(index + 1).padStart(2, "0")}
+              <div className={styles.seal} aria-hidden>
+                <svg viewBox="0 0 120 120" className={styles.sealRing}>
+                  <defs>
+                    <path
+                      id="why-taksheela-ring"
+                      d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"
+                    />
+                  </defs>
+                  <text>
+                    <textPath
+                      href="#why-taksheela-ring"
+                      textLength="286"
+                      lengthAdjust="spacing"
+                    >
+                      ONE TEAM · EVERY STEP · TAKSHEELA ·
+                    </textPath>
+                  </text>
+                </svg>
+                <span className={styles.sealCore}>
+                  <LuShieldCheck />
                 </span>
               </div>
-              <article className="mt-4 flex flex-1 flex-col rounded-[1.35rem] bg-white px-5 py-5 shadow-[0_12px_32px_rgba(16,41,65,0.05)] ring-1 ring-[#e4f1ee] transition duration-300 motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:shadow-[0_18px_40px_rgba(16,41,65,0.08)] sm:px-6 sm:py-6">
-                <div className="flex items-start gap-3">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#eff8f5] text-lg leading-none">
-                    <span aria-hidden>{item.icon}</span>
-                  </span>
-                  <h3 className="pt-1 text-[1.3125rem] font-bold leading-snug text-[#102941]">
+
+              <ol className={styles.index} aria-label="Our commitments">
+                {items.map((item, index) => (
+                  <li
+                    key={item.title}
+                    style={{ "--i": index } as CSSProperties}
+                    data-on={active === index || undefined}
+                  >
+                    <span aria-hidden className={styles.tick}>
+                      <LuCheck />
+                    </span>
                     {item.title}
-                  </h3>
-                </div>
-                <p className="mt-3 flex-1 text-base leading-relaxed text-[#455e70]">
-                  {item.description}
-                </p>
-              </article>
-            </li>
-          ))}
-        </ol>
+                  </li>
+                ))}
+              </ol>
+
+              <ModalTrigger
+                variant="custom"
+                aria-label="Talk to Our Counsellors"
+                className={styles.cta}
+              >
+                <span>Talk to Our Counsellors</span>
+                <span aria-hidden className={styles.ctaIcon}>
+                  <LuArrowUpRight />
+                </span>
+              </ModalTrigger>
+            </div>
+          </div>
+
+          {/* Commitment cards */}
+          <ul className={styles.grid} onPointerLeave={() => setActive(null)}>
+            {items.map((item, index) => {
+              const Icon = iconFor(item.title);
+              return (
+                <li
+                  key={item.title}
+                  className={`${styles.card} ${styles[tones[index % tones.length]]}`}
+                  style={{ "--i": index } as CSSProperties}
+                  data-active={active === index || undefined}
+                  onPointerEnter={() => setActive(index)}
+                  onPointerMove={trackSpot}
+                >
+                  <div className={styles.cardTop}>
+                    <span aria-hidden className={styles.icon}>
+                      <Icon />
+                    </span>
+                    <span aria-hidden className={styles.num}>
+                      {pad(index + 1)}
+                    </span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </ContainerWrapper>
     </section>
   );

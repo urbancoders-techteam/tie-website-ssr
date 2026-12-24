@@ -1,105 +1,216 @@
 "use client";
 
 import Image from "next/image";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from "react";
+import type { IconType } from "react-icons";
+import {
+  LuArrowUpRight,
+  LuBookOpen,
+  LuClipboardCheck,
+  LuHospital,
+  LuLanguages,
+  LuMicroscope,
+  LuMonitorSmartphone,
+  LuPresentation,
+  LuUsers,
+} from "react-icons/lu";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import ModalTrigger from "@/components/ModalTrigger";
 import { useStickyChromeOffset } from "@/hooks/useStickyChromeOffset";
 import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
+import styles from "./CountryTeachingSection.module.css";
+
+const tones = ["teal", "blue", "coral", "violet", "amber", "green"] as const;
+
+// First match wins; tested against the title, then the description.
+const icons: [RegExp, IconType][] = [
+  [/lecture|theor|instruction|class/i, LuPresentation],
+  [/lab|practical|practice|simulat|dissect|microscop/i, LuMicroscope],
+  [/hospital|clinical|rotation|bedside|patient/i, LuHospital],
+  [/language|russian|georgian|kazakh|uzbek|kyrgyz|communication/i, LuLanguages],
+  [/digital|e-learning|online|virtual|simulat/i, LuMonitorSmartphone],
+  [/assess|exam|evaluat|osce|viva/i, LuClipboardCheck],
+  [/group|seminar|peer|team|tutor|mentor/i, LuUsers],
+];
+
+function iconFor(title: string, description: string) {
+  return (
+    icons.find(([rule]) => rule.test(title))?.[1] ??
+    icons.find(([rule]) => rule.test(description))?.[1] ??
+    LuBookOpen
+  );
+}
+
+/** "…from Year 3, rotations…" → "From Year 3" */
+function yearChip(text: string) {
+  const m = text.match(/\b(?:from|in|by)\s+year\s+(\d)/i);
+  return m ? `From Year ${m[1]}` : null;
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function CountryTeachingSection({
   content,
-  syllabus,
 }: {
   content: AbroadFullPageCopy["teaching"];
-  syllabus: AbroadFullPageCopy["syllabus"];
 }) {
+  const items = content.items;
   const offset = useStickyChromeOffset();
-  const years = syllabus.years;
-  const groups = Array.from({ length: Math.ceil(years.length / 2) }, (_, i) =>
-    years.slice(i * 2, i * 2 + 2),
-  );
+  const [active, setActive] = useState(0);
+  const [phase, setPhase] = useState<"idle" | "wait" | "play">("idle");
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
+    setPhase("wait");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setPhase("play");
+        observer.disconnect();
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const trackSpot = (e: PointerEvent<HTMLElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - box.top}px`);
+  };
+
+  const current = items[active];
+  const CurrentIcon = current
+    ? iconFor(current.title, current.description)
+    : LuBookOpen;
+
   return (
     <section
       id="teaching-methodology"
       aria-labelledby="teaching-methodology-heading"
-      className="scroll-mt-36 bg-white py-10 md:py-14"
+      className={styles.section}
     >
       <ContainerWrapper>
-        <div className="mx-auto max-w-7xl">
-          <p className="flex items-center gap-3 type-eyebrow text-primary-button">
-            <span aria-hidden className="h-px w-8 bg-current" />
-            {content.eyebrow}
-          </p>
-          <h2
-            id="teaching-methodology-heading"
-            className="mt-3 type-section-title text-[#102941]"
-          >
-            {content.titlePrimary}{" "}
-            <span className="text-primary-button">{content.titleAccent}</span>
-          </h2>
-          {content.intro && (
-            <p className="type-section-copy mt-3 max-w-5xl text-[#455e70]">
-              {content.intro}
-            </p>
-          )}
-          <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
-            <div className="space-y-4">
-              {content.items.map((item, index) => (
-                <article
-                  key={`${item.title}-${index}`}
-                  style={{ top: offset + 56 + index * 12 }}
-                  className="rounded-2xl border border-[#d7e8e7] bg-white p-6 sm:p-8 lg:sticky"
-                >
-                  <h3 className="text-[1.3125rem] font-bold leading-snug text-primary-button">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-base leading-relaxed text-[#455e70]">
-                    {item.description}
-                  </p>
-                  <ModalTrigger
-                    variant="custom"
-                    className="mt-6 inline-flex min-h-11 items-center rounded-full bg-primary-button px-6 py-2.5 font-semibold text-white hover:bg-primary-button-hover"
-                  >
-                    Enquire Now <span aria-hidden>→</span>
-                  </ModalTrigger>
-                </article>
-              ))}
+        <div ref={rootRef} data-phase={phase} className={styles.wrap}>
+          <header className={styles.head}>
+            <div>
+              <p className={`${styles.eyebrow} type-eyebrow`}>
+                <span aria-hidden className={styles.eyebrowLine} />
+                {content.eyebrow}
+              </p>
+              <h2
+                id="teaching-methodology-heading"
+                className="type-section-title mt-3 text-[#102941]"
+              >
+                {content.titlePrimary}{" "}
+                <span className="text-primary-button">
+                  {content.titleAccent}
+                </span>
+              </h2>
+              {content.intro && (
+                <p className={`${styles.lede} type-section-copy`}>
+                  {content.intro}
+                </p>
+              )}
             </div>
-            <div
-              style={{ top: offset + 72 }}
-              className="relative h-72 overflow-hidden rounded-2xl bg-[#e8f5f3] shadow-lg sm:h-96 lg:sticky lg:h-[440px]"
+            <ModalTrigger
+              variant="custom"
+              aria-label="Enquire about teaching methodology"
+              className={styles.cta}
             >
-              <Image
-                src="/images/whatismbbs.png"
-                alt="Medical student"
-                fill
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                className="object-cover"
-              />
-            </div>
-          </div>
-          {groups.length > 0 && (
-            <div className="mt-10 grid gap-6 rounded-2xl border border-[#a9deda] bg-[#f5fbfa] p-6 sm:p-8 md:grid-cols-3">
-              {groups.map((group, i) => (
+              <span>Enquire Now</span>
+              <span aria-hidden className={styles.ctaIcon}>
+                <LuArrowUpRight />
+              </span>
+            </ModalTrigger>
+          </header>
+
+          <div className={styles.layout}>
+            {/* Photo panel: mirrors the hovered learning mode */}
+            <div
+              className={styles.panel}
+              style={{ "--top": `${offset + 72}px` } as CSSProperties}
+            >
+              <div className={styles.photo}>
+                <Image
+                  src="/images/whatismbbs.png"
+                  alt="Medical student"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className={styles.img}
+                />
+              </div>
+              <span aria-hidden className={styles.blend}>
+                {items.length} ways you learn
+              </span>
+              {current && (
                 <div
-                  key={i}
-                  className="md:border-r md:border-[#cce6e4] md:pr-5 last:border-0"
+                  className={`${styles.caption} ${styles[tones[active % tones.length]]}`}
+                  aria-hidden
                 >
-                  <p className="inline-block rounded-full bg-primary-button px-3 py-1 text-base font-bold text-white">
-                    {group.map((y) => y.yearLabel).join(" – ")}
-                  </p>
-                  {group.map((year, index) => (
-                    <div key={`${year.yearLabel}-${index}`} className="mt-3">
-                      <h3 className="text-[1.3125rem] font-bold leading-snug text-[#102941]">{year.title}</h3>
-                      <p className="mt-1.5 text-base leading-relaxed text-[#455e70]">
-                        {year.description}
-                      </p>
-                    </div>
-                  ))}
+                  <span key={active} className={styles.captionIcon}>
+                    <CurrentIcon />
+                  </span>
+                  <div key={`t-${active}`} className={styles.captionText}>
+                    <small>
+                      Mode {pad(active + 1)} / {pad(items.length)}
+                    </small>
+                    <strong>{current.title}</strong>
+                  </div>
+                  <div className={styles.dots}>
+                    {items.map((item, i) => (
+                      <span
+                        key={item.title}
+                        data-on={i === active || undefined}
+                      />
+                    ))}
+                  </div>
                 </div>
-              ))}
+              )}
             </div>
-          )}
+
+            <ul className={styles.grid}>
+              {items.map((item, index) => {
+                const Icon = iconFor(item.title, item.description);
+                const chip = yearChip(item.description);
+                return (
+                  <li
+                    key={`${item.title}-${index}`}
+                    className={`${styles.card} ${styles[tones[index % tones.length]]}`}
+                    style={{ "--i": index } as CSSProperties}
+                    data-active={index === active || undefined}
+                    onPointerEnter={() => setActive(index)}
+                    onFocus={() => setActive(index)}
+                    onPointerMove={trackSpot}
+                    tabIndex={0}
+                  >
+                    <div className={styles.cardTop}>
+                      <span aria-hidden className={styles.icon}>
+                        <Icon />
+                      </span>
+                      <span aria-hidden className={styles.num}>
+                        {pad(index + 1)}
+                      </span>
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    {chip && <span className={styles.chip}>{chip}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </ContainerWrapper>
     </section>

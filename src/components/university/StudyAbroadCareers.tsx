@@ -116,7 +116,7 @@ export default function StudyAbroadCareers({
                     {name}
                   </dt>
                   <dd className="pl-12 sm:pl-0">
-                    <ul className="relative space-y-1 border-l border-[#80b6ac] pl-4 text-sm leading-5 text-[#355563]">
+                    <ul className="relative space-y-1 border-l border-[#80b6ac] pl-4 text-base leading-6 text-[#355563]">
                       {roles.map((role) => (
                         <li
                           key={role}
@@ -138,12 +138,12 @@ export default function StudyAbroadCareers({
             className="mt-1 size-6 shrink-0 text-icon-accent sm:mt-0"
           />
           <div className="grid gap-x-6 gap-y-1 sm:grid-cols-[auto_1fr]">
-            <h3 className="font-bold sm:row-span-2">Weigh the return</h3>
-            <p className="text-sm leading-relaxed text-[#294c52]">
+            <h3 className="text-lg font-bold sm:row-span-2">Weigh the return</h3>
+            <p className="text-base leading-relaxed text-[#294c52]">
               Compare tuition and living costs with typical starting pay for
               your chosen role in the city where you plan to work.
             </p>
-            <p className="text-sm leading-relaxed text-[#48635f]">
+            <p className="text-base leading-relaxed text-[#48635f]">
               University-specific salary and ROI figures are unavailable for
               this profile.
             </p>
