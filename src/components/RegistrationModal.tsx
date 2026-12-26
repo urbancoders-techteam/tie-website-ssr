@@ -1,14 +1,98 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import { toast } from "react-toastify";
 import axios from "axios";
+import {
+  LuArrowRight,
+  LuCheck,
+  LuClock,
+  LuHeadset,
+  LuLoaderCircle,
+  LuMail,
+  LuMapPin,
+  LuMessageSquareText,
+  LuPhone,
+  LuShieldCheck,
+  LuSparkles,
+  LuUser,
+  LuX,
+} from "react-icons/lu";
 import { baseUrl } from "@/utils/config";
+import styles from "./RegistrationModal.module.css";
+
+type FieldName = "name" | "phone" | "city" | "email" | "message";
+
+const NAME_RE = /^[A-Za-z][A-Za-z .'-]*$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+/** Keeps only what a field may contain while the user types or pastes. */
+function sanitize(name: FieldName, value: string) {
+  if (name === "phone") return value.replace(/\D/g, "").slice(0, 10);
+  if (name === "name" || name === "city")
+    return value.replace(/[^A-Za-z .'-]/g, "").replace(/\s{2,}/g, " ");
+  if (name === "email") return value.replace(/\s/g, "");
+  return value;
+}
+
+const FIELDS: {
+  name: Exclude<FieldName, "message">;
+  label: string;
+  type: string;
+  icon: typeof LuUser;
+  autoComplete: string;
+  inputMode?: "numeric" | "email" | "text";
+}[] = [
+  {
+    name: "name",
+    label: "Full name",
+    type: "text",
+    icon: LuUser,
+    autoComplete: "name",
+  },
+  {
+    name: "phone",
+    label: "Mobile number",
+    type: "tel",
+    icon: LuPhone,
+    autoComplete: "tel-national",
+    inputMode: "numeric",
+  },
+  {
+    name: "city",
+    label: "City",
+    type: "text",
+    icon: LuMapPin,
+    autoComplete: "address-level2",
+  },
+  {
+    name: "email",
+    label: "Email address",
+    type: "email",
+    icon: LuMail,
+    autoComplete: "email",
+    inputMode: "email",
+  },
+];
+
+const TOPICS = [
+  "MBBS Abroad",
+  "Study Abroad",
+  "Fees & Scholarships",
+  "Education Loan",
+  "Visa Help",
+];
+
+const STEPS = [
+  { title: "Share your details", text: "Takes under a minute" },
+  { title: "Get a call back", text: "From a dedicated counsellor" },
+  { title: "Receive your plan", text: "Shortlist, fees & next steps" },
+];
 
 /** Last path segment only, e.g. `/mbbs/abroad/georgia` → `georgia` */
 function getPathEndpoint(): string {
@@ -35,19 +119,34 @@ const RegistrationModal = ({
   const router = useRouter();
 
   const validationSchema = yup.object({
-    name: yup.string().required("Name is required"),
+    name: yup
+      .string()
+      .trim()
+      .required("Name is required")
+      .min(2, "Name is too short")
+      .matches(NAME_RE, "Use letters only"),
     email: yup
       .string()
-      .email("Enter a valid email")
-      .required("Email is required"),
+      .trim()
+      .required("Email is required")
+      .matches(EMAIL_RE, "Enter a valid email address"),
     phone: yup
       .string()
-      .matches(/^\d{10}$/, "Phone number must be 10 digits")
-      .required("Phone number is required"),
-    city: yup.string().required("City is required"),
-    message: yup.string().required("Message is required"),
+      .required("Mobile number is required")
+      .matches(/^\d{10}$/, "Enter all 10 digits")
+      .matches(/^[6-9]/, "Must start with 6, 7, 8 or 9"),
+    city: yup
+      .string()
+      .trim()
+      .required("City is required")
+      .min(2, "City name is too short")
+      .matches(NAME_RE, "Use letters only"),
+    message: yup
+      .string()
+      .trim()
+      .required("Message is required")
+      .min(5, "Tell us a little more"),
   });
-
 
   const formik = useFormik({
     initialValues: {
@@ -86,7 +185,7 @@ const RegistrationModal = ({
                   detail2: `${source} | ${time}`,
                   location: getPathEndpoint(),
                 },
-                { headers: { "Content-Type": "application/json" } }
+                { headers: { "Content-Type": "application/json" } },
               );
             }
           } catch (neodoveErr) {
@@ -112,6 +211,19 @@ const RegistrationModal = ({
     },
   });
 
+  const uid = useId();
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  }, [onClose]);
+  const values = formik.values as Record<FieldName, string>;
+  const errors = formik.errors as Partial<Record<FieldName, string>>;
+  const touched = formik.touched as Partial<Record<FieldName, boolean>>;
+  const filled = (Object.keys(values) as FieldName[]).filter(
+    (key) => values[key].trim() && !errors[key],
+  ).length;
+  const progress = filled / 5;
+
   useEffect(() => {
     if (!open) return;
 
@@ -127,12 +239,20 @@ const RegistrationModal = ({
     body.style.width = "100%";
 
     const focusName = () => {
-      const input = document.querySelector<HTMLInputElement>('input[name="name"]');
+      const input = document.querySelector<HTMLInputElement>(
+        `[data-reg-form] input[name="name"]`,
+      );
       input?.focus({ preventScroll: true });
     };
     requestAnimationFrame(focusName);
 
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+
     return () => {
+      window.removeEventListener("keydown", onKey);
       body.style.position = "";
       body.style.top = "";
       body.style.left = "";
@@ -143,136 +263,257 @@ const RegistrationModal = ({
     };
   }, [open]);
 
-
-
   if (!open) return null;
+
+  const fieldState = (name: FieldName) =>
+    touched[name] && errors[name]
+      ? "error"
+      : values[name].trim() && !errors[name]
+        ? "valid"
+        : undefined;
+
+  const pickTopic = (topic: string) => {
+    const current = values.message.trim();
+    const next = current.includes(topic)
+      ? current
+      : current
+        ? `${current}, ${topic}`
+        : `I need guidance on ${topic}`;
+    void formik.setFieldValue("message", next);
+  };
 
   const modalContent = (
     <div
-      className="fixed inset-0 z-[99999] flex min-h-[100dvh] items-center justify-center overflow-y-auto bg-black/50 p-4 sm:p-6"
+      className={styles.overlay}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
+      aria-labelledby={`${uid}-title`}
     >
-      <div
-        className="relative my-auto w-full max-w-md flex-shrink-0 rounded-lg bg-white p-6 shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Close Button */}
+      <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+        <span aria-hidden className={styles.border} />
+
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-2 cursor-pointer text-xl font-bold text-gray-500 hover:text-red-600"
+          className={styles.close}
           aria-label="Close"
         >
-          &times;
+          <LuX />
         </button>
-        <div>
-          <form onSubmit={formik.handleSubmit} className="mt-5 grid gap-4  p-6">
+
+        {/* Brand / promise panel */}
+        <aside className={styles.side}>
+          <span aria-hidden className={styles.glowA} />
+          <span aria-hidden className={styles.glowB} />
+
+          <p className={styles.badge}>
+            <span aria-hidden className={styles.live} />
+            Free 1-on-1 counselling
+          </p>
+
+          <div aria-hidden className={styles.visual}>
+            <span className={styles.ring} />
+            <span className={styles.ring} data-r="2" />
+            <span className={styles.headset}>
+              <LuHeadset />
+            </span>
+            <span className={styles.wave} />
+            <span className={styles.bubble} data-b="1">
+              Best country for my budget?
+            </span>
+            <span className={styles.bubble} data-b="2">
+              <LuSparkles /> Let&apos;s build your plan
+            </span>
+          </div>
+
+          <h2 id={`${uid}-title`} className={styles.sideTitle}>
+            Talk to an expert <span>counsellor</span>
+          </h2>
+          <p className={styles.sideCopy}>
+            Get honest answers on universities, fees, scholarships and
+            admissions, tailored to your profile.
+          </p>
+
+          <ol className={styles.steps}>
+            {STEPS.map((step, i) => (
+              <li key={step.title} style={{ "--i": i } as CSSProperties}>
+                <span aria-hidden className={styles.stepNum}>
+                  {i + 1}
+                </span>
+                <span>
+                  <strong>{step.title}</strong>
+                  <small>{step.text}</small>
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          <p className={styles.trust}>
+            <LuShieldCheck aria-hidden /> No spam. No obligation. 100% free.
+          </p>
+        </aside>
+
+        {/* Form panel */}
+        <div className={styles.main}>
+          <div className={styles.mainHead}>
             <div>
-              <input
-                type="text"
-                placeholder="Enter your name"
-                {...formik.getFieldProps("name")}
-                className={`w-full border ${formik.touched.name && formik.errors.name
-                    ? "border-red-500"
-                    : "border-gray-300"
-                  } rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00999E]`}
-              />
-              {formik.touched.name &&
-                formik.errors.name &&
-                typeof formik.errors.name === "string" && (
-                  <p className="text-red-500 text-sm mt-1 text-left">
-                    {formik.errors.name}
-                  </p>
-                )}
+              <p className={styles.eyebrow}>Book your session</p>
+              <p className={styles.mainTitle}>Let&apos;s get you started</p>
+            </div>
+            <div
+              className={styles.meter}
+              style={{ "--p": progress } as CSSProperties}
+              role="img"
+              aria-label={`${filled} of 5 fields complete`}
+            >
+              <svg viewBox="0 0 44 44" aria-hidden>
+                <circle cx="22" cy="22" r="19" />
+                <circle cx="22" cy="22" r="19" pathLength={1} />
+              </svg>
+              <span>
+                {filled === 5 ? <LuCheck aria-hidden /> : `${filled}/5`}
+              </span>
+            </div>
+          </div>
+
+          <form
+            data-reg-form
+            onSubmit={formik.handleSubmit}
+            className={styles.form}
+            noValidate
+          >
+            <div className={styles.grid}>
+              {FIELDS.map((field, i) => {
+                const Icon = field.icon;
+                const state = fieldState(field.name);
+                const id = `${uid}-${field.name}`;
+                return (
+                  <div
+                    key={field.name}
+                    className={styles.field}
+                    data-state={state}
+                    style={{ "--i": i } as CSSProperties}
+                  >
+                    <div className={styles.control}>
+                      <span aria-hidden className={styles.fieldIcon}>
+                        <Icon />
+                      </span>
+                      {field.name === "phone" && (
+                        <span aria-hidden className={styles.prefix}>
+                          +91
+                        </span>
+                      )}
+                      <input
+                        id={id}
+                        type={field.type}
+                        placeholder=" "
+                        autoComplete={field.autoComplete}
+                        inputMode={field.inputMode}
+                        pattern={field.name === "phone" ? "[0-9]*" : undefined}
+                        maxLength={field.name === "phone" ? 10 : undefined}
+                        aria-invalid={state === "error" || undefined}
+                        aria-describedby={
+                          state === "error" ? `${id}-error` : undefined
+                        }
+                        {...formik.getFieldProps(field.name)}
+                        onChange={(event) =>
+                          void formik.setFieldValue(
+                            field.name,
+                            sanitize(field.name, event.target.value),
+                          )
+                        }
+                        data-prefixed={field.name === "phone" || undefined}
+                      />
+                      <label htmlFor={id}>{field.label}</label>
+                      <span aria-hidden className={styles.tick}>
+                        <LuCheck />
+                      </span>
+                      <span aria-hidden className={styles.focusLine} />
+                    </div>
+                    {state === "error" && (
+                      <p id={`${id}-error`} className={styles.error}>
+                        {errors[field.name]}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
 
-            <div>
-              <input
-                type="tel"
-                maxLength={10}
-                placeholder="Enter 10-digit number"
-                {...formik.getFieldProps("phone")}
-                className={`w-full border ${formik.touched.phone && formik.errors.phone
-                    ? "border-red-500"
-                    : "border-gray-300"
-                  } rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00999E]`}
-              />
-              {formik.touched.phone &&
-                formik.errors.phone &&
-                typeof formik.errors.phone === "string" && (
-                  <p className="text-red-500 text-sm mt-1  text-left">
-                    {formik.errors.phone}
-                  </p>
-                )}
+            <div
+              className={`${styles.field} ${styles.area}`}
+              data-state={fieldState("message")}
+              style={{ "--i": 4 } as CSSProperties}
+            >
+              <div className={styles.control}>
+                <span aria-hidden className={styles.fieldIcon}>
+                  <LuMessageSquareText />
+                </span>
+                <textarea
+                  id={`${uid}-message`}
+                  placeholder=" "
+                  rows={3}
+                  aria-invalid={fieldState("message") === "error" || undefined}
+                  aria-describedby={
+                    fieldState("message") === "error"
+                      ? `${uid}-message-error`
+                      : undefined
+                  }
+                  {...formik.getFieldProps("message")}
+                />
+                <label htmlFor={`${uid}-message`}>How can we help you?</label>
+                <span aria-hidden className={styles.tick}>
+                  <LuCheck />
+                </span>
+                <span aria-hidden className={styles.focusLine} />
+              </div>
+              {fieldState("message") === "error" && (
+                <p id={`${uid}-message-error`} className={styles.error}>
+                  {errors.message}
+                </p>
+              )}
             </div>
 
-            <div>
-              <input
-                type="text"
-                placeholder="Enter your city"
-                {...formik.getFieldProps("city")}
-                className={`w-full border ${formik.touched.city && formik.errors.city
-                    ? "border-red-500"
-                    : "border-gray-300"
-                  } rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00999E]`}
-              />
-              {formik.touched.city &&
-                formik.errors.city &&
-                typeof formik.errors.city === "string" && (
-                  <p className="text-red-500 text-sm mt-1  text-left">
-                    {formik.errors.city}
-                  </p>
-                )}
-            </div>
-
-            <div>
-              <input
-                type="email"
-                placeholder="Enter your email"
-                {...formik.getFieldProps("email")}
-                className={`w-full border ${formik.touched.email && formik.errors.email
-                    ? "border-red-500"
-                    : "border-gray-300"
-                  } rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00999E]`}
-              />
-              {formik.touched.email &&
-                formik.errors.email &&
-                typeof formik.errors.email === "string" && (
-                  <p className="text-red-500 text-sm mt-1  text-left">
-                    {formik.errors.email}
-                  </p>
-                )}
-            </div>
-
-            <div>
-              <textarea
-                placeholder="Enter your message"
-                rows={3}
-                {...formik.getFieldProps("message")}
-                className={`w-full border ${formik.touched.message && formik.errors.message
-                    ? "border-red-500"
-                    : "border-gray-300"
-                  } rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#00999E]`}
-              />
-              {formik.touched.message &&
-                formik.errors.message &&
-                typeof formik.errors.message === "string" && (
-                  <p className="text-red-500 text-sm mt-1  text-left">
-                    {formik.errors.message}
-                  </p>
-                )}
+            <div className={styles.topics} aria-label="Quick topics">
+              {TOPICS.map((topic) => {
+                const active = values.message.includes(topic);
+                return (
+                  <button
+                    key={topic}
+                    type="button"
+                    className={styles.topic}
+                    aria-pressed={active}
+                    onClick={() => pickTopic(topic)}
+                  >
+                    {active ? <LuCheck aria-hidden /> : "+"} {topic}
+                  </button>
+                );
+              })}
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className={`bg-[#00999E] text-white font-medium py-2 rounded hover:bg-[#007a7e] transition-all duration-200 ${loading ? "opacity-60 cursor-not-allowed" : ""
-                }`}
+              className={styles.submit}
+              data-ready={filled === 5 || undefined}
             >
-              {loading ? "Submitting..." : "Submit"}
+              <span className={styles.submitLabel}>
+                {loading ? "Submitting..." : "Get My Free Callback"}
+              </span>
+              <span aria-hidden className={styles.submitIcon}>
+                {loading ? (
+                  <LuLoaderCircle className={styles.spin} />
+                ) : (
+                  <LuArrowRight />
+                )}
+              </span>
             </button>
+
+            <p className={styles.note}>
+              <LuClock aria-hidden /> A counsellor usually reaches out within
+              working hours.
+            </p>
           </form>
         </div>
       </div>

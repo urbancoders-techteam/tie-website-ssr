@@ -23,7 +23,6 @@ import OurStoriesAbroad from "@/components/mbbs/abroadCountries/OurStoriesAbroad
 import ClimateAbroad from "@/components/mbbs/abroadCountries/ClimateAbroad";
 import ScholarshipsAbroad from "@/components/mbbs/abroadCountries/ScholarshipsAbroad";
 import EducationLoanAbroad from "@/components/mbbs/abroadCountries/EducationLoanAbroad";
-import CareerOpportunitiesAbroad from "@/components/mbbs/abroadCountries/CareerOpportunitiesAbroad";
 import TopTenUniversityAbroad from "@/components/mbbs/abroadCountries/TopTenUniversityAbroad";
 import WhyChooseMbbs from "@/components/mbbs/abroadCountries/WhyChooseMbbs";
 import WhyChooseTaksheelaAbroad from "@/components/mbbs/abroadCountries/WhyChooseTaksheelaAbroad";
@@ -84,7 +83,10 @@ export default function Page() {
               variant="custom"
               className={splitBannerButtonClass}
             />
-            <Link href={abroadCopy.hero.cta.secondaryHref} className={splitBannerButtonClass}>
+            <Link
+              href={abroadCopy.hero.cta.secondaryHref}
+              className={splitBannerButtonClass}
+            >
               {abroadCopy.hero.cta.secondaryText}
             </Link>
           </>
@@ -92,12 +94,26 @@ export default function Page() {
       />
 
       <AbroadSectionNav />
-      <OverviewAbroad country={country} overview={abroadCopy.overview} mediaImageSrc={overviewMediaSrc} />
-      <QuickFactsAbroad country={country} facts={abroadCopy.quickFacts} section={abroadCopy.quickFactsSection} />
+      <OverviewAbroad
+        country={country}
+        overview={abroadCopy.overview}
+        mediaImageSrc={overviewMediaSrc}
+      />
+      <QuickFactsAbroad
+        country={country}
+        facts={abroadCopy.quickFacts}
+        section={abroadCopy.quickFactsSection}
+      />
       <CommonFearsSection country={country} fears={abroadCopy.fears} />
       <WhyChooseMbbs country={country} content={abroadCopy.whyChooseMbbs} />
-      <EligibilityCriteraAbroad country={country} eligibility={abroadCopy.eligibility} />
-      <AdmissionProcessAbroad country={country} process={abroadCopy.admissionProcess} />
+      <EligibilityCriteraAbroad
+        country={country}
+        eligibility={abroadCopy.eligibility}
+      />
+      <AdmissionProcessAbroad
+        country={country}
+        process={abroadCopy.admissionProcess}
+      />
       <DocumentsRequiredAbroad country={country} />
       <TopTenUniversityAbroad content={abroadCopy.topUniversities} />
       <ConsiderBeforeAbroad content={abroadCopy.consider} />
@@ -116,18 +132,31 @@ export default function Page() {
         headingId="climate-conditions-heading"
         content={abroadCopy.accommodation.climate}
       />
-      <ScholarshipsAbroad content={abroadCopy.scholarships} sectionSlug={slugLower} />
-      <EducationLoanAbroad content={abroadCopy.educationLoan} sectionSlug={slugLower} />
+      <ScholarshipsAbroad
+        content={abroadCopy.scholarships}
+        sectionSlug={slugLower}
+      />
+      <EducationLoanAbroad
+        content={abroadCopy.educationLoan}
+        sectionSlug={slugLower}
+      />
 
-      <CareerOpportunitiesAbroad content={abroadCopy.career} />
-
-      <WhyChooseTaksheelaAbroad content={abroadCopy.whyTaksheela} sectionSlug={slugLower} />
+      <WhyChooseTaksheelaAbroad
+        content={abroadCopy.whyTaksheela}
+        sectionSlug={slugLower}
+      />
       <AbroadMbbsCtaBanner
         content={abroadCopy.ctaBanner}
         sectionSlug={slugLower}
         redirectPath={`/mbbs/abroad/${slug}`}
       />
-      <div id="abroad-faq-section"><FAQSection description={`Find answers to common questions about studying MBBS in ${countryTitle}.`} items={abroadCopy.faq.items} sectionSlug={slugLower} /></div>
+      <div id="abroad-faq-section">
+        <FAQSection
+          description={`Find answers to common questions about studying MBBS in ${countryTitle}.`}
+          items={abroadCopy.faq.items}
+          sectionSlug={slugLower}
+        />
+      </div>
 
       <LetsStart marginTop="mt-4" marginBottom="mb-8" />
       <EngagementPopup variant="mbbs-country" destination={countryTitle} />

@@ -3,11 +3,27 @@
 import SectionNav from "@/components/navigation/SectionNav";
 
 const tabs = [
-  ["Overview", "overview-abroad"], ["Quick Facts", "quick-facts-abroad"],
-  ["Why Choose", "why-choose-mbbs-abroad"], ["Eligibility", "eligibility-criteria-abroad"],
-  ["Admission", "admission-process-abroad"], ["Documents Required", "documents-required-abroad"], ["Universities", "top-universities"],
-  ["Things to Consider", "consider-before-heading"], ["Cost", "cost-breakdown-heading"], ["Intake", "intake-period-heading"],
-  ["Teaching Methodology", "teaching-methodology"], ["Syllabus", "mbbs-syllabus-heading"], ["Comparison", "complete-comparison-heading"], ["Testimonials", "our-stories-heading"], ["Destinations", "other-destinations-heading"], ["Blogs", "related-blogs-heading"], ["Climate", "climate-conditions-heading"], ["Scholarships", "scholarships-heading"], ["Education Loan", "education-loan-heading"], ["Career Opportunities", "career-opportunities-heading"], ["Why Taksheela", "why-taksheela-heading"], ["FAQs", "abroad-faq-section"],
+  ["Overview", "overview-abroad"],
+  ["Quick Facts", "quick-facts-abroad"],
+  ["Why Choose", "why-choose-mbbs-abroad"],
+  ["Eligibility", "eligibility-criteria-abroad"],
+  ["Admission", "admission-process-abroad"],
+  ["Documents Required", "documents-required-abroad"],
+  ["Universities", "top-universities"],
+  ["Things to Consider", "consider-before-heading"],
+  ["Cost", "cost-breakdown-heading"],
+  ["Intake", "intake-period-heading"],
+  ["Teaching Methodology", "teaching-methodology"],
+  ["Syllabus", "mbbs-syllabus-heading"],
+  ["Comparison", "complete-comparison-heading"],
+  ["Testimonials", "our-stories-heading"],
+  ["Destinations", "other-destinations-heading"],
+  ["Blogs", "related-blogs-heading"],
+  ["Climate", "climate-conditions-heading"],
+  ["Scholarships", "scholarships-heading"],
+  ["Education Loan", "education-loan-heading"],
+  ["Why Taksheela", "why-taksheela-heading"],
+  ["FAQs", "abroad-faq-section"],
 ].map(([label, id]) => ({ label, id }));
 
 export default function AbroadSectionNav() {

@@ -35,19 +35,32 @@ const tabs = [
   ["Universities", "top-universities"],
   ["Student Life", "student-life"],
   ["Testimonials", "student-testimonials"],
-  ["Climate", "university-climate"],
-  ["Career Opportunities", "career-opportunities-abroad"],
   ["Why Choose Us", "why-taksheela-abroad"],
   ["Blogs", "related-blogs"],
   ["FAQs", "university-faq"],
 ] as const;
 
 const complianceItems = [
-  { title: "Course duration", text: "Check the programme duration and clinical training requirements." },
-  { title: "Medium of instruction", text: "Confirm the language of instruction for your chosen programme." },
-  { title: "Mandatory subjects", text: "Review the required subjects and curriculum before applying." },
-  { title: "Validity of the degree", text: "Check the qualification and registration requirements for your intended destination." },
-  { title: "Clinical internship", text: "Review the internship and practical training requirements for your programme." },
+  {
+    title: "Course duration",
+    text: "Check the programme duration and clinical training requirements.",
+  },
+  {
+    title: "Medium of instruction",
+    text: "Confirm the language of instruction for your chosen programme.",
+  },
+  {
+    title: "Mandatory subjects",
+    text: "Review the required subjects and curriculum before applying.",
+  },
+  {
+    title: "Validity of the degree",
+    text: "Check the qualification and registration requirements for your intended destination.",
+  },
+  {
+    title: "Clinical internship",
+    text: "Review the internship and practical training requirements for your programme.",
+  },
 ];
 
 export default function MbbsUniversitySections({
@@ -71,7 +84,6 @@ export default function MbbsUniversitySections({
                 "intake-period-heading",
                 "mbbs-syllabus-heading",
                 "top-universities",
-                "career-opportunities-abroad",
                 "why-taksheela-abroad",
               ].includes(id),
           )
@@ -85,8 +97,14 @@ export default function MbbsUniversitySections({
         destination={university.country}
         destinationHref={university.countryHref}
         image={university.image}
-        primaryLink={{ href: "#eligibility-criteria-abroad", label: "Check eligibility" }}
-        secondaryLink={{ href: "#admission-process-abroad", label: "Admission requirements" }}
+        primaryLink={{
+          href: "#eligibility-criteria-abroad",
+          label: "Check eligibility",
+        }}
+        secondaryLink={{
+          href: "#admission-process-abroad",
+          label: "Admission requirements",
+        }}
       >
         <div className="space-y-3.5">
           {sample.overview.map((paragraph) => (

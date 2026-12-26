@@ -2,8 +2,6 @@
 
 import FAQSection from "@/components/FAQSection";
 import RelatedBlogsAbroad from "@/components/mbbs/abroadCountries/RelatedBlogsAbroad";
-import ClimateAbroad from "@/components/mbbs/abroadCountries/ClimateAbroad";
-import CareerOpportunitiesAbroad from "@/components/mbbs/abroadCountries/CareerOpportunitiesAbroad";
 import WhyChooseTaksheelaAbroad from "@/components/mbbs/abroadCountries/WhyChooseTaksheelaAbroad";
 import { GuideTestimonials } from "@/components/study-abroad/country/guide/GuideMoreSections";
 import { getAbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
@@ -24,25 +22,7 @@ export default function MbbsUniversityMoreSections({
 
       <GuideTestimonials id="student-testimonials" />
 
-      {copy && (
-        <ClimateAbroad
-          id="university-climate"
-          headingId="university-climate-heading"
-          content={copy.accommodation.climate}
-          title={
-            <>
-              Weather at a <span className="text-primary-button">Glance</span>
-            </>
-          }
-        />
-      )}
-
-      {copy && (
-        <>
-          <CareerOpportunitiesAbroad content={copy.career} />
-          <WhyChooseTaksheelaAbroad content={copy.whyTaksheela} />
-        </>
-      )}
+      {copy && <WhyChooseTaksheelaAbroad content={copy.whyTaksheela} />}
       <RelatedBlogsAbroad country={university.country} />
       <div id="university-faq" className="scroll-mt-36">
         <FAQSection
