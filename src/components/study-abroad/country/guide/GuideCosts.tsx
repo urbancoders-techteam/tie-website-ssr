@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { FiBookOpen, FiCoffee, FiGrid, FiHome, FiInfo, FiRotateCcw, FiTruck } from "react-icons/fi";
 import type { CountryGuideData } from "./types";
 import styles from "./GuideCosts.module.css";
@@ -96,9 +96,26 @@ function BudgetCalculator() {
   );
 }
 
-type Props = { id: string; country: string; costs: NonNullable<CountryGuideData["cost"]> };
+type Props = {
+  id: string;
+  country: string;
+  costs: readonly { title: string; cost: string }[] | NonNullable<CountryGuideData["cost"]>;
+  title?: ReactNode;
+  intro?: ReactNode;
+  currency?: string;
+  note?: string;
+  children?: ReactNode;
+};
 
-export default function GuideCosts({ id, costs, country }: Props) {
+function categoryFor(title: string) {
+  if (/tuition/i.test(title)) return categories["Tuition Fees"];
+  if (/accom|rent|living/i.test(title)) return categories.Accommodation;
+  if (/food/i.test(title)) return categories.Food;
+  if (/transport/i.test(title)) return categories.Transportation;
+  return categories.Miscellaneous;
+}
+
+export default function GuideCosts({ id, costs, country, title, intro, currency = "INR", note, children }: Props) {
   return (
     <section id={id} aria-labelledby="guide-cost-title" className="scroll-mt-36 bg-[#f3f8f7] py-8 text-[#102941] md:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -106,15 +123,16 @@ export default function GuideCosts({ id, costs, country }: Props) {
           <span aria-hidden className="h-px w-8 bg-current" />Plan your budget
         </p>
         <h2 id="guide-cost-title" className="mt-3 type-section-title">
-          Study &amp; living costs in <span className="text-primary-button">{country}</span>
+          {title ?? <>Study &amp; living costs in <span className="text-primary-button">{country}</span></>}
         </h2>
+        {intro && <p className="type-section-copy mt-3 max-w-4xl text-[#455e70]">{intro}</p>}
         <div className={styles.layout}>
           <div className={styles.list}>
-            <h3>Cost breakdown <span>INR</span></h3>
+            <h3>Cost breakdown <span>{currency}</span></h3>
             <dl>
               {costs.map(item => {
                 const title = item.title === "Accomodation" ? "Accommodation" : item.title;
-                const { Icon, tone } = categories[title as keyof typeof categories] ?? categories.Miscellaneous;
+                const { Icon, tone } = categories[title as keyof typeof categories] ?? categoryFor(title);
                 return (
                   <div key={item.title} className={tone}>
                     <dt><Icon aria-hidden />{title}</dt>
@@ -123,10 +141,11 @@ export default function GuideCosts({ id, costs, country }: Props) {
                 );
               })}
             </dl>
-            <p><FiInfo aria-hidden />These figures are indicative. Confirm the billing period and current fees with your university or provider.</p>
+            <p><FiInfo aria-hidden />{note ?? "These figures are indicative. Confirm the billing period and current fees with your university or provider."}</p>
           </div>
           <BudgetCalculator />
         </div>
+        {children}
       </div>
     </section>
   );

@@ -116,9 +116,13 @@ export function GuideTestimonials({
 export function GuideIntakes({
   data,
   country,
+  intro,
+  note,
 }: {
   data: CountryGuideData;
   country: string;
+  intro?: string;
+  note?: string;
 }) {
   return (
     <section id="study-guide-intakes" aria-labelledby="guide-intakes-title" className="scroll-mt-36 bg-white py-8 text-[#102941] md:py-10">
@@ -132,12 +136,12 @@ export function GuideIntakes({
             Intakes in <span className="text-primary-button">{country}</span>
           </h2>
           <p className="type-section-copy mt-3 max-w-prose text-[#455e70]">
-            Compare study periods and application windows, then confirm deadlines for your chosen programme.
+            {intro ?? "Compare study periods and application windows, then confirm deadlines for your chosen programme."}
           </p>
         </header>
         <Intake data={data.intake} />
         <p className="mt-4 text-base leading-relaxed text-[#455e70]">
-          Start preparing your documents early so you have time to review your university options.
+          {note ?? "Start preparing your documents early so you have time to review your university options."}
         </p>
       </div>
     </section>

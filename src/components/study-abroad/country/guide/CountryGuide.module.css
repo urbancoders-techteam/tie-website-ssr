@@ -1655,3 +1655,9 @@
   margin: 0;
   opacity: 0.2;
 }
+
+.costTables {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}

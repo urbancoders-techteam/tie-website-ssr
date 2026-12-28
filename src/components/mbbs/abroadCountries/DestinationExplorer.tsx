@@ -14,6 +14,7 @@ import {
   LuArrowLeft,
   LuArrowRight,
   LuArrowUpRight,
+  LuBriefcase,
   LuCalendarDays,
   LuClock,
   LuLanguages,
@@ -21,6 +22,8 @@ import {
   LuPlay,
   LuWallet,
 } from "react-icons/lu";
+import type { StaticImageData } from "next/image";
+import type { ReactNode } from "react";
 import ModalTrigger from "@/components/ModalTrigger";
 import UniversityImage from "@/components/university/UniversityImage";
 import styles from "./DestinationExplorer.module.css";
@@ -29,8 +32,10 @@ export type Destination = {
   slug: string;
   name: string;
   code: string;
-  image: string;
-  facts: { kind: string; label: string; value: string }[];
+  image: string | StaticImageData;
+  /** Defaults to the MBBS country page. */
+  href?: string;
+  facts: readonly { kind: string; label: string; value: string }[];
 };
 
 const factIcons: Record<string, IconType> = {
@@ -38,6 +43,8 @@ const factIcons: Record<string, IconType> = {
   duration: LuClock,
   medium: LuLanguages,
   intake: LuCalendarDays,
+  living: LuWallet,
+  work: LuBriefcase,
 };
 
 const AUTOPLAY_MS = 6000;
@@ -45,8 +52,17 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function DestinationExplorer({
   items,
+  id = "other-destinations",
+  title,
+  intro = "Compare MBBS destinations and discover the universities and opportunities available in each country.",
+  program = "MBBS",
 }: {
-  items: Destination[];
+  items: readonly Destination[];
+  id?: string;
+  title?: ReactNode;
+  intro?: ReactNode;
+  /** Used in "{program} in {country}" labels. */
+  program?: string;
 }) {
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -117,8 +133,8 @@ export default function DestinationExplorer({
 
   return (
     <section
-      id="other-destinations"
-      aria-labelledby="other-destinations-heading"
+      id={id}
+      aria-labelledby={`${id}-heading`}
       className={styles.section}
     >
       <div ref={rootRef} data-phase={phase} className={styles.wrap}>
@@ -129,16 +145,17 @@ export default function DestinationExplorer({
               Compare destinations
             </p>
             <h2
-              id="other-destinations-heading"
+              id={`${id}-heading`}
               className="type-section-title mt-3"
             >
-              Explore other{" "}
-              <span className="text-primary-button">MBBS destinations</span>
+              {title ?? (
+                <>
+                  Explore other{" "}
+                  <span className="text-primary-button">MBBS destinations</span>
+                </>
+              )}
             </h2>
-            <p className={`${styles.lede} type-section-copy`}>
-              Compare MBBS destinations and discover the universities and
-              opportunities available in each country.
-            </p>
+            <p className={`${styles.lede} type-section-copy`}>{intro}</p>
           </div>
         </header>
 
@@ -151,7 +168,7 @@ export default function DestinationExplorer({
           <div
             className={styles.tabs}
             role="tablist"
-            aria-label="MBBS destinations"
+            aria-label={`${program} destinations`}
             aria-orientation="vertical"
             onKeyDown={onTabKey}
           >
@@ -255,7 +272,7 @@ export default function DestinationExplorer({
 
             <div key={`body-${selected.slug}`} className={styles.body}>
               <h3>
-                MBBS in <span>{selected.name}</span>
+                {program} in <span>{selected.name}</span>
               </h3>
               {selected.facts.length > 0 && (
                 <dl className={styles.facts}>
@@ -278,7 +295,7 @@ export default function DestinationExplorer({
               )}
               <div className={styles.actions}>
                 <Link
-                  href={`/mbbs/abroad/${selected.slug}`}
+                  href={selected.href ?? `/mbbs/abroad/${selected.slug}`}
                   className={styles.cta}
                 >
                   <span>Explore {selected.name}</span>
@@ -288,7 +305,7 @@ export default function DestinationExplorer({
                 </Link>
                 <ModalTrigger
                   variant="custom"
-                  aria-label={`Apply for MBBS in ${selected.name}`}
+                  aria-label={`Apply for ${program} in ${selected.name}`}
                   className={styles.ghost}
                   text="Apply Now"
                 />

@@ -4,6 +4,7 @@ import {
   FiUsers,
   FiMessageCircle,
   FiArrowUpRight,
+  FiMapPin,
 } from "react-icons/fi";
 import ModalTrigger from "@/components/ModalTrigger";
 import CityGallery, { type City } from "./CityGallery";
@@ -36,11 +37,21 @@ export default function StudentCityLife({
   id,
   country,
   cities,
+  intro,
+  items,
 }: {
   id: string;
   country: string;
   cities: City[];
+  intro?: string;
+  items?: readonly { title: string; description: string }[];
 }) {
+  const list = items?.length
+    ? items.map(
+        ({ title, description }) =>
+          [/support/i.test(title) ? FiMessageCircle : FiMapPin, title, description] as const,
+      )
+    : topics;
   return (
     <section
       id={id}
@@ -63,6 +74,11 @@ export default function StudentCityLife({
               Student City Life{" "}
               <span className="text-primary-button">in&nbsp;{country}</span>
             </h2>
+            {intro && (
+              <p className="type-section-copy mt-3 max-w-3xl text-[#455e70]">
+                {intro}
+              </p>
+            )}
           </div>
           <ModalTrigger
             variant="custom"
@@ -79,7 +95,7 @@ export default function StudentCityLife({
         <div className={styles.spread}>
           <CityGallery key={country} cities={cities} country={country} />
           <ul className={styles.topics}>
-            {topics.map(([Icon, title, description]) => (
+            {list.map(([Icon, title, description]) => (
               <li key={title}>
                 <span className={styles.icon}>
                   <Icon aria-hidden size={21} />

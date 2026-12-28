@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import styles from "./GuidePathways.module.css";
 
@@ -73,9 +73,21 @@ function Landmark({ index }: { index: number }) {
   );
 }
 
-export default function GuidePathways({ id, country }: { id: string; country: string }) {
+export default function GuidePathways({
+  id,
+  country,
+  title,
+  intro,
+  stages: customStages,
+}: {
+  id: string;
+  country: string;
+  title?: ReactNode;
+  intro?: ReactNode;
+  stages?: readonly (readonly [string, string, string])[];
+}) {
   const [active, setActive] = useState(0);
-  const stages = [
+  const stages = customStages?.length ? customStages : [
     ["Study", "Choosing a programme", `Explore recognised programmes in ${country} and check the conditions attached to your student status.`],
     ["Post-study", "Options after graduation", "Review the official options available after your course, including eligibility, application deadlines and work permissions."],
     ["Long-term", "Longer-term work and residence", "Explore longer-term work or residence options and check their requirements with the relevant immigration authority."],
@@ -86,10 +98,10 @@ export default function GuidePathways({ id, country }: { id: string; country: st
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-36 bg-white py-8 text-[#102941] md:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 id={`${id}-title`} className="type-section-title">
-          PR and long-term career pathways <span className="text-primary-button">in {country}</span>
+          {title ?? <>PR and long-term career pathways <span className="text-primary-button">in {country}</span></>}
         </h2>
         <p className="type-section-copy mt-3 text-[#455e70]">
-          Explore each stage and confirm the latest requirements for your circumstances with the relevant authorities.
+          {intro ?? "Explore each stage and confirm the latest requirements for your circumstances with the relevant authorities."}
         </p>
         <div role="group" aria-label="Explore pathway stages" className={styles.stages}>
           {stages.map(([name], index) => (

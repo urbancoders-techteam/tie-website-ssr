@@ -69,7 +69,7 @@ export default function WhyChooseUsSection({
   title?: ReactNode;
   titleId?: string;
   description?: string;
-  services?: WhyChooseUsItem[];
+  services?: readonly WhyChooseUsItem[];
   ctaLabel?: string;
 }) {
   const headingId = titleId ?? `${id}-title`;
@@ -112,7 +112,7 @@ export default function WhyChooseUsSection({
               <li key={itemTitle} className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-start gap-3 py-5 sm:gap-4">
                 <span className="pt-2 text-sm font-bold tabular-nums tracking-[0.14em] text-primary-button">{String(index + 1).padStart(2, "0")}</span>
                 <span className="grid size-10 place-items-center rounded-xl bg-[#f3faf8] text-primary-button ring-1 ring-[#d5ebe6]">
-                  {icon ?? <FiCompass aria-hidden className="size-5" />}
+                  {icon ?? defaultServices[index]?.icon ?? <FiCompass aria-hidden className="size-5" />}
                 </span>
                 <div className="min-w-0">
                   <h3 className="text-[1.25rem] font-bold leading-snug">{itemTitle}</h3>

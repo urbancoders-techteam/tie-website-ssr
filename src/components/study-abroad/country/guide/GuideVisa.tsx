@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FiCheck, FiInfo } from "react-icons/fi";
 import styles from "./GuideVisa.module.css";
 
-const documents = [
+const defaultDocuments = [
   "Valid passport",
   "Application form",
   "Admission evidence",
@@ -44,7 +44,7 @@ function TravelArt() {
   );
 }
 
-function Checklist({ items, numbered = false }: { items: string[]; numbered?: boolean }) {
+function Checklist({ items, numbered = false }: { items: readonly string[]; numbered?: boolean }) {
   const [checked, setChecked] = useState<number[]>([]);
   const List = numbered ? "ol" : "ul";
   return (
@@ -74,7 +74,19 @@ function Checklist({ items, numbered = false }: { items: string[]; numbered?: bo
   );
 }
 
-export default function GuideVisa({ steps, country }: { steps: string[]; country: string }) {
+export default function GuideVisa({
+  steps,
+  country,
+  intro,
+  documents = defaultDocuments,
+  note,
+}: {
+  steps: readonly string[];
+  country: string;
+  intro?: string;
+  documents?: readonly string[];
+  note?: string;
+}) {
   return (
     <section id="study-guide-visa" aria-labelledby="guide-visa-title" className="scroll-mt-36 bg-white py-8 text-[#102941] md:py-10">
       <div className={`${styles.layout} mx-auto max-w-7xl px-4 sm:px-6`}>
@@ -87,12 +99,12 @@ export default function GuideVisa({ steps, country }: { steps: string[]; country
             Student visa application for <span className="text-primary-button">{country}</span>
           </h2>
           <p className="type-section-copy mt-3 text-[#455e70]">
-            Tick off each step as you complete it and track the documents you’ve gathered.
+            {intro ?? "Tick off each step as you complete it and track the documents you’ve gathered."}
           </p>
           <Checklist items={steps} numbered />
           <p className={styles.note}>
             <FiInfo aria-hidden />
-            Check the official immigration portal for current requirements, fees and processing times before applying.
+            {note ?? "Check the official immigration portal for current requirements, fees and processing times before applying."}
           </p>
         </div>
         <aside className={styles.pass} aria-labelledby="visa-documents-title">

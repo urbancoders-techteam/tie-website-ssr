@@ -1,0 +1,363 @@
+.stack {
+  display: grid;
+  gap: 2rem;
+  margin-top: 1.75rem;
+}
+
+.wrap {
+  min-width: 0;
+}
+.title {
+  margin-bottom: 0.85rem;
+  color: #102941;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.frame {
+  overflow: hidden;
+  border: 1px solid #d5ebe6;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 1px 1px, #10294110 1px, transparent 1.5px) 0 0 /
+      22px 22px,
+    #fff;
+  box-shadow: 0 18px 40px -30px #10294155;
+}
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 1rem;
+}
+.table thead th {
+  padding: 1rem 1.25rem;
+  background: linear-gradient(120deg, #123552, #0a2a40);
+  color: #dff5f1;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.table thead th:first-child {
+  width: 26%;
+}
+.table thead th[data-highlight] {
+  position: relative;
+  background: linear-gradient(120deg, #00999e, #07585c);
+  color: #fff;
+}
+.table thead th[data-highlight]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8ce3d9, #fff, #8ce3d9);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+.table tbody tr {
+  transition: background 0.25s;
+}
+.table tbody tr:hover {
+  background: #f3faf8;
+}
+.table tbody th,
+.table tbody td {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #e4f1ee;
+  color: #455e70;
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: top;
+}
+.table tbody th {
+  color: #102941;
+  font-weight: 700;
+}
+.table tbody td[data-highlight] {
+  background: #00999e0d;
+  color: #07585c;
+  font-weight: 700;
+}
+.table tbody tr:hover td[data-highlight] {
+  background: #00999e17;
+}
+
+.rowLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+.dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  background: #dff5f1;
+  color: #00999e;
+  font-size: 0.75rem;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.table tbody tr:hover .dot {
+  background: #00999e;
+  color: #fff;
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.list {
+  display: grid;
+  gap: 0.4rem;
+}
+.list li {
+  position: relative;
+  padding-left: 0.9rem;
+}
+.list li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: #8ce3d9;
+}
+.list b {
+  color: #102941;
+  font-weight: 700;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  color: #455e70;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.note svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: #00999e;
+}
+
+/* Scroll-in reveal */
+.wrap[data-phase="wait"] tbody tr,
+.eligibility[data-phase="wait"] .eligibilityCard {
+  opacity: 0;
+}
+.wrap[data-phase="play"] tbody tr {
+  animation: rowIn 0.5s calc(var(--i) * 0.06s) ease both;
+}
+.eligibility[data-phase="play"] .eligibilityCard {
+  animation: rowIn 0.55s calc(var(--i) * 0.12s) ease both;
+}
+
+/* ---------- Eligibility ---------- */
+.eligibility {
+  margin-top: 2rem;
+}
+.eligibilityGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+.eligibilityCard {
+  position: relative;
+  overflow: hidden;
+  padding: 1.4rem 1.4rem 1.25rem;
+  border: 1px solid #d5ebe6;
+  border-radius: 1.25rem;
+  background: #fff;
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.eligibilityCard::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #00999e, #8ce3d9);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.eligibilityCard:hover {
+  border-color: #a9dcd5;
+  box-shadow: 0 18px 36px -24px #00999e88;
+  transform: translateY(-3px);
+}
+.eligibilityCard:hover::before {
+  transform: scaleX(1);
+}
+.level {
+  position: absolute;
+  top: 0.6rem;
+  right: 1rem;
+  color: transparent;
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1;
+  -webkit-text-stroke: 1.5px #d5ebe6;
+}
+.eligibilityCard h4 {
+  color: #102941;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.eligibilityCard ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.eligibilityCard li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: #455e70;
+  line-height: 1.5;
+}
+.eligibilityCard li > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.15rem;
+  border-radius: 50%;
+  background: #dff5f1;
+  color: #00999e;
+  font-size: 0.75rem;
+}
+
+/* ---------- Callout ---------- */
+.callout {
+  position: relative;
+  overflow: hidden;
+  margin-top: 2rem;
+  padding: 1.5rem 1.6rem;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 1px 1px, #ffffff12 1px, transparent 1.5px) 0 0 /
+      18px 18px,
+    linear-gradient(135deg, #123552, #0a2a40 60%, #07585c);
+  color: #fff;
+}
+.callout::after {
+  content: "";
+  position: absolute;
+  top: -4rem;
+  right: -3rem;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: #00999e55;
+  filter: blur(40px);
+}
+.callout h3 {
+  position: relative;
+  color: #8ce3d9;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+.callout p {
+  position: relative;
+  margin-top: 0.6rem;
+  color: #d3e3ea;
+  line-height: 1.6;
+}
+
+/* ---------- Phones: rows become cards ---------- */
+@media (max-width: 720px) {
+  .frame {
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+  .table thead {
+    display: none;
+  }
+  .table tbody {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .table tbody tr {
+    overflow: hidden;
+    border: 1px solid #d5ebe6;
+    border-radius: 1rem;
+    background: #fff;
+  }
+  .table tbody th {
+    padding: 0.85rem 1rem;
+    border-top: 0;
+    background: linear-gradient(120deg, #123552, #0a2a40);
+    color: #fff;
+  }
+  .table tbody tr:hover .dot,
+  .dot {
+    background: #ffffff22;
+    color: #8ce3d9;
+  }
+  .table tbody td {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #e4f1ee;
+  }
+  .table tbody td:first-of-type {
+    border-top: 0;
+  }
+  .table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #00999e;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
+
+@keyframes rowIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrap *,
+  .eligibility *,
+  .table thead th::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

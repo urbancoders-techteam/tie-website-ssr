@@ -1,12 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { FiArrowUpRight, FiBookOpen, FiBriefcase, FiCheck, FiShield, FiUsers } from "react-icons/fi";
 import { realStudentsJourneysContent } from "@/constants/study_abroad/realStudentsJourneys";
 import styles from "./GuideOpportunities.module.css";
 
-const topics = [
+const defaultTopics = [
   {
     title: "Career planning",
     icon: FiBriefcase,
@@ -33,7 +33,20 @@ const topics = [
   },
 ];
 
-export default function GuideOpportunities({ country }: { country: string }) {
+export default function GuideOpportunities({
+  country,
+  title,
+  intro,
+  items,
+}: {
+  country: string;
+  title?: ReactNode;
+  intro?: ReactNode;
+  items?: readonly { title: string; summary: string; tip: string }[];
+}) {
+  const topics = items?.length
+    ? items.map((item, index) => ({ ...item, icon: defaultTopics[index % defaultTopics.length].icon }))
+    : defaultTopics;
   const [active, setActive] = useState(0);
   const selectedCard = useRef<HTMLButtonElement>(null);
   const photo = realStudentsJourneysContent.gallery[3];
@@ -43,10 +56,10 @@ export default function GuideOpportunities({ country }: { country: string }) {
       className="scroll-mt-36 bg-white py-8 text-[#102941] md:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 id="study-guide-opportunities-heading" className="type-section-title">
-          Post-Study Work <span className="text-primary-button">Opportunities in {country}</span>
+          {title ?? <>Post-Study Work <span className="text-primary-button">Opportunities in {country}</span></>}
         </h2>
         <p className="type-section-copy mt-3 text-[#455e70]">
-          What would you like to do after graduation? Choose a topic for a practical next step.
+          {intro ?? "What would you like to do after graduation? Choose a topic for a practical next step."}
         </p>
         <div className={styles.layout}>
           <div className={styles.feature}>

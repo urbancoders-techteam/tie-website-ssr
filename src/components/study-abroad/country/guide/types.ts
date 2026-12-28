@@ -150,3 +150,148 @@ export function reasonDescription(title: string, country: string) {
     return `Discover the cultural and creative life of ${country} alongside your studies, with opportunities to explore local history and traditions.`;
   return `Explore courses and institutions in ${country}, comparing teaching, academic support and programme requirements with your study goals.`;
 }
+
+/* ------------------------------------------------------------------ */
+/* Country-specific content that replaces the generic guide copy.     */
+/* ------------------------------------------------------------------ */
+
+export type GuideCell = string | readonly string[];
+
+export type GuideTableData = {
+  title?: string;
+  caption: string;
+  columns: readonly string[];
+  rows: readonly (readonly GuideCell[])[];
+  /** Column index to highlight (e.g. the destination column). */
+  highlight?: number;
+  note?: string;
+};
+
+export type GuideSectionKey =
+  | "overview"
+  | "glance"
+  | "why-study"
+  | "universities"
+  | "courses"
+  | "cost"
+  | "scholarships"
+  | "intakes"
+  | "admission"
+  | "documents"
+  | "visa"
+  | "student-city-life"
+  | "opportunities"
+  | "career"
+  | "pathways"
+  | "testimonials"
+  | "destinations"
+  | "why-us"
+  | "resources"
+  | "blogs"
+  | "faqs";
+
+export type CountryGuideContent = {
+  /** Section order; also drives the section nav. */
+  order: readonly GuideSectionKey[];
+  labels?: Partial<Record<GuideSectionKey, string>>;
+  hero: { title: string; description: string };
+  overview: { title: string; paragraphs: readonly string[] };
+  glance?: { title: string; intro: string; table: GuideTableData };
+  whyStudy?: {
+    intro: string;
+    reasons: readonly { title: string; description: string }[];
+  };
+  universities?: {
+    intro: string;
+    /** Description for a university whose name matches `match` (regex, case-insensitive). */
+    descriptions: readonly { match: string; text: string }[];
+    extra?: {
+      title: string;
+      intro: string;
+      tables: readonly GuideTableData[];
+      callout?: { title: string; paragraphs: readonly string[] };
+    };
+  };
+  admission?: {
+    intro: string;
+    steps: readonly { title: string; description: string }[];
+    eligibility?: readonly { title: string; items: readonly string[] }[];
+    eligibilityNote?: string;
+  };
+  documents?: {
+    description: string;
+    groups: readonly {
+      title: string;
+      icon: "identity" | "academic" | "application" | "finance";
+      documents: readonly string[];
+    }[];
+  };
+  courses?: { title: string; intro: string; items: readonly string[]; note?: string };
+  scholarships?: {
+    title: string;
+    description: string;
+    items: readonly { name: string; detail: string }[];
+    tasks: readonly string[];
+  };
+  intakes?: {
+    intro: string;
+    rows: readonly { title: string; listitem: readonly string[] }[];
+    note: string;
+  };
+  destinations?: {
+    title: string;
+    intro: string;
+    items: readonly {
+      slug: string;
+      name: string;
+      code: string;
+      href: string;
+      facts?: readonly { kind: string; label: string; value: string }[];
+    }[];
+  };
+  cost?: {
+    title: string;
+    intro: string;
+    currency: string;
+    items: readonly { title: string; cost: string }[];
+    note: string;
+    tables: readonly GuideTableData[];
+  };
+  visa?: {
+    intro: string;
+    steps: readonly string[];
+    documents: readonly string[];
+    note: string;
+  };
+  opportunities?: {
+    title: string;
+    intro: string;
+    topics: readonly { title: string; summary: string; tip: string }[];
+  };
+  career?: {
+    title: string;
+    intro: string;
+    steps: readonly string[];
+    transition: { title: string; paragraphs: readonly string[] };
+  };
+  pathways?: {
+    title: string;
+    intro: string;
+    stages: readonly (readonly [string, string, string])[];
+  };
+  studentLife?: {
+    intro: string;
+    topics: readonly { title: string; description: string }[];
+  };
+  whyUs?: {
+    title: string;
+    description: string;
+    services: readonly { title: string; description: string }[];
+  };
+  resources?: {
+    title: string;
+    intro: string;
+    links: readonly { title: string; href: string }[];
+  };
+  faq?: readonly { question: string; answer: string }[];
+};

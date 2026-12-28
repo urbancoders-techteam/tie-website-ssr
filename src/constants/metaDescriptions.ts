@@ -152,7 +152,7 @@ export const studyAbroadCountryMetaTitles: Record<string, string> = {
   uk: "Study in the UK – Universities, Visa & Scholarships",
   france: "Study in France With Taksheela – Universities & Visa Guide",
   australia: "Study in Australia – Courses, Visa & University Guide",
-  italy: "Study in Italy – Scholarships & Top Universities | Taksheela",
+  italy: "Studying in Italy for Indian Students 2027 | Universities & Scholarships",
   canada: "Study in Canada with Taksheela – Admissions & Visa Support",
   germany: "Study in Germany – Top Universities & Visa Guide | Taksheela",
 };
@@ -169,7 +169,7 @@ export const studyAbroadCountryMetaDescriptions: Record<string, string> = {
   ireland:
     "Discover top universities in Ireland with Taksheela & get expert guidance for admissions, scholarships, student visas, & excellent global career opportunities.",
   italy:
-    "Study in Italy with Taksheela. Top universities, English-taught programs, affordable tuition & EU degree recognition — with full visa & admission support.",
+    "Find top universities for studying in Italy, including courses, scholarships, tuition fees, eligibility, admissions, and student visas.",
   uk:
     "Discover top UK universities, course options, tuition costs & post-study work visa. Taksheela provides expert admission & visa guidance for Indian students.",
 };

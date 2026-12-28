@@ -160,9 +160,11 @@ export default function CourseSection({
                   <span className="text-[1.3125rem] font-bold leading-snug text-[#102941]">
                     {name}
                   </span>
-                  <span className="mt-1.5 text-base leading-relaxed text-[#516772]">
-                    {description}
-                  </span>
+                  {description && (
+                    <span className="mt-1.5 text-base leading-relaxed text-[#516772]">
+                      {description}
+                    </span>
+                  )}
                 </ModalTrigger>
               </li>
             ),
