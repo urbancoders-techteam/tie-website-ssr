@@ -2,7 +2,11 @@
 
 import RelatedBlogsSection from "@/components/RelatedBlogsSection";
 
-export default function StudyAbroadBlogs({ university }: { university: string }) {
+export default function StudyAbroadBlogs({
+  university,
+}: {
+  university: string;
+}) {
   return (
     <RelatedBlogsSection
       id="blogs"

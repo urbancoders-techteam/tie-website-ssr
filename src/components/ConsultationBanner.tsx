@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FiArrowRight, FiMessageCircle } from "react-icons/fi";
+import { FiArrowRight, FiMessageCircle, FiSend } from "react-icons/fi";
 import ModalTrigger from "@/components/ModalTrigger";
 
 type ConsultationBannerProps = {
@@ -12,10 +12,12 @@ type ConsultationBannerProps = {
   secondaryLabel: string;
   secondaryHref: string;
   redirectPath?: string;
+  /** Optional extra line under the buttons, e.g. a social DM keyword. */
+  note?: string;
 };
 
 export default function ConsultationBanner({
-  id, heading, accent, description, primaryLabel, secondaryLabel, secondaryHref, redirectPath,
+  id, heading, accent, description, primaryLabel, secondaryLabel, secondaryHref, redirectPath, note,
 }: ConsultationBannerProps) {
   return (
     <section
@@ -47,6 +49,12 @@ export default function ConsultationBanner({
               {secondaryLabel} <FiArrowRight aria-hidden className="shrink-0 text-icon-accent" />
             </Link>
           </div>
+          {note && (
+            <p className="mt-4 inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-base font-semibold text-[#07585c] ring-1 ring-[#c1ded7]">
+              <FiSend aria-hidden className="shrink-0 text-primary-button" />
+              {note}
+            </p>
+          )}
         </div>
         <div className="relative mt-3 hidden overflow-hidden rounded-tl-[5rem] border-l-8 border-[#a8dacf] md:block lg:rounded-tl-[7rem]">
           <Image src="/images/study-abroad-conversation.webp" alt="" fill sizes="(min-width: 1280px) 535px, (min-width: 768px) 42vw, 1px" className="object-cover object-center" />

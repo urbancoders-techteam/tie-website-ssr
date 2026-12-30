@@ -16,7 +16,7 @@ import styles from "./SectionNav.module.css";
 export const SECTION_NAV_HEIGHT = 45;
 
 /** A section counts as explored once it has been on screen this long. */
-const DWELL_MS = 7000;
+export const DWELL_MS = 5000;
 const RING = 2 * Math.PI * 9;
 const LEVELS = [
   { at: 0, name: "Rookie" },

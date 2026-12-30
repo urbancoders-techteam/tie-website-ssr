@@ -1,13 +1,18 @@
-import { FiArrowUpRight, FiCompass, FiMapPin } from "react-icons/fi";
+import { FiArrowUpRight, FiCompass, FiHome, FiMapPin } from "react-icons/fi";
+import type { StudyUniversityContent } from "@/constants/study-abroad/universityProfiles";
+import UniversityLinks from "./UniversityLinks";
 
 export default function StudyAbroadCampus({
   name,
   country,
+  data,
 }: {
   name: string;
   country: string;
+  /** Teaching sites and facilities; a single map search shows when absent. */
+  data?: StudyUniversityContent["campus"];
 }) {
-  const query = encodeURIComponent(`${name}, ${country}`);
+  const query = encodeURIComponent(data?.mapQuery ?? `${name}, ${country}`);
 
   return (
     <section
@@ -37,8 +42,8 @@ export default function StudyAbroadCampus({
               {country}
             </p>
             <p className="mt-5 max-w-prose border-t border-white/20 pt-4 text-base leading-relaxed text-[#d9eeeb]">
-              Check the campus address for your programme before planning your
-              visit.
+              {data?.intro ??
+                "Check the campus address for your programme before planning your visit."}
             </p>
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${query}`}
@@ -58,6 +63,61 @@ export default function StudyAbroadCampus({
             allowFullScreen
           />
         </div>
+        {data?.locations.length ? (
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {data.locations.map((location, index) => (
+              <li key={location.name}>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${location.name.replace(" – ", " ")}, ${country}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${location.name}: ${location.detail} Open in Google Maps`}
+                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#c9deda] bg-white p-5 transition duration-300 hover:border-primary-button hover:shadow-[0_14px_30px_-18px_#07585c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button motion-safe:hover:-translate-y-1"
+                >
+                  <span
+                    aria-hidden
+                    className="absolute top-3 right-4 text-4xl font-bold leading-none text-[#102941]/[0.06] transition group-hover:text-primary-button/15"
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="grid size-10 place-items-center rounded-xl bg-[#dff5f1] text-primary-button transition duration-300 group-hover:bg-primary-button group-hover:text-white">
+                    <FiMapPin aria-hidden />
+                  </span>
+                  <strong className="mt-4 pr-8 text-lg leading-snug text-[#102941]">
+                    {location.name}
+                  </strong>
+                  <span className="mt-1.5 text-base leading-relaxed text-[#455e70]">
+                    {location.detail}
+                  </span>
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-primary-button">
+                    View on map
+                    <FiArrowUpRight
+                      aria-hidden
+                      className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {data?.facilities && (
+          <div className="mt-5 flex items-start gap-3 rounded-2xl bg-white px-5 py-4 text-base leading-relaxed text-[#455e70] ring-1 ring-[#c9deda]">
+            <FiHome
+              aria-hidden
+              className="mt-1 size-5 shrink-0 text-primary-button"
+            />
+            <div className="min-w-0">
+              <strong className="block text-lg text-[#102941]">
+                {data.facilitiesTitle ?? "Facilities & housing"}
+              </strong>
+              {data.facilities}
+              {data.links?.length ? (
+                <UniversityLinks links={data.links} />
+              ) : null}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

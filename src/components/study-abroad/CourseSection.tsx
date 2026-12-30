@@ -24,6 +24,7 @@ export default function CourseSection({
   actionText = "Enquire",
   animated = false,
   comfortable = false,
+  fitContent = false,
 }: {
   id: string;
   context: string;
@@ -36,6 +37,8 @@ export default function CourseSection({
   actionText?: string;
   animated?: boolean;
   comfortable?: boolean;
+  /** Let the panel and list grow with long copy on desktop instead of a fixed 460px box. */
+  fitContent?: boolean;
 }) {
   const boardRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<"idle" | "wait" | "play">("idle");
@@ -89,7 +92,7 @@ export default function CourseSection({
         className="course-board mx-auto grid max-w-7xl gap-6 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.7fr)]"
       >
         <div
-          className={`course-panel relative isolate flex flex-col overflow-x-hidden overflow-y-auto rounded-3xl bg-gradient-to-br from-[#102941] via-[#103847] to-[#07545a] text-white lg:h-[460px] lg:max-xl:p-5 ${comfortable ? "p-7 sm:p-9" : "p-6 sm:p-8"}`}
+          className={`course-panel relative isolate flex flex-col overflow-x-hidden overflow-y-auto rounded-3xl bg-gradient-to-br from-[#102941] via-[#103847] to-[#07545a] text-white ${fitContent ? "lg:min-h-[460px]" : "lg:h-[460px]"} lg:max-xl:p-5 ${comfortable ? "p-7 sm:p-9" : "p-6 sm:p-8"}`}
         >
           <div
             aria-hidden
@@ -100,16 +103,22 @@ export default function CourseSection({
           </p>
           <h2
             id={`${id}-heading`}
-            className={`font-bold tracking-tight ${comfortable ? "mt-3 text-[2.5rem] leading-tight" : "mt-2 text-4xl"}`}
+            className={`font-bold tracking-tight ${comfortable ? `mt-3 leading-tight ${fitContent ? "text-[2.1rem]" : "text-[2.5rem]"}` : "mt-2 text-4xl"}`}
           >
             {title}
           </h2>
-          <p className={"mt-5 text-lg leading-relaxed text-[#deeeef]"}>
+          <p
+            className={`mt-5 leading-relaxed text-[#deeeef] ${fitContent ? "text-base" : "text-lg"}`}
+          >
             {intro}
           </p>
           {comfortable ? (
             controls ? (
-              <div className="mt-auto w-full pt-10">{controls}</div>
+              <div
+                className={`mt-auto w-full ${fitContent ? "pt-7" : "pt-10"}`}
+              >
+                {controls}
+              </div>
             ) : null
           ) : (
             controls
@@ -130,7 +139,7 @@ export default function CourseSection({
         </div>
         <ul
           aria-label={listLabel}
-          className="grid h-[460px] min-w-0 gap-3 overflow-y-auto [scrollbar-width:thin] sm:grid-cols-2"
+          className={`grid h-[460px] min-w-0 gap-3 overflow-y-auto [scrollbar-width:thin] sm:grid-cols-2 ${fitContent ? "lg:h-auto lg:content-start lg:overflow-visible" : ""}`}
         >
           {subjects.map(
             (

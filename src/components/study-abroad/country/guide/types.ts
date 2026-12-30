@@ -186,14 +186,15 @@ export type GuideSectionKey =
   | "testimonials"
   | "destinations"
   | "why-us"
-  | "resources"
   | "blogs"
   | "faqs";
 
+/**
+ * Country copy for the general guide. Only the text changes: the page keeps
+ * its fixed section order (see DEFAULT_ORDER in CountryGuide), whatever order
+ * the source document uses.
+ */
 export type CountryGuideContent = {
-  /** Section order; also drives the section nav. */
-  order: readonly GuideSectionKey[];
-  labels?: Partial<Record<GuideSectionKey, string>>;
   hero: { title: string; description: string };
   overview: { title: string; paragraphs: readonly string[] };
   glance?: { title: string; intro: string; table: GuideTableData };

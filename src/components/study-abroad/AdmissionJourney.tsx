@@ -919,6 +919,7 @@ export default function AdmissionJourney({
   steps,
   destination,
   ctaLabel = "Start your admission process",
+  children,
 }: {
   id: string;
   eyebrow: ReactNode;
@@ -928,6 +929,8 @@ export default function AdmissionJourney({
   /** Shown on the boarding pass: "From your plans → To {destination}". */
   destination: string;
   ctaLabel?: string;
+  /** Extra content shown below the journey, e.g. a document checklist. */
+  children?: ReactNode;
 }) {
   const total = steps.length;
   const last = total; // "landed" position: past the final checkpoint
@@ -1160,6 +1163,7 @@ export default function AdmissionJourney({
             <p>Free consultation with a counsellor</p>
           </div>
         </div>
+        {children}
       </div>
     </section>
   );

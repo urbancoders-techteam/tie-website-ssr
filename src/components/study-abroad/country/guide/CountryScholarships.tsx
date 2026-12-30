@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { FiArrowRight, FiBookmark, FiCheck } from "react-icons/fi";
+import { FiArrowRight, FiBookmark, FiCheck, FiInfo } from "react-icons/fi";
 import ModalTrigger from "@/components/ModalTrigger";
 import styles from "./CountryScholarships.module.css";
 
@@ -72,6 +72,8 @@ export default function CountryScholarships({
   description = "Our counsellors can help you find scholarships that fit your profile, check eligibility and prepare your application.",
   ctaLabel,
   tasks = defaultTasks,
+  tasksTitle = "Before you apply",
+  note,
 }: {
   id: string;
   country: string;
@@ -83,6 +85,9 @@ export default function CountryScholarships({
   description?: ReactNode;
   ctaLabel?: string;
   tasks?: readonly string[];
+  tasksTitle?: string;
+  /** Closing line under the checklist. */
+  note?: ReactNode;
 }) {
   const [saved, setSaved] = useState<string[]>([]);
   const [done, setDone] = useState<string[]>([]);
@@ -133,7 +138,7 @@ export default function CountryScholarships({
           </ul>
           <aside className={styles.checklist}>
             <div className={styles.heading}>
-              <h3>Before you apply</h3>
+              <h3>{tasksTitle}</h3>
               <span aria-live="polite">{done.length} of {tasks.length} done</span>
             </div>
             <div className={styles.track} aria-hidden>
@@ -147,6 +152,7 @@ export default function CountryScholarships({
                 {task}
               </label>
             ))}
+            {note && <p className={styles.note}><FiInfo aria-hidden />{note}</p>}
           </aside>
         </div>
       </div>

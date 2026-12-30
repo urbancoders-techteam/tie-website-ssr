@@ -6,6 +6,8 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
@@ -14,6 +16,7 @@ import {
   LuArrowUpRight,
   LuAward,
   LuClock,
+  LuInfo,
   LuLayers,
   LuStar,
   LuTrophy,
@@ -22,6 +25,7 @@ import {
   LuX,
 } from "react-icons/lu";
 import type { EngagementVariant } from "./EngagementPopup";
+import { DWELL_MS } from "./navigation/SectionNav";
 import { playFanfare, runCelebration } from "./achievement/celebration";
 import styles from "./PageAchievement.module.css";
 
@@ -50,14 +54,22 @@ function readBadges(): string[] {
 
 function saveBadge(path: string) {
   const list = readBadges();
-  if (!list.includes(path)) list.push(path);
+  const isNew = !list.includes(path);
+  if (isNew) list.push(path);
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify(list));
   } catch {
     /* private mode / quota */
   }
-  return list.length;
+  return { total: list.length, isNew };
 }
+
+/** XP earned per section on the page; reading time adds 1 XP per second. */
+const XP_PER_SECTION = 50;
+/** Pages with fewer sections still count as this many. */
+const MIN_XP_SECTIONS = 4;
+
+type TipKey = "xp" | "time" | "sections" | "badges";
 
 function soundPreferred() {
   try {
@@ -124,7 +136,12 @@ function useCountUp(target: number, run: boolean, delay = 900) {
   return value;
 }
 
-type Result = { seconds: number; sections: number; total: number };
+type Result = {
+  seconds: number;
+  sections: number;
+  total: number;
+  isNew: boolean;
+};
 
 /**
  * Legendary-style celebration when a visitor reaches the end of the page
@@ -148,6 +165,7 @@ export default function PageAchievement({
   const [form, setForm] = useState(false);
   const [sound, setSound] = useState(true);
   const [calm, setCalm] = useState(false);
+  const [tip, setTip] = useState<TipKey | null>(null);
   const elapsed = useRef(0);
   const ctaRef = useRef<HTMLButtonElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -183,11 +201,11 @@ export default function PageAchievement({
       // Wait for any open dialog (enquiry form, offers popup) to close.
       if (document.querySelector('[aria-modal="true"]')) return;
       done = true;
-      const total = saveBadge(pathname);
+      const { total, isNew } = saveBadge(pathname);
       const sections = document.querySelectorAll("[data-section-tab]").length;
       window.dispatchEvent(new CustomEvent(PAGE_COMPLETE_EVENT));
       lastFocus.current = document.activeElement as HTMLElement | null;
-      setResult({ seconds: elapsed.current, sections, total });
+      setResult({ seconds: elapsed.current, sections, total, isNew });
     };
 
     const timer = window.setInterval(() => {
@@ -253,16 +271,24 @@ export default function PageAchievement({
   );
 
   useEffect(() => {
+    if (!open) setTip(null);
+  }, [open]);
+
+  useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") close();
+      if (event.key !== "Escape") return;
+      // First Escape closes an open explanation, the next closes the popup.
+      if (tip) setTip(null);
+      else close();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, close]);
+  }, [open, close, tip]);
 
+  const xpSections = result ? Math.max(result.sections, MIN_XP_SECTIONS) : 0;
   const xp = useCountUp(
-    result ? Math.max(result.sections, 4) * 50 + result.seconds : 0,
+    result ? xpSections * XP_PER_SECTION + result.seconds : 0,
     open,
     calm ? 0 : 1300,
   );
@@ -280,6 +306,28 @@ export default function PageAchievement({
 
   if (!mounted || hidden) return null;
   const badge = badgeFor(variant, destination);
+
+  /** Hover, focus or tap a number to see how it was earned. */
+  const tipProps = (key: TipKey) => ({
+    tabIndex: 0,
+    "aria-describedby": `achieve-tip-${key}`,
+    "data-open": tip === key || undefined,
+    className: styles.tipHost,
+    onClick: () => setTip((current) => (current === key ? null : key)),
+    onKeyDown: (event: ReactKeyboardEvent) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        setTip((current) => (current === key ? null : key));
+      }
+    },
+    onMouseLeave: () => setTip((current) => (current === key ? null : current)),
+  });
+  const tipBox = (key: TipKey, heading: string, body: ReactNode) => (
+    <span role="tooltip" id={`achieve-tip-${key}`} className={styles.tip}>
+      <strong>{heading}</strong>
+      {body}
+    </span>
+  );
 
   return (
     <>
@@ -372,33 +420,104 @@ export default function PageAchievement({
                 {badge.line}
               </p>
 
-              <p className={styles.xp} aria-label={`${xp} experience points`}>
-                <span aria-hidden>+{xp.toLocaleString("en-US")}</span>
-                <small aria-hidden>XP</small>
-              </p>
+              <div className={styles.xpRow}>
+                <p
+                  {...tipProps("xp")}
+                  className={`${styles.xp} ${styles.tipHost}`}
+                  aria-label={`${xp} experience points. How XP is calculated`}
+                >
+                  <span aria-hidden>+{xp.toLocaleString("en-US")}</span>
+                  <small aria-hidden>XP</small>
+                  <LuInfo aria-hidden className={styles.tipIcon} />
+                  {tipBox(
+                    "xp",
+                    "How your XP is calculated",
+                    <span className={styles.tipMath}>
+                      <span>
+                        {xpSections} sections × {XP_PER_SECTION} XP
+                        <b>
+                          {(xpSections * XP_PER_SECTION).toLocaleString(
+                            "en-US",
+                          )}
+                        </b>
+                      </span>
+                      <span>
+                        {result.seconds}s reading × 1 XP
+                        <b>+{result.seconds.toLocaleString("en-US")}</b>
+                      </span>
+                      <span className={styles.tipTotal}>
+                        Total
+                        <b>
+                          {(
+                            xpSections * XP_PER_SECTION +
+                            result.seconds
+                          ).toLocaleString("en-US")}{" "}
+                          XP
+                        </b>
+                      </span>
+                    </span>,
+                  )}
+                </p>
+              </div>
 
               <dl className={styles.stats}>
-                <div style={{ "--i": 0 } as CSSProperties}>
+                <div
+                  {...tipProps("time")}
+                  style={{ "--i": 0 } as CSSProperties}
+                >
                   <dt>
                     <LuClock aria-hidden /> Read time
+                    <LuInfo aria-hidden className={styles.tipIcon} />
                   </dt>
                   <dd>{formatTime(result.seconds)}</dd>
+                  {tipBox(
+                    "time",
+                    "Read time",
+                    "How long this page stayed open on your screen. Time spent in another tab is not counted. Each second adds 1 XP.",
+                  )}
                 </div>
                 {result.sections > 0 && (
-                  <div style={{ "--i": 1 } as CSSProperties}>
+                  <div
+                    {...tipProps("sections")}
+                    style={{ "--i": 1 } as CSSProperties}
+                  >
                     <dt>
                       <LuLayers aria-hidden /> Sections
+                      <LuInfo aria-hidden className={styles.tipIcon} />
                     </dt>
                     <dd>{result.sections}</dd>
+                    {tipBox(
+                      "sections",
+                      "Sections",
+                      `This page has ${result.sections} sections, shown in the bar at the top. A section counts as explored after you stay on it for ${DWELL_MS / 1000} seconds. Each section is worth ${XP_PER_SECTION} XP.`,
+                    )}
                   </div>
                 )}
-                <div style={{ "--i": 2 } as CSSProperties}>
+                <div
+                  {...tipProps("badges")}
+                  style={{ "--i": 2 } as CSSProperties}
+                >
                   <dt>
                     <LuAward aria-hidden /> Badges
+                    <LuInfo aria-hidden className={styles.tipIcon} />
                   </dt>
                   <dd>{result.total}</dd>
+                  {tipBox(
+                    "badges",
+                    "Badges",
+                    `You earn 1 badge for every page you read fully: explore all its sections, or read to the end after 40 seconds. ${
+                      result.isNew
+                        ? "This page just added 1 badge."
+                        : "You already had this page's badge, so the count stays the same."
+                    } You have ${result.total} so far on this device.`,
+                  )}
                 </div>
               </dl>
+
+              <p className={styles.tipHint}>
+                <LuInfo aria-hidden /> Tap or hover on any number to see how you
+                earned it
+              </p>
 
               <div className={styles.actions}>
                 <button

@@ -39,11 +39,21 @@ import {
   type GuideUniversity,
 } from "./types";
 
+/**
+ * Fixed section order for every country guide. Country content only fills in
+ * text; it never reorders sections. Optional blocks (glance, destinations)
+ * render only when a country provides them and get no tab of their own: they
+ * sit inside the preceding tab's section (Overview / Testimonials), so the
+ * tab list always matches the standard sequence.
+ */
 const DEFAULT_ORDER: GuideSectionKey[] = [
-  "overview", "why-study", "universities", "courses", "cost", "scholarships", "intakes",
+  "overview", "glance", "why-study", "universities", "courses", "cost", "scholarships", "intakes",
   "admission", "documents", "visa", "student-city-life", "opportunities", "career",
-  "pathways", "testimonials", "why-us", "blogs", "faqs",
+  "pathways", "testimonials", "destinations", "why-us", "blogs", "faqs",
 ];
+
+/** Blocks rendered within the previous tab's area, never shown as tabs. */
+const UNTABBED: ReadonlySet<GuideSectionKey> = new Set(["glance", "destinations"]);
 
 const DEFAULT_LABELS: Record<GuideSectionKey, string> = {
   overview: "Overview",
@@ -64,7 +74,6 @@ const DEFAULT_LABELS: Record<GuideSectionKey, string> = {
   testimonials: "Testimonials",
   destinations: "Destinations",
   "why-us": "Why Choose Us",
-  resources: "Other Resources",
   blogs: "Blogs",
   faqs: "FAQs",
 };
@@ -190,7 +199,7 @@ export default function CountryGuide({
         fallbackImage="/images/study-abroad-conversation.webp"
         primaryLink={{ href: `#${sectionId("universities")}`, label: "Explore Universities" }}
         secondaryLink={data.cost?.length || content?.cost
-          ? { href: `#${sectionId("cost")}`, label: content?.labels?.cost ?? "Study & Living Costs" }
+          ? { href: `#${sectionId("cost")}`, label: "Study & Living Costs" }
           : undefined}
       >
         {content
@@ -457,25 +466,24 @@ export default function CountryGuide({
       />
     ),
 
-    resources: content?.resources ? () => (
-      <>
-        <GuideResources
-          id={sectionId("resources")}
-          title={content.resources!.title}
-          intro={content.resources!.intro}
-          links={content.resources!.links}
-        />
-        {sections.blogs?.()}
-      </>
-    ) : undefined,
-
+    // Curated "Other Resources" links (when provided) sit at the top of Blogs.
     blogs: () => (
-      <RelatedBlogsSection
-        id={sectionId("blogs")}
-        label={country}
-        search={country}
-        description={`Explore articles about studying in ${country}, including courses, universities and student life.`}
-      />
+      <>
+        {content?.resources && (
+          <GuideResources
+            id={sectionId("blogs")}
+            title={content.resources.title}
+            intro={content.resources.intro}
+            links={content.resources.links}
+          />
+        )}
+        <RelatedBlogsSection
+          id={content?.resources ? sectionId("latest-blogs") : sectionId("blogs")}
+          label={country}
+          search={country}
+          description={`Explore articles about studying in ${country}, including courses, universities and student life.`}
+        />
+      </>
     ),
 
     faqs: faqs.length ? () => (
@@ -485,11 +493,10 @@ export default function CountryGuide({
     ) : undefined,
   };
 
-  const order = (content?.order ?? DEFAULT_ORDER).filter((key) => sections[key]);
-  const tabs = order.map((key) => ({
-    id: sectionId(key),
-    label: content?.labels?.[key] ?? DEFAULT_LABELS[key],
-  }));
+  const order = DEFAULT_ORDER.filter((key) => sections[key]);
+  const tabs = order
+    .filter((key) => !UNTABBED.has(key))
+    .map((key) => ({ id: sectionId(key), label: DEFAULT_LABELS[key] }));
 
   return (
     <div

@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@iconify/react";
+import ShareButton from "@/components/ShareButton";
 
 const UNIVERSITY_FINDER_ROUTES = new Set([
   "/study-abroad/university-finder",
@@ -54,6 +55,8 @@ const FloatingActions = () => {
         </div>
       )}
       <div className="flex items-center">
+        {/* Share the current page / section */}
+        <ShareButton />
         {/* Call Button */}
         <a
           href="tel:+919831241212"

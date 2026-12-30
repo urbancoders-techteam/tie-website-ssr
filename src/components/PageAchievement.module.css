@@ -419,6 +419,165 @@
   font-weight: 800;
 }
 
+/* ---------- Explanations (hover / focus / tap) ---------- */
+.xpRow {
+  display: flex;
+  justify-content: center;
+}
+.tipHost {
+  position: relative;
+  cursor: help;
+  outline: none;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s,
+    transform 0.25s;
+}
+.stats .tipHost:hover,
+.stats .tipHost:focus-visible,
+.stats .tipHost[data-open] {
+  border-color: #57f2e888;
+  background: #00d1d61f;
+  transform: translateY(-2px);
+}
+.xp.tipHost:hover,
+.xp.tipHost:focus-visible,
+.xp.tipHost[data-open] {
+  border-color: #57f2e8;
+  background: #00d1d62e;
+}
+.tipHost:focus-visible {
+  box-shadow: 0 0 0 2px #57f2e8;
+}
+.tipIcon {
+  flex-shrink: 0;
+  width: 0.8rem;
+  height: 0.8rem;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.xp .tipIcon {
+  align-self: center;
+  width: 1rem;
+  height: 1rem;
+  color: #8ce3d9;
+  text-shadow: none;
+}
+.tipHost:hover .tipIcon,
+.tipHost[data-open] .tipIcon {
+  opacity: 1;
+}
+.tip {
+  position: absolute;
+  bottom: calc(100% + 0.6rem);
+  left: 50%;
+  z-index: 5;
+  display: grid;
+  gap: 0.35rem;
+  width: max-content;
+  max-width: min(16rem, 80vw);
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #57f2e855;
+  border-radius: 0.9rem;
+  background: #071a2a;
+  color: #dff5f1;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.45;
+  text-align: left;
+  text-shadow: none;
+  text-transform: none;
+  box-shadow: 0 18px 40px -14px #000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0.2s;
+}
+.tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--arrow, 50%);
+  border: 6px solid transparent;
+  border-top-color: #071a2a;
+  transform: translateX(-50%);
+}
+.tip strong {
+  color: #ffd166;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.tipHost:hover > .tip,
+.tipHost:focus-visible > .tip,
+.tipHost[data-open] > .tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+/* Keep the outer cards' bubbles inside the popup. */
+.stats > .tipHost:first-child .tip {
+  left: 0;
+  --arrow: 2.5rem;
+  transform: translate(0, 6px);
+}
+.stats > .tipHost:first-child:hover > .tip,
+.stats > .tipHost:first-child:focus-visible > .tip,
+.stats > .tipHost:first-child[data-open] > .tip {
+  transform: translate(0, 0);
+}
+.stats > .tipHost:last-child .tip {
+  right: 0;
+  left: auto;
+  --arrow: calc(100% - 2.5rem);
+  transform: translate(0, 6px);
+}
+.stats > .tipHost:last-child:hover > .tip,
+.stats > .tipHost:last-child:focus-visible > .tip,
+.stats > .tipHost:last-child[data-open] > .tip {
+  transform: translate(0, 0);
+}
+.tipMath {
+  display: grid;
+  gap: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.tipMath > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.tipMath b {
+  color: #57f2e8;
+  font-weight: 800;
+}
+.tipTotal {
+  margin-top: 0.15rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed #57f2e855;
+  font-weight: 700;
+}
+.tipHint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+  color: #8ce3d9b3;
+  font-size: 0.72rem;
+  animation: rise 0.5s 2.1s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tip,
+  .tipHost {
+    transition: none;
+  }
+}
+
 .actions {
   display: flex;
   flex-direction: column;

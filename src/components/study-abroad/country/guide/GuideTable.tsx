@@ -170,14 +170,16 @@ export function GuideTableSection({
 export function GuideEligibility({
   groups,
   note,
+  heading = "Eligibility criteria",
 }: {
   groups: readonly { title: string; items: readonly string[] }[];
   note?: string;
+  heading?: string;
 }) {
   const { ref, phase } = useReveal<HTMLDivElement>();
   return (
     <div ref={ref} data-phase={phase} className={styles.eligibility}>
-      <h3 className={styles.title}>Eligibility criteria</h3>
+      <h3 className={styles.title}>{heading}</h3>
       <div className={styles.eligibilityGrid}>
         {groups.map((group, index) => (
           <article

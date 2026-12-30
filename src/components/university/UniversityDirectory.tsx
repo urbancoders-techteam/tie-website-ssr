@@ -42,13 +42,14 @@ export default function UniversityDirectory({
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <header className="flex flex-wrap items-end justify-between gap-5 border-b-2 border-[#1b494c] pb-6">
           <div className="min-w-0">
-            <h2
-              id={`${id}-heading`}
-              className="type-section-title"
-            >
+            <h2 id={`${id}-heading`} className="type-section-title">
               {title}
             </h2>
-            {description && <p className="type-section-copy mt-3 text-[#455e70]">{description}</p>}
+            {description && (
+              <p className="type-section-copy mt-3 text-[#455e70]">
+                {description}
+              </p>
+            )}
           </div>
           {action}
         </header>
