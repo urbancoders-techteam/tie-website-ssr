@@ -9,13 +9,9 @@ import HomeSectionHeader from "./HomeSectionHeader";
 const NAVY = "#152a42";
 const TEAL = "#00c2a8";
 
-const BADGE_STYLES: Record<
-  string,
-  { className: string }
-> = {
+const BADGE_STYLES: Record<string, { className: string }> = {
   teal: {
-    className:
-      "border border-[#00c2a8]/40 bg-[#00c2a8]/15 text-[#5eead4]",
+    className: "border border-[#00c2a8]/40 bg-[#00c2a8]/15 text-[#5eead4]",
   },
   green: {
     className:
@@ -25,10 +21,15 @@ const BADGE_STYLES: Record<
     className: "border border-sky-500/40 bg-sky-500/15 text-sky-300",
   },
   cyan: {
-    className:
-      "border border-[#00a88f]/40 bg-[#00a88f]/15 text-[#5eead4]",
+    className: "border border-[#00a88f]/40 bg-[#00a88f]/15 text-[#5eead4]",
   },
 };
+
+/** A heartbeat trace across the top of the section, repeated four times. */
+const ECG_PATH = Array.from({ length: 4 }, (_, i) => {
+  const x = i * 360;
+  return `${i === 0 ? "M0 40" : ""} H${x + 150} L${x + 162} 40 L${x + 172} 24 L${x + 184} 60 L${x + 196} 8 L${x + 208} 52 L${x + 218} 40 H${x + 360}`;
+}).join(" ");
 
 export default function MedicalEducation() {
   const data = medicalEducationAbroad;
@@ -37,9 +38,29 @@ export default function MedicalEducation() {
     <section
       className="relative overflow-hidden py-8 md:py-10"
       style={{ backgroundColor: NAVY }}
+      data-scroll
     >
+      <svg
+        aria-hidden
+        className="hx-ecg"
+        viewBox="0 0 1440 70"
+        preserveAspectRatio="none"
+      >
+        <path
+          className="hx-ecg-line"
+          d={ECG_PATH}
+          pathLength={1}
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          className="hx-ecg-pulse"
+          d={ECG_PATH}
+          pathLength={1}
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
       <p
-        className="pointer-events-none absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4 select-none font-bold uppercase leading-none tracking-tight text-white/[0.045] sm:translate-x-0 sm:translate-y-0"
+        className="hx-watermark pointer-events-none absolute bottom-0 right-0 translate-x-1/4 translate-y-1/4 select-none font-bold uppercase leading-none tracking-tight text-white/[0.045] sm:translate-x-0 sm:translate-y-0"
         style={{ fontSize: "clamp(4rem, 18vw, 14rem)" }}
         aria-hidden
       >
@@ -64,6 +85,7 @@ export default function MedicalEducation() {
 
             {/* Left side content group: country cards (horizontal on mobile, stacked on desktop) */}
             <div
+              data-reveal="slide-left"
               className="mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-visible pb-2 [-ms-overflow-style:none] [scrollbar-width:thin] [scroll-padding-inline:0.25rem] lg:mt-10 lg:flex-col lg:gap-3 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/20"
             >
               {data.countries.map((c) => {
@@ -103,7 +125,8 @@ export default function MedicalEducation() {
             <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-start lg:mt-10">
               <Link
                 href={data.primaryCta.href}
-                className="inline-flex items-center justify-center rounded-lg px-6 py-3.5 text-center text-sm font-bold text-[#0f172a] shadow-lg transition hover:brightness-105 sm:text-base"
+                data-magnetic
+                className="hx-shine inline-flex items-center justify-center rounded-lg px-6 py-3.5 text-center text-sm font-bold text-[#0f172a] shadow-lg transition hover:brightness-105 sm:text-base"
                 style={{ backgroundColor: TEAL }}
               >
                 {data.primaryCta.label}
@@ -119,12 +142,15 @@ export default function MedicalEducation() {
 
           {/* Right side: hero image with floating information card overlay */}
           <div className="relative mx-auto w-full max-w-lg lg:mx-0 lg:max-w-none">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-slate-900/50 shadow-2xl ring-1 ring-white/10 sm:aspect-[3/4] lg:aspect-[4/5]">
+            <div
+              data-reveal="frame"
+              className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-slate-900/50 shadow-2xl ring-1 ring-white/10 sm:aspect-[3/4] lg:aspect-[4/5]"
+            >
               <Image
                 src={data.heroImage}
                 alt="Medical education — anatomy and clinical learning"
                 fill
-                className="object-cover object-center"
+                className="hx-parallax object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority={false}
               />

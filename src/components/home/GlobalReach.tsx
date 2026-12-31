@@ -1,16 +1,29 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import Image from "next/image";
 import ContainerWrapper from "../ContainerWrapper";
 import HomeSectionHeader from "./HomeSectionHeader";
-import {
-  globalReachDestinations,
-  globalReachIntro,
-} from "@/constants/home";
+import { globalReachDestinations, globalReachIntro } from "@/constants/home";
 
 const TEAL = "#00a88f";
 const NAVY = "#101827";
+const FLAP_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+/** Flight routes drawn faintly behind the destinations. */
+const ROUTES = [
+  "M-40 470 C 300 180, 760 120, 1480 300",
+  "M-40 140 C 420 300, 980 420, 1480 120",
+  "M200 640 C 520 360, 980 300, 1480 520",
+];
+const ROUTE_DURATIONS = ["18s", "23s", "27s"];
 
 export default function GlobalReach() {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -22,6 +35,56 @@ export default function GlobalReach() {
   const initial = frIndex >= 0 ? frIndex : 0;
 
   const [activeIndex, setActiveIndex] = useState(initial);
+  const routesRef = useRef<SVGSVGElement>(null);
+
+  // Departure-board flaps: country codes shuffle before settling, once.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reduced) {
+      routesRef.current?.pauseAnimations();
+      return;
+    }
+    const timers: number[] = [];
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        io.disconnect();
+        el.querySelectorAll<HTMLElement>("[data-flap]").forEach((flap, i) => {
+          const node = flap.firstChild;
+          const code = flap.dataset.flap ?? "";
+          if (!node || !code) return;
+          const stopAt = performance.now() + 450 + i * 90;
+          const id = window.setInterval(() => {
+            if (performance.now() >= stopAt) {
+              node.nodeValue = code;
+              window.clearInterval(id);
+              return;
+            }
+            node.nodeValue = Array.from(code, () =>
+              FLAP_LETTERS.charAt(
+                Math.floor(Math.random() * FLAP_LETTERS.length),
+              ),
+            ).join("");
+          }, 55);
+          timers.push(id);
+        });
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      timers.forEach((id) => window.clearInterval(id));
+      el.querySelectorAll<HTMLElement>("[data-flap]").forEach((flap) => {
+        if (flap.firstChild)
+          flap.firstChild.nodeValue = flap.dataset.flap ?? "";
+      });
+    };
+  }, []);
 
   const updateFromScroll = useCallback(() => {
     const el = scrollRef.current;
@@ -58,7 +121,8 @@ export default function GlobalReach() {
     if (target) {
       // Avoid `scrollIntoView` here: it can scroll the main page on reload in some browsers.
       // Instead, center the active card by setting the scroller's scrollLeft directly.
-      const left = target.offsetLeft - (el.clientWidth - target.offsetWidth) / 2;
+      const left =
+        target.offsetLeft - (el.clientWidth - target.offsetWidth) / 2;
       el.scrollTo({ left: Math.max(0, left), behavior: "auto" });
       requestAnimationFrame(updateFromScroll);
     }
@@ -78,8 +142,36 @@ export default function GlobalReach() {
   }, [updateFromScroll]);
 
   return (
-    <section className="w-full py-8 md:py-10" style={{ backgroundColor: NAVY }}>
-      <ContainerWrapper>
+    <section
+      className="hx-window w-full py-8 md:py-10"
+      style={{ backgroundColor: NAVY }}
+      data-scroll
+    >
+      <svg
+        ref={routesRef}
+        aria-hidden
+        className="hx-routes"
+        viewBox="0 0 1440 600"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        {ROUTES.map((d, i) => (
+          <g key={d}>
+            <path d={d} />
+            <path
+              className="hx-route-plane"
+              d="M7 0 L-5 -4.5 L-2.5 0 L-5 4.5 Z"
+            >
+              <animateMotion
+                dur={ROUTE_DURATIONS[i]}
+                repeatCount="indefinite"
+                rotate="auto"
+                path={d}
+              />
+            </path>
+          </g>
+        ))}
+      </svg>
+      <ContainerWrapper className="relative">
         <HomeSectionHeader
           headerClassName="mx-auto mb-8 max-w-4xl text-center md:mb-10 lg:mb-8"
           eyebrow={globalReachIntro.eyebrow}
@@ -96,6 +188,8 @@ export default function GlobalReach() {
           ref={scrollRef}
           role="region"
           aria-label="Study abroad destinations"
+          data-reveal="flap"
+          data-pan-x
           className="-mx-2 flex snap-x snap-mandatory gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth px-2 pb-2 [-ms-overflow-style:none] [scrollbar-color:rgba(255,255,255,0.25)_transparent] [scrollbar-width:thin] sm:-mx-1 sm:gap-3.5 sm:px-1 md:mx-0 md:gap-4 md:px-0 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-white/25 [&::-webkit-scrollbar-track]:bg-transparent"
         >
           {globalReachDestinations.map((dest, idx) => {
@@ -104,6 +198,7 @@ export default function GlobalReach() {
               <div
                 key={dest.id}
                 data-dest-index={idx}
+                style={{ "--i": Math.min(idx, 6) } as CSSProperties}
                 className="h-full w-[min(78vw,300px)] shrink-0 snap-start sm:w-[min(42vw,300px)] md:w-[min(32vw,280px)] lg:w-[min(24vw,260px)] xl:w-[min(22vw,280px)]"
               >
                 <article
@@ -126,7 +221,10 @@ export default function GlobalReach() {
                       className="absolute inset-0 bg-gradient-to-t from-black/[0.82] via-black/20 to-transparent"
                       aria-hidden
                     />
-                    <span className="absolute right-3 top-3 text-[0.625rem] font-semibold uppercase tracking-[0.35em] text-white/75 sm:right-3.5 sm:top-3.5 sm:text-[0.6875rem]">
+                    <span
+                      data-flap={dest.code}
+                      className="absolute right-3 top-3 text-[0.625rem] font-semibold uppercase tracking-[0.35em] text-white/75 sm:right-3.5 sm:top-3.5 sm:text-[0.6875rem]"
+                    >
                       {dest.code}
                     </span>
                     <div className="absolute bottom-0 left-0 right-0 px-3 pb-3.5 pt-10 sm:px-4 sm:pb-4">

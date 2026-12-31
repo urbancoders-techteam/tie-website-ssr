@@ -9,7 +9,7 @@ const STATS = [
   { end: 1000, label: "University partners" },
 ] as const;
 
-const ITEM_DURATION_MS =2000;
+const ITEM_DURATION_MS = 2000;
 const STAGGER_MS = 50;
 
 const VALUE_CLASS =
@@ -25,7 +25,7 @@ function cellBorderClass(index: number) {
 export default function HomeCounter() {
   return (
     <section
-      className="w-full text-white"
+      className="hx-counter w-full text-white"
       aria-label="Taksheela Institute at a glance"
       style={{
         background:
@@ -34,7 +34,9 @@ export default function HomeCounter() {
     >
       <ContainerWrapper className="px-0">
         <dl className="grid grid-cols-2 lg:grid-cols-4">
-          <div className={`flex flex-col items-center justify-center px-4 py-[25px] text-center sm:px-6 sm:py-[29px] lg:items-start lg:px-0 lg:py-[19px] ${cellBorderClass(0)}`}>
+          <div
+            className={`flex flex-col items-center justify-center px-4 py-[25px] text-center sm:px-6 sm:py-[29px] lg:items-start lg:px-0 lg:py-[19px] ${cellBorderClass(0)}`}
+          >
             <dt className="sr-only">Google rating</dt>
             <dd>
               <a
@@ -46,12 +48,22 @@ export default function HomeCounter() {
               >
                 <span className="flex items-center justify-center gap-2 sm:gap-3">
                   <span className={VALUE_CLASS}>4.7</span>
-                  <span aria-hidden="true" className="relative inline-block whitespace-nowrap text-xl leading-none tracking-[0.08em] transition-transform group-hover:scale-105 sm:text-2xl">
+                  <span
+                    aria-hidden="true"
+                    className="relative inline-block whitespace-nowrap text-xl leading-none tracking-[0.08em] transition-transform group-hover:scale-105 sm:text-2xl"
+                  >
                     <span className="text-white/40">★★★★★</span>
-                    <span className="absolute inset-y-0 left-0 w-[94%] overflow-hidden whitespace-nowrap text-[#ffd76a]">★★★★★</span>
+                    <span
+                      data-stars-fill
+                      className="absolute inset-y-0 left-0 w-[94%] overflow-hidden whitespace-nowrap text-[#ffd76a]"
+                    >
+                      ★★★★★
+                    </span>
                   </span>
                 </span>
-                <span className="mt-1 text-[10px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/95 underline decoration-white/60 underline-offset-4 sm:text-xs sm:tracking-[0.14em]">Google reviews</span>
+                <span className="mt-1 text-[10px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/95 underline decoration-white/60 underline-offset-4 sm:text-xs sm:tracking-[0.14em]">
+                  Google reviews
+                </span>
               </a>
             </dd>
           </div>
@@ -59,7 +71,7 @@ export default function HomeCounter() {
             <div
               key={stat.label}
               className={`flex flex-col items-center justify-center px-4 py-[25px] text-center sm:px-6 sm:py-[29px] lg:py-[19px] ${cellBorderClass(
-                i + 1
+                i + 1,
               )}`}
             >
               <dt className="sr-only">{stat.label}</dt>

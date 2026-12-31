@@ -1,0 +1,1446 @@
+/* ==========================================================================
+   Homepage motion: "Your global journey"
+   Everything is scoped to `.home-xp` (the homepage wrapper). Elements start in
+   their final, readable state; hidden "before" states only apply once the
+   motion engine has marked the page ready (`.is-ready`) with full motion, so
+   content never depends on JavaScript or on an animation finishing.
+   Brand: teal #00999e / #00a88f, navy #102941 / #0f2744, mint #8ce3d9,
+   tint #dff5f1, gold #ffd166 (rewards only).
+   ========================================================================== */
+
+.home-xp {
+  --hx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hx-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --hx-teal: #00999e;
+  --hx-navy: #102941;
+  overflow-x: clip;
+}
+.home-xp [id^="home-"],
+.home-xp #blog-section {
+  scroll-margin-top: 8.5rem;
+}
+
+/* Shorthand for "motion is on" */
+.home-xp.is-ready[data-motion="full"] {
+  --hx-on: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Shared: tilt cards, light, magnetism
+   -------------------------------------------------------------------------- */
+.home-xp[data-motion="full"] [data-tilt] {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition: transform 0.6s var(--hx-ease);
+  transform-style: preserve-3d;
+}
+.home-xp[data-motion="full"] [data-tilt][data-hover] {
+  transition-duration: 0.15s;
+}
+/* Soft light that follows the pointer over a card */
+.home-xp [data-spot] {
+  position: relative;
+  isolation: isolate;
+}
+.home-xp [data-spot]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--sx, 50%) var(--sy, 50%),
+    rgb(255 255 255 / 0.16),
+    transparent 45%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.home-xp[data-motion="full"] [data-spot][data-hover]::after {
+  opacity: 1;
+}
+.home-xp [data-spot="dark"]::after {
+  background: radial-gradient(
+    380px circle at var(--sx, 50%) var(--sy, 50%),
+    rgb(0 153 158 / 0.12),
+    transparent 45%
+  );
+}
+
+.home-xp[data-motion="full"] [data-magnetic],
+.home-xp[data-motion="full"] [data-reveal="cta"] a,
+.home-xp[data-motion="full"] [data-reveal="cta"] button {
+  transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0);
+  transition:
+    transform 0.45s var(--hx-spring),
+    background-color 0.2s,
+    box-shadow 0.3s;
+}
+/* Shine sweep across primary buttons */
+.home-xp .hx-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.home-xp .hx-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.35) 48%,
+    transparent 66%
+  );
+  translate: -120% 0;
+  pointer-events: none;
+}
+.home-xp[data-motion="full"] .hx-shine:hover::before,
+.home-xp[data-motion="full"] .hx-shine:focus-visible::before {
+  translate: 120% 0;
+  transition: translate 0.75s var(--hx-ease);
+}
+
+/* Reward burst (created by burst.ts on <body>, so not scoped) */
+.hx-burst {
+  position: fixed;
+  z-index: 1300;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.hx-burst i {
+  position: absolute;
+  left: calc(var(--s) / -2);
+  top: calc(var(--s) / -2);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 999px;
+  background: var(--c);
+  animation: hx-burst 0.9s var(--hx-ease, ease-out) forwards;
+}
+@keyframes hx-burst {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(1);
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Section headers: eyebrow tightens in, title rises out of a mask, copy follows
+   -------------------------------------------------------------------------- */
+.home-xp [data-reveal="header"] > * {
+  transition:
+    opacity 0.8s var(--hx-ease),
+    translate 0.9s var(--hx-ease),
+    letter-spacing 1.1s var(--hx-ease),
+    clip-path 1s var(--hx-ease);
+}
+.home-xp [data-reveal="header"] > :nth-child(2) {
+  transition-delay: 0.12s;
+}
+.home-xp [data-reveal="header"] > :nth-child(3) {
+  transition-delay: 0.26s;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="header"]:not([data-inview])
+  > :first-child {
+  opacity: 0;
+  letter-spacing: 0.55em;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="header"]:not([data-inview])
+  > :nth-child(2) {
+  opacity: 0;
+  translate: 0 0.6em;
+  clip-path: inset(0 0 100% 0);
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="header"]:not([data-inview])
+  > :nth-child(3) {
+  opacity: 0;
+  translate: 0 14px;
+}
+
+/* Generic staggered rise for a group of children */
+.home-xp [data-reveal="rise"] > * {
+  transition:
+    opacity 0.7s var(--hx-ease),
+    translate 0.8s var(--hx-ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="rise"]:not([data-inview])
+  > * {
+  opacity: 0;
+  translate: 0 28px;
+}
+.home-xp [data-reveal="rise"] > :nth-child(2) {
+  --i: 1;
+}
+.home-xp [data-reveal="rise"] > :nth-child(3) {
+  --i: 2;
+}
+.home-xp [data-reveal="rise"] > :nth-child(4) {
+  --i: 3;
+}
+.home-xp [data-reveal="rise"] > :nth-child(5) {
+  --i: 4;
+}
+.home-xp [data-reveal="rise"] > :nth-child(6) {
+  --i: 5;
+}
+
+/* A whole block lifting in */
+.home-xp [data-reveal="block"] {
+  transition:
+    opacity 0.9s var(--hx-ease),
+    translate 1s var(--hx-ease);
+}
+.home-xp.is-ready[data-motion="full"] [data-reveal="block"]:not([data-inview]) {
+  opacity: 0;
+  translate: 0 40px;
+}
+
+/* --------------------------------------------------------------------------
+   1. Hero: flight-route sky, cinematic slide entrance, pointer depth
+   -------------------------------------------------------------------------- */
+.home-xp .hx-hero {
+  position: relative;
+  background: #eaf8f6;
+}
+.home-xp .hx-sky-host {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.home-xp .hx-sky {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.home-xp .hx-slide {
+  background: transparent !important;
+}
+/* Copy layer drifts up and fades as the hero scrolls away */
+.home-xp[data-motion="full"] .hx-hero [data-hx="content"] {
+  translate: 0 calc(var(--exit, 0) * -70px);
+  opacity: calc(1 - var(--exit, 0) * 1.3);
+}
+/* Photo: slow Ken Burns while active, pointer parallax, slower scroll */
+/* Pointer parallax moves the photo inside its clipped frame (Ken Burns keeps
+   it scaled >= 1.03), so the frame's edges never show. */
+.home-xp[data-motion="full"] .hx-hero [data-hx="image"] img {
+  translate: calc(var(--mx, 0) * -9px) calc(var(--my, 0) * -7px);
+  transition: translate 0.9s var(--hx-ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-xp .hx-slide [data-hx] {
+    animation-duration: 0.9s;
+    animation-timing-function: var(--hx-ease);
+    animation-fill-mode: both;
+  }
+  .home-xp .slick-active .hx-slide [data-hx="pill"],
+  .home-xp .hx-slide[data-static] [data-hx="pill"] {
+    animation-name: hx-pill;
+    animation-delay: 0.1s;
+  }
+  .home-xp .slick-active .hx-slide [data-hx="title"],
+  .home-xp .hx-slide[data-static] [data-hx="title"] {
+    animation-name: hx-title;
+    animation-duration: 1.1s;
+    animation-delay: 0.22s;
+  }
+  .home-xp .slick-active .hx-slide [data-hx="body"],
+  .home-xp .hx-slide[data-static] [data-hx="body"] {
+    animation-name: hx-up;
+    animation-delay: 0.45s;
+  }
+  .home-xp .slick-active .hx-slide [data-hx="cta"] > *,
+  .home-xp .hx-slide[data-static] [data-hx="cta"] > * {
+    animation: hx-pop 0.8s var(--hx-spring) both;
+  }
+  .home-xp .slick-active .hx-slide [data-hx="cta"] > :nth-child(1),
+  .home-xp .hx-slide[data-static] [data-hx="cta"] > :nth-child(1) {
+    animation-delay: 0.6s;
+  }
+  .home-xp .slick-active .hx-slide [data-hx="cta"] > :nth-child(2),
+  .home-xp .hx-slide[data-static] [data-hx="cta"] > :nth-child(2) {
+    animation-delay: 0.72s;
+  }
+  .home-xp .slick-active .hx-slide [data-hx="image"] img,
+  .home-xp .hx-slide[data-static] [data-hx="image"] img {
+    animation: hx-kenburns 7s var(--hx-ease) both;
+  }
+  .home-xp .slick-active .hx-slide [data-hx="image"],
+  .home-xp .hx-slide[data-static] [data-hx="image"] {
+    animation: hx-curtain 1.2s var(--hx-ease) both;
+  }
+  /* Outgoing slide's copy steps aside quickly instead of ghosting */
+  .home-xp .slick-slide:not(.slick-active) .hx-slide [data-hx="content"] {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+}
+@keyframes hx-pill {
+  from {
+    opacity: 0;
+    translate: -18px 0;
+    scale: 0.92;
+  }
+}
+@keyframes hx-title {
+  from {
+    opacity: 0;
+    translate: 0 0.5em;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(0 0 -10% 0);
+  }
+}
+@keyframes hx-up {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+@keyframes hx-pop {
+  from {
+    opacity: 0;
+    scale: 0.85;
+    translate: 0 12px;
+  }
+}
+@keyframes hx-kenburns {
+  from {
+    scale: 1.14;
+  }
+  to {
+    scale: 1.03;
+  }
+}
+@keyframes hx-curtain {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (max-width: 767px) {
+  @keyframes hx-curtain {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+}
+
+/* Easter-egg hint: "click the sky" and the frequent-flyer stamp */
+.home-xp .hx-sky-hint {
+  position: absolute;
+  left: max(1rem, calc((100% - 80rem) / 2 + 1.5rem));
+  bottom: calc(var(--hx-counter-h, 0px) + 2.6rem);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem 0.35rem 0.5rem;
+  border: 1px solid rgb(0 153 158 / 0.25);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.75);
+  backdrop-filter: blur(6px);
+  color: #07585c;
+  font-size: 0.78rem;
+  font-weight: 600;
+  pointer-events: none;
+  animation: hx-up 0.8s 2.2s var(--hx-ease) both;
+}
+.home-xp .hx-sky-hint svg {
+  color: var(--hx-teal);
+}
+.home-xp .hx-sky-hint[data-unlocked] {
+  border-color: #ffd166;
+  background: #fffaf0;
+  color: var(--hx-navy);
+  animation: hx-stamp 0.7s var(--hx-spring) both;
+}
+.home-xp .hx-sky-hint[data-unlocked] svg {
+  color: #e0a100;
+}
+@keyframes hx-stamp {
+  0% {
+    scale: 1.6;
+    rotate: -8deg;
+    opacity: 0;
+  }
+  60% {
+    scale: 0.94;
+    rotate: 2deg;
+    opacity: 1;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@media (max-width: 767px) {
+  .home-xp .hx-sky-hint {
+    top: 1rem;
+    bottom: auto;
+    left: 1rem;
+  }
+}
+
+/* Counter strip: cells rise in, a light sweep passes, stars fill */
+@media (prefers-reduced-motion: no-preference) {
+  .home-xp .hx-counter dl > div {
+    animation: hx-up 0.8s var(--hx-ease) both;
+  }
+  .home-xp .hx-counter dl > div:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .home-xp .hx-counter dl > div:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .home-xp .hx-counter dl > div:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .home-xp .hx-counter {
+    position: relative;
+    overflow: hidden;
+  }
+  .home-xp .hx-counter::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 35%,
+      rgb(255 255 255 / 0.18) 50%,
+      transparent 65%
+    );
+    translate: -100% 0;
+    animation: hx-sweep 1.6s 1s var(--hx-ease) both;
+    pointer-events: none;
+  }
+  .home-xp .hx-counter [data-stars-fill] {
+    animation: hx-stars 1.4s 0.5s var(--hx-ease) both;
+  }
+}
+.home-xp .hx-counter dl > div {
+  transition:
+    background-color 0.3s,
+    translate 0.35s var(--hx-ease);
+}
+.home-xp .hx-counter dl > div:hover {
+  background-color: rgb(255 255 255 / 0.07);
+}
+@keyframes hx-sweep {
+  to {
+    translate: 100% 0;
+  }
+}
+@keyframes hx-stars {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Testimonials: cards are dealt in like a hand of cards
+   -------------------------------------------------------------------------- */
+.home-xp .hx-quotes {
+  position: relative;
+  overflow: hidden;
+}
+.home-xp .hx-quotes::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.15em;
+  left: 50%;
+  translate: -50% calc((var(--p, 0.5) - 0.5) * 120px);
+  font-size: clamp(14rem, 30vw, 26rem);
+  font-weight: 900;
+  line-height: 1;
+  color: rgb(0 153 158 / 0.05);
+  pointer-events: none;
+}
+.home-xp [data-reveal="deal"] .testimonial-scroll-scroller > * {
+  transition:
+    opacity 0.7s var(--hx-ease),
+    translate 0.9s var(--hx-ease),
+    rotate 0.9s var(--hx-ease);
+}
+.home-xp [data-reveal="deal"] .testimonial-scroll-scroller > :nth-child(2) {
+  transition-delay: 0.1s;
+}
+.home-xp [data-reveal="deal"] .testimonial-scroll-scroller > :nth-child(3) {
+  transition-delay: 0.2s;
+}
+.home-xp [data-reveal="deal"] .testimonial-scroll-scroller > :nth-child(n + 4) {
+  transition-delay: 0.3s;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="deal"]:not([data-inview])
+  .testimonial-scroll-scroller
+  > * {
+  opacity: 0;
+  translate: 0 70px;
+  rotate: -4deg;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="deal"]:not([data-inview])
+  .testimonial-scroll-scroller
+  > :nth-child(2) {
+  rotate: 0deg;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="deal"]:not([data-inview])
+  .testimonial-scroll-scroller
+  > :nth-child(3) {
+  rotate: 4deg;
+}
+.home-xp .testimonial-scroll-scroller > * > * {
+  transition:
+    translate 0.35s var(--hx-ease),
+    box-shadow 0.35s;
+}
+.home-xp[data-motion="full"] .testimonial-scroll-scroller > *:hover > * {
+  translate: 0 -6px;
+  box-shadow: 0 22px 44px -26px rgb(15 39 68 / 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   3. Services: paths branch to each card, cards unfold
+   -------------------------------------------------------------------------- */
+.home-xp .hx-paths {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.home-xp .hx-paths path {
+  fill: none;
+  stroke: var(--hx-teal);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.2s var(--hx-ease);
+}
+.home-xp .hx-paths path:nth-of-type(2) {
+  transition-delay: 0.1s;
+}
+.home-xp .hx-paths path:nth-of-type(3) {
+  transition-delay: 0.2s;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="paths"]:not([data-inview])
+  path {
+  stroke-dashoffset: 1;
+}
+.home-xp [data-reveal="unfold"] > * {
+  transition:
+    opacity 0.6s var(--hx-ease),
+    translate 1s var(--hx-ease);
+}
+.home-xp [data-reveal="unfold"] > * > :first-child {
+  transition: clip-path 1.1s var(--hx-ease);
+}
+.home-xp [data-reveal="unfold"] > :nth-child(2),
+.home-xp [data-reveal="unfold"] > :nth-child(2) > :first-child {
+  transition-delay: 0.14s;
+}
+.home-xp [data-reveal="unfold"] > :nth-child(3),
+.home-xp [data-reveal="unfold"] > :nth-child(3) > :first-child {
+  transition-delay: 0.28s;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="unfold"]:not([data-inview])
+  > * {
+  opacity: 0;
+  translate: 0 60px;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="unfold"]:not([data-inview])
+  > *
+  > :first-child {
+  clip-path: inset(0 0 100% 0);
+}
+.home-xp .hx-service img {
+  transition: scale 0.9s var(--hx-ease);
+}
+.home-xp[data-motion="full"] .hx-service:hover img {
+  scale: 1.08;
+}
+.home-xp .hx-service a span {
+  display: inline-block;
+  transition: translate 0.3s var(--hx-spring);
+}
+.home-xp .hx-service:hover a span {
+  translate: 4px 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Destinations: the section opens like a window; departure-board flaps
+   -------------------------------------------------------------------------- */
+.home-xp .hx-window {
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 768px) {
+  .home-xp.is-ready[data-motion="full"]:not([data-lite]) .hx-window {
+    clip-path: inset(
+      calc((1 - var(--enter, 1)) * 5%) calc((1 - var(--enter, 1)) * 4%) 0 round
+        calc((1 - var(--enter, 1)) * 48px)
+    );
+  }
+}
+.home-xp .hx-routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * -60px);
+}
+.home-xp .hx-routes path {
+  fill: none;
+  stroke: rgb(140 227 217 / 0.16);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 8;
+}
+.home-xp .hx-routes .hx-route-plane {
+  fill: rgb(140 227 217 / 0.55);
+}
+.home-xp [data-reveal="flap"] [data-dest-index] {
+  perspective: 900px;
+}
+.home-xp [data-reveal="flap"] [data-dest-index] > article {
+  transform-origin: 50% 0;
+  transition:
+    opacity 0.6s var(--hx-ease),
+    rotate 1s var(--hx-spring),
+    border-color 0.3s,
+    box-shadow 0.3s;
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="flap"]:not([data-inview])
+  [data-dest-index]
+  > article {
+  opacity: 0;
+  rotate: x -80deg;
+}
+.home-xp [data-dest-index] img {
+  transition: scale 0.9s var(--hx-ease);
+}
+.home-xp[data-motion="full"] [data-dest-index]:hover img {
+  scale: 1.07;
+}
+.home-xp [data-flap] {
+  display: inline-block;
+  min-width: 2.2ch;
+  padding: 0.15em 0.35em;
+  border-radius: 0.3em;
+  background: rgb(0 0 0 / 0.35);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2em;
+}
+
+/* --------------------------------------------------------------------------
+   5. Consultation banners on the homepage
+   -------------------------------------------------------------------------- */
+.home-xp [data-reveal="cta"] section > div > div:first-child > * {
+  transition:
+    opacity 0.7s var(--hx-ease),
+    translate 0.8s var(--hx-ease);
+}
+.home-xp [data-reveal="cta"] section > div > div:first-child > :nth-child(2) {
+  transition-delay: 0.1s;
+}
+.home-xp [data-reveal="cta"] section > div > div:first-child > :nth-child(3) {
+  transition-delay: 0.2s;
+}
+.home-xp [data-reveal="cta"] section > div > div:last-child {
+  transition: clip-path 1.3s var(--hx-ease);
+}
+.home-xp [data-reveal="cta"] section > div > div:last-child img {
+  transition: scale 1.6s var(--hx-ease);
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="cta"]:not([data-inview])
+  section
+  > div
+  > div:first-child
+  > * {
+  opacity: 0;
+  translate: -30px 0;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="cta"]:not([data-inview])
+  section
+  > div
+  > div:last-child {
+  clip-path: circle(0% at 100% 100%);
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="cta"]:not([data-inview])
+  section
+  > div
+  > div:last-child
+  img {
+  scale: 1.2;
+}
+.home-xp [data-reveal="cta"] section > div > div:last-child {
+  clip-path: circle(150% at 100% 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-xp [data-reveal="cta"][data-inview] section button::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    border: 2px solid var(--hx-teal);
+    opacity: 0;
+    animation: hx-ring 2.4s 1.2s ease-out infinite;
+    pointer-events: none;
+  }
+  .home-xp [data-reveal="cta"] section button {
+    position: relative;
+  }
+}
+@keyframes hx-ring {
+  0% {
+    opacity: 0.6;
+    scale: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 1.18;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. MBBS: heartbeat line drawn by scroll, drifting watermark, framed parallax
+   -------------------------------------------------------------------------- */
+.home-xp .hx-ecg {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 34px;
+  pointer-events: none;
+}
+.home-xp .hx-ecg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home-xp .hx-ecg .hx-ecg-line {
+  stroke: rgb(0 194 168 / 0.35);
+  stroke-width: 1.5;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - min(1, var(--p, 1) * 2.2));
+}
+.home-xp .hx-ecg .hx-ecg-pulse {
+  stroke: #5eead4;
+  stroke-width: 2.5;
+  stroke-dasharray: 0.04 0.96;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-xp .hx-ecg .hx-ecg-pulse {
+    opacity: 1;
+    animation: hx-ecg 3.2s linear infinite;
+  }
+}
+@keyframes hx-ecg {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.home-xp .hx-watermark {
+  transform: translateX(calc((0.5 - var(--p, 0.5)) * 30%));
+}
+.home-xp [data-reveal="slide-left"] > * {
+  transition:
+    opacity 0.6s var(--hx-ease),
+    translate 0.8s var(--hx-ease);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+.home-xp [data-reveal="slide-left"] > :nth-child(2) {
+  --i: 1;
+}
+.home-xp [data-reveal="slide-left"] > :nth-child(3) {
+  --i: 2;
+}
+.home-xp [data-reveal="slide-left"] > :nth-child(4) {
+  --i: 3;
+}
+.home-xp [data-reveal="slide-left"] > :nth-child(5) {
+  --i: 4;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="slide-left"]:not([data-inview])
+  > * {
+  opacity: 0;
+  translate: -48px 0;
+}
+.home-xp [data-reveal="slide-left"] img {
+  transition: scale 0.6s var(--hx-spring);
+  transition-delay: calc(var(--i, 0) * 110ms + 0.35s);
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="slide-left"]:not([data-inview])
+  img {
+  scale: 0;
+}
+.home-xp [data-reveal="slide-left"] > * > div {
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    translate 0.35s var(--hx-ease);
+}
+.home-xp [data-reveal="slide-left"] > * > div:hover {
+  border-color: rgb(0 194 168 / 0.45);
+  background-color: rgb(255 255 255 / 0.09);
+  translate: 6px 0;
+}
+
+/* Photo frames: a mask wipes the image in, then it drifts with scroll */
+.home-xp [data-reveal="frame"] {
+  transition: clip-path 1.3s var(--hx-ease);
+  clip-path: inset(0 0 0 0 round 1rem);
+}
+.home-xp.is-ready[data-motion="full"] [data-reveal="frame"]:not([data-inview]) {
+  clip-path: inset(100% 0 0 0 round 1rem);
+}
+.home-xp [data-reveal="frame"][data-from="left"] {
+  clip-path: inset(0 0 0 0 round 1rem);
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="frame"][data-from="left"]:not([data-inview]) {
+  clip-path: inset(0 100% 0 0 round 1rem);
+}
+.home-xp[data-motion="full"] .hx-parallax {
+  scale: 1.14;
+  translate: 0 calc((var(--p, 0.5) - 0.5) * -9%);
+}
+
+/* --------------------------------------------------------------------------
+   7. Study in India: cards arrive from the right like a carousel being dealt
+   -------------------------------------------------------------------------- */
+.home-xp [data-reveal="deal-x"] #study-india-slider > div > div {
+  transition:
+    opacity 0.6s var(--hx-ease),
+    translate 0.9s var(--hx-ease);
+}
+.home-xp [data-reveal="deal-x"] #study-india-slider > div > div:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.home-xp [data-reveal="deal-x"] #study-india-slider > div > div:nth-child(3) {
+  transition-delay: 0.2s;
+}
+.home-xp [data-reveal="deal-x"] #study-india-slider > div > div:nth-child(4) {
+  transition-delay: 0.3s;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="deal-x"]:not([data-inview])
+  #study-india-slider
+  > div
+  > div {
+  opacity: 0;
+  translate: 90px 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. Test prep: selected exam levels up, stat card rewards the choice
+   -------------------------------------------------------------------------- */
+.home-xp [role="tab"][aria-selected="true"].hx-tab {
+  animation: hx-select 0.45s var(--hx-spring);
+  box-shadow: 0 10px 24px -14px rgb(0 166 153 / 0.65);
+}
+.home-xp .hx-tab {
+  transition:
+    translate 0.25s var(--hx-ease),
+    box-shadow 0.25s,
+    border-color 0.2s;
+}
+.home-xp .hx-tab:hover {
+  translate: 0 -2px;
+}
+@keyframes hx-select {
+  40% {
+    scale: 1.08;
+  }
+}
+.home-xp .hx-stat[data-levelup] {
+  animation: hx-levelup 0.6s var(--hx-spring);
+}
+@keyframes hx-levelup {
+  0% {
+    scale: 0.9;
+    rotate: -2deg;
+  }
+  60% {
+    scale: 1.05;
+  }
+}
+.home-xp [data-reveal="icons"] li {
+  transition:
+    opacity 0.6s var(--hx-ease),
+    translate 0.7s var(--hx-ease);
+  transition-delay: calc(var(--i, 0) * 100ms);
+}
+.home-xp [data-reveal="icons"] li > span:first-child {
+  transition:
+    scale 0.6s var(--hx-spring),
+    rotate 0.6s var(--hx-spring);
+  transition-delay: calc(var(--i, 0) * 100ms + 0.25s);
+}
+.home-xp [data-reveal="icons"] li:nth-child(2) {
+  --i: 1;
+}
+.home-xp [data-reveal="icons"] li:nth-child(3) {
+  --i: 2;
+}
+.home-xp [data-reveal="icons"] li:nth-child(4) {
+  --i: 3;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="icons"]:not([data-inview])
+  li {
+  opacity: 0;
+  translate: 0 20px;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="icons"]:not([data-inview])
+  li
+  > span:first-child {
+  scale: 0;
+  rotate: -30deg;
+}
+.home-xp[data-motion="full"] [data-reveal="icons"] li:hover > span:first-child {
+  rotate: -8deg;
+  scale: 1.08;
+  transition-delay: 0s;
+}
+
+/* --------------------------------------------------------------------------
+   9. Why Taksheela: every promise "charges up" in sequence
+   -------------------------------------------------------------------------- */
+.home-xp .hx-charge {
+  position: relative;
+  border-left-color: rgb(0 168 143 / 0.18) !important;
+  transition:
+    opacity 0.6s var(--hx-ease),
+    translate 0.7s var(--hx-ease),
+    box-shadow 0.3s;
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+.home-xp .hx-charge::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -3px;
+  width: 3px;
+  border-radius: 3px;
+  background: #00a88f;
+  transform-origin: 50% 0;
+  transition: scale 0.7s var(--hx-ease);
+  transition-delay: calc(var(--i, 0) * 120ms + 0.3s);
+}
+@media (min-width: 1536px) {
+  .home-xp .hx-charge::before {
+    left: -4px;
+    width: 4px;
+  }
+}
+.home-xp [data-reveal="charge"] > :nth-child(2) {
+  --i: 1;
+}
+.home-xp [data-reveal="charge"] > :nth-child(3) {
+  --i: 2;
+}
+.home-xp [data-reveal="charge"] > :nth-child(4) {
+  --i: 3;
+}
+.home-xp [data-reveal="charge"] > :nth-child(5) {
+  --i: 4;
+}
+.home-xp [data-reveal="charge"] > :nth-child(6) {
+  --i: 5;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="charge"]:not([data-inview])
+  .hx-charge {
+  opacity: 0;
+  translate: 24px 0;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="charge"]:not([data-inview])
+  .hx-charge::before {
+  scale: 1 0;
+}
+.home-xp .hx-charge svg {
+  transition: scale 0.4s var(--hx-spring);
+}
+.home-xp[data-motion="full"] .hx-charge:hover svg {
+  scale: 1.25;
+}
+.home-xp .hx-badge {
+  transition:
+    scale 0.7s var(--hx-spring) 0.6s,
+    opacity 0.4s 0.6s;
+}
+.home-xp.is-ready[data-motion="full"]
+  [data-reveal="frame"]:not([data-inview])
+  + .hx-badge {
+  scale: 0.4;
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Journey rail (desktop) and progress line (tablet / mobile)
+   -------------------------------------------------------------------------- */
+.hx-rail {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .hx-rail {
+    position: fixed;
+    top: calc(50% + 3.5rem);
+    left: max(1rem, calc((100vw - 80rem) / 2 - 3.25rem));
+    z-index: 70;
+    display: block;
+    height: min(52vh, 440px);
+    translate: -12px -50%;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.5s var(--hx-ease, ease),
+      translate 0.6s var(--hx-ease, ease);
+  }
+  .hx-rail[data-shown] {
+    translate: 0 -50%;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+.hx-rail-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #b9dcd6 0 4px,
+    transparent 4px 9px
+  );
+}
+.hx-rail-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #00999e;
+  transform-origin: 50% 0;
+  scale: 1 var(--progress, 0);
+}
+.hx-rail-stops {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hx-rail-stops li {
+  position: absolute;
+  top: calc(var(--at) * 100%);
+  left: 50%;
+  translate: -50% -50%;
+}
+.hx-rail-stops a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  outline: none;
+}
+.hx-rail-stops a::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border: 2px solid #9ccfc7;
+  border-radius: 999px;
+  background: #fff;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    scale 0.3s var(--hx-spring, ease);
+}
+.hx-rail-stops a[data-reached]::before {
+  border-color: #00999e;
+  background: #00999e;
+}
+.hx-rail-stops a[data-current]::before {
+  scale: 1.45;
+  box-shadow: 0 0 0 4px rgb(0 153 158 / 0.18);
+}
+.hx-rail-stops a:hover::before,
+.hx-rail-stops a:focus-visible::before {
+  scale: 1.5;
+  border-color: #00999e;
+}
+.hx-rail-stops a:focus-visible {
+  box-shadow: 0 0 0 2px #00999e;
+}
+.hx-rail-stops a[data-stamp]::before {
+  animation: hx-dot-stamp 0.8s var(--hx-spring, ease);
+}
+@keyframes hx-dot-stamp {
+  0% {
+    scale: 2.4;
+    background: #ffd166;
+    border-color: #ffd166;
+  }
+  100% {
+    scale: 1;
+  }
+}
+.hx-rail-tip {
+  position: absolute;
+  left: calc(100% + 0.6rem);
+  top: 50%;
+  translate: -6px -50%;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.5rem;
+  background: #102941;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    translate 0.25s;
+}
+.hx-rail-stops a:hover .hx-rail-tip,
+.hx-rail-stops a:focus-visible .hx-rail-tip {
+  translate: 0 -50%;
+  opacity: 1;
+}
+.hx-rail-plane {
+  position: absolute;
+  top: calc(var(--progress, 0) * 100%);
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  translate: -50% -50%;
+  border-radius: 999px;
+  background: #fff;
+  color: #00999e;
+  box-shadow:
+    0 6px 16px -6px rgb(15 39 68 / 0.35),
+    0 0 0 1px rgb(0 153 158 / 0.25);
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+.hx-rail-plane svg {
+  rotate: 180deg;
+  transition: rotate 0.6s var(--hx-spring, ease);
+}
+.hx-rail[data-landed] .hx-rail-plane {
+  background: #00999e;
+  color: #fff;
+}
+.hx-rail[data-landed] .hx-rail-plane svg {
+  rotate: 0deg;
+}
+.hx-rail-label {
+  position: absolute;
+  left: calc(100% + 0.55rem);
+  top: 50%;
+  translate: 0 -50%;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: #dff5f1;
+  color: #07585c;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.hx-rail[data-landed] .hx-rail-label {
+  background: #fff7e0;
+  color: #102941;
+  box-shadow: 0 0 0 1px #ffd166;
+}
+.hx-rail-label {
+  opacity: 0;
+  translate: -6px -50%;
+  transition:
+    opacity 0.3s,
+    translate 0.4s var(--hx-ease, ease);
+}
+.hx-rail[data-announce] .hx-rail-label {
+  opacity: 1;
+  translate: 0 -50%;
+}
+.hx-rail:has(a:hover, a:focus-visible) .hx-rail-label {
+  opacity: 0;
+}
+
+.hx-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 1099;
+  height: 3px;
+  background: rgb(0 153 158 / 0.12);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.hx-progress[data-shown] {
+  opacity: 1;
+}
+.hx-progress span {
+  position: absolute;
+  inset: 0;
+  background: #00999e;
+  transform-origin: 0 50%;
+  scale: var(--progress, 0) 1;
+}
+@media (min-width: 1280px) {
+  .hx-progress {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Lite devices and reduced motion
+   -------------------------------------------------------------------------- */
+.home-xp[data-lite] .hx-routes,
+.home-xp[data-lite] .hx-quotes::before {
+  translate: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-xp *,
+  .home-xp *::before,
+  .home-xp *::after,
+  .hx-rail *,
+  .hx-progress * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .home-xp .hx-watermark {
+    transform: none !important;
+  }
+  .home-xp .hx-parallax,
+  .home-xp .hx-routes,
+  .home-xp .hx-quotes::before {
+    translate: none !important;
+    scale: none !important;
+  }
+}
+
+/* ==========================================================================
+   Cinema stage (CinemaStage.tsx): the homepage plays like a film.
+   The stage sticks under the header and fills the screen; scenes are laid
+   on it and cut from one to the next. Without JS, or with reduced motion,
+   none of this applies and the page is the normal flow.
+   ========================================================================== */
+.home-xp .hx-porthole {
+  display: none;
+}
+@media screen {
+  .home-xp[data-cinema] .hx-track {
+    position: relative;
+  }
+  .home-xp[data-cinema] .hx-stage {
+    position: sticky;
+    top: var(--hx-header, 0px);
+    height: calc(100svh - var(--hx-header, 0px));
+    overflow: clip;
+    isolation: isolate;
+    background: radial-gradient(
+      120% 80% at 50% 0%,
+      #12324f 0%,
+      #0b1f33 55%,
+      #081726 100%
+    );
+  }
+  /* Deep-space backdrop: faint brand-teal stars drifting with the film */
+  .home-xp[data-cinema] .hx-stage::before {
+    content: "";
+    position: absolute;
+    inset: -60% 0;
+    background-image:
+      radial-gradient(
+        circle at 20% 30%,
+        rgb(140 227 217 / 0.55) 0 1px,
+        transparent 1.6px
+      ),
+      radial-gradient(
+        circle at 70% 60%,
+        rgb(140 227 217 / 0.35) 0 1px,
+        transparent 1.6px
+      ),
+      radial-gradient(
+        circle at 40% 80%,
+        rgb(0 168 143 / 0.45) 0 1.2px,
+        transparent 1.8px
+      );
+    background-size:
+      160px 160px,
+      230px 230px,
+      310px 310px;
+    transform: translate3d(0, calc(var(--t, 0) * -40%), 0);
+    pointer-events: none;
+  }
+  .home-xp[data-cinema] .hx-stage > [data-scene] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    /* Parked off stage (still focusable; the stage clips it out of view) */
+    transform: translate3d(0, 110vh, 0);
+    backface-visibility: hidden;
+  }
+  .home-xp[data-cinema] .hx-stage > [data-scene][data-live] {
+    will-change: transform;
+  }
+  /* Short scenes float as a card in the dark */
+  .home-xp[data-cinema] .hx-stage > [data-scene][data-mode="card"] {
+    left: clamp(0.75rem, 3vw, 2.5rem);
+    right: clamp(0.75rem, 3vw, 2.5rem);
+    overflow: clip;
+    border-radius: 28px;
+    box-shadow:
+      0 40px 120px -30px rgb(0 0 0 / 0.65),
+      0 0 0 1px rgb(140 227 217 / 0.14);
+  }
+  /* Dims a scene as the camera leaves it */
+  .home-xp[data-cinema] .hx-stage > [data-scene]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    background: #0b1f33;
+    opacity: var(--shade, 0);
+    pointer-events: none;
+  }
+  /* The aircraft window the camera flies through */
+  .home-xp[data-cinema] .hx-porthole {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 90;
+    display: none;
+    box-sizing: border-box;
+    border: calc((1 - var(--bz, 0)) * 16px) solid #e9eff3;
+    box-shadow:
+      0 0 0 calc((1 - var(--bz, 0)) * 30px) rgb(233 239 243 / 0.3),
+      0 30px 80px -10px rgb(0 0 0 / 0.5),
+      inset 0 0 50px rgb(11 31 51 / 0.45);
+    opacity: calc(1 - max(0, var(--bz, 0) - 0.7) / 0.3);
+    pointer-events: none;
+  }
+  /* The destinations row is steered by the film, not by snapping */
+  .home-xp[data-cinema] [data-pan-x] {
+    scroll-snap-type: none;
+    scroll-behavior: auto;
+  }
+  /* "Scroll to take off" cue on the opening shot */
+  .home-xp .hx-scroll-cue {
+    display: none;
+  }
+  .home-xp[data-cinema] .hx-scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: calc(var(--hx-counter-h, 0px) + 1.1rem);
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    translate: -50% 0;
+    padding: 0.4rem 0.9rem 0.4rem 0.45rem;
+    border-radius: 999px;
+    background: rgb(15 39 68 / 0.82);
+    color: #e6fbf8;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: calc(1 - var(--exit, 0) * 4);
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+  }
+  .home-xp[data-cinema] .hx-scroll-cue i {
+    position: relative;
+    display: block;
+    width: 18px;
+    height: 26px;
+    border: 2px solid #8ce3d9;
+    border-radius: 10px;
+  }
+  .home-xp[data-cinema] .hx-scroll-cue i::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 3px;
+    height: 6px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: #8ce3d9;
+    animation: hx-cue 1.6s var(--hx-ease) infinite;
+  }
+}
+@keyframes hx-cue {
+  0% {
+    opacity: 0;
+    translate: 0 -2px;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 9px;
+  }
+}

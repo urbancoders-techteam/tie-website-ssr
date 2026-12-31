@@ -1,10 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import ContainerWrapper from "../ContainerWrapper";
 import HomeSectionHeader from "./HomeSectionHeader";
 import EventActions from "./EventActions";
-import { ProgramCard, type ProgramCardData } from "@/components/custom-component";
+import {
+  ProgramCard,
+  type ProgramCardData,
+} from "@/components/custom-component";
 import { studyInIndiaHome } from "@/constants/home";
 
 /** Pixel gap between cards (`gap-3`). */
@@ -30,7 +39,14 @@ const arrowBtnClass =
   "inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-xl font-bold leading-none text-[#00a88f] shadow-md transition-colors hover:border-[#00a88f]/40 hover:bg-[#00a88f]/8 disabled:pointer-events-none disabled:opacity-40 md:h-11 md:w-11";
 
 export default function StudyInIndiaHome() {
-  const { eyebrow, titleBefore, titleHighlight, titleAfter, description, programs } = studyInIndiaHome;
+  const {
+    eyebrow,
+    titleBefore,
+    titleHighlight,
+    titleAfter,
+    description,
+    programs,
+  } = studyInIndiaHome;
   const cards = programs as ProgramCardData[];
   const n = cards.length;
 
@@ -62,7 +78,7 @@ export default function StudyInIndiaHome() {
       const effectiveVc = Math.min(vc, Math.max(1, n));
       const cw = Math.max(
         200,
-        Math.floor((vw - (effectiveVc - 1) * GAP_PX) / effectiveVc)
+        Math.floor((vw - (effectiveVc - 1) * GAP_PX) / effectiveVc),
       );
       setCardWidth(cw);
     };
@@ -172,7 +188,8 @@ export default function StudyInIndiaHome() {
             onFocusCapture={() => setFocusPaused(true)}
             onBlurCapture={(e) => {
               const next = e.relatedTarget;
-              if (next instanceof Node && e.currentTarget.contains(next)) return;
+              if (next instanceof Node && e.currentTarget.contains(next))
+                return;
               setFocusPaused(false);
             }}
             onTouchStart={(e) => {
@@ -210,10 +227,13 @@ export default function StudyInIndiaHome() {
               {cards.map((program, index) => (
                 <div
                   key={program.id}
+                  data-tilt="5"
                   className="min-w-0 shrink-0"
                   style={{ width: cardWidth }}
                   aria-hidden={
-                    index < activeIndex || index >= activeIndex + visibleCount ? true : undefined
+                    index < activeIndex || index >= activeIndex + visibleCount
+                      ? true
+                      : undefined
                   }
                 >
                   <ProgramCard
@@ -244,7 +264,9 @@ export default function StudyInIndiaHome() {
               >
                 <span
                   className={`block h-2 rounded-full transition-[width,background-color] duration-300 ease-out ${
-                    page === activeIndex ? "w-8 bg-[#00a88f]" : "w-2 bg-slate-300 hover:bg-slate-400"
+                    page === activeIndex
+                      ? "w-8 bg-[#00a88f]"
+                      : "w-2 bg-slate-300 hover:bg-slate-400"
                   }`}
                   aria-hidden
                 />

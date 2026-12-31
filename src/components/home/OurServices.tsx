@@ -2,10 +2,7 @@
 
 import type { CSSProperties } from "react";
 import ContainerWrapper from "../ContainerWrapper";
-import {
-  ourserviceshomedata,
-  ourServicesCornerImages,
-} from "@/constants/home";
+import { ourserviceshomedata, ourServicesCornerImages } from "@/constants/home";
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import HomeSectionHeader from "./HomeSectionHeader";
@@ -19,6 +16,13 @@ const TEAL = "#00a88f";
 const plusPatternStyle: CSSProperties = {
   backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5z' fill='%23ffffff' fill-opacity='0.07'/%3E%3C/svg%3E")`,
 };
+
+/** From the heading down to the centre of each of the three cards. */
+const SERVICE_PATHS = [
+  "M600 0 C600 26 200 22 200 48",
+  "M600 0 L600 48",
+  "M600 0 C600 26 1000 22 1000 48",
+];
 
 const mobileSliderSettings: Settings = {
   dots: true,
@@ -85,16 +89,17 @@ function ServiceContent({
           <p className={descriptionClass}>{description}</p>
         ) : (
           <Tooltip title={description} arrow placement="top" describeChild>
-            <p tabIndex={0} className={`${descriptionClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}>{description}</p>
+            <p
+              tabIndex={0}
+              className={`${descriptionClass} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white`}
+            >
+              {description}
+            </p>
           </Tooltip>
         )}
       </div>
       <div className={mobile ? "shrink-0 pt-1" : "shrink-0"}>
-        <Link
-          href={href}
-          className={buttonClass}
-          style={{ color: TEAL }}
-        >
+        <Link href={href} className={buttonClass} style={{ color: TEAL }}>
           View Details
           <span
             className="ml-0.5 translate-x-0 transition-transform duration-200 group-hover:translate-x-0.5"
@@ -122,8 +127,12 @@ function MobileServiceCard({
   href: string;
 }) {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_28px_-10px_rgba(15,39,68,0.14)] sm:rounded-none sm:shadow-none">
-      <div className="relative aspect-[16/8] w-full bg-[#e8eef0] sm:aspect-[16/7]">
+    <div
+      data-tilt="5"
+      data-spot
+      className="hx-service flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-[0_4px_28px_-10px_rgba(15,39,68,0.14)] sm:rounded-none sm:shadow-none"
+    >
+      <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#e8eef0] sm:aspect-[16/7]">
         <Image
           fill
           loading="lazy"
@@ -141,7 +150,12 @@ function MobileServiceCard({
           className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-white/[0.06] via-transparent to-transparent"
           aria-hidden
         />
-        <ServiceContent title={title} description={description} href={href} mobile />
+        <ServiceContent
+          title={title}
+          description={description}
+          href={href}
+          mobile
+        />
       </div>
     </div>
   );
@@ -162,11 +176,22 @@ export default function OurServices() {
     <section className="bg-[#f0f9f8]">
       <ContainerWrapper className="py-8 md:py-10">
         <HomeSectionHeader
-          headerClassName="mx-auto mb-8 max-w-4xl text-center sm:mb-9 md:mb-10 lg:mb-10 xl:mb-11"
+          headerClassName="mx-auto mb-8 max-w-4xl text-center sm:mb-0"
           eyebrow="OUR SERVICES"
           title="One Platform. Every Path to Global Education."
           subtitle={
-            <><a href="/study-abroad" className="underline hover:text-[#00999E] transition-colors">Study Abroad</a>, MBBS, Immersion or Test Prep: Taksheela Institute of Education is among India&apos;s most trusted overseas education consultants in India, your single partner for international education from India.</>
+            <>
+              <a
+                href="/study-abroad"
+                className="underline hover:text-[#00999E] transition-colors"
+              >
+                Study Abroad
+              </a>
+              , MBBS, Immersion or Test Prep: Taksheela Institute of Education
+              is among India&apos;s most trusted overseas education consultants
+              in India, your single partner for international education from
+              India.
+            </>
           }
           eyebrowClassName="mb-3 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[#00a88f] sm:mb-3.5 sm:text-[0.7rem] md:tracking-[0.32em]"
           titleClassName="text-balance text-2xl font-bold leading-[1.15] tracking-tight text-[#0f2744] sm:text-3xl md:text-[2rem] md:leading-[1.2] lg:text-[1.85rem] xl:text-[2.125rem] 2xl:text-[2.5rem]"
@@ -190,8 +215,33 @@ export default function OurServices() {
           </Slider>
         </div>
 
+        {/* Tablet and desktop: one platform branching into every path */}
+        <div
+          aria-hidden
+          data-reveal="paths"
+          className="hidden h-10 sm:block md:h-12"
+        >
+          <svg
+            className="hx-paths"
+            viewBox="0 0 1200 48"
+            preserveAspectRatio="none"
+          >
+            {SERVICE_PATHS.map((d) => (
+              <path
+                key={d}
+                d={d}
+                pathLength={1}
+                vectorEffect="non-scaling-stroke"
+              />
+            ))}
+          </svg>
+        </div>
+
         {/* Tablet and desktop service cards */}
-        <div className="hidden overflow-hidden rounded-2xl bg-white shadow-[0_4px_28px_-10px_rgba(15,39,68,0.14)] sm:grid sm:grid-cols-3 sm:gap-[10px]">
+        <div
+          data-reveal="unfold"
+          className="hidden overflow-hidden rounded-2xl bg-white shadow-[0_4px_28px_-10px_rgba(15,39,68,0.14)] sm:grid sm:grid-cols-3 sm:gap-[10px]"
+        >
           {cards.map(({ service, image }) => (
             <MobileServiceCard
               key={service.path}

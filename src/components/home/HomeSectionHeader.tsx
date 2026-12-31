@@ -26,7 +26,7 @@ export default function HomeSectionHeader({
   eyebrowStyle,
 }: HomeSectionHeaderProps) {
   return (
-    <header className={headerClassName}>
+    <header className={headerClassName} data-reveal="header">
       <p className={eyebrowClassName} style={eyebrowStyle}>
         <span className={markerClassName} aria-hidden>
           {marker}

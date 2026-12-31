@@ -27,7 +27,8 @@ type ApiBannerRow = {
   bannerImg?: string;
 };
 
-const SLIDE_HEIGHT = "min-h-[620px] sm:min-h-[660px] md:min-h-[var(--home-banner-height,calc(100dvh-280px))]";
+const SLIDE_HEIGHT =
+  "min-h-[620px] sm:min-h-[660px] md:min-h-[var(--home-banner-height,calc(100dvh-280px))]";
 const SLICK_FULL_HEIGHT =
   "[&_.slick-slider]:relative [&_.slick-slider]:overflow-visible";
 /** Pull dots inside the banner (slick-theme defaults to bottom:-25px, which clips below fixed-height heroes). */
@@ -114,18 +115,33 @@ function BannerHeroTitle({ title }: { title: string }) {
 function BannerFallback() {
   return (
     <div className={`relative w-full ${SLIDE_HEIGHT}`}>
-      <BannerSlide item={FALLBACK_BANNER} priority />
+      <BannerSlide item={FALLBACK_BANNER} priority isStatic />
     </div>
   );
 }
 
-function BannerSlide({ item, priority = false }: { item: BannerItem; priority?: boolean }) {
+function BannerSlide({
+  item,
+  priority = false,
+  isStatic = false,
+}: {
+  item: BannerItem;
+  priority?: boolean;
+  /** A lone slide outside the carousel plays its entrance straight away. */
+  isStatic?: boolean;
+}) {
   const category = (item.category || DEFAULT_CATEGORY).toUpperCase();
   const body = item.content || FALLBACK_BODY;
 
   return (
-    <div className={`relative overflow-hidden bg-[#eaf8f6] ${SLIDE_HEIGHT}`}>
-      <div className="absolute inset-x-0 top-0 h-[42%] md:inset-y-0 md:left-[42%] md:right-0 md:h-full">
+    <div
+      className={`hx-slide relative overflow-hidden bg-[#eaf8f6] ${SLIDE_HEIGHT}`}
+      data-static={isStatic || undefined}
+    >
+      <div
+        data-hx="image"
+        className="absolute inset-x-0 top-0 h-[42%] overflow-hidden md:inset-y-0 md:left-[42%] md:right-0 md:h-full"
+      >
         <Image
           src={item.image}
           alt=""
@@ -140,20 +156,48 @@ function BannerSlide({ item, priority = false }: { item: BannerItem; priority?: 
 
       <div className="relative flex min-h-[620px] items-end px-0 pb-12 pt-[270px] sm:min-h-[660px] sm:pt-[300px] md:min-h-[var(--home-banner-height,calc(100dvh-280px))] md:items-center md:py-8">
         <ContainerWrapper className="w-full">
-          <div className="relative w-full min-w-0 md:w-[53%] lg:w-[48%]">
-              <BannerPill href={item.href} ariaLabel={item.href ? `Explore ${category}` : undefined}>
+          <div
+            data-hx="content"
+            className="relative w-full min-w-0 md:w-[53%] lg:w-[48%]"
+          >
+            <div data-hx="pill" className="w-fit">
+              <BannerPill
+                href={item.href}
+                ariaLabel={item.href ? `Explore ${category}` : undefined}
+              >
                 {category}
               </BannerPill>
+            </div>
 
-              <div className="mt-4">
-                <BannerHeroTitle title={item.title} />
-              </div>
+            <div data-hx="title" className="mt-4">
+              <BannerHeroTitle title={item.title} />
+            </div>
 
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#385762] sm:text-base">{body}</p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <a href="tel:+919831241212" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-primary-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover">📞 Need Help Registering for an Event?</a>
-                <ModalTrigger variant="custom" text="Free Consultation" aria-label="Book a free consultation" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-primary-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover" />
-              </div>
+            <p
+              data-hx="body"
+              className="mt-3 max-w-xl text-sm leading-relaxed text-[#385762] sm:text-base"
+            >
+              {body}
+            </p>
+            <div
+              data-hx="cta"
+              className="mt-5 flex flex-wrap items-center gap-3"
+            >
+              <a
+                href="tel:+919831241212"
+                data-magnetic
+                className="hx-shine inline-flex items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-primary-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover"
+              >
+                📞 Need Help Registering for an Event?
+              </a>
+              <ModalTrigger
+                variant="custom"
+                text="Free Consultation"
+                aria-label="Book a free consultation"
+                data-magnetic
+                className="hx-shine inline-flex items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-primary-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover"
+              />
+            </div>
           </div>
         </ContainerWrapper>
       </div>
@@ -173,7 +217,8 @@ export default function Banner() {
         if (!baseUrl) return;
         const res = await fetch(`${baseUrl}web-banner`);
         if (!res.ok) throw new Error(`Banner request failed: ${res.status}`);
-        const data: { data?: { formattedData?: ApiBannerRow[] } } = await res.json();
+        const data: { data?: { formattedData?: ApiBannerRow[] } } =
+          await res.json();
         const rows = data?.data?.formattedData;
         if (!Array.isArray(rows) || cancelled) return;
 
@@ -208,17 +253,21 @@ export default function Banner() {
       autoplaySpeed: 2500,
       fade: true,
       arrows: true,
-      prevArrow: <BannerArrow direction="prev"  />,
+      prevArrow: <BannerArrow direction="prev" />,
       nextArrow: <BannerArrow direction="next" />,
       appendDots: (dots: ReactNode) => (
         <div>
           {/* Mobile dots */}
           <div className="pointer-events-none absolute inset-x-0 bottom-1 z-30 flex justify-center px-4 md:hidden">
-            <ul className="pointer-events-auto flex items-center justify-center gap-2">{dots}</ul>
+            <ul className="pointer-events-auto flex items-center justify-center gap-2">
+              {dots}
+            </ul>
           </div>
           {/* Laptop/Desktop dots */}
           <div className="pointer-events-none absolute inset-x-0 bottom-[18px] z-30 hidden justify-center px-4 md:flex">
-            <ul className="pointer-events-auto flex items-center justify-center gap-2">{dots}</ul>
+            <ul className="pointer-events-auto flex items-center justify-center gap-2">
+              {dots}
+            </ul>
           </div>
         </div>
       ),
@@ -239,7 +288,9 @@ export default function Banner() {
 
   return (
     <>
-      <div className={`relative w-full ${SLIDE_HEIGHT} ${SLICK_FULL_HEIGHT} ${SLICK_DOTS}`}>
+      <div
+        className={`relative w-full ${SLIDE_HEIGHT} ${SLICK_FULL_HEIGHT} ${SLICK_DOTS}`}
+      >
         <Slider {...sliderSettings}>
           {banners.map((item, idx) => (
             <BannerSlide key={item.id} item={item} priority={idx === 0} />
