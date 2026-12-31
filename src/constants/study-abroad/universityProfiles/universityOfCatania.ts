@@ -193,36 +193,36 @@ export const UNIVERSITY_OF_CATANIA: StudyUniversityContent = {
   scholarships: {
     title: "Scholarships at the University of Catania",
     intro:
-      "Eligible Indian students may apply for university, regional and government funding.",
+      "Indian students who are eligible may apply for scholarships from university, regional and government funding.",
     items: [
       {
         name: "UniCT international master’s scholarships",
         detail:
-          "In 2026/27, the top five candidates in each ranking list received €2,000 gross per year for two years, subject to renewal requirements.",
+          "Gross annual salary for two years, 2026/27, for the first five candidates in each list, amounting to €2,000 per year regarding renewal requirements.",
       },
       {
         name: "ERSU Catania scholarships",
         detail:
-          "Income- and merit-based scholarships with possible tuition fee exemption, meals and accommodation.",
+          "Income- and merit-based scholarships with possible exemption of tuition fee, meal, and accommodation costs.",
       },
       {
         name: "Tuition relief for UniCT award holders",
         detail:
-          "Under the 2026/27 call, qualified award holders are exempted from defined contributions.",
+          "Under the 2026/27 call, qualified applicants have defined contributions exempted from tax.",
       },
       {
         name: "MAECI Italian Government scholarships",
         detail:
-          "Funding for qualified international students at designated levels of education; see the India-specific call.",
+          "Funding for qualified international students at the designated levels of education; see India-specific call.",
       },
     ],
     tasksTitle: "Requirements and preparation",
     tasks: [
-      "Evaluate whether you qualify for scholarships based on merit or income.",
-      "Collect all necessary documents, along with translations.",
-      "Watch for the ERSU call, which usually comes out in early July.",
+      "Evaluate whether you qualify for the scholarships based on your merits or income level.",
+      "Collect all necessary documentation along with translation services.",
+      "Take note of the ERSU call that usually comes out in early July.",
     ],
-    note: "The amounts, deadlines and availability of 2027/28 scholarships depend on the new calls.",
+    note: "The amounts, deadlines, and availability of the 2027/28 scholarships still depend on the call.",
   },
   careers: {
     title: "Return on Investment (ROI)",
