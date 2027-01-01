@@ -9,7 +9,7 @@ import { formatDate } from "@/utils/methods";
 import { toStableMediaUrl } from "@/utils/mediaUrl";
 import EventActions from "./EventActions";
 
-interface EventData {
+export interface EventData {
   title: string;
   description: string;
   image: string;
@@ -19,7 +19,7 @@ interface EventData {
 /** Match home page ISR (`revalidate = 300`). Avoid `cache: "no-store"` so `/` can prerender. */
 const EVENT_FETCH_REVALIDATE_SECONDS = 300;
 
-const fetchEvents = async (): Promise<EventData[]> => {
+export const fetchEvents = async (): Promise<EventData[]> => {
   if (!baseUrl) return [];
   try {
     const res = await fetch(`${baseUrl}event/web`, {

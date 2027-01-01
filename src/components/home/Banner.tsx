@@ -9,7 +9,7 @@ import ModalTrigger from "@/components/ModalTrigger";
 import { baseUrl } from "@/utils/config";
 import fallbackBannerImage from "@/assets/doctor.png";
 
-interface BannerItem {
+export interface BannerItem {
   id: string;
   category?: string;
   href?: string;
@@ -18,7 +18,7 @@ interface BannerItem {
   image: string;
 }
 
-type ApiBannerRow = {
+export type ApiBannerRow = {
   _id: string;
   category?: string;
   title?: string;
@@ -35,10 +35,10 @@ const SLICK_DOTS =
   "[&_ul.slick-dots]:!relative [&_ul.slick-dots]:!inset-auto [&_ul.slick-dots]:!mt-0 [&_ul.slick-dots]:!mb-0 [&_ul.slick-dots]:!w-auto [&_ul.slick-dots]:!translate-none [&_li.slick-active>div]:!bg-[#00B2B8] [&_li.slick-active>div]:!opacity-100";
 const TITLE_CLASS =
   "text-[#102b43] text-[clamp(1.75rem,4vw,2.5rem)] md:text-[clamp(2rem,4.8vh,3rem)] font-extrabold leading-[1.15] tracking-tight";
-const DEFAULT_CATEGORY = "TEST PREPARATION";
-const FALLBACK_BODY =
+export const DEFAULT_CATEGORY = "TEST PREPARATION";
+export const FALLBACK_BODY =
   "Expert coaching for IELTS, TOEFL, PTE, GRE, GMAT, SAT & DUOLINGO. Personalised study plans with certified trainers online and at centres across India.";
-const FALLBACK_BANNER: BannerItem = {
+export const FALLBACK_BANNER: BannerItem = {
   id: "fallback-banner",
   category: "MBBS ABROAD",
   href: "/mbbs",
@@ -84,7 +84,7 @@ function BannerArrow({
   );
 }
 
-function mapApiRowToBanner(row: ApiBannerRow): BannerItem | null {
+export function mapApiRowToBanner(row: ApiBannerRow): BannerItem | null {
   const image = row.bannerImg?.trim();
   if (!image) return null;
   return {

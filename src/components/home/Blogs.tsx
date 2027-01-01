@@ -8,7 +8,7 @@ import BlogsCarousel, { type BlogPostHome } from "./BlogsCarousel";
 const TEAL = "#00999E";
 const TITLE = "#0B162C";
 
-async function fetchHomeBlogs(): Promise<BlogPostHome[]> {
+export async function fetchHomeBlogs(): Promise<BlogPostHome[]> {
   const blogs = await fetchBlogsWeb();
   return blogs.map((blog, index) => {
     const post = mapApiBlogToPost(blog, index);

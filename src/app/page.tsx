@@ -1,20 +1,18 @@
-import HomeHero from "@/components/home/HomeHero";
-// import FreeCounsellingBanner from "@/components/home/FreeCouncellingBanner";
-import OurServices from "@/components/home/OurServices";
-import TrustTaksheela from "@/components/home/TrustTaksheela";
-import MedicalEducation from "@/components/home/MedicalEducation";
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
-
-const Testimonial = dynamic(() => import("@/components/home/Testimonials"));
-const GlobalReach = dynamic(() => import("@/components/home/GlobalReach"));
-const StudyInIndiaHome = dynamic(() => import("@/components/home/StudyInIndiaHome"));
-const TestPrepSectionHome = dynamic(() => import("@/components/home/TestPrepSectionHome"));
-const FAQHome = dynamic(() => import("@/components/home/FAQHome"));
 import ConsultationBanner from "@/components/ConsultationBanner";
-// const TaksheelaInsights = dynamic(() => import("@/components/home/TaksheelaInsights"));
-const WebinarEvent = dynamic(() => import("@/components/home/Webinar"));
-const Blogs = dynamic(() => import("@/components/home/Blogs"));
+import FAQHome from "@/components/home/FAQHome";
+import OdysseyStage from "@/components/home/odyssey/OdysseyStage";
+import Prologue from "@/components/home/odyssey/Prologue";
+import VoicesScene from "@/components/home/odyssey/VoicesScene";
+import PortalsScene from "@/components/home/odyssey/PortalsScene";
+import DeparturesScene from "@/components/home/odyssey/DeparturesScene";
+import MbbsScene from "@/components/home/odyssey/MbbsScene";
+import SaarcScene from "@/components/home/odyssey/SaarcScene";
+import ArenaScene from "@/components/home/odyssey/ArenaScene";
+import TrustScene from "@/components/home/odyssey/TrustScene";
+import EventsScene from "@/components/home/odyssey/EventsScene";
+import BlogsScene from "@/components/home/odyssey/BlogsScene";
+import FinaleScene from "@/components/home/odyssey/FinaleScene";
 
 // Cache the route output for short windows to improve TTFB while staying fresh.
 export const revalidate = 300;
@@ -70,7 +68,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
+    <OdysseyStage>
       {/* Semantically important headings for SEO */}
       <h1 className="sr-only">Unlock Your Global Future with Taksheela Institute</h1>
       <h2 className="sr-only">Immigration Services Tailored to Your Needs</h2>
@@ -79,32 +77,33 @@ export default function Page() {
       <h3 className="sr-only">Personalized Study Plans for Success</h3>
       <h4 className="sr-only">Contact Us for a Free Consultation</h4>
 
-      <HomeHero />
-      <div className="h-1 bg-white" aria-hidden="true" />
-      <div id="home-testimonials"><Testimonial /></div>
-      <div id="home-services"><OurServices /></div>
-      <div id="home-study-abroad">
-        <GlobalReach />
-        <HomeConsultationBanner id="study-abroad-consultation" />
+      <Prologue />
+      <VoicesScene />
+      <PortalsScene />
+      <div id="home-study-abroad" className="ody-scene">
+        <DeparturesScene />
+        <HomeConsultationBanner id="study-abroad-consultation" tone="light" />
       </div>
-      <div id="home-mbbs"><MedicalEducation /></div>
-      <div id="home-study-india"><StudyInIndiaHome /></div>
-      <div id="home-test-prep"><TestPrepSectionHome /></div>
-      <div id="home-why-taksheela"><TrustTaksheela /></div>
-      <HomeConsultationBanner id="home-consultation" />
-      {/* <TaksheelaInsights /> */}
-      <WebinarEvent showBrochure />
-      <Blogs />
-      <div id="home-faq"><FAQHome /></div>
-    </>
+      <MbbsScene />
+      <SaarcScene />
+      <ArenaScene />
+      <TrustScene />
+      <HomeConsultationBanner id="home-consultation" tone="dark" />
+      <EventsScene />
+      <BlogsScene />
+      <FinaleScene>
+        <FAQHome />
+      </FinaleScene>
+    </OdysseyStage>
   );
 }
 
-
-function HomeConsultationBanner({ id }: { id: string }) {
+function HomeConsultationBanner({ id, tone }: { id: string; tone: "light" | "dark" }) {
   return (
     <ConsultationBanner
       id={id}
+      variant="ticket"
+      tone={tone}
       heading="Ready to Write"
       accent="Your Global Story?"
       description="Book your FREE counselling session today with one of India's most trusted overseas education consultants in India. 3,000+ students did, and never looked back."
