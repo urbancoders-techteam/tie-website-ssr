@@ -242,8 +242,8 @@ export const georgiaAbroadEligibilityContent: AbroadEligibilityContent = {
   titleTrail: "for Indian Students",
   subtitle:
     "Requirements for students from India, Nepal, and Bangladesh — based on NMC (India) guidelines, NCEQE (Georgia) standards, and individual university policies.",
-  tabIndian: "IN Indian Students",
-  tabNpbd: "NP BD Nepal & Bangladesh",
+  tabIndian: "Indian Students",
+  tabNpbd: "Nepal & Bangladesh",
   indian: [
     {
       label: "Academic Qualification",
@@ -895,8 +895,8 @@ export const georgiaAbroadCompleteComparisonContent: AbroadCompleteComparisonCon
   blockHeading: "Georgia · India — key parameters · Bangladesh & Philippines (reference)",
   colParameter: "Parameter",
   colFeatured: "🇬🇪 MBBS in Georgia",
-  colIndiaGovt: "IN India (Govt. College)",
-  colIndiaPrivate: "IN India (Private College)",
+  colIndiaGovt: "🇮🇳 IN India (Govt. College)",
+  colIndiaPrivate: "🇮🇳 IN India (Private College)",
   colBangladesh: "🇧🇩 BD Bangladesh",
   colPhilippines: "🇵🇭 PH Philippines",
   rows: [

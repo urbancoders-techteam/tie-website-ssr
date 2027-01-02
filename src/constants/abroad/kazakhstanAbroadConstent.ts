@@ -251,8 +251,8 @@ export const kazakhstanAbroadEligibilityContent: AbroadEligibilityContent = {
   titleTrail: "for Indian Students 2026–27",
   subtitle:
     "Requirements for students from India, Nepal, and Bangladesh — based on NMC guidelines, Kazakhstan Ministry of Education standards, and individual university requirements.",
-  tabIndian: "IN Indian Students",
-  tabNpbd: "NP BD Nepal & Bangladesh",
+  tabIndian: "Indian Students",
+  tabNpbd: "Nepal & Bangladesh",
   indian: [
     {
       label: "Academic Background",
@@ -903,8 +903,8 @@ export const kazakhstanAbroadCompleteComparisonContent: AbroadCompleteComparison
       "Kazakhstan · India — key parameters · Bangladesh & Philippines (reference)",
     colParameter: "Parameter",
     colFeatured: "🇰🇿 MBBS in Kazakhstan",
-    colIndiaGovt: "IN India (Govt. College)",
-    colIndiaPrivate: "IN India (Private College)",
+    colIndiaGovt: "🇮🇳 IN India (Govt. College)",
+    colIndiaPrivate: "🇮🇳 IN India (Private College)",
     colBangladesh: "🇧🇩 BD Bangladesh",
     colPhilippines: "🇵🇭 PH Philippines",
     rows: [

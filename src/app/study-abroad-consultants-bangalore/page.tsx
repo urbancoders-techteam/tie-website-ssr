@@ -3,7 +3,7 @@ import GlobalCombination from "@/components/study-abroad/GlobalCombination";
 import Milestones from "@/components/study-abroad/Milestones";
 import Roadmap from "@/components/study-abroad/WorlClassEducationAssist";
 import TwoColumnContent from "@/components/TwoColumnContent";
-import FAQSection, { type FAQItem } from "@/components/campaign/FAQSection";
+import FAQSection, { type FAQItem } from "@/components/FAQSection";
 import {
   bangaloreCardData,
   bangaloreFAQ,

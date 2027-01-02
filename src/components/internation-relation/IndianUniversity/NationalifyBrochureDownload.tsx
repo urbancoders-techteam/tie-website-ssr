@@ -62,7 +62,7 @@ const NationalityBrochureDownload: React.FC<Props> = ({ data }) => {
               }}
             ></div>
             <ArrowDownwardIcon
-              className="absolute bottom-[-18px] text-[#00999e] bg-white rounded-full p-1"
+              className="absolute bottom-[-18px] text-icon-accent bg-white rounded-full p-1"
               style={{ fontSize: "28px" }}
             />
           </div>

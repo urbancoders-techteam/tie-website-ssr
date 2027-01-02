@@ -144,7 +144,7 @@ export default function ScholarshipSection({
       >
         <p className="text-sm leading-relaxed text-[#334155] lg:text-[0.8rem] lg:leading-[1.6]">
           <MdOutlineSchool
-            className="mr-1.5 inline-block h-4 w-4 align-[-2px] text-[#00999e]"
+            className="mr-1.5 inline-block h-4 w-4 align-[-2px] text-icon-accent"
             aria-hidden
           />
           <span className="font-extrabold text-[#0b5f63]">{tip.label}:</span>{" "}

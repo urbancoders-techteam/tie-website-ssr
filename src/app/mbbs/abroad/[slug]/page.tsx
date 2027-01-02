@@ -1,28 +1,33 @@
 "use client";
 
-import CustomAbroadHero from "@/components/custom-component/CustomAbroadHero";
+import CountryTeachingSection from "@/components/mbbs/abroadCountries/CountryTeachingSection";
+import OtherDestinationsAbroad from "@/components/mbbs/abroadCountries/OtherDestinationsAbroad";
+import RelatedBlogsAbroad from "@/components/mbbs/abroadCountries/RelatedBlogsAbroad";
+import DocumentsRequiredAbroad from "@/components/mbbs/abroadCountries/DocumentsRequiredAbroad";
+
+import SplitBanner, { splitBannerButtonClass } from "@/components/SplitBanner";
+import ModalTrigger from "@/components/ModalTrigger";
+import Link from "next/link";
 import CommonFearsSection from "@/components/mbbs/abroadCountries/CommonFearsSection";
 import AdmissionProcessAbroad from "@/components/mbbs/abroadCountries/AdmissionProcessAbroad";
 import EligibilityCriteraAbroad from "@/components/mbbs/abroadCountries/EligibilityCriteraAbroad";
 import IntakePeriodAbroad from "@/components/mbbs/abroadCountries/IntakePeriodAbroad";
 import OverviewAbroad from "@/components/mbbs/abroadCountries/OverviewAbroad";
+import AbroadSectionNav from "@/components/mbbs/abroadCountries/AbroadSectionNav";
 import QuickFactsAbroad from "@/components/mbbs/abroadCountries/QuickFactsAbroad";
 import ConsiderBeforeAbroad from "@/components/mbbs/abroadCountries/ConsiderBeforeAbroad";
 import CompleteComparissionAbroad from "@/components/mbbs/abroadCountries/CompleteComparissionAbroad";
 import CostBreakdownAbroad from "@/components/mbbs/abroadCountries/CostBreakdownAbroad";
-import RulesAndComplainsAbroad from "@/components/mbbs/abroadCountries/RulesAndComplainsAbroad";
 import MbbsSylabusAbroad from "@/components/mbbs/abroadCountries/MbbsSylabusAbroad";
 import OurStoriesAbroad from "@/components/mbbs/abroadCountries/OurStoriesAbroad";
-import AccomodationAndClimateAbroad from "@/components/mbbs/abroadCountries/AccomodationAndClimateAbroad";
-import KeyFactsAbroad from "@/components/mbbs/abroadCountries/KeyFactsAbroad";
+import ClimateAbroad from "@/components/mbbs/abroadCountries/ClimateAbroad";
 import ScholarshipsAbroad from "@/components/mbbs/abroadCountries/ScholarshipsAbroad";
 import EducationLoanAbroad from "@/components/mbbs/abroadCountries/EducationLoanAbroad";
-import TeachingMethodologyAbroad from "@/components/mbbs/abroadCountries/TeachingMethodologyAbroad";
 import TopTenUniversityAbroad from "@/components/mbbs/abroadCountries/TopTenUniversityAbroad";
 import WhyChooseMbbs from "@/components/mbbs/abroadCountries/WhyChooseMbbs";
 import WhyChooseTaksheelaAbroad from "@/components/mbbs/abroadCountries/WhyChooseTaksheelaAbroad";
 import AbroadMbbsCtaBanner from "@/components/mbbs/abroadCountries/AbroadMbbsCtaBanner";
-import FAQSection from "@/components/campaign/FAQSection";
+import FAQSection from "@/components/FAQSection";
 import LetsStart from "@/components/immersion/LetsStart";
 import {
   getAbroadFullPageCopy,
@@ -30,6 +35,8 @@ import {
 } from "@/constants/abroad/abroadFullPageRegistry";
 import { useParams, notFound } from "next/navigation";
 import AbroadHeroHeadline from "@/components/mbbs/abroadCountries/AbroadHeroHeadline";
+import EngagementPopup from "@/components/EngagementPopup";
+import PageAchievement from "@/components/PageAchievement";
 
 const COUNTRY_TITLE_BY_SLUG: Record<string, string> = {
   russia: "Russia",
@@ -38,16 +45,6 @@ const COUNTRY_TITLE_BY_SLUG: Record<string, string> = {
   kyrgyzstan: "Kyrgyzstan",
   uzbekistan: "Uzbekistan",
 };
-
-function getShortDescription(text: string, maxLength = 260) {
-  if (text.length <= maxLength) return text;
-  const clipped = text.slice(0, maxLength);
-  const lastSpace = clipped.lastIndexOf(" ");
-  if (lastSpace > 0) {
-    return `${clipped.slice(0, lastSpace).trimEnd()}...`;
-  }
-  return `${clipped.trimEnd()}...`;
-}
 
 export default function Page() {
   const params = useParams();
@@ -64,80 +61,106 @@ export default function Page() {
   const countryTitle = COUNTRY_TITLE_BY_SLUG[slugLower] ?? slug;
   const country = { title: countryTitle, path: `/mbbs/abroad/${slugLower}` };
   const heroBackgroundImage = abroadCopy.hero.backgroundImage;
-  const heroRightStat = abroadCopy.hero.rightStat ?? {
-    value: "100000+",
-    subtitle: `Students currently pursuing MBBS in ${countryTitle}`,
-  };
 
   return (
     <>
-      <CustomAbroadHero
-        backgroundImage={heroBackgroundImage ?? undefined}
-        backgroundImageAlt={`${countryTitle} university`}
+      <SplitBanner
         eyebrow={abroadCopy.hero.eyebrow}
-        title={<AbroadHeroHeadline headline={abroadCopy.hero.headline} />}
-        description={
-          abroadCopy.hero.descriptionMaxLength
-            ? getShortDescription(abroadCopy.hero.description, abroadCopy.hero.descriptionMaxLength)
-            : abroadCopy.hero.description
+        title={
+          <AbroadHeroHeadline
+            headline={abroadCopy.hero.headline}
+            accentClassName="text-[#00B2B8]"
+          />
         }
-        primaryCta={{
-          kind: "modal",
-          text: abroadCopy.hero.cta.primaryText,
-        }}
-        secondaryCta={{
-          kind: "link",
-          text: abroadCopy.hero.cta.secondaryText,
-          href: abroadCopy.hero.cta.secondaryHref,
-        }}
-        quickStats={abroadCopy.hero.quickStats}
-        rightStat={heroRightStat}
-        showRegisterForm
+        image={heroBackgroundImage}
+        fallbackSrc="/images/universityViewBanner.png"
+        imageAlt={`${countryTitle} university`}
+        stats={abroadCopy.hero.quickStats}
+        actions={
+          <>
+            <ModalTrigger
+              text={abroadCopy.hero.cta.primaryText}
+              variant="custom"
+              className={splitBannerButtonClass}
+            />
+            <Link
+              href={abroadCopy.hero.cta.secondaryHref}
+              className={splitBannerButtonClass}
+            >
+              {abroadCopy.hero.cta.secondaryText}
+            </Link>
+          </>
+        }
       />
 
-      <OverviewAbroad country={country} overview={abroadCopy.overview} mediaImageSrc={overviewMediaSrc} />
-      <QuickFactsAbroad country={country} facts={abroadCopy.quickFacts} section={abroadCopy.quickFactsSection} />
+      <AbroadSectionNav />
+      <OverviewAbroad
+        country={country}
+        overview={abroadCopy.overview}
+        mediaImageSrc={overviewMediaSrc}
+      />
+      <QuickFactsAbroad
+        country={country}
+        facts={abroadCopy.quickFacts}
+        section={abroadCopy.quickFactsSection}
+      />
       <CommonFearsSection country={country} fears={abroadCopy.fears} />
       <WhyChooseMbbs country={country} content={abroadCopy.whyChooseMbbs} />
-      <EligibilityCriteraAbroad country={country} eligibility={abroadCopy.eligibility} />
-      <AdmissionProcessAbroad country={country} process={abroadCopy.admissionProcess} />
+      <EligibilityCriteraAbroad
+        country={country}
+        eligibility={abroadCopy.eligibility}
+      />
+      <AdmissionProcessAbroad
+        country={country}
+        process={abroadCopy.admissionProcess}
+      />
+      <DocumentsRequiredAbroad country={country} />
       <TopTenUniversityAbroad content={abroadCopy.topUniversities} />
-      <CostBreakdownAbroad content={abroadCopy.cost} />
       <ConsiderBeforeAbroad content={abroadCopy.consider} />
-      <RulesAndComplainsAbroad content={abroadCopy.regulatory} />
+      <CostBreakdownAbroad content={abroadCopy.cost} />
       <IntakePeriodAbroad content={abroadCopy.intake} />
 
-      <TeachingMethodologyAbroad
-        content={abroadCopy.teaching}
-        sectionId="teaching-methodology"
-        headingId="teaching-methodology-heading"
-        carouselAriaLabel="Teaching methodology"
-      />
+      <CountryTeachingSection content={abroadCopy.teaching} />
 
       <MbbsSylabusAbroad content={abroadCopy.syllabus} />
       <CompleteComparissionAbroad content={abroadCopy.comparison} />
-      <AccomodationAndClimateAbroad content={abroadCopy.accommodation} />
       <OurStoriesAbroad content={abroadCopy.stories} sectionSlug={slugLower} />
-      <KeyFactsAbroad content={abroadCopy.keyFacts} sectionSlug={slugLower} />
-      <ScholarshipsAbroad content={abroadCopy.scholarships} sectionSlug={slugLower} />
-      <EducationLoanAbroad content={abroadCopy.educationLoan} sectionSlug={slugLower} />
-
-      <TeachingMethodologyAbroad
-        content={abroadCopy.career}
-        sectionId="career-opportunities-abroad"
-        headingId="career-opportunities-heading"
-        carouselAriaLabel="Career opportunities"
+      <OtherDestinationsAbroad currentSlug={slugLower} />
+      <RelatedBlogsAbroad country={countryTitle} />
+      <ClimateAbroad
+        id="climate-conditions"
+        headingId="climate-conditions-heading"
+        content={abroadCopy.accommodation.climate}
+      />
+      <ScholarshipsAbroad
+        content={abroadCopy.scholarships}
+        sectionSlug={slugLower}
+      />
+      <EducationLoanAbroad
+        content={abroadCopy.educationLoan}
+        sectionSlug={slugLower}
       />
 
-      <WhyChooseTaksheelaAbroad content={abroadCopy.whyTaksheela} sectionSlug={slugLower} />
+      <WhyChooseTaksheelaAbroad
+        content={abroadCopy.whyTaksheela}
+        sectionSlug={slugLower}
+      />
       <AbroadMbbsCtaBanner
         content={abroadCopy.ctaBanner}
         sectionSlug={slugLower}
         redirectPath={`/mbbs/abroad/${slug}`}
       />
-      <FAQSection items={abroadCopy.faq.items} variant="abroad" sectionSlug={slugLower} />
+      <div id="abroad-faq-section">
+        <FAQSection
+          description={`Find answers to common questions about studying MBBS in ${countryTitle}.`}
+          items={abroadCopy.faq.items}
+          sectionSlug={slugLower}
+        />
+      </div>
 
-      <LetsStart />
+      <LetsStart marginTop="mt-4" marginBottom="mb-8" />
+      <EngagementPopup variant="mbbs-country" destination={countryTitle} />
+      <PageAchievement variant="mbbs-country" destination={countryTitle} />
     </>
   );
 }

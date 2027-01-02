@@ -104,7 +104,7 @@ const Roadmap = ({ sectionHeadingAs = "h3" }: RoadmapProps) => {
                       height={40} 
                     />
                     <KeyboardArrowDownIcon
-                      className="text-[#00999e] text-sm"
+                      className="text-icon-accent text-sm"
                       fontSize="small"
                     />
                   </div>
@@ -152,7 +152,7 @@ const Roadmap = ({ sectionHeadingAs = "h3" }: RoadmapProps) => {
                       <p className="h-[100px] px-4">{item?.about}</p>
                     </div>
                     {index < viewmoredata[selectedCategory]?.length - 1 && (
-                      <ArrowForwardIosIcon className="text-[#00999e]" />
+                      <ArrowForwardIosIcon className="text-icon-accent" />
                     )}
                   </div>
                 ))}

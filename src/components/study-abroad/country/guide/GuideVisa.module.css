@@ -1,0 +1,144 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(28px, 5vw, 76px);
+  align-items: start;
+}
+.steps { margin: 24px 0; }
+.steps li { position: relative; }
+.steps li + li { margin-top: 12px; }
+.steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 50%;
+  height: calc(100% + 12px);
+  border-left: 2px dashed #97ccc7;
+}
+.layout label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  cursor: pointer;
+  line-height: 1.45;
+  transition: background .2s, transform .25s, box-shadow .25s;
+}
+.steps label {
+  font-weight: 600;
+  min-height: 68px;
+  padding: 14px 18px 14px 0;
+  gap: 20px;
+}
+.steps label::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 22px;
+  background: #f3f9f8;
+  border: 1px solid #dcece9;
+  border-radius: 0 16px 16px 0;
+  transition: background .2s, box-shadow .25s;
+}
+.steps label span { position: relative; }
+.number {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #006b70;
+  background: white;
+  border: 2px solid #a4ddd7;
+  font-size: 1rem;
+  transition: transform .25s, background .25s, color .25s;
+}
+.layout input { position: absolute; opacity: 0; }
+.box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  width: 22px;
+  color: white;
+  border-radius: 7px;
+  border: 1.5px solid #779b9f;
+  background: white;
+  transition: background .18s, transform .2s;
+}
+.steps .box { order: 1; margin-left: auto; }
+.box svg { opacity: 0; stroke-width: 3; }
+.layout input:checked + .box { background: #007a78; border-color: #007a78; }
+.layout input:checked + .box svg { opacity: 1; animation: tick .3s ease-out; }
+.layout input:focus-visible + .box { outline: 3px solid #1279ac; outline-offset: 3px; }
+.steps label:has(:checked) .number, .steps label:hover .number {
+  background: #007a78;
+  color: white;
+  border-color: #007a78;
+}
+.steps label:has(:checked)::before { background: #e3f8f3; }
+.note { display: flex; gap: 10px; font-size: 1rem; color: #455e70; line-height: 1.6; }
+.note svg { flex: none; color: #007a78; margin-top: 3px; font-size: 18px; }
+.pass {
+  overflow: hidden;
+  border: 1px solid #d9e9e9;
+  border-radius: 24px;
+  box-shadow: 0 15px 38px #0e375410;
+  background: white;
+}
+.pass header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: radial-gradient(circle at 85% 120%, #12656e, transparent 60%), #102941;
+  padding: 12px 12px 12px 28px;
+}
+.pass h3 { color: white; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.22; font-weight: 700; max-width: 9em; }
+.art { width: 43%; max-width: 190px; flex: none; }
+.ticket, .passport, .plane { transition: transform .55s ease; transform-box: fill-box; transform-origin: center; }
+.progress { padding: 18px 0 22px; margin: 0 26px; color: #006c70; font-weight: 600; font-size: 1rem; border-bottom: 2px dashed #d3e4e4; }
+.progress > div { margin-top: 10px; border-radius: 8px; background: #dfefee; overflow: hidden; }
+.progress > div > div { height: 7px; background: linear-gradient(90deg,#007d83,#28cdb4); transform-origin: left; transition: transform .4s ease; }
+.documents { padding: 10px 14px 16px; }
+.documents label { min-height: 52px; padding: 11px 12px; border-radius: 12px; font-weight: 500; }
+.documents label:has(:checked) { color: #006964; background: #effaf7; }
+@media (hover: hover) {
+  .steps label:hover::before { box-shadow: 0 6px 18px #0c526512; background: #e3f8f3; }
+  .steps label:hover .number { transform: scale(1.1); }
+  .documents label:hover { transform: translateX(3px); background: #effaf7; }
+  .layout label:hover .box { border-color: #007a78; transform: scale(1.08); }
+  .pass:hover .passport { transform: translateX(-6px) rotate(-6deg); }
+  .pass:hover .ticket { transform: translate(5px,-6px) rotate(8deg); }
+  .pass:hover .plane { transform: translate(11px,-4px); }
+}
+@keyframes tick { from { transform: scale(.4); } 65% { transform: scale(1.2); } }
+@keyframes appear { from { opacity: 0; translate: 0 20px; } }
+@keyframes flight { from { translate: -105px 27px; opacity: 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .steps li, .pass, .art {
+      animation: appear linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .art { view-timeline-name: --visa-art; }
+    .plane {
+      animation: flight linear backwards;
+      animation-timeline: --visa-art;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@media (max-width: 880px) {
+  .layout { grid-template-columns: 1fr; }
+  .pass h3 { max-width: 13em; }
+}
+@media (max-width: 480px) {
+  .steps label { gap: 12px; padding-right: 12px; }
+  .pass header { padding-left: 18px; }
+  .progress { margin: 0 18px; }
+  .documents { padding-inline: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layout *, .steps label::before { animation: none !important; transition: none !important; }
+}

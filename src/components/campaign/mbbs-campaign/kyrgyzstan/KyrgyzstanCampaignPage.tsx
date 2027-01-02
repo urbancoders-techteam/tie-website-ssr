@@ -11,7 +11,7 @@ import EligibilityCriteriaSection from "@/components/campaign/mbbs-campaign/Elig
 import AdmissionProcessSection from "@/components/campaign/mbbs-campaign/AdmissionProcessSection";
 import DocumentsRequiredSection from "@/components/campaign/mbbs-campaign/DocumentsRequiredSection";
 import UniversitiesSection from "@/components/campaign/mbbs-campaign/UniversitiesSection";
-import FAQSection from "@/components/campaign/FAQSection";
+import FAQSection from "@/components/FAQSection";
 import WhatStudentsSaySection from "@/components/campaign/mbbs-campaign/WhatStudentsSaySection";
 import ScrollToTopButton from "@/components/campaign/mbbs-campaign/ScrollToTopButton";
 import {

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Slider from "react-slick";
 import Image from "next/image";
-import Link from "next/link";
+import BannerPill from "@/components/BannerPill";
 import ContainerWrapper from "../ContainerWrapper";
 import ModalTrigger from "@/components/ModalTrigger";
 import { baseUrl } from "@/utils/config";
@@ -27,14 +27,14 @@ type ApiBannerRow = {
   bannerImg?: string;
 };
 
-const SLIDE_HEIGHT = "h-[660px] sm:h-[720px] md:h-[max(540px,calc(92dvh-180px))] md:max-h-[760px]";
+const SLIDE_HEIGHT = "min-h-[620px] sm:min-h-[660px] md:min-h-[var(--home-banner-height,calc(100dvh-280px))]";
 const SLICK_FULL_HEIGHT =
-  "[&_.slick-slider]:relative [&_.slick-slider]:h-full [&_.slick-slider]:overflow-visible [&_.slick-list]:h-full [&_.slick-track]:h-full [&_.slick-slide]:h-full [&_.slick-slide>div]:h-full";
+  "[&_.slick-slider]:relative [&_.slick-slider]:overflow-visible";
 /** Pull dots inside the banner (slick-theme defaults to bottom:-25px, which clips below fixed-height heroes). */
 const SLICK_DOTS =
   "[&_ul.slick-dots]:!relative [&_ul.slick-dots]:!inset-auto [&_ul.slick-dots]:!mt-0 [&_ul.slick-dots]:!mb-0 [&_ul.slick-dots]:!w-auto [&_ul.slick-dots]:!translate-none [&_li.slick-active>div]:!bg-[#00B2B8] [&_li.slick-active>div]:!opacity-100";
 const TITLE_CLASS =
-  "text-[#102b43] text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight tracking-tight";
+  "text-[#102b43] text-[clamp(1.75rem,4vw,2.5rem)] md:text-[clamp(2rem,4.8vh,3rem)] font-extrabold leading-[1.15] tracking-tight";
 const DEFAULT_CATEGORY = "TEST PREPARATION";
 const FALLBACK_BODY =
   "Expert coaching for IELTS, TOEFL, PTE, GRE, GMAT, SAT & DUOLINGO. Personalised study plans with certified trainers online and at centres across India.";
@@ -138,33 +138,21 @@ function BannerSlide({ item, priority = false }: { item: BannerItem; priority?: 
         <div className="absolute inset-0 bg-gradient-to-t from-[#eaf8f6] via-transparent to-transparent md:bg-gradient-to-r md:from-[#eaf8f6] md:via-[#eaf8f6]/20 md:to-transparent" />
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 top-[38%] flex items-center pb-10 md:inset-0 md:pb-0">
+      <div className="relative flex min-h-[620px] items-end px-0 pb-12 pt-[270px] sm:min-h-[660px] sm:pt-[300px] md:min-h-[var(--home-banner-height,calc(100dvh-280px))] md:items-center md:py-8">
         <ContainerWrapper className="w-full">
-          <div className="relative w-full md:w-[53%] lg:w-[48%]">
-              {item.href ? (
-                <Link
-                  href={item.href}
-                  aria-label={`Explore ${category}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#00999E]/20 bg-white/75 px-4 py-1.5 text-xs font-bold tracking-wide text-[#007c80] transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00999E]"
-                >
-                  <span className="inline-block h-2 w-2 rounded-full bg-[#00B2B8]" />
-                  {category}
-                </Link>
-              ) : (
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#00999E]/20 bg-white/75 px-4 py-1.5 text-xs font-bold tracking-wide text-[#007c80]">
-                  <span className="inline-block h-2 w-2 rounded-full bg-[#00B2B8]" />
-                  {category}
-                </div>
-              )}
+          <div className="relative w-full min-w-0 md:w-[53%] lg:w-[48%]">
+              <BannerPill href={item.href} ariaLabel={item.href ? `Explore ${category}` : undefined}>
+                {category}
+              </BannerPill>
 
               <div className="mt-4">
                 <BannerHeroTitle title={item.title} />
               </div>
 
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#385762] sm:text-base">{body}</p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a href="tel:+919831241212" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00999E] px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-[#007c80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007c80]">📞 Need Help Registering for an Event?</a>
-                <ModalTrigger variant="custom" text="Free Consultation" aria-label="Book a free consultation" className="inline-flex items-center justify-center gap-2 rounded-full bg-[#00999E] px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-[#007c80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007c80]" />
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#385762] sm:text-base">{body}</p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <a href="tel:+919831241212" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-primary-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover">📞 Need Help Registering for an Event?</a>
+                <ModalTrigger variant="custom" text="Free Consultation" aria-label="Book a free consultation" className="inline-flex items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-primary-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover" />
               </div>
           </div>
         </ContainerWrapper>
@@ -182,6 +170,7 @@ export default function Banner() {
 
     async function load() {
       try {
+        if (!baseUrl) return;
         const res = await fetch(`${baseUrl}web-banner`);
         if (!res.ok) throw new Error(`Banner request failed: ${res.status}`);
         const data: { data?: { formattedData?: ApiBannerRow[] } } = await res.json();
@@ -195,7 +184,7 @@ export default function Banner() {
         }
         if (!cancelled) setBanners(next);
       } catch (err) {
-        console.error("Failed to fetch banner data", err);
+        if (!cancelled) console.warn("Using the home banner fallback.", err);
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -213,6 +202,7 @@ export default function Banner() {
       infinite: true,
       speed: 700,
       slidesToShow: 1,
+      adaptiveHeight: true,
       slidesToScroll: 1,
       autoplay: true,
       autoplaySpeed: 2500,

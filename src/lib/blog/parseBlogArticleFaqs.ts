@@ -1,4 +1,4 @@
-import type { FAQItem } from "@/components/campaign/FAQSection";
+import type { FAQItem } from "@/components/FAQSection";
 import { sanitizeBlogArticleHtml } from "./sanitizeBlogArticleHtml";
 
 const HTML_ENTITY_MAP: Record<string, string> = {

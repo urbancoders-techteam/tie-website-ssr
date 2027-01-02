@@ -23,7 +23,7 @@ import WhyNotApplyAlone from '@/components/study-abroad/new-changes/WhyNotApplyA
 import CountryWiseScholarship from '@/components/study-abroad/new-changes/CountryWiseScholarship';
 import GlobalFutureStartsHere from '@/components/study-abroad/new-changes/GlobalFutureStartsHere';
 import GetStartedToday from '@/components/study-abroad/new-changes/GetStartedToday';
-import FAQSection from '@/components/campaign/FAQSection';
+import FAQSection from '@/components/FAQSection';
 import StudyAbroadFilmstrip from '@/components/study-abroad/new-changes/StudyAbroadFilmstrip';
 import { studyAbroadFaqItems } from '@/constants/study_abroad/faq';
 import WhyTaksheela from '@/components/study-abroad/new-changes/WhyTakhseela';
@@ -164,7 +164,6 @@ export default function StudyAbroadPage() {
 
       <FAQSection
         items={studyAbroadFaqItems}
-        variant="abroad"
         sectionSlug="study-abroad"
         headingId="study-abroad-faq-heading"
       />

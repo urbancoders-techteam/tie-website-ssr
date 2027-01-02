@@ -58,12 +58,12 @@ const Rules = () => {
           {isActive ? (
             <>
               <div className="w-[2px] h-10 border-l-2 border-dotted border-[#00999E]" />
-              <Icon icon="mdi:arrow-down" className="text-[#00999E] text-xl" />
+              <Icon icon="mdi:arrow-down" className="text-icon-accent text-xl" />
             </>
           ) : (
             <Icon
               icon="lets-icons:check-ring-light"
-              className="text-2xl text-[#00999E]"
+              className="text-2xl text-icon-accent"
             />
           )}
         </div>

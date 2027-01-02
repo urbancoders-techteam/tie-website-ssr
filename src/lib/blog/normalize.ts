@@ -1,5 +1,5 @@
-import { toStableMediaUrl } from "@/utils/mediaUrl";
 import type { ApiBlog } from "./types";
+import { toStableMediaUrl } from "@/utils/mediaUrl";
 
 /** Ensures API blog fields are always available on the detail page. */
 export function normalizeApiBlog(raw: Record<string, unknown> | null | undefined): ApiBlog | null {

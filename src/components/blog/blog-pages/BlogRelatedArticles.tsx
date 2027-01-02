@@ -29,7 +29,7 @@ export default function BlogRelatedArticles({
       aria-labelledby="related-articles-heading"
     >
       <div className="flex items-center gap-2.5">
-        <MdDescription className="h-5 w-5 shrink-0 text-[#00999E]" aria-hidden />
+        <MdDescription className="h-5 w-5 shrink-0 text-icon-accent" aria-hidden />
         <h2 id="related-articles-heading" className="text-sm font-bold text-[#0B162C] sm:text-base">
           Related Articles
         </h2>

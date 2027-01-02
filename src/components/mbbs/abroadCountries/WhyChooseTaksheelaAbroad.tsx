@@ -1,135 +1,191 @@
 "use client";
 
-import ContainerWrapper from "@/components/ContainerWrapper";
-import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
 import {
-  ABROAD_SECTION_ACCENT,
-  ABROAD_SECTION_EYEBROW,
-  ABROAD_SECTION_SUBTITLE,
-  ABROAD_SECTION_TITLE,
-} from "@/constants/abroadSectionTheme";
-import { useMemo } from "react";
-import Slider from "react-slick";
-import type { Settings } from "react-slick";
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from "react";
+import type { IconType } from "react-icons";
+import {
+  LuArrowUpRight,
+  LuBadgeCheck,
+  LuCheck,
+  LuFileCheck,
+  LuGlobe,
+  LuGraduationCap,
+  LuHeadset,
+  LuHeartHandshake,
+  LuPlane,
+  LuScale,
+  LuSearchCheck,
+  LuShieldCheck,
+  LuWallet,
+} from "react-icons/lu";
+import ContainerWrapper from "@/components/ContainerWrapper";
+import ModalTrigger from "@/components/ModalTrigger";
+import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
+import styles from "./WhyChooseTaksheelaAbroad.module.css";
 
-/** Same object as `abroadCopy.whyTaksheela` from `getAbroadFullPageCopy`. */
-type WhyTaksheelaSectionContent = AbroadFullPageCopy["whyTaksheela"];
-type TaksheelaItem = WhyTaksheelaSectionContent["items"][number];
+const tones = ["teal", "blue", "amber", "violet", "coral", "green"] as const;
 
-interface WhyChooseTaksheelaAbroadProps {
-  content: WhyTaksheelaSectionContent;
-  /**
-   * Country slug for a stable section anchor, e.g. `georgia` → `id="why-taksheela-georgia"`.
-   * Omit to use the generic `why-taksheela-abroad` id.
-   */
+// First match wins; tested against the title.
+const icons: [RegExp, IconType][] = [
+  [/commission|bias|unbiased/i, LuScale],
+  [/fee|remit|payment|loan/i, LuWallet],
+  [/visa|travel|flight/i, LuPlane],
+  [/fmge|next|exam|prep/i, LuGraduationCap],
+  [/document|paperwork|admission|compliance/i, LuFileCheck],
+  [/data|shortlist|transparent|verif|nmc/i, LuSearchCheck],
+  [/ground|representative|local|city/i, LuGlobe],
+  [/arrival|care|welfare|support/i, LuHeartHandshake],
+  [/counsel|specialist|advisor|expert/i, LuHeadset],
+];
+
+const iconFor = (title: string) =>
+  icons.find(([rule]) => rule.test(title))?.[1] ?? LuBadgeCheck;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+export default function WhyChooseTaksheelaAbroad({
+  content,
+  sectionSlug,
+}: {
+  content: AbroadFullPageCopy["whyTaksheela"];
   sectionSlug?: string;
-}
+}) {
+  const items = content.items;
+  const [active, setActive] = useState<number | null>(null);
+  const [phase, setPhase] = useState<"idle" | "wait" | "play">("idle");
+  const rootRef = useRef<HTMLDivElement>(null);
 
-function TaksheelaCard({ icon, title, description }: TaksheelaItem) {
-  return (
-    <article className="flex h-full min-h-0 flex-col rounded-2xl border border-[#E8ECF2] bg-white p-5 text-left shadow-[0_2px_12px_rgba(15,40,95,0.06)] sm:p-6 md:p-7">
-      <div className="text-3xl leading-none" aria-hidden>
-        {icon}
-      </div>
-      <h3 className="mt-4 break-words text-[16px] font-bold leading-snug text-[#143C83] md:text-[17px]">{title}</h3>
-      <p className="mt-2.5 break-words text-[14px] font-medium leading-relaxed text-[#5B6475] md:text-[15px] md:leading-[1.65]">
-        {description}
-      </p>
-    </article>
-  );
-}
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
+    setPhase("wait");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setPhase("play");
+        observer.disconnect();
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
-const CARD_WRAP =
-  "w-full min-w-0 max-w-md sm:max-w-lg lg:w-[min(100%,22rem)] lg:max-w-[22rem]";
-
-export default function WhyChooseTaksheelaAbroad({ content, sectionSlug }: WhyChooseTaksheelaAbroadProps) {
-  const { items } = content;
-  /** Items that fill complete rows of 3 (lg). */
-  const remainder = items.length % 3;
-  const gridItems = remainder === 0 ? items : items.slice(0, items.length - remainder);
-  /** Only when every row above is full (3 each): 1 leftover → single centered card; 2 leftovers → centered pair. */
-  const trailing = remainder === 0 ? [] : items.slice(-remainder);
-
-  const sectionId = sectionSlug ? `why-taksheela-${sectionSlug}` : "why-taksheela-abroad";
-  const headingId = "why-taksheela-heading";
-
-  const mobileSliderSettings: Settings = useMemo(
-    () => ({
-      dots: items.length > 1,
-      infinite: false,
-      speed: 400,
-      slidesToShow: 1,
-      slidesToScroll: 1,
-      arrows: false,
-      swipe: true,
-      touchMove: true,
-      draggable: true,
-      adaptiveHeight: true,
-    }),
-    [items.length]
-  );
-
-  const carouselLabel = `${content.titlePrimary} ${content.titleAccent}`;
+  const trackSpot = (e: PointerEvent<HTMLElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - box.top}px`);
+  };
 
   return (
     <section
-      className="overflow-x-hidden bg-[#F8F9FA] py-10 sm:py-12 md:py-14 lg:py-16"
-      aria-labelledby={headingId}
-      id={sectionId}
+      id={sectionSlug ? `why-taksheela-${sectionSlug}` : "why-taksheela-abroad"}
+      aria-labelledby="why-taksheela-heading"
+      className={styles.section}
     >
       <ContainerWrapper>
-        <div className="mx-auto min-w-0 max-w-7xl">
-          <div className="text-center">
-            <p className={ABROAD_SECTION_EYEBROW}>{content.eyebrow}</p>
-            <h2 id={headingId} className={ABROAD_SECTION_TITLE}>
-              {content.titlePrimary}{" "}
-              <span className={ABROAD_SECTION_ACCENT}>{content.titleAccent}</span>
-            </h2>
-            <p className={`${ABROAD_SECTION_SUBTITLE} text-pretty`}>{content.subtitle}</p>
-          </div>
+        <div ref={rootRef} data-phase={phase} className={styles.layout}>
+          {/* Promise panel */}
+          <div className={styles.panel}>
+            <div className={styles.panelInner}>
+              <p className={`${styles.eyebrow} type-eyebrow`}>
+                <span aria-hidden className={styles.eyebrowLine} />
+                {content.eyebrow}
+              </p>
+              <h2
+                id="why-taksheela-heading"
+                className="type-section-title mt-3 text-balance"
+              >
+                {content.titlePrimary}{" "}
+                <span className={styles.accent}>{content.titleAccent}</span>
+              </h2>
+              <p className={styles.lede}>{content.subtitle}</p>
 
-          {/* max-sm: one card per slide; sm+ uses grid below */}
-          <div
-            className="why-taksheela-abroad-slider mt-8 min-w-0 pb-10 sm:hidden [&_.slick-dots]:bottom-0 [&_.slick-dots_li.slick-active_button:before]:text-[#00999E] [&_.slick-dots_li_button:before]:text-[#cbd5e1] [&_.slick-list]:overflow-visible [&_.slick-slide]:px-1.5 [&_.slick-slide>div]:h-full [&_.slick-slide>div]:min-h-0 [&_.slick-slide>div]:w-full [&_.slick-track]:!flex [&_.slick-track]:items-stretch [&_.slick-slide]:!flex [&_.slick-slide]:!h-auto [&_.slick-slide]:min-h-0 [&_.slick-slide]:flex-col"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label={carouselLabel}
-          >
-            <Slider {...mobileSliderSettings}>
-              {items.map((item, index) => (
-                <div key={`${item.title}-${index}`} className="flex h-full min-h-0">
-                  <TaksheelaCard {...item} />
-                </div>
-              ))}
-            </Slider>
-          </div>
-
-          {/* sm+: 2-col tablet, 3-col lg; optional trailing row when remainder 1 or 2 */}
-          <div className="mt-8 hidden sm:mt-9 sm:block">
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-              {gridItems.map((item, index) => (
-                <div key={`${item.title}-grid-${index}`} className="min-h-0 min-w-0">
-                  <TaksheelaCard {...item} />
-                </div>
-              ))}
-            </div>
-
-            {trailing.length === 1 ? (
-              <div className="mt-5 flex justify-center sm:mt-6 lg:mt-6">
-                <div className={CARD_WRAP}>
-                  <TaksheelaCard {...trailing[0]} />
-                </div>
+              <div className={styles.seal} aria-hidden>
+                <svg viewBox="0 0 120 120" className={styles.sealRing}>
+                  <defs>
+                    <path
+                      id="why-taksheela-ring"
+                      d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"
+                    />
+                  </defs>
+                  <text>
+                    <textPath
+                      href="#why-taksheela-ring"
+                      textLength="286"
+                      lengthAdjust="spacing"
+                    >
+                      ONE TEAM · EVERY STEP · TAKSHEELA ·
+                    </textPath>
+                  </text>
+                </svg>
+                <span className={styles.sealCore}>
+                  <LuShieldCheck />
+                </span>
               </div>
-            ) : trailing.length === 2 ? (
-              <div className="mt-5 flex flex-wrap justify-center gap-5 sm:mt-6 lg:mt-6">
-                {trailing.map((item, index) => (
-                  <div key={`${item.title}-trail-${index}`} className={CARD_WRAP}>
-                    <TaksheelaCard {...item} />
-                  </div>
+
+              <ol className={styles.index} aria-label="Our commitments">
+                {items.map((item, index) => (
+                  <li
+                    key={item.title}
+                    style={{ "--i": index } as CSSProperties}
+                    data-on={active === index || undefined}
+                  >
+                    <span aria-hidden className={styles.tick}>
+                      <LuCheck />
+                    </span>
+                    {item.title}
+                  </li>
                 ))}
-              </div>
-            ) : null}
+              </ol>
+
+              <ModalTrigger
+                variant="custom"
+                aria-label="Talk to Our Counsellors"
+                className={styles.cta}
+              >
+                <span>Talk to Our Counsellors</span>
+                <span aria-hidden className={styles.ctaIcon}>
+                  <LuArrowUpRight />
+                </span>
+              </ModalTrigger>
+            </div>
           </div>
+
+          {/* Commitment cards */}
+          <ul className={styles.grid} onPointerLeave={() => setActive(null)}>
+            {items.map((item, index) => {
+              const Icon = iconFor(item.title);
+              return (
+                <li
+                  key={item.title}
+                  className={`${styles.card} ${styles[tones[index % tones.length]]}`}
+                  style={{ "--i": index } as CSSProperties}
+                  data-active={active === index || undefined}
+                  onPointerEnter={() => setActive(index)}
+                  onPointerMove={trackSpot}
+                >
+                  <div className={styles.cardTop}>
+                    <span aria-hidden className={styles.icon}>
+                      <Icon />
+                    </span>
+                    <span aria-hidden className={styles.num}>
+                      {pad(index + 1)}
+                    </span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </ContainerWrapper>
     </section>

@@ -1,7 +1,7 @@
 ﻿// âœ… Server Component (no 'use client')
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import ContainerWrapper from "@/components/ContainerWrapper";
-import FAQSection, { type FAQItem } from "@/components/campaign/FAQSection";
+import FAQSection, { type FAQItem } from "@/components/FAQSection";
 import HeadingTypography from "@/components/Heading";
 import LetsStart from "@/components/immersion/LetsStart";
 import ConsultantHero from "@/components/study-abroad/ConsultantHero";

@@ -1,164 +1,319 @@
 "use client";
 
-import ContainerWrapper from "@/components/ContainerWrapper";
-import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
 import {
-  ABROAD_SECTION_EYEBROW,
-  ABROAD_SECTION_SUBTITLE,
-  ABROAD_SECTION_TITLE,
-} from "@/constants/abroadSectionTheme";
-import { useMemo } from "react";
-import { FaBuilding, FaCreditCard, FaLightbulb } from "react-icons/fa";
-import Slider from "react-slick";
-import type { Settings } from "react-slick";
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+} from "react";
+import type { IconType } from "react-icons";
+import {
+  LuArrowUpRight,
+  LuCalendarClock,
+  LuCheck,
+  LuFolderCheck,
+  LuInfo,
+  LuLandmark,
+  LuPercent,
+  LuShieldCheck,
+  LuWallet,
+  LuZap,
+} from "react-icons/lu";
+import ContainerWrapper from "@/components/ContainerWrapper";
+import ModalTrigger from "@/components/ModalTrigger";
+import type { AbroadFullPageCopy } from "@/constants/abroad/abroadFullPageRegistry";
+import styles from "./EducationLoanAbroad.module.css";
 
-/** Same object as `abroadCopy.educationLoan` from `getAbroadFullPageCopy`. */
-type EducationLoanSectionContent = AbroadFullPageCopy["educationLoan"];
-type LoanPairCardModel = EducationLoanSectionContent["nationalised"];
+type Card = AbroadFullPageCopy["educationLoan"]["nationalised"];
 
-interface EducationLoanAbroadProps {
-  content: EducationLoanSectionContent;
-  /**
-   * Country slug for a stable section anchor, e.g. `georgia` → `id="education-loan-georgia"`.
-   * Omit to use the generic `education-loan-abroad` id.
-   */
-  sectionSlug?: string;
+const FIGURE =
+  /~?₹\s?[\d.,]+(?:\s?[–-]\s?[\d.,]+)?\s?(?:L\b|lakhs?|crore|cr\b)?|[\d.]+(?:\s?[–-]\s?[\d.]+)?\s?%|\d+(?:\s?[–-]\s?\d+)?\s?months?/i;
+const LENDER =
+  /\b(SBI|Bank|Credila|Avanse|Auxilo|InCred|HDFC|ICICI|Axis|Canara|Prodigy|MPower|Leap)\b/;
+
+type Term = {
+  label: string;
+  figure: string | null;
+  text: string;
+  icon: IconType;
+};
+
+function termIcon(text: string): IconType {
+  if (/interest|%/i.test(text)) return LuPercent;
+  if (/morator|months?/i.test(text)) return LuCalendarClock;
+  if (/collateral/i.test(text)) return LuShieldCheck;
+  return LuWallet;
 }
 
-function LoanPairCard({
+/** Sort bullets into lenders, key terms and plain notes. */
+function parse(bullets: readonly string[]) {
+  const lenders: { name: string; detail?: string }[] = [];
+  const terms: Term[] = [];
+  const notes: string[] = [];
+  for (const line of bullets) {
+    const dash = line.split(/\s[—–]\s/);
+    const labelled = line.match(/^([^:]{2,22}):\s*(.+)$/);
+    if (
+      dash.length > 1 &&
+      dash[0].length <= 32 &&
+      !labelled &&
+      LENDER.test(dash[0])
+    ) {
+      lenders.push({ name: dash[0], detail: dash.slice(1).join(" — ") });
+    } else if (labelled) {
+      const [, label, rest] = labelled;
+      terms.push({
+        label,
+        figure: rest.match(FIGURE)?.[0]?.trim() ?? null,
+        text: rest,
+        icon: termIcon(`${label} ${rest}`),
+      });
+    } else if (FIGURE.test(line) && !LENDER.test(line)) {
+      terms.push({
+        label: /collateral/i.test(line)
+          ? "Collateral"
+          : /up to|amount/i.test(line)
+            ? "Loan amount"
+            : "Key term",
+        figure: line.match(FIGURE)?.[0]?.trim() ?? null,
+        text: line,
+        icon: termIcon(line),
+      });
+    } else if (LENDER.test(line) && !/[:]/.test(line)) {
+      lenders.push({ name: line });
+    } else {
+      notes.push(line);
+    }
+  }
+  return { lenders, terms, notes };
+}
+
+/** "…file: a, b, c, and d — so you can…" → ["a", "b", "c", "d"] */
+function documentsOf(text: string) {
+  const start = text.search(/:\s|\s—\s/);
+  const body = start >= 0 ? text.slice(start).replace(/^[:\s—]+/, "") : text;
+  const end = body.search(/\s—\s|\.\s|\.$/);
+  const list = end >= 0 ? body.slice(0, end) : body;
+  const parts = list
+    .split(/,\s*(?:and\s+)?|\s+and\s+(?=[^,]*$)/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (parts.length < 3 || parts.some((p) => p.length > 70)) return null;
+  return {
+    lead: start > 0 ? text.slice(0, start).trim() : null,
+    docs: parts.map((p) => p.charAt(0).toUpperCase() + p.slice(1)),
+  };
+}
+
+const initials = (name: string) =>
+  name
+    .replace(/[^A-Za-z\s]/g, "")
+    .split(/\s+/)
+    .filter((w) => /^[A-Z]/.test(w))
+    .slice(0, 2)
+    .map((w) => (/^[A-Z]{2,}$/.test(w) ? w.slice(0, 4) : w[0]))
+    .join("")
+    .slice(0, 4);
+
+function LenderCard({
   card,
+  tone,
   icon: Icon,
-  iconClassName,
-  variant = "grid",
+  tag,
+  index,
 }: {
-  card: LoanPairCardModel;
-  icon: typeof FaBuilding;
-  iconClassName: string;
-  variant?: "grid" | "slider";
+  card: Card;
+  tone: "teal" | "blue";
+  icon: IconType;
+  tag: string;
+  index: number;
 }) {
-  const isSlider = variant === "slider";
+  const { lenders, terms, notes } = parse(card.bullets);
+  const trackSpot = (e: PointerEvent<HTMLElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - box.top}px`);
+  };
 
   return (
-    <article
-      className={`flex h-full min-h-0 flex-col rounded-xl border border-[#E8ECF2] bg-white p-4 md:p-5 ${
-        isSlider ? "shadow-none" : "shadow-[0_2px_12px_rgba(15,40,95,0.05)]"
-      }`}
+    <li
+      className={`${styles.card} ${styles[tone]}`}
+      style={{ "--i": index } as CSSProperties}
+      onPointerMove={trackSpot}
     >
-      <div className="flex items-center gap-2.5 border-b border-[#F1F5F9] pb-3">
-        <span
-          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center ${iconClassName}`}
-          aria-hidden
-        >
-          <Icon className="h-5 w-5" />
+      <div className={styles.cardHead}>
+        <span aria-hidden className={styles.cardIcon}>
+          <Icon />
         </span>
-        <h3 className="min-w-0 flex-1 break-words text-[13px] font-bold leading-snug text-[#143C83] md:text-[14px]">
-          {card.title}
-        </h3>
+        <div>
+          <span className={styles.tag}>{tag}</span>
+          <h3>{card.title}</h3>
+        </div>
       </div>
-      <p className="mt-3 break-words text-[13px] leading-relaxed text-[#5B6475] md:text-[14px]">{card.description}</p>
-      <ul className="mt-3 flex flex-1 flex-col gap-2 text-[13px] leading-relaxed text-[#5B6475] md:text-[14px]">
-        {card.bullets.map((line, i) => (
-          <li key={i} className="flex gap-2">
-            <span className="mt-0.5 shrink-0 font-semibold text-emerald-600" aria-hidden>
-              ✓
-            </span>
-            <span className="min-w-0 break-words">{line}</span>
-          </li>
-        ))}
-      </ul>
-    </article>
+      <p className={styles.cardText}>{card.description}</p>
+
+      {terms.length > 0 && (
+        <ul className={styles.terms} aria-label="Key loan terms">
+          {terms.map((term) => {
+            const TermIcon = term.icon;
+            return (
+              <li key={term.text}>
+                <span className={styles.termLabel}>
+                  <TermIcon aria-hidden />
+                  {term.label}
+                </span>
+                {term.figure && <strong>{term.figure}</strong>}
+                <span className={styles.termText}>{term.text}</span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+
+      {lenders.length > 0 && (
+        <>
+          <p className={styles.subhead}>Lenders</p>
+          <ul className={styles.lenders}>
+            {lenders.map((lender) => (
+              <li key={lender.name}>
+                <span aria-hidden className={styles.avatar}>
+                  {initials(lender.name) || "₹"}
+                </span>
+                <span className={styles.lenderText}>
+                  <b>{lender.name}</b>
+                  {lender.detail && <small>{lender.detail}</small>}
+                </span>
+                <LuCheck aria-hidden className={styles.lenderCheck} />
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
+      {notes.length > 0 && (
+        <ul className={styles.notes}>
+          {notes.map((note) => (
+            <li key={note}>
+              <LuInfo aria-hidden />
+              {note}
+            </li>
+          ))}
+        </ul>
+      )}
+    </li>
   );
 }
 
-export default function EducationLoanAbroad({ content, sectionSlug }: EducationLoanAbroadProps) {
-  const sectionId = sectionSlug ? `education-loan-${sectionSlug}` : "education-loan-abroad";
-  const headingId = "education-loan-heading";
+export default function EducationLoanAbroad({
+  content,
+  sectionSlug,
+}: {
+  content: AbroadFullPageCopy["educationLoan"];
+  sectionSlug?: string;
+}) {
+  const [phase, setPhase] = useState<"idle" | "wait" | "play">("idle");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const support = documentsOf(content.support.description);
 
-  const pairCards = [
-    {
-      key: "nationalised",
-      card: content.nationalised,
-      Icon: FaBuilding,
-      iconClassName: "text-[#64748B]",
-    },
-    {
-      key: "private",
-      card: content.privateNbfc,
-      Icon: FaCreditCard,
-      iconClassName: "text-[#1e40af]",
-    },
-  ] as const;
-
-  const sliderSettings: Settings = useMemo(
-    () => ({
-      dots: true,
-      infinite: false,
-      speed: 400,
-      slidesToShow: 1,
-      slidesToScroll: 1,
-      arrows: false,
-      swipe: true,
-      touchMove: true,
-      draggable: true,
-      adaptiveHeight: true,
-    }),
-    []
-  );
+  useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
+    setPhase("wait");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setPhase("play");
+        observer.disconnect();
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
-      className="overflow-x-hidden bg-[#F8F9FA] py-10 sm:py-12 md:py-14 lg:py-16"
-      aria-labelledby={headingId}
-      id={sectionId}
+      id={
+        sectionSlug ? `education-loan-${sectionSlug}` : "education-loan-abroad"
+      }
+      aria-labelledby="education-loan-heading"
+      className={styles.section}
     >
       <ContainerWrapper>
-        <div className="mx-auto min-w-0 max-w-6xl">
-          <div className="text-center">
-            <p className={ABROAD_SECTION_EYEBROW}>{content.eyebrow}</p>
-            <h2 id={headingId} className={ABROAD_SECTION_TITLE}>
+        <div ref={rootRef} data-phase={phase} className={styles.wrap}>
+          <header className={styles.head}>
+            <p className={`${styles.eyebrow} type-eyebrow`}>
+              <span aria-hidden className={styles.eyebrowLine} />
+              {content.eyebrow}
+            </p>
+            <h2 id="education-loan-heading" className="type-section-title mt-3">
               {content.title}
             </h2>
-            {content.intro ? (
-              <p className={`${ABROAD_SECTION_SUBTITLE} text-pretty`}>{content.intro}</p>
-            ) : null}
-          </div>
-
-          <div className="mt-8 hidden grid-cols-1 gap-4 sm:mt-9 md:grid md:grid-cols-2 md:gap-5 md:items-stretch">
-            {pairCards.map(({ key, card, Icon, iconClassName }) => (
-              <LoanPairCard key={key} card={card} icon={Icon} iconClassName={iconClassName} variant="grid" />
-            ))}
-          </div>
-
-          <div
-            className="mt-8 pb-8 sm:mt-9 md:hidden [&_.slick-dots]:bottom-[-6px] [&_.slick-dots_li.slick-active_button:before]:text-[#00999E] [&_.slick-dots_li_button:before]:text-[#cbd5e1] [&_.slick-list]:shadow-none [&_.slick-slider]:shadow-none [&_.slick-track]:shadow-none [&_.slick-slide]:px-1.5 [&_.slick-slide>div]:h-full"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label={content.title}
-          >
-            <Slider {...sliderSettings}>
-              {pairCards.map(({ key, card, Icon, iconClassName }) => (
-                <div key={key} className="outline-none">
-                  <LoanPairCard card={card} icon={Icon} iconClassName={iconClassName} variant="slider" />
-                </div>
-              ))}
-            </Slider>
-          </div>
-
-          <div className="mt-4 md:mt-5">
-            <div className="rounded-xl border border-sky-200/90 bg-sky-50/90 p-4 md:p-5">
-              <div className="flex items-center gap-2.5 border-b border-sky-200/80 pb-3">
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-amber-500" aria-hidden>
-                  <FaLightbulb className="h-5 w-5" />
-                </span>
-                <h3 className="min-w-0 flex-1 break-words text-[13px] font-bold leading-snug text-[#143C83] md:text-[14px]">
-                  {content.support.title}
-                </h3>
-              </div>
-              <p className="mt-3 break-words text-[13px] leading-relaxed text-[#5B6475] md:text-[14px]">
-                {content.support.description}
+            {content.intro && (
+              <p className={`${styles.lede} type-section-copy`}>
+                {content.intro}
               </p>
+            )}
+          </header>
+
+          <ul className={styles.grid}>
+            <LenderCard
+              card={content.nationalised}
+              tone="teal"
+              icon={LuLandmark}
+              tag="Public sector"
+              index={0}
+            />
+            <LenderCard
+              card={content.privateNbfc}
+              tone="blue"
+              icon={LuZap}
+              tag="Private & NBFC"
+              index={1}
+            />
+          </ul>
+
+          <article className={styles.support}>
+            <div className={styles.supportMain}>
+              <span aria-hidden className={styles.supportIcon}>
+                <LuFolderCheck />
+              </span>
+              <div>
+                <h3>{content.support.title}</h3>
+                <p>
+                  {support
+                    ? (support.lead ??
+                      "We help you put together a lender-ready file")
+                    : content.support.description}
+                </p>
+              </div>
             </div>
-          </div>
+            {support && (
+              <ul className={styles.docs} aria-label="Documents we help with">
+                {support.docs.map((doc, i) => (
+                  <li key={doc} style={{ "--i": i } as CSSProperties}>
+                    <span aria-hidden>
+                      <LuCheck />
+                    </span>
+                    {doc}
+                  </li>
+                ))}
+              </ul>
+            )}
+            <ModalTrigger
+              variant="custom"
+              aria-label="Get help with your education loan"
+              className={styles.cta}
+            >
+              <span>Get loan guidance</span>
+              <span aria-hidden className={styles.ctaIcon}>
+                <LuArrowUpRight />
+              </span>
+            </ModalTrigger>
+          </article>
         </div>
       </ContainerWrapper>
     </section>

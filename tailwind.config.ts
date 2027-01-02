@@ -3,10 +3,10 @@ module.exports = {
     theme: {
       extend: {
         fontFamily: {
-          sans: ['Nunito', 'sans-serif'],
-          nunito: ['Nunito', 'sans-serif'],
-          roboto: ['Nunito', 'sans-serif'], /* kept for existing classes, now uses Nunito */
-          poppins: ['Nunito', 'sans-serif'], /* kept for existing classes, now uses Nunito */
+          sans: ['Roboto', 'sans-serif'],
+          nunito: ['Roboto', 'sans-serif'],
+          roboto: ['Roboto', 'sans-serif'],
+          poppins: ['Roboto', 'sans-serif'],
         },
         animation: {
           'spin-slow': 'spin 5s linear infinite',

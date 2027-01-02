@@ -1,5 +1,4 @@
-import Banner from "@/components/home/Banner";
-import HomeCounter from "@/components/home/HomeCounter";
+import HomeHero from "@/components/home/HomeHero";
 // import FreeCounsellingBanner from "@/components/home/FreeCouncellingBanner";
 import OurServices from "@/components/home/OurServices";
 import TrustTaksheela from "@/components/home/TrustTaksheela";
@@ -12,7 +11,7 @@ const GlobalReach = dynamic(() => import("@/components/home/GlobalReach"));
 const StudyInIndiaHome = dynamic(() => import("@/components/home/StudyInIndiaHome"));
 const TestPrepSectionHome = dynamic(() => import("@/components/home/TestPrepSectionHome"));
 const FAQHome = dynamic(() => import("@/components/home/FAQHome"));
-const BookCouncilBanner = dynamic(() => import("@/components/BookCouncilBanner"));
+import ConsultationBanner from "@/components/ConsultationBanner";
 // const TaksheelaInsights = dynamic(() => import("@/components/home/TaksheelaInsights"));
 const WebinarEvent = dynamic(() => import("@/components/home/Webinar"));
 const Blogs = dynamic(() => import("@/components/home/Blogs"));
@@ -80,32 +79,39 @@ export default function Page() {
       <h3 className="sr-only">Personalized Study Plans for Success</h3>
       <h4 className="sr-only">Contact Us for a Free Consultation</h4>
 
-      <Banner />
-      <HomeCounter />
+      <HomeHero />
       <div className="h-1 bg-white" aria-hidden="true" />
       <div id="home-testimonials"><Testimonial /></div>
       <div id="home-services"><OurServices /></div>
       <div id="home-study-abroad">
         <GlobalReach />
-        <BookCouncilBanner
-          redirectPath="/thankyou"
-          className="!py-5 md:!py-6 lg:!py-6"
-          description="Book your FREE counselling session today with one of India's most trusted overseas education consultants in India. 3,000+ students did, and never looked back."
-        />
+        <HomeConsultationBanner id="study-abroad-consultation" />
       </div>
       <div id="home-mbbs"><MedicalEducation /></div>
       <div id="home-study-india"><StudyInIndiaHome /></div>
       <div id="home-test-prep"><TestPrepSectionHome /></div>
       <div id="home-why-taksheela"><TrustTaksheela /></div>
-      <BookCouncilBanner
-        redirectPath="/thankyou"
-        className="!py-5 md:!py-6 lg:!py-6"
-        description="Book your FREE counselling session today with one of India's most trusted overseas education consultants in India. 3,000+ students did, and never looked back."
-      />
+      <HomeConsultationBanner id="home-consultation" />
       {/* <TaksheelaInsights /> */}
       <WebinarEvent showBrochure />
       <Blogs />
       <div id="home-faq"><FAQHome /></div>
     </>
+  );
+}
+
+
+function HomeConsultationBanner({ id }: { id: string }) {
+  return (
+    <ConsultationBanner
+      id={id}
+      heading="Ready to Write"
+      accent="Your Global Story?"
+      description="Book your FREE counselling session today with one of India's most trusted overseas education consultants in India. 3,000+ students did, and never looked back."
+      primaryLabel="Book Free Consultation"
+      redirectPath="/thankyou"
+      secondaryLabel="Call Now"
+      secondaryHref="tel:+919831241212"
+    />
   );
 }

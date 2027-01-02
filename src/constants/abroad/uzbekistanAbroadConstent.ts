@@ -872,8 +872,8 @@ export const uzbekistanAbroadCompleteComparisonContent: AbroadCompleteComparison
   blockHeading: "India (private) · Uzbekistan · Govt India & regional reference",
   colParameter: "Parameter",
   colFeatured: "🇺🇿 MBBS in Uzbekistan",
-  colIndiaGovt: "IN India (Govt. College)",
-  colIndiaPrivate: "IN India (Private College)",
+  colIndiaGovt: "🇮🇳 IN India (Govt. College)",
+  colIndiaPrivate: "🇮🇳 IN India (Private College)",
   colBangladesh: "🇧🇩 BD Bangladesh",
   colPhilippines: "🇵🇭 PH Philippines",
   rows: [

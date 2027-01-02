@@ -1,10 +1,18 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import Image, { type StaticImageData } from "next/image";
+import { type StaticImageData } from "next/image";
 import { FaChevronRight } from "react-icons/fa";
+import SafeImage from "@/components/SafeImage";
 
 type UniversityImage = StaticImageData | string;
+
+const IMAGE_FALLBACK = "/images/cover_image.png";
+
+function toImageSrc(value: UniversityImage): string {
+  if (typeof value === "string") return value;
+  return value?.src ?? "";
+}
 
 export type UniversityBase = {
   id: string;
@@ -50,8 +58,10 @@ function UniversityDetailCard({ uni }: { uni: University }) {
   return (
     <>
       <div className="relative aspect-[16/9] w-full bg-gray-100">
-        <Image
-          src={uni.image}
+        <SafeImage
+          key={toImageSrc(uni.image)}
+          src={toImageSrc(uni.image)}
+          fallbackSrc={IMAGE_FALLBACK}
           alt={uni.name}
           fill
           className="object-cover"
@@ -128,14 +138,15 @@ export default function UniversitiesSection({
                   id={`uni-accordion-${uni.id}`}
                 >
                   <div
-                    className={`h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full overflow-hidden border border-white/40 bg-gray-100 flex items-center justify-center ${isExpanded ? "ring-2 ring-white/70" : ""}`}
+                    className={`relative h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-full overflow-hidden border border-white/40 bg-gray-100 ${isExpanded ? "ring-2 ring-white/70" : ""}`}
                   >
-                    <Image
-                      src={uni.universityLogo}
-                      alt={`${uni.name} logo`}
-                      width={40}
-                      height={40}
-                      className="h-full w-full object-cover"
+                    <SafeImage
+                      src={toImageSrc(uni.universityLogo)}
+                      fallbackSrc={IMAGE_FALLBACK}
+                      alt=""
+                      fill
+                      className="object-cover"
+                      sizes="40px"
                     />
                   </div>
                   <span className="flex-1 min-w-0 font-medium truncate text-sm sm:text-base">{uni.name}</span>
@@ -181,14 +192,15 @@ export default function UniversitiesSection({
                     }`}
                 >
                   <div
-                    className={`h-10 w-10 shrink-0 rounded-full overflow-hidden border border-white/40 bg-gray-100 flex items-center justify-center ${isSelected ? "ring-2 ring-white/70" : ""}`}
+                    className={`relative h-10 w-10 shrink-0 rounded-full overflow-hidden border border-white/40 bg-gray-100 ${isSelected ? "ring-2 ring-white/70" : ""}`}
                   >
-                    <Image
-                      src={uni.universityLogo}
-                      alt={uni.name}
-                      width={40}
-                      height={40}
-                      className="h-full w-full object-cover"
+                    <SafeImage
+                      src={toImageSrc(uni.universityLogo)}
+                      fallbackSrc={IMAGE_FALLBACK}
+                      alt=""
+                      fill
+                      className="object-cover"
+                      sizes="40px"
                     />
                   </div>
                   <span className="flex-1 min-w-0 font-medium truncate">{uni.name}</span>

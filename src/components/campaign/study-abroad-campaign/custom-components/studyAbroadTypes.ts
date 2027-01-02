@@ -1,4 +1,4 @@
-import type { FAQItem } from "@/components/campaign/FAQSection";
+import type { FAQItem } from "@/components/FAQSection";
 import type { StudyAbroadIcon } from "./studyAbroadIcons";
 
 export type StudyAbroadNavItem = {

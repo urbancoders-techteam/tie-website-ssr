@@ -1,0 +1,21 @@
+.answer {
+  display: grid;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details[open] > .answer {
+    animation: reveal-answer 240ms ease-out;
+  }
+}
+
+@keyframes reveal-answer {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}

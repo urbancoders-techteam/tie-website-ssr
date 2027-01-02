@@ -1,0 +1,2 @@
+export const splitBannerButtonClass =
+  "inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary-button px-6 py-3.5 text-center text-base font-bold leading-none text-white shadow-[0_10px_24px_rgba(0,153,158,0.22)] transition hover:bg-primary-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover disabled:cursor-not-allowed disabled:bg-primary-button disabled:text-white disabled:opacity-100 sm:w-auto";
