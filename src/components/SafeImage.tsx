@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type SafeImageProps = Omit<ImageProps, "src" | "onError"> & {
   src?: string | null;
@@ -25,6 +25,11 @@ export default function SafeImage({
 }: SafeImageProps) {
   const [failedSrc, setFailedSrc] = useState<string>();
   const source = typeof src === "string" ? src.trim() : "";
+
+  useEffect(() => {
+    setFailedSrc(undefined);
+  }, [source, fallbackSrc]);
+
   const activeSrc =
     source && source !== failedSrc
       ? source

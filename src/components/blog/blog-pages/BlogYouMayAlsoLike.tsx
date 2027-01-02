@@ -5,7 +5,7 @@ import { blogHref } from "@/lib/blog/map";
 import type { ApiBlog } from "@/lib/blog/types";
 import { formatDate } from "@/utils/methods";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { MdChevronLeft, MdChevronRight } from "react-icons/md";
 import Slider, { type Settings } from "react-slick";
 
@@ -33,14 +33,21 @@ function RelatedBlogCard({ blog }: { blog: ApiBlog }) {
   const formattedDate = blog.date ? formatDate(blog.date) : null;
   const readTime = blog.readTime?.trim() || "5 min read";
   const meta = [formattedDate, readTime].filter(Boolean).join(" · ");
+  const [imageFailed, setImageFailed] = useState(false);
+  const showImage = Boolean(blog.image) && !imageFailed;
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8F4F5] bg-white shadow-[0_8px_30px_rgba(11,22,44,0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_rgba(0,153,158,0.12)]">
       <Link href={href} className="block shrink-0">
-        {blog.image ? (
+        {showImage ? (
           // Native img follows the file's real ratio, so the card has no crop and no bars.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={blog.image} alt={blog.title} className="block h-auto w-full" />
+          <img
+            src={blog.image ?? ""}
+            alt={blog.title}
+            className="block h-auto w-full"
+            onError={() => setImageFailed(true)}
+          />
         ) : (
           <div className="flex aspect-[16/10] w-full items-center justify-center bg-gradient-to-br from-[#0B162C] via-[#174D5A] to-[#00999E]">
             <span className="text-sm font-extrabold uppercase tracking-widest text-white/90">

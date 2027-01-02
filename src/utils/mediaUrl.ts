@@ -1,8 +1,9 @@
 /**
- * Blog/event APIs return short-lived S3 pre-signed URLs (`X-Amz-*` query).
- * Objects on `taksheelabucket` are publicly readable without the signature, so
- * stripping the query keeps images working after ISR/browser cache outlives
- * the ~5000s signature window (the intermittent broken-image bug).
+ * Blog and event APIs return short-lived S3 pre-signed URLs (`X-Amz-*` query).
+ * Objects on `taksheelabucket` are publicly readable, so dropping the signature
+ * keeps the image URL valid after ISR, CDN, or browser cache outlives the
+ * ~5000s signature window. Expired signatures return 403 and the browser shows
+ * a broken image, often without a JavaScript console exception.
  */
 export function toStableMediaUrl(
   url: string | null | undefined,
@@ -23,10 +24,11 @@ export function toStableMediaUrl(
 
     if (isAwsS3 && hasAwsSignature) {
       parsed.search = "";
+      parsed.hash = "";
       return parsed.toString();
     }
   } catch {
-    // Keep non-URL strings (relative paths, etc.) as-is.
+    // Keep non-URL strings such as relative paths.
   }
 
   return trimmed;
