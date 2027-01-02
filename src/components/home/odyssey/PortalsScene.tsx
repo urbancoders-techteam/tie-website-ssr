@@ -6,21 +6,24 @@ import Link from "next/link";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import { ourserviceshomedata, ourServicesCornerImages } from "@/constants/home";
 import SceneHeader from "./SceneHeader";
-import { gsap, ScrollTrigger, MQ, clamp, pinIfFits, pinStart, registerPinned, scrollToProgress, useScene, headReveal, enterAt } from "./motion";
+import { gsap, useScene, headReveal, enterAt } from "./motion";
 import { ORDER } from "./chapters";
 
 type ServiceData = { title: string; description: string; path: string };
 type CornerImageData = { src: string | StaticImageData; alt: string };
 
 const OPEN = 5.2;
+/** Pointer has to rest this long on a gateway before it opens, so sweeping across doesn't flicker. */
+const HOVER_INTENT_MS = 90;
 
 /**
- * Gateways: on wide screens the scene pins and each service opens in turn to
- * most of the width while the others fold into vertical spines.
+ * Gateways: on wide screens one service is open to most of the width while the
+ * others fold into vertical spines. Pointing at (or focusing, or tapping) a
+ * spine opens that gateway with a smooth tween.
  */
 export default function PortalsScene() {
   const rootRef = useRef<HTMLElement>(null);
-  const stRef = useRef<ScrollTrigger | null>(null);
+  const openRef = useRef<((i: number) => void) | null>(null);
   const [active, setActive] = useState(0);
   const activeRef = useRef(0);
   const services = ourserviceshomedata as ServiceData[];
@@ -30,20 +33,11 @@ export default function PortalsScene() {
     .filter((c): c is { service: ServiceData; image: CornerImageData } => Boolean(c.image));
   const n = cards.length;
 
-  /** Progress at which gateway i is fully open (holds sit between the moves). */
-  const openAt = (i: number) => (n <= 1 ? 0 : i / (n - 1));
-
-  const openGate = (i: number) => {
-    const st = stRef.current;
-    if (st) scrollToProgress(st, 0.08 + openAt(i) * 0.84, window.matchMedia(MQ.motion).matches);
-  };
-
-  useScene(rootRef, ORDER["home-services"], ({ wide, root, priority }) => {
+  useScene(rootRef, ORDER["home-services"], ({ wide, root }) => {
     const q = gsap.utils.selector(root);
     const gates = q<HTMLElement>("[data-gate]");
 
-    const unpin = wide && n > 1 ? pinIfFits(root) : null;
-    if (!unpin) {
+    if (!wide || n < 2) {
       headReveal(root, { scrollTrigger: enterAt(root, "top 78%") });
       gates.forEach((gate) => {
         const img = gate.querySelector("[data-img]");
@@ -60,86 +54,90 @@ export default function PortalsScene() {
     const spines = gates.map((g) => g.querySelector<HTMLElement>("[data-spine]"));
     const imgs = gates.map((g) => g.querySelector<HTMLElement>("[data-img]"));
 
-    gates.forEach((g, i) => gsap.set(g, { flexGrow: i === 0 ? OPEN : 1 }));
+    let current = Math.min(activeRef.current, n - 1);
+    gates.forEach((g, i) => gsap.set(g, { flexGrow: i === current ? OPEN : 1 }));
     // Bodies only fade (never visibility:hidden) so every link stays reachable by keyboard;
-    // focusing one scrolls the scene to that gateway.
-    bodies.forEach((b, i) => gsap.set(b, { opacity: i === 0 ? 1 : 0, y: i === 0 ? 0 : 30 }));
-    spines.forEach((s, i) => gsap.set(s, { autoAlpha: i === 0 ? 0 : 1 }));
+    // focusing one opens its gateway.
+    bodies.forEach((b, i) => gsap.set(b, { opacity: i === current ? 1 : 0, y: i === current ? 0 : 24 }));
+    spines.forEach((s, i) => gsap.set(s, { autoAlpha: i === current ? 0 : 1 }));
+    gsap.set(imgs, { scale: 1.04 });
 
-    // The heading and gateways arrive while the scene scrolls in, so it is never empty before the pin.
     headReveal(root, { scrollTrigger: enterAt(root, "top 75%") });
     gsap.from(gates, { y: 80, opacity: 0, stagger: 0.08, duration: 1, ease: "power3.out", scrollTrigger: enterAt(root, "top 62%") });
 
-    const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
-    tl.to({}, { duration: 0.6 });
-    for (let i = 1; i < n; i++) {
-      const at = tl.duration();
-      tl.to(gates[i - 1], { flexGrow: 1, duration: 1 }, at)
-        .to(gates[i], { flexGrow: OPEN, duration: 1 }, at)
-        .to(bodies[i - 1], { opacity: 0, y: -20, duration: 0.35 }, at)
-        .to(spines[i - 1], { autoAlpha: 1, duration: 0.35 }, at + 0.55)
-        .to(spines[i], { autoAlpha: 0, duration: 0.3 }, at)
-        .fromTo(bodies[i], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, at + 0.55)
-        .fromTo(imgs[i], { scale: 1.25 }, { scale: 1.04, duration: 1 }, at)
-        .to({}, { duration: 1.1 });
-    }
+    const open = (i: number) => {
+      if (i === current || i < 0 || i >= n) return;
+      current = i;
+      activeRef.current = i;
+      setActive(i);
+      gates.forEach((g, k) =>
+        gsap.to(g, { flexGrow: k === i ? OPEN : 1, duration: 0.85, ease: "power3.out", overwrite: "auto" }),
+      );
+      bodies.forEach((b, k) => {
+        if (!b || k === i) return;
+        gsap.to(b, { opacity: 0, y: -16, duration: 0.22, ease: "power2.in", overwrite: "auto" });
+      });
+      const body = bodies[i];
+      if (body) {
+        if (Number(gsap.getProperty(body, "opacity")) < 0.05) gsap.set(body, { y: 24 });
+        gsap.to(body, { opacity: 1, y: 0, duration: 0.55, delay: 0.25, ease: "power3.out", overwrite: "auto" });
+      }
+      spines.forEach((s, k) => {
+        if (!s) return;
+        gsap.to(s, k === i
+          ? { autoAlpha: 0, duration: 0.2, ease: "power1.out", overwrite: "auto" }
+          : { autoAlpha: 1, duration: 0.35, delay: 0.3, ease: "power1.out", overwrite: "auto" });
+      });
+      const img = imgs[i];
+      if (img) gsap.fromTo(img, { scale: 1.16 }, { scale: 1.04, duration: 1.1, ease: "power3.out", overwrite: "auto" });
+    };
+    openRef.current = open;
 
-    const st = ScrollTrigger.create({
-      animation: tl,
-      trigger: root,
-      start: pinStart,
-      end: () => `+=${window.innerHeight * (0.6 + n * 0.55)}`,
-      pin: true,
-      scrub: 0.7,
-      refreshPriority: priority,
-      invalidateOnRefresh: true,
-      onUpdate: (self) => {
-        const i = clamp(Math.round(self.progress * (n - 1)), 0, n - 1);
-        if (i !== activeRef.current) {
-          activeRef.current = i;
-          setActive(i);
-        }
-      },
-    });
-    stRef.current = st;
-    const unregister = registerPinned(root, st, (target) => {
-      const gate = target.closest<HTMLElement>("[data-gate]");
-      const i = gate ? gates.indexOf(gate) : 0;
-      return 0.08 + openAt(Math.max(0, i)) * 0.84;
-    });
-
-    // Pointer parallax inside each gateway.
+    let intent = 0;
     const cleanups = gates.map((gate, i) => {
       const img = imgs[i];
-      if (!img) return () => undefined;
-      const ix = gsap.quickTo(img, "x", { duration: 0.9, ease: "power3" });
-      const iy = gsap.quickTo(img, "y", { duration: 0.9, ease: "power3" });
+      const ix = img ? gsap.quickTo(img, "x", { duration: 0.9, ease: "power3" }) : null;
+      const iy = img ? gsap.quickTo(img, "y", { duration: 0.9, ease: "power3" }) : null;
+      const enter = (e: PointerEvent) => {
+        // Touch opens on tap (the spine's click); a mouse or pen opens on hover.
+        if (e.pointerType === "touch") return;
+        window.clearTimeout(intent);
+        intent = window.setTimeout(() => open(i), HOVER_INTENT_MS);
+      };
+      // Pointer parallax inside each gateway.
       const move = (e: PointerEvent) => {
+        if (!ix || !iy) return;
         const r = gate.getBoundingClientRect();
         ix(((e.clientX - r.left) / r.width - 0.5) * -24);
         iy(((e.clientY - r.top) / r.height - 0.5) * -18);
       };
       const leave = () => {
-        ix(0);
-        iy(0);
+        window.clearTimeout(intent);
+        ix?.(0);
+        iy?.(0);
       };
+      const focus = () => open(i);
+      gate.addEventListener("pointerenter", enter);
       gate.addEventListener("pointermove", move);
       gate.addEventListener("pointerleave", leave);
+      gate.addEventListener("focusin", focus);
       return () => {
+        gate.removeEventListener("pointerenter", enter);
         gate.removeEventListener("pointermove", move);
         gate.removeEventListener("pointerleave", leave);
+        gate.removeEventListener("focusin", focus);
       };
     });
 
     return () => {
+      window.clearTimeout(intent);
       cleanups.forEach((fn) => fn());
-      unregister();
-      stRef.current = null;
+      openRef.current = null;
       delete root.dataset.accordion;
-      unpin();
+      gsap.killTweensOf([...gates, ...bodies, ...spines, ...imgs]);
       gsap.set([...gates, ...bodies, ...spines], { clearProps: "all" });
     };
-  }, [], true);
+  });
 
   return (
     <div id="home-services" data-tone="light" className="ody-scene">
@@ -183,7 +181,7 @@ export default function PortalsScene() {
                 <button
                   type="button"
                   data-spine
-                  onClick={() => openGate(i)}
+                  onClick={() => openRef.current?.(i)}
                   className="ody-gate-spine absolute inset-0 z-10 hidden flex-col items-center justify-between py-7 text-white"
                   aria-label={`Open ${service.title}`}
                   tabIndex={-1}

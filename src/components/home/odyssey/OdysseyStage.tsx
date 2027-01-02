@@ -14,6 +14,7 @@ import {
   setLenis,
 } from "./motion";
 import { CHAPTERS } from "./chapters";
+import MeridianStage from "./meridian/MeridianStage";
 import "@/styles/odyssey.css";
 
 /**
@@ -235,6 +236,7 @@ export default function OdysseyStage({ children }: { children: ReactNode }) {
           __html: "document.currentScript.parentElement.setAttribute('data-js','1')",
         }}
       />
+      <MeridianStage />
       {children}
       <ChapterHud />
       <CursorHalo />

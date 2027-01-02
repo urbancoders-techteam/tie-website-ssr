@@ -17,8 +17,51 @@ html.ody-lenis .lenis-stopped {
   --ody-deep: #007c80;
   --ody-mint: #8ce3d9;
   --ody-ink: #0a0f16;
+  position: relative;
   color: var(--ody-ink);
   overflow-x: clip;
+}
+
+/* ---------- Meridian: the globe stage behind every scene ----------
+   Sticky inside an absolute layer that spans the homepage, so the canvas never
+   paints over the footer. Scenes come after it in the DOM (and are positioned),
+   so they cover it; scenes marked data-globe are transparent windows onto it. */
+.ody .ody-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.ody .ody-stage-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+}
+.ody .ody-stage-env {
+  position: absolute;
+  inset: 0;
+  background-color: #eef7f6;
+}
+.ody .ody-stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ody [data-globe] {
+  position: relative;
+  background: transparent;
+}
+.ody [data-globe-drag] {
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: 999px;
+}
+.ody [data-globe-drag]:active {
+  cursor: grabbing;
 }
 
 .ody .ody-scene {
@@ -112,21 +155,6 @@ html.ody-lenis .lenis-stopped {
   background-size: 480px 260px;
 }
 
-.ody .ody-ghost {
-  font-size: clamp(5rem, 15vw, 15rem);
-  font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(140, 227, 217, 0.16);
-  user-select: none;
-  pointer-events: none;
-}
-.ody .ody-ghost-solid {
-  font-size: clamp(4rem, 11vw, 11rem);
-  -webkit-text-stroke: 1px rgba(140, 227, 217, 0.12);
-}
-
 /* Tracks align their first card with the page container, then run off-screen. */
 .ody .ody-edge {
   padding-inline: max(1rem, calc((100vw - 80rem) / 2 + 2rem));
@@ -194,6 +222,33 @@ html.ody-lenis .lenis-stopped {
 }
 
 /* ---------- Hero ---------- */
+/* The globe's dock: top centre on phones, a big planet bleeding off the right edge on desktop. */
+.ody .ody-hero-globe {
+  position: absolute;
+  z-index: 0;
+  aspect-ratio: 1;
+  width: min(94vw, 28rem);
+  left: 50%;
+  top: 0.5rem;
+  translate: -50% 0;
+}
+.ody .ody-hero-drag {
+  z-index: 0;
+}
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .ody .ody-hero-globe {
+    width: min(70vw, 32rem);
+  }
+}
+@media (min-width: 1024px) {
+  .ody .ody-hero-globe {
+    width: min(56vw, calc(100svh - var(--ody-header, 96px) - 3rem), 880px);
+    left: auto;
+    right: max(-7vw, -130px);
+    top: 46%;
+    translate: 0 -50%;
+  }
+}
 .ody .ody-arch {
   border-radius: 999px 999px 32px 32px;
   background: var(--ody-navy);
@@ -237,18 +292,7 @@ html.ody-lenis .lenis-stopped {
   filter: blur(8px);
 }
 /* The orbit doubles as the autoplay timer. */
-.ody .ody-orbit-ring circle {
-  fill: none;
-  stroke: var(--ody-teal);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: ody-ring var(--dur, 5s) linear forwards;
-}
-.ody .ody-orbit-ring[data-paused] circle {
-  animation-play-state: paused;
-}
+
 @keyframes ody-ring {
   to {
     stroke-dashoffset: 0;
@@ -261,10 +305,6 @@ html.ody-lenis .lenis-stopped {
   to {
     transform: scale(1);
   }
-}
-.ody .ody-orbit {
-  color: var(--ody-teal);
-  animation: ody-spin 60s linear infinite;
 }
 
 .ody .ody-slides {
@@ -389,6 +429,7 @@ html.ody-lenis .lenis-stopped {
 /* ---------- Gateways (services) ---------- */
 .ody .ody-gate {
   box-shadow: 0 30px 60px -40px rgba(11, 31, 51, 0.7);
+  transition: box-shadow 0.45s ease;
 }
 .ody .ody-gate[data-open] {
   box-shadow: 0 40px 80px -40px rgba(0, 153, 158, 0.75), 0 0 0 1px rgba(140, 227, 217, 0.35);
@@ -442,10 +483,7 @@ html.ody-lenis .lenis-stopped {
   background: var(--ody-teal);
   color: #fff;
 }
-/* Pinned accordion: the row stretches to the stage; each body keeps the open width so text never reflows mid-move. */
-.ody .ody-gates[data-pin] .ody-gate {
-  min-height: 0;
-}
+/* Accordion: each body keeps the open width so text never reflows mid-move. */
 .ody .ody-gates[data-accordion] .ody-gate-row {
   container-type: inline-size;
 }
@@ -459,140 +497,200 @@ html.ody-lenis .lenis-stopped {
   width: calc((100cqw - (var(--n, 3) - 1) * 1rem) * 5.2 / (5.2 + var(--n, 3) - 1));
 }
 
-/* ---------- Departures ---------- */
-.ody .ody-flap-board {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem 0.9rem;
-  padding: 0.7rem 1rem;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(140, 227, 217, 0.22);
-}
-.ody .ody-flap-label {
-  font-size: 0.62rem;
-  font-weight: 800;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--ody-mint);
-}
-.ody .ody-flap {
-  position: relative;
-  display: inline-flex;
-  height: 3rem;
-  width: 2.4rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  background: #0f2744;
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 10px 20px -12px #000;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1.7rem;
-  font-weight: 800;
-  color: var(--ody-mint);
-  animation: ody-flip 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-  transform-origin: 50% 50%;
-}
-.ody .ody-flap::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  top: 50%;
-  height: 1px;
-  background: rgba(0, 0, 0, 0.55);
-}
-@keyframes ody-flip {
-  from {
-    transform: perspective(300px) rotateX(-90deg);
-    filter: brightness(1.8);
-  }
-  to {
-    transform: perspective(300px) rotateX(0deg);
-    filter: brightness(1);
-  }
-}
-.ody .ody-flap-name {
-  min-width: 9.5rem;
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #fff;
-  animation: ody-fade-up 0.5s ease both;
-}
-.ody .ody-flap-count {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.6);
-}
-@keyframes ody-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-.ody .ody-dep-ghost {
-  font-size: clamp(5rem, 13vw, 13rem);
-  -webkit-text-stroke: 1px rgba(140, 227, 217, 0.16);
-  animation: ody-ghost-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
+/* ---------- Destinations atlas (the Meridian globe docks beside the list) ---------- */
 @keyframes ody-ghost-in {
   from {
     opacity: 0;
     translate: 0 30%;
   }
 }
-/* Pinned: the track becomes one long row moved by GSAP; otherwise it is a native swipe row. */
-.ody .ody-voices[data-pin] .ody-voice-track,
-.ody .ody-departures[data-pin] .ody-dep-track {
-  width: max-content;
-  overflow: visible;
-  scroll-snap-type: none;
+.ody .ody-atlas-dock-cell {
+  padding-inline: 1rem;
 }
-.ody .ody-voices[data-pin] .ody-voice-track {
-  padding-block: 0;
+.ody .ody-atlas-dock {
+  position: relative;
+  margin-inline: auto;
+  width: min(84vw, 26rem);
+  aspect-ratio: 1;
 }
-.ody .ody-dest {
-  box-shadow: 0 30px 60px -36px #000;
-  outline: 2px solid transparent;
-  outline-offset: 5px;
-  transition: outline-color 0.4s, box-shadow 0.4s, scale 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
-}
-.ody .ody-dest[data-active] {
-  outline-color: rgba(140, 227, 217, 0.75);
-  box-shadow: 0 40px 80px -30px rgba(0, 153, 158, 0.6);
-}
-@media (min-width: 1024px) {
-  .ody .ody-dest[data-active] {
-    scale: 1.045;
-  }
-}
-.ody .ody-dest-code {
+.ody .ody-atlas-slot {
   position: absolute;
-  left: 1.3rem;
-  top: 1rem;
-  font-size: clamp(2.8rem, 4vw, 3.6rem);
+  inset: 0;
+}
+.ody .ody-atlas-dock-code {
+  position: absolute;
+  left: 0;
+  top: -0.2em;
+  font-size: clamp(4.5rem, 22vw, 7rem);
   font-weight: 900;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.05em;
   color: transparent;
-  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.9);
+  -webkit-text-stroke: 1px rgba(140, 227, 217, 0.3);
+  pointer-events: none;
+  user-select: none;
 }
-.ody .ody-dest-bar {
+.ody .ody-atlas-dock-code > span {
   display: block;
-  margin-top: 1rem;
-  height: 3px;
-  width: 2.5rem;
-  border-radius: 3px;
-  background: var(--ody-mint);
-  transition: width 0.5s cubic-bezier(0.3, 1.2, 0.5, 1);
+  animation: ody-ghost-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.ody .ody-dest[data-active] .ody-dest-bar,
-.ody .ody-dest:hover .ody-dest-bar {
-  width: 100%;
+.ody .ody-atlas-list {
+  display: flex;
+  gap: 1rem;
+  margin: 1.75rem 0 0;
+  padding-block: 0.5rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.ody .ody-atlas-list::-webkit-scrollbar {
+  display: none;
+}
+.ody .ody-atlas-row {
+  position: relative;
+  flex: 0 0 min(74vw, 300px);
+  scroll-snap-align: center;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "thumb thumb" "code text";
+  align-items: start;
+  gap: 1rem 0.85rem;
+}
+.ody .ody-atlas-thumb {
+  grid-area: thumb;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 24px 50px -30px #000;
+  transition: opacity 0.35s ease, scale 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ody .ody-atlas-code {
+  grid-area: code;
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(140, 227, 217, 0.6);
+  transition: color 0.3s ease, -webkit-text-stroke-color 0.3s ease;
+}
+.ody .ody-atlas-text {
+  grid-area: text;
+  min-width: 0;
+}
+.ody .ody-atlas-name {
+  font-size: clamp(1.3rem, 5vw, 1.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+.ody .ody-atlas-tag {
+  margin-top: 0.35rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.78);
+  transition: color 0.3s ease;
+}
+.ody .ody-atlas-row[data-active] .ody-atlas-code {
+  color: var(--ody-mint);
+  -webkit-text-stroke-color: var(--ody-mint);
+}
+@media (max-width: 1023.98px) {
+  .ody .ody-atlas-row:not([data-active]) .ody-atlas-thumb {
+    opacity: 0.6;
+    scale: 0.94;
+  }
+}
+@media (min-width: 1024px) {
+  .ody .ody-atlas-dock-cell {
+    padding-inline: 0;
+  }
+  /* Sticky for the whole list; the slot stays square inside whatever height is left under the header. */
+  .ody .ody-atlas-dock {
+    position: sticky;
+    top: calc(var(--ody-header, 96px) + 1.5rem);
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: calc(100svh - var(--ody-header, 96px) - 3rem);
+    aspect-ratio: auto;
+  }
+  .ody .ody-atlas-slot {
+    position: relative;
+    inset: auto;
+    width: min(100%, calc(100svh - var(--ody-header, 96px) - 3rem));
+    aspect-ratio: 1;
+  }
+  .ody .ody-atlas-dock-code {
+    top: 0;
+    font-size: clamp(6.5rem, 10vw, 10.5rem);
+  }
+  .ody .ody-atlas-list {
+    display: block;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .ody .ody-atlas-row {
+    grid-template-columns: clamp(4.25rem, 5.6vw, 6rem) minmax(0, 1fr) clamp(8rem, 12vw, 12.5rem);
+    grid-template-areas: "code text thumb";
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding-block: clamp(1.1rem, 2.4vh, 1.75rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .ody .ody-atlas-row:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  /* The current row: a mint rule on its edge, full-strength words and photo. */
+  .ody .ody-atlas-row::before {
+    content: "";
+    position: absolute;
+    left: -1.25rem;
+    top: 22%;
+    bottom: 22%;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--ody-mint);
+    transform: scaleY(0);
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .ody .ody-atlas-row[data-active]::before {
+    transform: scaleY(1);
+  }
+  .ody .ody-atlas-code {
+    font-size: clamp(2.2rem, 3.1vw, 3.2rem);
+  }
+  .ody .ody-atlas-name {
+    font-size: clamp(1.4rem, 2vw, 2.1rem);
+    color: rgba(255, 255, 255, 0.62);
+  }
+  .ody .ody-atlas-tag {
+    font-size: clamp(0.98rem, 1.05vw, 1.1rem);
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .ody .ody-atlas-row[data-active] .ody-atlas-name {
+    color: #fff;
+  }
+  .ody .ody-atlas-row[data-active] .ody-atlas-tag {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .ody .ody-atlas-row:not([data-active]) .ody-atlas-thumb {
+    opacity: 0.5;
+    scale: 0.92;
+  }
+}
+
+/* Both airmail letters are Meridian windows: the globe shows round them. */
+.ody [data-globe="letter"] > .ody-letter-stage,
+.ody [data-globe="ticket"] > .ody-letter-stage {
+  background-color: transparent;
 }
 
 /* ---------- MBBS ---------- */
@@ -630,6 +728,24 @@ html.ody-lenis .lenis-stopped {
   background-clip: text;
   pointer-events: none;
   user-select: none;
+}
+
+/* Meridian dock: the globe turns toward the five medical destinations. */
+.ody .ody-mbbs-dock {
+  display: grid;
+  place-items: center;
+  height: min(86vw, 26rem);
+  container-type: size;
+}
+.ody .ody-mbbs-slot {
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+}
+@media (min-width: 1024px) {
+  .ody .ody-mbbs-dock {
+    height: auto;
+    min-height: 18rem;
+  }
 }
 
 /* Heartbeat trace under the heading */
@@ -1048,144 +1164,7 @@ html.ody-lenis .lenis-stopped {
 .ody .ody-saarc-map {
   box-shadow: 0 40px 80px -46px rgba(11, 31, 51, 0.85);
 }
-.ody .ody-saarc-glow {
-  background: radial-gradient(ellipse 70% 55% at 50% 42%, rgba(0, 153, 158, 0.3), transparent 70%);
-}
-.ody .ody-saarc-dots,
-.ody .ody-saarc-dots-lit {
-  fill: none;
-  stroke-linecap: round;
-}
-.ody .ody-saarc-dots {
-  stroke: rgba(140, 227, 217, 0.4);
-  stroke-width: 0.5;
-}
-.ody .ody-saarc-dots-lit {
-  stroke: #b8f2ea;
-  stroke-width: 0.66;
-}
-.ody .ody-saarc-grid line {
-  stroke: rgba(140, 227, 217, 0.1);
-  stroke-width: 0.12;
-  stroke-dasharray: 0.5 0.8;
-}
-.ody .ody-saarc-grid text {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1.55px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  fill: rgba(140, 227, 217, 0.4);
-}
-.ody .ody-saarc-spot {
-  transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
-}
-.ody .ody-saarc-spot circle {
-  transition: r 0.9s cubic-bezier(0.65, 0, 0.35, 1);
-}
-.ody .ody-saarc-arc {
-  fill: none;
-  stroke: rgba(140, 227, 217, 0.2);
-  stroke-width: 0.2;
-  stroke-dasharray: 0.012 0.018;
-  stroke-linecap: round;
-}
-.ody .ody-saarc-arc[data-on] {
-  stroke: #8ce3d9;
-  stroke-width: 0.3;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: ody-arc-draw 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-@keyframes ody-arc-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.ody .ody-saarc-comet {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 0.55;
-  stroke-linecap: round;
-  stroke-dasharray: 0.05 0.95;
-  stroke-dashoffset: 1;
-  animation: ody-comet 2.6s 1s linear infinite;
-  opacity: 0;
-}
-@keyframes ody-comet {
-  0% {
-    stroke-dashoffset: 1.05;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0.05;
-    opacity: 1;
-  }
-}
-.ody .ody-saarc-pin {
-  cursor: pointer;
-}
-.ody .ody-saarc-hit {
-  fill: transparent;
-}
-.ody .ody-saarc-dot {
-  fill: #fff;
-  stroke: var(--ody-teal);
-  stroke-width: 0.35;
-  transition: fill 0.3s, stroke 0.3s;
-}
-.ody .ody-saarc-pin[data-hub] .ody-saarc-dot {
-  fill: var(--ody-teal);
-  stroke: #fff;
-}
-.ody .ody-saarc-pin:hover .ody-saarc-dot,
-.ody .ody-saarc-pin[data-on] .ody-saarc-dot {
-  fill: var(--ody-mint);
-  stroke: #fff;
-}
-.ody .ody-saarc-pulse {
-  fill: none;
-  stroke: var(--ody-mint);
-  stroke-width: 0.25;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ody-pin-pulse 1.9s ease-out infinite;
-}
-@keyframes ody-pin-pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.95;
-  }
-  to {
-    transform: scale(4.6);
-    opacity: 0;
-  }
-}
-.ody .ody-saarc-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 2.3px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  fill: rgba(255, 255, 255, 0.62);
-  paint-order: stroke;
-  stroke: #0b1f33;
-  stroke-width: 0.7px;
-  transition: fill 0.3s;
-}
-.ody .ody-saarc-pin:hover .ody-saarc-code,
-.ody .ody-saarc-pin[data-on] .ody-saarc-code {
-  fill: #fff;
-}
-.ody .ody-saarc-tag {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.24em;
-  color: var(--ody-mint);
-}
-.ody .ody-saarc-tag span {
-  margin-left: 0.4rem;
-  color: #fff;
-}
+
 .ody .ody-saarc-now-name {
   display: inline-block;
   font-size: 0.78rem;
@@ -1274,20 +1253,7 @@ html.ody-lenis .lenis-stopped {
   opacity: 1;
   scale: 1;
 }
-.ody .ody-saarc-count {
-  border-radius: 999px;
-  background: rgba(11, 31, 51, 0.55);
-  padding: 0.3rem 0.75rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: #fff;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-.ody .ody-saarc-count span {
-  opacity: 0.6;
-}
+
 .ody .ody-saarc-bigcode {
   font-size: clamp(4rem, 8vw, 6.5rem);
   font-weight: 900;
@@ -1323,21 +1289,6 @@ html.ody-lenis .lenis-stopped {
 }
 .ody .ody-console-glow {
   background: radial-gradient(circle at 50% 46%, rgba(0, 153, 158, 0.34), transparent 56%);
-}
-/* Giant outlined name of the picked exam, low in the console. */
-.ody .ody-console-ghost {
-  position: absolute;
-  left: 1.25rem;
-  bottom: -0.55rem;
-  z-index: -1;
-  pointer-events: none;
-  font-size: clamp(4rem, 11vw, 8.5rem);
-  font-weight: 900;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(140, 227, 217, 0.13);
-  animation: ody-year-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 .ody .ody-dial {
   cursor: grab;
@@ -1443,40 +1394,48 @@ html.ody-lenis .lenis-stopped {
 .ody .ody-readout {
   animation: ody-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-/* Feature modules */
-.ody .ody-module {
+/* Feature modules: one spec panel, ruled rows */
+.ody .ody-spec {
   position: relative;
+  border-radius: 28px;
+  border: 1px solid rgba(0, 153, 158, 0.14);
+  background: #fff;
+  padding: 0.35rem clamp(1rem, 2vw, 1.6rem);
+  box-shadow: 0 34px 70px -46px rgba(11, 31, 51, 0.55);
+}
+.ody .ody-spec-row {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  overflow: hidden;
-  border-radius: 22px;
-  border: 1px solid rgba(10, 15, 22, 0.07);
-  background: #fff;
-  padding: 1.15rem 1.25rem;
-  box-shadow: 0 16px 34px -30px rgba(11, 31, 51, 0.5);
-  transition: translate 0.45s cubic-bezier(0.3, 1.4, 0.5, 1), border-color 0.3s, box-shadow 0.3s;
+  padding-block: clamp(1rem, 2.2vh, 1.35rem);
 }
-.ody .ody-module::before {
+.ody .ody-spec-row::before {
   content: "";
   position: absolute;
-  inset-block: 0;
+  z-index: -1;
+  inset: 0.35rem -0.75rem;
+  border-radius: 18px;
+  background: #e6f4ef;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.ody .ody-spec-row:hover::before {
+  opacity: 1;
+}
+.ody .ody-spec-line {
+  position: absolute;
   left: 0;
-  width: 4px;
-  background: linear-gradient(var(--ody-teal), var(--ody-deep));
-  transform-origin: 50% 0;
-  scale: 1 0;
-  transition: scale 0.45s ease;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: rgba(10, 15, 22, 0.08);
 }
-.ody .ody-module:hover {
-  translate: 6px 0;
-  border-color: rgba(0, 153, 158, 0.35);
-  box-shadow: 0 24px 44px -30px rgba(0, 153, 158, 0.55);
+.ody .ody-spec-row:first-child .ody-spec-line {
+  display: none;
 }
-.ody .ody-module:hover::before {
-  scale: 1 1;
-}
-.ody .ody-module-icon {
+.ody .ody-spec-icon {
   display: inline-flex;
   height: 2.9rem;
   width: 2.9rem;
@@ -1486,24 +1445,38 @@ html.ody-lenis .lenis-stopped {
   border-radius: 14px;
   background: var(--ody-navy);
   color: #8ce3d9;
-  transition: background-color 0.3s, color 0.3s, rotate 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transition: background-color 0.3s, color 0.3s;
 }
-.ody .ody-module:hover .ody-module-icon {
-  rotate: -8deg;
+.ody .ody-spec-row:hover .ody-spec-icon {
   background: var(--ody-teal);
   color: #fff;
 }
-.ody .ody-module-num {
-  font-size: 1.6rem;
+.ody .ody-spec-title {
+  display: block;
+  font-size: clamp(1.08rem, 1.2vw, 1.18rem);
   font-weight: 900;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(0, 153, 158, 0.35);
-  transition: color 0.3s, -webkit-text-stroke-color 0.3s;
+  line-height: 1.3;
+  color: #0a0f16;
 }
-.ody .ody-module:hover .ody-module-num {
-  color: rgba(0, 153, 158, 0.14);
-  -webkit-text-stroke-color: var(--ody-teal);
+.ody .ody-spec-text {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #26333f;
+}
+/* Pointer light over the gauge console (wide screens with a mouse). */
+.ody .ody-console::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(440px circle at calc(var(--lx, 50) * 1%) calc(var(--ly, 35) * 1%), rgba(140, 227, 217, 0.13), transparent 62%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.ody .ody-console:hover::after {
+  opacity: 1;
 }
 
 /* ---------- Trust ---------- */
@@ -1514,73 +1487,87 @@ html.ody-lenis .lenis-stopped {
   padding: 1rem 1.25rem;
   box-shadow: 0 24px 40px -20px rgba(11, 31, 51, 0.8);
 }
-.ody .ody-meter {
-  position: relative;
-  overflow: hidden;
-  border-radius: 99px;
-  background: rgba(0, 153, 158, 0.15);
-}
-.ody .ody-meter::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--ody-teal);
-  transform: scaleX(var(--m, 1));
-  transform-origin: left;
-  transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
-}
 @media (min-width: 1024px) {
   .ody .ody-trust-aside {
     position: sticky;
     top: calc(var(--ody-header, 96px) + 2.5rem);
   }
 }
-.ody .ody-meter {
-  width: 11rem;
-  height: 8px;
+/* Proof spine */
+.ody .ody-spine {
+  position: relative;
 }
-.ody .ody-tile {
+.ody .ody-spine-rail {
+  position: absolute;
+  left: calc(1.45rem - 1px);
+  top: 1.9rem;
+  bottom: 1.9rem;
+  width: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(0, 153, 158, 0.16);
+}
+.ody .ody-spine-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--ody-teal), var(--ody-mint));
+}
+.ody .ody-proof {
   position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: 2.9rem minmax(0, 1fr);
   align-items: start;
-  gap: 1rem;
-  border-radius: 20px;
-  border: 1px solid rgba(0, 153, 158, 0.16);
-  background: #f3faf9;
-  padding: 1.25rem 1.4rem;
-  transition: opacity 0.5s, translate 0.6s cubic-bezier(0.3, 1.3, 0.5, 1), background-color 0.4s, border-color 0.4s, box-shadow 0.4s;
+  gap: 1.25rem;
+  padding-block: 0.9rem;
+  transition: opacity 0.5s ease;
 }
-.ody .ody-tile[data-unlocked="1"]:hover {
-  translate: 6px 0;
-  border-color: rgba(0, 153, 158, 0.5);
-  background: #e6f4ef;
-  box-shadow: 0 22px 40px -30px rgba(0, 153, 158, 0.8);
-}
-.ody .ody-tile-icon {
+.ody .ody-proof-node {
+  position: relative;
   display: inline-flex;
   height: 2.9rem;
   width: 2.9rem;
-  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
+  border-radius: 999px;
   background: var(--ody-teal);
   color: #fff;
-  transition: background-color 0.4s, scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1), rotate 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+  /* A white collar so the rail seems to run behind the node. */
+  box-shadow: 0 0 0 6px #fff, 0 14px 26px -14px rgba(0, 153, 158, 0.9);
+  transition: background-color 0.4s, color 0.4s, scale 0.6s cubic-bezier(0.3, 1.6, 0.5, 1), rotate 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-.ody .ody-tile[data-unlocked="1"]:hover .ody-tile-icon {
+.ody .ody-proof-title {
+  display: block;
+  padding-top: 0.55rem;
+  font-size: clamp(1.15rem, 1.45vw, 1.35rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #0a0f16;
+  transition: color 0.3s ease;
+}
+.ody .ody-proof-text {
+  display: block;
+  margin-top: 0.4rem;
+  max-width: 54ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #26333f;
+}
+.ody .ody-proof[data-unlocked="1"]:hover .ody-proof-title {
+  color: var(--ody-deep);
+}
+.ody .ody-proof[data-unlocked="1"]:hover .ody-proof-node {
   rotate: -10deg;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ody .ody-tile:not([data-unlocked="1"]) {
-    opacity: 0.38;
-    translate: 0 18px;
+  .ody .ody-proof:not([data-unlocked="1"]) {
+    opacity: 0.35;
   }
-  .ody .ody-tile:not([data-unlocked="1"]) .ody-tile-icon {
-    background: rgba(10, 15, 22, 0.25);
-    scale: 0.75;
+  .ody .ody-proof:not([data-unlocked="1"]) .ody-proof-node {
+    background: #fff;
+    color: rgba(0, 153, 158, 0.55);
+    box-shadow: 0 0 0 6px #fff, inset 0 0 0 2px rgba(0, 153, 158, 0.3);
+    scale: 0.8;
   }
 }
 
@@ -1732,8 +1719,10 @@ html.ody-lenis .lenis-stopped {
   background: linear-gradient(90deg, var(--ody-teal), var(--ody-deep));
   transition: left 0.25s ease-out, width 0.25s ease-out;
 }
+/* The lift uses top: the entrance tween owns this card's transform. */
 .ody .ody-post {
   position: relative;
+  top: 0;
   display: flex;
   flex-direction: column;
   border-radius: 26px;
@@ -1741,11 +1730,11 @@ html.ody-lenis .lenis-stopped {
   background: #fff;
   padding: 0.6rem;
   box-shadow: 0 18px 40px -34px rgba(11, 31, 51, 0.45);
-  transition: translate 0.5s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.5s, border-color 0.5s;
+  transition: top 0.5s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.5s, border-color 0.5s;
 }
 .ody .ody-post:hover,
 .ody .ody-post:focus-within {
-  translate: 0 -6px;
+  top: -6px;
   border-color: rgba(0, 153, 158, 0.42);
   box-shadow: 0 32px 54px -32px rgba(0, 153, 158, 0.6);
 }
@@ -1756,6 +1745,33 @@ html.ody-lenis .lenis-stopped {
   overflow: hidden;
   border-radius: 20px;
   background: #e6f4ef;
+}
+/* The newest post leads the shelf as a wide feature on desktop. */
+@media (min-width: 1024px) {
+  .ody .ody-post[data-featured] {
+    grid-column: span 2;
+    flex-direction: row;
+  }
+  .ody .ody-post[data-featured] .ody-post-cover {
+    width: 54%;
+    flex-shrink: 0;
+    aspect-ratio: auto;
+  }
+  .ody .ody-post[data-featured] .ody-post-cover .ody-post-fill {
+    filter: blur(22px) saturate(1.1);
+    scale: 1.2;
+    opacity: 0.85;
+  }
+  .ody .ody-post[data-featured]:hover .ody-post-cover .ody-post-fill {
+    scale: 1.2;
+  }
+  .ody .ody-post[data-featured] .ody-post-body {
+    padding: 1.5rem 1.4rem 0.75rem 1.6rem;
+  }
+  .ody .ody-post[data-featured] .ody-post-title {
+    font-size: clamp(1.45rem, 1.8vw, 1.85rem);
+    line-height: 1.2;
+  }
 }
 .ody .ody-post-cover img {
   transition: scale 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -1822,19 +1838,6 @@ html.ody-lenis .lenis-stopped {
 }
 .ody .ody-post-more:hover {
   color: #0a0f16;
-}
-.ody .ody-post-num {
-  font-size: 2.6rem;
-  font-weight: 900;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(0, 153, 158, 0.32);
-  transition: color 0.4s, -webkit-text-stroke-color 0.4s;
-}
-.ody .ody-post:hover .ody-post-num {
-  color: rgba(0, 153, 158, 0.1);
-  -webkit-text-stroke-color: rgba(0, 153, 158, 0.85);
 }
 .ody .ody-underline {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
@@ -2184,13 +2187,142 @@ html.ody-lenis .lenis-stopped {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .ody .ody-orbit-ring,
-  .ody .ody-ecg-blip,
+    .ody .ody-ecg-blip,
   .ody .ody-ecg-dot::after,
   .ody .ody-rail-pulse,
   .ody .ody-flag-pulse,
   .ody .ody-mbbs-tint,
-  .ody .ody-mbbs-scan {
+  .ody .ody-mbbs-scan  {
     display: none;
+  }
+}
+
+/* ---------- Voices (testimonials over the night horizon) ---------- */
+.ody .ody-voice-stage {
+  grid-template-areas: "voice";
+}
+.ody .ody-voice {
+  grid-area: voice;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: clamp(1.1rem, 2.2vw, 1.75rem);
+  max-width: 60rem;
+  margin: 0 auto;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+}
+.ody .ody-voice[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease;
+}
+.ody .ody-voice-mark {
+  width: 2.1rem;
+  height: 2.1rem;
+  color: var(--ody-mint);
+}
+.ody .ody-voice-quote {
+  font-size: clamp(1.12rem, 0.86rem + 1.05vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-wrap: pretty;
+}
+.ody .ody-voice-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+}
+.ody .ody-voice-photo {
+  position: relative;
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px rgba(140, 227, 217, 0.45);
+}
+.ody .ody-faces-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.55rem, 1.1vw, 1rem);
+  width: max-content;
+  min-width: 100%;
+  padding: 0.5rem 0.5rem 1rem;
+}
+.ody .ody-face-slot {
+  display: block;
+  flex: none;
+}
+.ody .ody-face {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 999px;
+  opacity: 0.6;
+  transition:
+    scale 0.35s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.25s ease;
+}
+.ody .ody-face:hover {
+  opacity: 1;
+  scale: 1.12;
+}
+.ody .ody-face[data-on] {
+  opacity: 1;
+  scale: 1.32;
+  z-index: 1;
+}
+.ody .ody-face:focus-visible {
+  outline: 2px solid var(--ody-mint);
+  outline-offset: 6px;
+}
+.ody .ody-face-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  box-shadow: 0 0 0 2px rgba(140, 227, 217, 0.35);
+  transition: box-shadow 0.3s ease;
+}
+.ody .ody-face[data-on] .ody-face-photo {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ody-teal), 0 14px 30px -10px rgba(0, 153, 158, 0.8);
+}
+.ody .ody-face-timer {
+  position: absolute;
+  inset: -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 14px);
+  rotate: -90deg;
+  pointer-events: none;
+}
+.ody .ody-face-timer circle {
+  fill: none;
+  stroke: var(--ody-mint);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ody-ring 7s linear forwards;
+}
+/* Wide screens: the faces sit along the globe's curve (--arc is 0 at the centre, 1 at the ends). */
+@media (min-width: 1024px) {
+  .ody .ody-faces {
+    overflow: visible;
+  }
+  .ody .ody-faces-row {
+    padding-bottom: 4.5rem;
+  }
+  .ody .ody-face {
+    width: 3.75rem;
+    height: 3.75rem;
+    translate: 0 calc(var(--arc, 0) * 3.6rem);
   }
 }

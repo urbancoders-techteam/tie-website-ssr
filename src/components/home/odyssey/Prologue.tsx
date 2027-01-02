@@ -15,9 +15,8 @@ import {
   type BannerItem,
 } from "@/components/home/Banner";
 import { GOOGLE_REVIEWS_URL, STATS } from "@/components/home/HomeCounter";
-import Globe, { type GlobeFrame } from "./Globe";
 import Odometer from "./Odometer";
-import { gsap, MQ, SplitText, pinStart, registerPinned, requestRefresh, useScene } from "./motion";
+import { gsap, MQ, SplitText, headerH, requestRefresh, useScene } from "./motion";
 import { ORDER } from "./chapters";
 
 const AUTOPLAY_MS = 5200;
@@ -27,14 +26,6 @@ const CTA_BASE =
 const CTA_TEAL = `${CTA_BASE} bg-primary-button shadow-[0_10px_26px_-10px_rgba(0,153,158,0.7)] hover:bg-primary-button-hover focus-visible:outline-primary-button-hover`;
 // Its own class list: a second bg-* utility on top of bg-primary-button loses to it in the stylesheet.
 const CTA_NAVY = `${CTA_BASE} bg-[#0f2744] shadow-[0_10px_26px_-12px_rgba(11,31,51,0.7)] hover:bg-[#0b1f33] focus-visible:outline-[#0f2744]`;
-
-/** Wide screens: globe sits right of the copy, then swells to fill the stage while the night falls. */
-const wideFrame: GlobeFrame = (w, h, z) => ({
-  cx: w * (0.72 - 0.22 * z),
-  cy: h * (0.42 + 0.14 * z),
-  r: Math.min(w, h) * 0.43 + (Math.max(w, h) * 0.95 - Math.min(w, h) * 0.43) * z,
-});
-const narrowFrame: GlobeFrame = (w, h) => ({ cx: w * 0.5, cy: Math.min(h * 0.2, 190), r: Math.min(w * 0.58, 280) });
 
 function useBanners() {
   const [banners, setBanners] = useState<BannerItem[]>([FALLBACK_BANNER]);
@@ -64,7 +55,7 @@ function useBanners() {
 function BannerTitle({ title }: { title: string }) {
   const trimmed = title.trim();
   const cls =
-    "ody-hero-title text-balance text-[clamp(2.1rem,7vw,3rem)] font-black leading-[1.02] tracking-[-0.035em] text-[#0a0f16] lg:text-[clamp(2rem,min(3.2vw,6.4svh),3.4rem)] [&_span]:text-primary-button";
+    "ody-hero-title text-balance text-[clamp(2.2rem,8.4vw,3.25rem)] font-black leading-[1] tracking-[-0.04em] text-[#0a0f16] lg:text-[clamp(2.6rem,min(4.15vw,7.4svh),4.5rem)] [&_span]:text-primary-button";
   if (trimmed.includes("<") && trimmed.includes(">")) {
     return <h2 className={cls} dangerouslySetInnerHTML={{ __html: trimmed }} />;
   }
@@ -79,20 +70,9 @@ export default function Prologue() {
   const [paused, setPaused] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
-  const zoomRef = useRef(0);
-  const toneRef = useRef(0);
   const firstSlide = useRef(true);
-  const [wide, setWide] = useState(false);
   const n = banners.length;
   const item = banners[Math.min(index, n - 1)];
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const apply = () => setWide(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
 
   useEffect(() => {
     setSlide({ index: 0, prev: -1 });
@@ -136,12 +116,22 @@ export default function Prologue() {
     };
   }, [index]);
 
-  useScene(rootRef, ORDER["home-hero"], ({ wide, root, priority }) => {
+  useScene(rootRef, ORDER["home-hero"], ({ wide, root }) => {
     const q = gsap.utils.selector(root);
+    const title = q(".ody-hero-title")[0] as HTMLElement | undefined;
+    // Entrance: the headline rises line by line out of its masks while the rest settles in.
     const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
-    intro
-      .to(q("[data-intro]"), { opacity: 1, y: 0, duration: 1.1, stagger: 0.09 })
-      .fromTo(q("[data-orbit]"), { rotate: -40, opacity: 0 }, { rotate: 0, opacity: 1, duration: 1.6 }, 0.2);
+    intro.to(q("[data-intro]"), { opacity: 1, y: 0, duration: 1.1, stagger: 0.08 }, 0);
+    let split: SplitText | null = null;
+    if (title) {
+      split = SplitText.create(title, {
+        type: "lines",
+        mask: "lines",
+        autoSplit: true,
+        onSplit: (self) => gsap.from(self.lines, { yPercent: 112, duration: 1.15, stagger: 0.09, ease: "expo.out", delay: 0.05 }),
+      });
+    }
+    intro.from(q("[data-arch]"), { clipPath: "inset(100% 0% 0% 0% round 999px 999px 32px 32px)", duration: 1.4, ease: "expo.inOut" }, 0.1);
 
     const offs: Array<() => void> = [];
     const on = <K extends keyof HTMLElementEventMap>(el: HTMLElement, type: K, fn: (e: HTMLElementEventMap[K]) => void) => {
@@ -165,63 +155,41 @@ export default function Prologue() {
           yTo(0);
         });
       });
-    }
-
-    if (!wide) {
-      gsap.to(q("[data-window]"), {
-        yPercent: 12,
-        ease: "none",
-        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
-      });
-      return () => offs.forEach((off) => off());
-    }
-
-    if (fine) {
-      // Depth: the arch, its glow and the orbit drift by different amounts under the cursor.
-      const layers = (q("[data-depth]") as HTMLElement[]).map((el) => ({
-        d: Number(el.dataset.depth) || 0,
-        x: gsap.quickTo(el, "x", { duration: 1.1, ease: "power3" }),
-        y: gsap.quickTo(el, "y", { duration: 1.1, ease: "power3" }),
-      }));
-      on(root, "pointermove", (e) => {
-        const r = root.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / r.width - 0.5;
-        const ny = (e.clientY - r.top) / r.height - 0.5;
-        layers.forEach((l) => {
-          l.x(nx * l.d);
-          l.y(ny * l.d);
+      // Depth: the photo, its glow and the orbit drift by different amounts under the cursor.
+      if (wide) {
+        const layers = (q("[data-depth]") as HTMLElement[]).map((el) => ({
+          d: Number(el.dataset.depth) || 0,
+          x: gsap.quickTo(el, "x", { duration: 1.1, ease: "power3" }),
+          y: gsap.quickTo(el, "y", { duration: 1.1, ease: "power3" }),
+        }));
+        on(root, "pointermove", (e) => {
+          const r = root.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          layers.forEach((l) => {
+            l.x(nx * l.d);
+            l.y(ny * l.d);
+          });
         });
-      });
-      on(root, "pointerleave", () => layers.forEach((l) => (l.x(0), l.y(0))));
+        on(root, "pointerleave", () => layers.forEach((l) => (l.x(0), l.y(0))));
+      }
     }
 
-    const tl = gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: {
-        trigger: root,
-        start: pinStart,
-        end: "+=90%",
-        pin: true,
-        scrub: 0.5,
-        refreshPriority: priority,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          zoomRef.current = self.progress;
-          toneRef.current = Math.min(1, Math.max(0, (self.progress - 0.15) / 0.55));
-        },
-      },
-    });
-    tl.to(q("[data-copy]"), { yPercent: -22, opacity: 0, ease: "power1.in", duration: 0.55 }, 0)
-      .to(q("[data-window]"), { scale: 1.35, xPercent: -14, yPercent: -6, opacity: 0, ease: "power2.in", duration: 0.6 }, 0)
-      .to(q("[data-stats]"), { yPercent: 70, opacity: 0, duration: 0.4 }, 0)
-      .to(q("[data-night]"), { opacity: 1, duration: 0.55 }, 0.15)
-      .to(q("[data-grid]"), { opacity: 0, duration: 0.4 }, 0.1)
-      .to({}, { duration: 0.3 });
-    const st = tl.scrollTrigger;
-    const unregister = st ? registerPinned(root, st, () => 0) : undefined;
+    // Leaving: no pin. Layers peel away at different speeds while the globe
+    // (on the stage behind) swells and the next scene rises over it.
+    gsap
+      .timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: root, start: () => `top ${headerH()}px`, end: "bottom top", scrub: 0.4, invalidateOnRefresh: true },
+      })
+      .to(q("[data-copy]"), { yPercent: wide ? -16 : -8, opacity: 0.15 }, 0)
+      .to(q("[data-window]"), { yPercent: wide ? -26 : -12, scale: 0.94 }, 0)
+      .to(q("[data-stats]"), { yPercent: 30, opacity: 0 }, 0)
+      .to(q("[data-grid]"), { opacity: 0 }, 0);
+
     return () => {
       offs.forEach((off) => off());
-      unregister?.();
+      split?.revert();
     };
   });
 
@@ -231,8 +199,8 @@ export default function Prologue() {
     <div id="home-hero" data-tone="light" className="ody-scene">
       <section
         ref={rootRef}
-        data-globe-host
-        className="relative isolate overflow-hidden bg-[#eef7f6] lg:flex lg:h-[calc(100svh-var(--ody-header,96px))] lg:min-h-[620px] lg:flex-col"
+        data-globe="hero"
+        className="ody-hero relative isolate flex flex-col overflow-hidden lg:h-[calc(100svh-var(--ody-header,96px))] lg:min-h-[640px]"
         onPointerEnter={() => setPaused(true)}
         onPointerLeave={() => setPaused(false)}
         onFocusCapture={() => setPaused(true)}
@@ -240,24 +208,21 @@ export default function Prologue() {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
         }}
       >
-        <div data-night aria-hidden className="absolute inset-0 -z-10 bg-[#0b1f33] opacity-0" />
         <div data-grid aria-hidden className="ody-grid absolute inset-0 -z-10" />
-        <Globe
-          className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
-          zoomRef={zoomRef}
-          toneRef={toneRef}
-          frame={wide ? wideFrame : narrowFrame}
-        />
+        {/* Where the stage docks the globe; dragging it spins the world. */}
+        <div data-globe-slot aria-hidden className="ody-hero-globe" />
+        <div data-globe-drag aria-hidden className="ody-hero-globe ody-hero-drag" />
 
         <ContainerWrapper className="relative w-full lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
-          <div className="grid grid-cols-1 items-center gap-10 pb-8 pt-10 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:gap-6 lg:py-6">
-            <div data-window className="relative order-1 mx-auto lg:order-2 lg:col-span-6 lg:mx-0 lg:justify-self-center">
+          <div className="grid grid-cols-1 items-center gap-8 pb-8 pt-8 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:gap-6 lg:py-6">
+            <div data-window className="pointer-events-none relative order-1 mx-auto lg:order-2 lg:col-span-5 lg:mx-0 lg:justify-self-start">
               <div data-depth="26" aria-hidden className="ody-arch-glow pointer-events-none absolute -inset-[22%]" />
               <div data-depth="12" className="relative">
-                <div
-                  data-intro
-                  className="ody-arch relative aspect-[3/4] w-[min(62vw,260px)] overflow-hidden lg:h-[clamp(360px,calc(100svh-var(--ody-header,96px)-12.5rem),540px)] lg:w-auto"
-                >
+                <div data-intro>
+                  <div
+                    data-arch
+                    className="ody-arch relative aspect-[3/4] w-[min(58vw,250px)] overflow-hidden lg:h-[clamp(300px,calc(100svh-var(--ody-header,96px)-17rem),470px)] lg:w-auto"
+                  >
                   {banners.map((b, i) => (
                     <div
                       key={b.id}
@@ -277,27 +242,12 @@ export default function Prologue() {
                     </div>
                   ))}
                   <div aria-hidden className="absolute inset-0 z-[3] bg-gradient-to-t from-[#0b1f33]/35 via-transparent to-transparent" />
+                  </div>
                 </div>
-              </div>
-              <div data-depth="20" aria-hidden className="pointer-events-none absolute -inset-[20%] -z-[1]">
-                <svg data-orbit viewBox="0 0 200 200" className="ody-orbit absolute inset-0 h-full w-full">
-                  <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="2 5" />
-                  <circle cx="100" cy="4" r="2.6" fill="currentColor" />
-                </svg>
-                {n > 1 && (
-                  <svg
-                    viewBox="0 0 200 200"
-                    className="ody-orbit-ring absolute inset-0 h-full w-full -rotate-90"
-                    data-paused={paused ? "1" : undefined}
-                    style={{ ["--dur" as string]: `${AUTOPLAY_MS}ms` }}
-                  >
-                    <circle key={index} cx="100" cy="100" r="96" pathLength={1} />
-                  </svg>
-                )}
               </div>
             </div>
 
-            <div ref={copyRef} data-copy className="relative order-2 min-w-0 lg:order-1 lg:col-span-6">
+            <div ref={copyRef} data-copy className="relative order-2 min-w-0 lg:order-1 lg:col-span-7">
               <div data-intro data-swap>
                 <BannerPill href={item.href} ariaLabel={item.href ? `Explore ${category}` : undefined}>
                   {category}
@@ -306,10 +256,10 @@ export default function Prologue() {
               <div data-intro className="mt-5">
                 <BannerTitle key={item.id} title={item.title} />
               </div>
-              <p data-intro data-swap className="mt-4 max-w-xl text-pretty text-[0.95rem] leading-relaxed text-[#1f2d3a] sm:text-base">
+              <p data-intro data-swap className="mt-5 max-w-[38rem] text-pretty text-[1rem] leading-relaxed text-[#1f2d3a] sm:text-[1.08rem] lg:text-[clamp(1.05rem,1.15vw,1.2rem)]">
                 {item.content || FALLBACK_BODY}
               </p>
-              <div data-intro className="mt-6 flex flex-wrap items-center gap-3">
+              <div data-intro className="mt-7 flex flex-wrap items-center gap-3">
                 <span data-pull className="flex w-full sm:inline-flex sm:w-auto">
                   <a href="tel:+919831241212" className={`${CTA_TEAL} w-full sm:w-auto`}>
                     📞 Need Help Registering for an Event?

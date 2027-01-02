@@ -47,11 +47,10 @@ function excerptFrom(html: string, maxWords = 22): string {
   return `${words.slice(0, maxWords).join(" ")}…`;
 }
 
-const pad2 = (v: number) => String(v).padStart(2, "0");
-
 /**
- * Reading shelf: one row of covers you drag, swipe or page through, with a
- * progress rail that shows which posts are in view.
+ * Reading shelf: the newest post leads as a wide feature, then one row of
+ * covers you drag, swipe or page through, with a progress rail that shows
+ * which posts are in view.
  */
 export default function BlogsIndex({ posts }: { posts: BlogPostHome[] }) {
   const rootRef = useRef<HTMLElement>(null);
@@ -111,19 +110,24 @@ export default function BlogsIndex({ posts }: { posts: BlogPostHome[] }) {
             >
               {posts.map((post, index) => {
                 const href = post.slugUrl;
+                const featured = index === 0 && n > 2;
                 return (
-                  <article key={`${href}-${index}`} data-post className="ody-post group snap-start">
+                  <article key={`${href}-${index}`} data-post data-featured={featured ? "" : undefined} className="ody-post group snap-start">
                     <Link href={href} tabIndex={-1} aria-hidden draggable={false} data-cover className="ody-post-cover">
+                      {featured ? (
+                        // Covers carry lettering, so the tall feature frame shows the whole cover over a blurred fill.
+                        <SafeImage src={post.image} alt="" fill draggable={false} className="ody-post-fill hidden object-cover lg:block" sizes="440px" />
+                      ) : null}
                       <SafeImage
                         src={post.image}
                         alt={post.title}
                         fill
                         draggable={false}
-                        className="object-cover"
-                        sizes="(max-width: 1023px) 84vw, 380px"
+                        className={featured ? "object-cover lg:object-contain" : "object-cover"}
+                        sizes={featured ? "(max-width: 1023px) 84vw, 440px" : "(max-width: 1023px) 84vw, 380px"}
                       />
                     </Link>
-                    <div className="flex min-w-0 flex-1 flex-col px-3 pb-2 pt-5 sm:px-3.5">
+                    <div className="ody-post-body flex min-w-0 flex-1 flex-col px-3 pb-2 pt-5 sm:px-3.5">
                       <div className="flex items-center justify-between gap-3">
                         <p className="ody-post-cat">{post.category || "Blog"}</p>
                         <span className="inline-flex shrink-0 items-center gap-1.5 text-[0.85rem] font-semibold text-[#26333f]">
@@ -131,19 +135,25 @@ export default function BlogsIndex({ posts }: { posts: BlogPostHome[] }) {
                           {post.readTime || (post.date ? post.date : "Read")}
                         </span>
                       </div>
-                      <h3 className="mt-3 text-[1.15rem] font-black leading-snug tracking-tight text-[#0a0f16] lg:text-[1.25rem]">
+                      <h3 className="ody-post-title mt-3 text-[1.15rem] font-black leading-snug tracking-tight text-[#0a0f16] lg:text-[1.25rem]">
                         <Link href={href} draggable={false} className="ody-underline">
                           {post.title}
                         </Link>
                       </h3>
-                      <p className="mt-2.5 text-[0.95rem] leading-relaxed text-[#26333f]">{excerptFrom(post.description)}</p>
+                      <p className="mt-2.5 text-[0.95rem] leading-relaxed text-[#26333f]">
+                        {featured ? (
+                          <>
+                            <span className="lg:hidden">{excerptFrom(post.description)}</span>
+                            <span className="hidden lg:inline">{excerptFrom(post.description, 44)}</span>
+                          </>
+                        ) : (
+                          excerptFrom(post.description)
+                        )}
+                      </p>
                       <div className="mt-auto flex items-end justify-between gap-3 border-t border-[#0a0f16]/[0.07] pt-4">
                         <Link href={href} draggable={false} className="ody-post-more">
                           Read More <span aria-hidden>→</span>
                         </Link>
-                        <span aria-hidden className="ody-post-num">
-                          {pad2(index + 1)}
-                        </span>
                       </div>
                     </div>
                   </article>

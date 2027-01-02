@@ -8,6 +8,7 @@ import { medicalEducationAbroad } from "@/constants/home";
 import SceneHeader from "./SceneHeader";
 import { gsap, ScrollTrigger, useScene, headReveal, enterAt } from "./motion";
 import { ORDER } from "./chapters";
+import { focusGlobe } from "./meridian/bus";
 
 /** A single heartbeat on a flat trace: P wave, QRS spike, T wave. */
 const ECG_D = "M0 18 H140 q6 -6 12 0 H170 l5 6 l7 -22 l7 30 l5 -14 H218 q9 -9 18 0 H480";
@@ -40,6 +41,11 @@ export default function MbbsScene() {
     const [ctaMain] = q("[data-cta-main]");
     const rows = q("[data-country]");
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const offs: Array<() => void> = [];
+    const on = <K extends keyof HTMLElementEventMap>(el: HTMLElement, type: K, fn: (e: HTMLElementEventMap[K]) => void) => {
+      el.addEventListener(type, fn);
+      offs.push(() => el.removeEventListener(type, fn));
+    };
     const parallax = { trigger: root, start: "top bottom", end: "bottom top", scrub: true };
 
     headReveal(head, { scrollTrigger: enterAt(head) });
@@ -56,6 +62,14 @@ export default function MbbsScene() {
     const measure = () => {
       centers = rows.map((r) => r.offsetTop + r.offsetHeight / 2);
       next = 0;
+    };
+    const ids = data.countries.map((c) => c.id);
+    // The heartbeat lights each country's route on the globe as it beats its row
+    // (unless a row is being pointed at, which wins).
+    let pointing = false;
+    const beatRow = (i: number) => {
+      beat(rows[i]);
+      if (!pointing) focusGlobe("mbbs", ids[i] ?? null);
     };
     const rail = { p: 0 };
     const loop = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.6 });
@@ -79,14 +93,17 @@ export default function MbbsScene() {
             const first = centers[0];
             const y = first + (centers[centers.length - 1] - first) * rail.p;
             gsap.set(pulse, { y: y - PULSE_H / 2 });
-            while (next < centers.length && centers[next] <= y + 1) beat(rows[next++]);
+            while (next < centers.length && centers[next] <= y + 1) beatRow(next++);
           },
         },
         "+=0.1",
       )
       .fromTo(pulse, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, "<")
       .to(pulse, { opacity: 0, duration: 0.3 }, ">-0.3")
-      .call(() => beat(ctaMain));
+      .call(() => {
+        beat(ctaMain);
+        if (!pointing) focusGlobe("mbbs", null);
+      });
 
     let inView = false;
     let live = false;
@@ -125,6 +142,18 @@ export default function MbbsScene() {
       .from(q("[data-flag]"), { scale: 0.4, rotation: -25, duration: 0.7, stagger: 0.16, ease: "back.out(2)" }, 0.55);
     rows.forEach((r, i) => tl.call(() => beat(r), undefined, 0.75 + i * 0.16));
 
+    // Rows answer the pointer: the globe turns to that country and draws its route.
+    rows.forEach((r, i) => {
+      on(r, "pointerenter", () => {
+        pointing = true;
+        focusGlobe("mbbs", ids[i] ?? null);
+      });
+      on(r, "pointerleave", () => {
+        pointing = false;
+        focusGlobe("mbbs", null);
+      });
+    });
+
     gsap.from(q("[data-cta]"), {
       y: 18,
       opacity: 0,
@@ -140,12 +169,6 @@ export default function MbbsScene() {
       { xPercent: 4, backgroundPosition: "100% 0%" },
       { xPercent: -6, backgroundPosition: "0% 0%", ease: "none", scrollTrigger: parallax },
     );
-
-    const offs: Array<() => void> = [];
-    const on = <K extends keyof HTMLElementEventMap>(el: HTMLElement, type: K, fn: (e: HTMLElementEventMap[K]) => void) => {
-      el.addEventListener(type, fn);
-      offs.push(() => el.removeEventListener(type, fn));
-    };
 
     if (wide && fine) {
       // The panel leans toward the cursor; the photo drifts the other way and a soft glare follows.
@@ -189,6 +212,7 @@ export default function MbbsScene() {
     return () => {
       offs.forEach((off) => off());
       root.querySelectorAll("[data-beat]").forEach((el) => el.removeAttribute("data-beat"));
+      focusGlobe("mbbs", null);
     };
   });
 
@@ -197,7 +221,8 @@ export default function MbbsScene() {
       <section
         ref={rootRef}
         data-sheet
-        className="ody-mbbs relative isolate overflow-hidden bg-[#0b1f33] pb-24 pt-20 text-white lg:pb-[7.5rem] lg:pt-20"
+        data-globe="mbbs"
+        className="ody-mbbs relative isolate overflow-hidden pb-24 pt-20 text-white lg:pb-[7.5rem] lg:pt-24"
       >
         <div aria-hidden className="ody-mbbs-glow absolute inset-0 -z-10" />
         <span aria-hidden data-watermark className="ody-mbbs-watermark -z-10">
@@ -205,20 +230,22 @@ export default function MbbsScene() {
         </span>
 
         <ContainerWrapper className="relative">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-x-12 lg:gap-y-9 xl:gap-x-16">
-            <div className="mx-auto w-full min-w-0 max-w-[34rem] lg:col-span-5 lg:mx-0 lg:max-w-none lg:self-end">
-              <SceneHeader eyebrow={data.eyebrow} title={data.title} subtitle={data.description} tone="dark" align="left" size="md" />
-              <div data-ecg-wrap aria-hidden className="relative mx-auto mt-8 max-w-md lg:mx-0 lg:max-w-none">
-                <svg viewBox="0 0 480 32" preserveAspectRatio="none" className="ody-ecg-rule">
-                  <path d={ECG_D} pathLength={1} className="ody-ecg-base" />
-                  <path data-ecg d={ECG_D} pathLength={1} className="ody-ecg-line" />
-                  <path data-ecg-blip d={ECG_D} pathLength={1} className="ody-ecg-blip" />
-                </svg>
-                <span className="ody-ecg-dot" />
-              </div>
+          <SceneHeader eyebrow={data.eyebrow} title={data.title} subtitle={data.description} tone="dark" align="split" size="md" />
+          <div data-ecg-wrap aria-hidden className="relative mx-auto mt-8 max-w-md lg:mx-0 lg:mt-10 lg:max-w-[calc((100%-3rem)*5/12)] xl:max-w-[calc((100%-4rem)*5/12)]">
+            <svg viewBox="0 0 480 32" preserveAspectRatio="none" className="ody-ecg-rule">
+              <path d={ECG_D} pathLength={1} className="ody-ecg-base" />
+              <path data-ecg d={ECG_D} pathLength={1} className="ody-ecg-line" />
+              <path data-ecg-blip d={ECG_D} pathLength={1} className="ody-ecg-blip" />
+            </svg>
+            <span className="ody-ecg-dot" />
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-8 lg:mt-8 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)_auto] lg:gap-x-12 lg:gap-y-8 xl:gap-x-16">
+            <div className="ody-mbbs-dock lg:col-span-5 lg:row-start-1">
+              <div data-globe-slot className="ody-mbbs-slot" />
             </div>
 
-            <div data-panel className="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center">
+            <div data-panel className="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
               <div data-tilt className="ody-mbbs-panel">
                 <span aria-hidden className="ody-mbbs-glare" />
                 <div data-photo className="ody-mbbs-photo relative aspect-[11/5] overflow-hidden rounded-[22px] sm:aspect-[5/2] lg:aspect-[11/4]">
@@ -262,7 +289,7 @@ export default function MbbsScene() {
 
             <div
               data-ctas
-              className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:justify-start lg:self-start"
+              className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:justify-start"
             >
               <span data-cta className="flex">
                 <Link data-pull data-cta-main href={data.primaryCta.href} className="ody-mbbs-cta ody-mbbs-cta-main w-full">

@@ -82,13 +82,17 @@ export default function Page() {
       <PortalsScene />
       <div id="home-study-abroad" className="ody-scene">
         <DeparturesScene />
-        <HomeConsultationBanner id="study-abroad-consultation" tone="light" />
+        <div data-globe="letter">
+          <HomeConsultationBanner id="study-abroad-consultation" tone="light" />
+        </div>
       </div>
       <MbbsScene />
       <SaarcScene />
       <ArenaScene />
       <TrustScene />
-      <HomeConsultationBanner id="home-consultation" tone="dark" />
+      <div data-globe="ticket">
+        <HomeConsultationBanner id="home-consultation" tone="dark" />
+      </div>
       <EventsScene />
       <BlogsScene />
       <FinaleScene>

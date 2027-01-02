@@ -214,15 +214,34 @@ export default function ArenaScene() {
       .from(q("[data-dial-ring]"), { scale: 0.72, rotation: -40, opacity: 0, transformOrigin: "50% 50%", duration: 1.2, ease: "expo.out" }, 0.15)
       .from(q("[data-exam]"), { scale: 0, opacity: 0, stagger: 0.05, duration: 0.55, ease: "back.out(2.2)" }, 0.45)
       .from(q("[data-readout]"), { y: 24, opacity: 0, duration: 0.8, ease: "power3.out" }, 0.6);
-    gsap.from(q("[data-module]"), {
-      x: wide ? 70 : 0,
-      y: wide ? 0 : 36,
-      opacity: 0,
-      stagger: 0.1,
-      duration: 0.85,
-      ease: "power3.out",
-      scrollTrigger: { trigger: q("[data-modules]")[0], start: "top 85%", toggleActions: "play none none reverse" },
-    });
+    // The spec panel opens, then each row is ruled in and its words rise after the line.
+    gsap
+      .timeline({ scrollTrigger: { trigger: q("[data-modules]")[0], start: "top 85%", toggleActions: "play none none reverse" } })
+      .fromTo(
+        q("[data-modules]"),
+        { clipPath: "inset(0% 0% 100% 0% round 28px)" },
+        { clipPath: "inset(0% 0% 0% 0% round 28px)", duration: 1.1, ease: "expo.out" },
+        0,
+      )
+      .from(q("[data-spec-line]"), { scaleX: 0, transformOrigin: "0% 50%", stagger: 0.12, duration: 0.7, ease: "power2.inOut" }, 0.2)
+      .from(q("[data-spec-icon]"), { scale: 0.4, rotation: -30, opacity: 0, stagger: 0.12, duration: 0.6, ease: "back.out(2)" }, 0.3)
+      .from(q("[data-spec-word]"), { y: 18, opacity: 0, stagger: 0.06, duration: 0.6, ease: "power3.out" }, 0.35);
+
+    // Pointer light: a soft glow follows the cursor across the console.
+    const consoleEl = q<HTMLElement>("[data-console]")[0];
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let offLight = () => {};
+    if (wide && fine && consoleEl) {
+      const lx = gsap.quickTo(consoleEl, "--lx", { duration: 0.35, ease: "power3" });
+      const ly = gsap.quickTo(consoleEl, "--ly", { duration: 0.35, ease: "power3" });
+      const move = (e: globalThis.PointerEvent) => {
+        const b = consoleEl.getBoundingClientRect();
+        lx(((e.clientX - b.left) / b.width) * 100);
+        ly(((e.clientY - b.top) / b.height) * 100);
+      };
+      consoleEl.addEventListener("pointermove", move);
+      offLight = () => consoleEl.removeEventListener("pointermove", move);
+    }
     gsap.fromTo(
       q("[data-console-img]"),
       { yPercent: -6 },
@@ -243,6 +262,7 @@ export default function ArenaScene() {
           .to(angle.current, { a: stop(activeRef.current), duration: 1.4, ease: "elastic.out(1, 0.45)", onUpdate: render });
       },
     });
+    return () => offLight();
   });
 
   return (
@@ -269,9 +289,6 @@ export default function ArenaScene() {
                 <div className="ody-console-glow absolute inset-0" />
                 <div className="ody-stars absolute inset-0 opacity-30" />
               </div>
-              <span key={`ghost-${current.id}`} aria-hidden className="ody-console-ghost">
-                {current.name}
-              </span>
 
               <div data-dial className="@container relative mx-auto w-full max-w-[540px]">
                 <div
@@ -388,23 +405,23 @@ export default function ArenaScene() {
 
             {/* Modules */}
             <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
-              <ul data-modules className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
-                {features.map((f, i) => {
+              <ul data-modules className="ody-spec">
+                {features.map((f) => {
                   const Icon = ICONS[f.icon] ?? FaClipboardList;
                   return (
-                    <li key={f.id} data-module>
-                      <div className="ody-module">
-                        <span aria-hidden className="ody-module-icon">
-                          <Icon className="h-5 w-5" />
+                    <li key={f.id} data-module className="ody-spec-row">
+                      <span aria-hidden data-spec-line className="ody-spec-line" />
+                      <span aria-hidden data-spec-icon className="ody-spec-icon">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span data-spec-word className="ody-spec-title">
+                          {f.title}
                         </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-[1.08rem] font-black leading-snug text-[#0a0f16]">{f.title}</span>
-                          <span className="mt-1 block text-[0.96rem] leading-relaxed text-[#26333f]">{f.description}</span>
+                        <span data-spec-word className="ody-spec-text">
+                          {f.description}
                         </span>
-                        <span aria-hidden className="ody-module-num">
-                          {String(i + 1).padStart(2, "0")}
-                        </span>
-                      </div>
+                      </span>
                     </li>
                   );
                 })}

@@ -5,60 +5,64 @@ import Image from "next/image";
 import ContainerWrapper from "@/components/ContainerWrapper";
 import { globalReachDestinations, globalReachIntro } from "@/constants/home";
 import SceneHeader from "./SceneHeader";
-import { gsap, ScrollTrigger, clamp, pinIfFits, pinStart, registerPinned, useScene, headReveal, enterAt } from "./motion";
+import { gsap, useScene, headReveal, enterAt } from "./motion";
 import { ORDER } from "./chapters";
+import { focusGlobe } from "./meridian/bus";
 
 type Destination = (typeof globalReachDestinations)[number];
 
-/** Split-flap tile: each character flips over when the value changes. */
-function FlapBoard({ code, name, index, total }: { code: string; name: string; index: number; total: number }) {
-  return (
-    <div aria-hidden className="ody-flap-board">
-      <span className="ody-flap-label">Now boarding</span>
-      <div className="flex gap-1.5">
-        {code.split("").map((ch, i) => (
-          <span key={`${code}-${i}`} className="ody-flap" style={{ animationDelay: `${i * 70}ms` }}>
-            {ch}
-          </span>
-        ))}
-      </div>
-      <span key={name} className="ody-flap-name">
-        {name}
-      </span>
-      <span className="ody-flap-count">
-        {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-      </span>
-    </div>
-  );
-}
-
+/**
+ * Destinations, as an atlas: the Meridian globe docks in a sticky slot and
+ * turns to each country (with its route from Kolkata) as the list passes the
+ * reading line. On phones the list becomes a swipe row under the globe.
+ */
 export default function DeparturesScene() {
   const rootRef = useRef<HTMLElement>(null);
+  const list: Destination[] = globalReachDestinations;
   const [active, setActive] = useState(0);
   const activeRef = useRef(0);
-  const list: Destination[] = globalReachDestinations;
   const current = list[active] ?? list[0];
 
   const pick = (i: number) => {
+    const dest = list[i];
+    if (!dest) return;
+    focusGlobe("destinations", dest.id);
     if (i === activeRef.current) return;
     activeRef.current = i;
     setActive(i);
   };
 
-  // Native swipe (narrow screens and reduced motion): active card = nearest to centre.
+  // Which destination is current: the row on the reading line (wide) or the card
+  // nearest the middle of the swipe row (narrow). Works with reduced motion too.
   useEffect(() => {
-    const track = rootRef.current?.querySelector<HTMLElement>("[data-track]");
-    if (!track) return;
+    const root = rootRef.current;
+    const track = root?.querySelector<HTMLElement>("[data-track]");
+    if (!root || !track) return;
+    focusGlobe("destinations", list[activeRef.current]?.id ?? null);
+    const rows = Array.from(root.querySelectorAll<HTMLElement>("[data-dest]"));
+    const wideMq = window.matchMedia("(min-width: 1024px)");
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!wideMq.matches) return;
+        entries.forEach((e) => {
+          if (e.isIntersecting) pick(rows.indexOf(e.target as HTMLElement));
+        });
+      },
+      { rootMargin: "-50% 0px -44% 0px" },
+    );
+    rows.forEach((row) => io.observe(row));
+
     let frame = 0;
     const onScroll = () => {
-      if (frame) return;
+      if (wideMq.matches || frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
         const mid = track.scrollLeft + track.clientWidth / 2;
         let best = 0;
         let dist = Infinity;
-        track.querySelectorAll<HTMLElement>("[data-card]").forEach((card, i) => {
-          const d = Math.abs(card.offsetLeft + card.offsetWidth / 2 - mid);
+        rows.forEach((row, i) => {
+          const d = Math.abs(row.offsetLeft + row.offsetWidth / 2 - mid);
           if (d < dist) {
             dist = d;
             best = i;
@@ -69,173 +73,134 @@ export default function DeparturesScene() {
     };
     track.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      io.disconnect();
       track.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useScene(rootRef, ORDER["home-study-abroad"], ({ wide, root, priority }) => {
+  useScene(rootRef, ORDER["home-study-abroad"], ({ wide, root }) => {
     const q = gsap.utils.selector(root);
     headReveal(root, { scrollTrigger: enterAt(root, "top 72%") });
+    const rows = q<HTMLElement>("[data-dest]");
 
-    const track = q<HTMLElement>("[data-track]")[0];
-    const viewport = q<HTMLElement>("[data-viewport]")[0];
-    const cards = q<HTMLElement>("[data-card]");
-    if (!track || !viewport) return;
-
-    const unpin = wide ? pinIfFits(root) : null;
-    if (!unpin) {
-      gsap.from(cards.slice(0, 4), {
-        y: 60,
-        rotate: 4,
+    if (!wide) {
+      gsap.from(rows.slice(0, 3), {
+        y: 48,
         opacity: 0,
         stagger: 0.08,
-        duration: 0.9,
+        duration: 0.8,
         ease: "power3.out",
-        scrollTrigger: { trigger: viewport, start: "top 88%", toggleActions: "play none none reverse" },
+        scrollTrigger: enterAt(q("[data-track]")[0], "top 90%"),
       });
       return;
     }
 
-    const distance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-    const imgs = cards.map((c) => c.querySelector<HTMLElement>("[data-img]"));
-    const setImg = imgs.map((img) => (img ? gsap.quickSetter(img, "xPercent") : () => undefined));
-    const path = q<SVGPathElement>("[data-path]")[0];
-    const plane = q<SVGGElement>("[data-plane]")[0];
-    const length = path?.getTotalLength() ?? 0;
-    if (path) gsap.set(path, { strokeDasharray: length, strokeDashoffset: length });
-
-    const update = (progress: number) => {
-      const x = Number(gsap.getProperty(track, "x"));
-      const vw = viewport.clientWidth;
-      let best = 0;
-      let dist = Infinity;
-      cards.forEach((card, i) => {
-        const c = card.offsetLeft + card.offsetWidth / 2 + x - vw / 2;
-        setImg[i](clamp((c / vw) * -14, -14, 14));
-        if (Math.abs(c) < dist) {
-          dist = Math.abs(c);
-          best = i;
-        }
-      });
-      pick(best);
-      if (path && plane && length) {
-        const len = length * progress;
-        path.style.strokeDashoffset = String(length - len);
-        const p = path.getPointAtLength(len);
-        const p2 = path.getPointAtLength(Math.min(length, len + 2));
-        const angle = (Math.atan2(p2.y - p.y, p2.x - p.x) * 180) / Math.PI;
-        plane.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${angle})`);
-      }
-    };
-
-    // Short holds at both ends give the first and last destinations time on screen.
-    const tl = gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: {
-        trigger: root,
-        start: pinStart,
-        end: () => `+=${distance() + window.innerHeight * 0.35}`,
-        pin: true,
-        scrub: 0.8,
-        refreshPriority: priority,
-        invalidateOnRefresh: true,
-        onRefresh: (self) => update(clamp((self.progress - 0.08) / 0.84, 0, 1)),
-        onUpdate: (self) => update(clamp((self.progress - 0.08) / 0.84, 0, 1)),
-      },
+    // Each row arrives as it enters: the photo opens like a window, the words rise after it.
+    rows.forEach((row) => {
+      const thumb = row.querySelector<HTMLElement>("[data-thumb]");
+      const words = row.querySelectorAll<HTMLElement>("[data-word]");
+      const tl = gsap.timeline({ scrollTrigger: enterAt(row, "top 90%") });
+      if (thumb)
+        tl.fromTo(
+          thumb,
+          { clipPath: "inset(0% 0% 0% 100% round 18px)" },
+          { clipPath: "inset(0% 0% 0% 0% round 18px)", duration: 0.9, ease: "expo.out" },
+          0,
+        );
+      tl.from(words, { y: 26, opacity: 0, duration: 0.7, stagger: 0.06, ease: "power3.out" }, 0.08);
+      // The photo drifts inside its frame while the row crosses the screen.
+      const img = row.querySelector<HTMLElement>("[data-img]");
+      if (img)
+        gsap.fromTo(
+          img,
+          { yPercent: -7 },
+          { yPercent: 7, ease: "none", scrollTrigger: { trigger: row, start: "top bottom", end: "bottom top", scrub: 0.6 } },
+        );
     });
-    tl.to({}, { duration: 0.1 })
-      .to(track, { x: () => -distance(), duration: 1.05 })
-      .to(q("[data-ghost-wrap]"), { xPercent: -12, duration: 1.05 }, 0.1)
-      .to({}, { duration: 0.1 });
-    update(0);
 
-    const st = tl.scrollTrigger as ScrollTrigger;
-    const unregister = registerPinned(root, st, (target) => {
-      const card = target.closest<HTMLElement>("[data-card]");
-      const max = distance();
-      if (!card || max <= 0) return 0;
-      return 0.08 + clamp((card.offsetLeft + card.offsetWidth / 2 - viewport.clientWidth / 2) / max, 0, 1) * 0.84;
-    });
-    return () => {
-      unregister();
-      unpin();
-      gsap.set(track, { clearProps: "transform" });
-    };
-  }, [], true);
+    // The big code beside the globe slides a little slower than the page.
+    gsap.fromTo(
+      q("[data-dock-code]"),
+      { yPercent: 14 },
+      { yPercent: -14, ease: "none", scrollTrigger: { trigger: q("[data-atlas]")[0], start: "top bottom", end: "bottom top", scrub: 0.8 } },
+    );
+  });
 
   return (
     <div data-tone="dark">
       <section
         ref={rootRef}
-        data-sheet
-        className="ody-departures relative isolate flex flex-col overflow-hidden bg-[#0b1f33] py-20 text-white lg:py-28"
+        data-globe="destinations"
+        aria-labelledby="home-destinations-title"
+        className="ody-atlas relative isolate overflow-x-clip pb-16 pt-20 text-white lg:pb-28 lg:pt-28"
       >
-        <div aria-hidden className="ody-stars absolute inset-0 -z-10 opacity-70" />
-        <div data-ghost-wrap aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[3%] -z-10 hidden overflow-hidden pl-[4%] lg:block">
-          <p key={current.id} className="ody-ghost ody-dep-ghost whitespace-nowrap">
-            {current.name}
-          </p>
-        </div>
-        <svg aria-hidden className="pointer-events-none absolute inset-x-0 top-[40%] -z-10 hidden h-[40%] w-full lg:block" viewBox="0 0 1440 300" preserveAspectRatio="none">
-          <path d="M0 240 C 220 60, 420 280, 640 150 S 1060 20, 1440 120" fill="none" stroke="rgba(140,227,217,0.12)" strokeWidth="1.5" strokeDasharray="4 8" />
-          <path data-path d="M0 240 C 220 60, 420 280, 640 150 S 1060 20, 1440 120" fill="none" stroke="#8ce3d9" strokeWidth="2" strokeLinecap="round" />
-          <g data-plane>
-            <path d="M-9 -3 L6 0 L-9 3 L-6 0 Z" fill="#8ce3d9" />
-          </g>
-        </svg>
+        <div aria-hidden className="ody-stars pointer-events-none absolute inset-0 -z-10 opacity-60" />
 
         <ContainerWrapper>
-          <div className="grid items-end gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-14">
-            <SceneHeader eyebrow={globalReachIntro.eyebrow} title={globalReachIntro.title} tone="dark" align="left" size="md" className="lg:max-w-none" />
-            <div data-head className="flex flex-col items-center gap-5 lg:items-start">
-              <p className="mx-auto max-w-2xl text-pretty text-center text-[1rem] leading-relaxed text-white/80 sm:text-[1.05rem] lg:mx-0 lg:text-left lg:text-[1.08rem]">
-                {globalReachIntro.subtitle}
-              </p>
-              <div data-board>
-                <FlapBoard code={current.code} name={current.name} index={active} total={list.length} />
-              </div>
-            </div>
-          </div>
+          <SceneHeader
+            eyebrow={globalReachIntro.eyebrow}
+            title={globalReachIntro.title}
+            subtitle={globalReachIntro.subtitle}
+            tone="dark"
+            align="split"
+            size="md"
+            titleId="home-destinations-title"
+          />
         </ContainerWrapper>
 
-        <div data-viewport className="relative mt-10 flex min-h-0 flex-1 items-center lg:mt-[clamp(1.25rem,3.5vh,2.5rem)]">
-          <div
-            data-track
-            role="region"
-            aria-label="Study abroad destinations"
-            className="ody-dep-track ody-edge flex w-full items-center gap-4 overflow-x-auto py-6 [scrollbar-width:none] snap-x snap-mandatory lg:gap-7 lg:py-5 [&::-webkit-scrollbar]:hidden"
-          >
-            {list.map((dest, i) => (
-              <article
-                key={dest.id}
-                data-card
-                data-active={i === active ? "1" : undefined}
-                className={`ody-dest group relative h-[clamp(340px,52vh,500px)] w-[min(78vw,320px)] shrink-0 snap-center overflow-hidden rounded-[24px] lg:h-[clamp(280px,calc(100svh-29.5rem),470px)] lg:w-[clamp(250px,22vw,340px)] ${
-                  i % 2 ? "lg:translate-y-3" : "lg:-translate-y-2"
-                }`}
-              >
-                <div data-img className="absolute inset-y-0 -left-[16%] -right-[16%]">
-                  <Image
-                    src={dest.image}
-                    alt={`${dest.name} — ${dest.tagline}`}
-                    fill
-                    draggable={false}
-                    loading="lazy"
-                    className="pointer-events-none select-none object-cover object-center transition-[scale] duration-700 ease-out group-hover:scale-110"
-                    sizes="(max-width: 1023px) 78vw, 24vw"
-                  />
-                </div>
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b1f33] via-[#0b1f33]/30 to-transparent" />
-                <span className="ody-dest-code">{dest.code}</span>
-                <div className="absolute inset-x-0 bottom-0 p-6 lg:p-7">
-                  <h3 className="text-[1.6rem] font-black leading-tight tracking-tight text-white lg:text-[clamp(1.5rem,1.9vw,2rem)]">{dest.name}</h3>
-                  <p className="mt-2 text-[0.95rem] font-medium leading-relaxed text-white/90 lg:text-[1.02rem]">{dest.tagline}</p>
-                  <span aria-hidden className="ody-dest-bar" />
-                </div>
-              </article>
-            ))}
+        <div
+          data-atlas
+          className="ody-atlas-body mx-auto mt-8 max-w-7xl lg:mt-14 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-[clamp(2rem,4vw,4.5rem)] lg:px-8"
+        >
+          <div className="ody-atlas-dock-cell">
+            <div className="ody-atlas-dock">
+              <div data-dock-code aria-hidden className="ody-atlas-dock-code">
+                <span key={current.id}>{current.code}</span>
+              </div>
+              <div data-globe-slot className="ody-atlas-slot" />
+            </div>
           </div>
+
+          <ol data-track aria-label="Study abroad destinations" className="ody-atlas-list ody-edge">
+            {list.map((dest, i) => (
+              <li
+                key={dest.id}
+                data-dest
+                data-active={i === active ? "1" : undefined}
+                className="ody-atlas-row"
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "mouse") pick(i);
+                }}
+              >
+                <span data-word aria-hidden className="ody-atlas-code">
+                  {dest.code}
+                </span>
+                <div className="ody-atlas-text">
+                  <h3 data-word className="ody-atlas-name">
+                    {dest.name}
+                  </h3>
+                  <p data-word className="ody-atlas-tag">
+                    {dest.tagline}
+                  </p>
+                </div>
+                <div data-thumb className="ody-atlas-thumb">
+                  <div data-img className="absolute inset-x-0 -inset-y-[9%]">
+                    <Image
+                      src={dest.image}
+                      alt={`${dest.name} — ${dest.tagline}`}
+                      fill
+                      draggable={false}
+                      loading="lazy"
+                      className="pointer-events-none select-none object-cover object-center"
+                      sizes="(max-width: 1023px) 74vw, 14vw"
+                    />
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
     </div>

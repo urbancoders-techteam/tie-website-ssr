@@ -36,14 +36,10 @@ export default function TrustScene() {
   useScene(rootRef, ORDER["home-why-taksheela"], ({ wide, root }) => {
     const q = gsap.utils.selector(root);
     const tiles = q<HTMLElement>("[data-tile]");
-    const meter = q<HTMLElement>("[data-meter]")[0];
-    const count = q<HTMLElement>("[data-count]")[0];
     let unlocked = 0;
     const unlock = (n: number) => {
       unlocked = n;
       tiles.forEach((t, i) => (t.dataset.unlocked = i < n ? "1" : ""));
-      if (count) count.textContent = String(n);
-      meter?.style.setProperty("--m", String(n / total));
     };
     unlock(0);
 
@@ -66,10 +62,17 @@ export default function TrustScene() {
       ease: "power3.out",
       scrollTrigger: { trigger: q("[data-cta]")[0], start: "top 92%", toggleActions: "play none none reverse" },
     });
+    // The rail fills with the reading line, a node lights as the line reaches it.
+    const spine = q<HTMLElement>("[data-spine]")[0];
+    gsap.fromTo(
+      q("[data-spine-fill]"),
+      { scaleY: 0 },
+      { scaleY: 1, transformOrigin: "50% 0%", ease: "none", scrollTrigger: { trigger: spine, start: "top 72%", end: "bottom 72%", scrub: 0.5 } },
+    );
     tiles.forEach((tile, i) => {
       ScrollTrigger.create({
         trigger: tile,
-        start: "top 80%",
+        start: "top 72%",
         onEnter: () => unlock(Math.max(i + 1, unlocked)),
         onLeaveBack: () => unlock(i),
       });
@@ -104,29 +107,28 @@ export default function TrustScene() {
             <div data-copy className="min-w-0 flex-1">
               <SceneHeader eyebrow={trustTaksheelaIntro.eyebrow} title={trustTaksheelaIntro.title} subtitle={trustTaksheelaIntro.description} align="left" />
 
-              <div aria-hidden className="mt-8 flex items-center justify-center gap-3 lg:justify-start">
-                <span data-meter className="ody-meter" />
-                <span className="font-mono text-sm font-bold tabular-nums text-[#007c80]">
-                  <span data-count>{total}</span>/{total} unlocked
+              {/* Proof spine: the rail fills as you read, each reason lights up on it. */}
+              <div data-spine className="ody-spine mt-10">
+                <span aria-hidden className="ody-spine-rail">
+                  <span data-spine-fill className="ody-spine-fill" />
                 </span>
+                <ul>
+                  {trustTaksheelaFeatures.map((item) => {
+                    const Icon = ICONS[item.icon as keyof typeof ICONS] ?? FaTrophy;
+                    return (
+                      <li key={item.id} data-tile data-unlocked="1" className="ody-proof">
+                        <span aria-hidden className="ody-proof-node">
+                          <Icon className="h-[1.1rem] w-[1.1rem]" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="ody-proof-title">{item.heading}</span>
+                          <span className="ody-proof-text">{item.subheading}</span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
-
-              <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1">
-                {trustTaksheelaFeatures.map((item) => {
-                  const Icon = ICONS[item.icon as keyof typeof ICONS] ?? FaTrophy;
-                  return (
-                    <li key={item.id} data-tile data-unlocked="1" className="ody-tile">
-                      <span aria-hidden className="ody-tile-icon">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-[1.15rem] font-black leading-tight text-[#0a0f16] lg:text-[1.25rem]">{item.heading}</span>
-                        <span className="mt-1.5 block text-[0.98rem] leading-relaxed text-[#26333f]">{item.subheading}</span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
 
               <div data-cta className="mt-10 flex justify-center lg:justify-start">
                 {trustTaksheelaIntro.ctaHref.startsWith("http") ? (
