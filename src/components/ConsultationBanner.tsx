@@ -14,11 +14,23 @@ type ConsultationBannerProps = {
   redirectPath?: string;
   /** Optional extra line under the buttons, e.g. a social DM keyword. */
   note?: string;
+  /** "home" is the homepage's own presentation; every other page keeps the default. */
+  variant?: "default" | "home";
+  /** Colour scheme of the homepage presentation. */
+  tone?: "light" | "dark";
 };
 
 export default function ConsultationBanner({
   id, heading, accent, description, primaryLabel, secondaryLabel, secondaryHref, redirectPath, note,
+  variant = "default", tone = "light",
 }: ConsultationBannerProps) {
+  if (variant === "home") {
+    return (
+      <HomeTicketBanner
+        {...{ id, heading, accent, description, primaryLabel, secondaryLabel, secondaryHref, redirectPath, note, tone }}
+      />
+    );
+  }
   return (
     <section
       id={id}
@@ -58,6 +70,70 @@ export default function ConsultationBanner({
         </div>
         <div className="relative mt-3 hidden overflow-hidden rounded-tl-[5rem] border-l-8 border-[#a8dacf] md:block lg:rounded-tl-[7rem]">
           <Image src="/images/study-abroad-conversation.webp" alt="" fill sizes="(min-width: 1280px) 535px, (min-width: 768px) 42vw, 1px" className="object-cover object-center" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Homepage presentation: the invitation is a boarding ticket that prints out
+ * of a slot as it scrolls into view. Styles live in the homepage stylesheet
+ * (`.home-xp .fx-ticket*`), so this markup only renders on the homepage.
+ */
+function HomeTicketBanner({
+  id, heading, accent, description, primaryLabel, secondaryLabel, secondaryHref, redirectPath, note, tone,
+}: Omit<ConsultationBannerProps, "variant">) {
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={`fx-section fx-invite scroll-mt-36${tone === "dark" ? " fx-invite--dark fx-on-dark" : ""}`}
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-10 md:px-8">
+        <div className="fx-invite-print" data-reveal="print">
+          <span className="fx-invite-slot" aria-hidden />
+          <div className="fx-ticket" data-tilt="4">
+            <div className="fx-ticket-main">
+              <h2 id={`${id}-heading`} className="fx-ticket-title">
+                {heading} <span className="fx-ticket-accent">{accent}</span>
+              </h2>
+              <p className="fx-ticket-copy">{description}</p>
+              <div className="fx-ticket-actions">
+                <ModalTrigger
+                  variant="custom"
+                  aria-label={primaryLabel}
+                  redirectPath={redirectPath}
+                  data-magnetic
+                  className={`fx-btn ${tone === "dark" ? "fx-btn--white" : "fx-btn--teal"}`}
+                >
+                  <FiMessageCircle aria-hidden /> {primaryLabel}
+                </ModalTrigger>
+                <Link href={secondaryHref} className="fx-link fx-ticket-call">
+                  {secondaryLabel} <FiArrowRight aria-hidden className="fx-arrow shrink-0" />
+                </Link>
+              </div>
+              {note && (
+                <p className="fx-ticket-note">
+                  <FiSend aria-hidden className="shrink-0" />
+                  {note}
+                </p>
+              )}
+            </div>
+            <div className="fx-ticket-stub">
+              <div className="fx-ticket-photo">
+                <Image
+                  src="/images/study-abroad-conversation.webp"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 40vw, 90vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <span className="fx-ticket-code" aria-hidden />
+            </div>
+            <span className="fx-ticket-glare" aria-hidden />
+          </div>
         </div>
       </div>
     </section>

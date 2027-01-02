@@ -12,31 +12,17 @@ const STATS = [
 const ITEM_DURATION_MS = 2000;
 const STAGGER_MS = 50;
 
-const VALUE_CLASS =
-  "min-h-[1.15em] text-3xl font-extrabold tracking-tight tabular-nums antialiased sm:text-4xl md:text-[2.75rem] md:leading-none";
-
-function cellBorderClass(index: number) {
-  if (index === 0) return "border-r border-b border-white/15 lg:border-b-0";
-  if (index === 1) return "border-b border-white/15 lg:border-b-0 lg:border-r";
-  if (index === 2) return "border-r border-white/15";
-  return "";
-}
+const VALUE_CLASS = "fx-stat-value";
 
 export default function HomeCounter() {
   return (
     <section
-      className="hx-counter w-full text-white"
+      className="fx-stats"
       aria-label="Taksheela Institute at a glance"
-      style={{
-        background:
-          "linear-gradient(90deg, rgba(0,169,157,1) 0%, rgba(0,169,157,1) 55%, rgba(0,160,150,1) 100%)",
-      }}
     >
-      <ContainerWrapper className="px-0">
-        <dl className="grid grid-cols-2 lg:grid-cols-4">
-          <div
-            className={`flex flex-col items-center justify-center px-4 py-[25px] text-center sm:px-6 sm:py-[29px] lg:items-start lg:px-0 lg:py-[19px] ${cellBorderClass(0)}`}
-          >
+      <ContainerWrapper>
+        <dl className="fx-stats-grid">
+          <div className="fx-stat" style={{ ["--i" as string]: 0 }}>
             <dt className="sr-only">Google rating</dt>
             <dd>
               <a
@@ -44,24 +30,21 @@ export default function HomeCounter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="4.7 out of 5 on Google. View Taksheela Institute of Education reviews on Google (opens in a new tab)"
-                className="group flex flex-col items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                className="fx-stat-link"
               >
-                <span className="flex items-center justify-center gap-2 sm:gap-3">
+                <span className="fx-stat-rating">
                   <span className={VALUE_CLASS}>4.7</span>
                   <span
                     aria-hidden="true"
-                    className="relative inline-block whitespace-nowrap text-xl leading-none tracking-[0.08em] transition-transform group-hover:scale-105 sm:text-2xl"
+                    className="fx-stars"
                   >
-                    <span className="text-white/40">★★★★★</span>
-                    <span
-                      data-stars-fill
-                      className="absolute inset-y-0 left-0 w-[94%] overflow-hidden whitespace-nowrap text-[#ffd76a]"
-                    >
+                    <span className="fx-stars-base">★★★★★</span>
+                    <span data-stars-fill className="fx-stars-fill">
                       ★★★★★
                     </span>
                   </span>
                 </span>
-                <span className="mt-1 text-[10px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/95 underline decoration-white/60 underline-offset-4 sm:text-xs sm:tracking-[0.14em]">
+                <span className="fx-stat-label fx-stat-label--link">
                   Google reviews
                 </span>
               </a>
@@ -70,9 +53,8 @@ export default function HomeCounter() {
           {STATS.map((stat, i) => (
             <div
               key={stat.label}
-              className={`flex flex-col items-center justify-center px-4 py-[25px] text-center sm:px-6 sm:py-[29px] lg:py-[19px] ${cellBorderClass(
-                i + 1,
-              )}`}
+              className="fx-stat"
+              style={{ ["--i" as string]: i + 1 }}
             >
               <dt className="sr-only">{stat.label}</dt>
               <dd className={VALUE_CLASS} aria-live="off">
@@ -86,7 +68,7 @@ export default function HomeCounter() {
                   className="text-inherit"
                 />
               </dd>
-              <p className="mt-2 max-w-[12rem] text-[10px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/95 sm:max-w-none sm:text-xs sm:tracking-[0.14em]">
+              <p className="fx-stat-label">
                 {stat.label}
               </p>
             </div>

@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 /**
  * Counts the number inside a short label ("10+", "+1.5 Bands", "3,000+") up
  * from zero. Runs when it first scrolls into view, and again whenever `value`
  * changes. The final text is rendered on the server, so nothing is lost
- * without JavaScript or with reduced motion.
+ * without JavaScript or with reduced motion. Frames write the text directly
+ * (no React state per frame).
  */
 const PATTERN = /^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/;
 
@@ -30,13 +31,16 @@ export default function CountUpText({
   onDone?: () => void;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [text, setText] = useState(value);
+  const textRef = useRef<HTMLSpanElement>(null);
   const seen = useRef(false);
   const doneRef = useRef(onDone);
   doneRef.current = onDone;
 
   useEffect(() => {
     const el = ref.current;
+    const setText = (text: string) => {
+      if (textRef.current) textRef.current.textContent = text;
+    };
     const match = PATTERN.exec(value);
     if (!el || !match) {
       setText(value);
@@ -95,7 +99,9 @@ export default function CountUpText({
 
   return (
     <span ref={ref} className={className}>
-      <span aria-hidden>{text}</span>
+      <span aria-hidden ref={textRef}>
+        {value}
+      </span>
       <span className="sr-only">{value}</span>
     </span>
   );

@@ -9,13 +9,18 @@ import type { TestimonialWebRaw } from "@/utils/testimonialWeb";
 import { normalizeWebTestimonial } from "@/utils/testimonialWeb";
 import type { TestimonialViewModel } from "@/utils/testimonialWeb";
 import HomeSectionHeader from "./HomeSectionHeader";
+import TestimonialDeck from "./TestimonialDeck";
 
 const SECTION_EYEBROW = "TRIUMPH TALES";
 const SECTION_TITLE = "What Our Students Say About Taksheela";
 const SECTION_SUB =
   "As trusted abroad education consultants in India, Taksheela has placed 3,000+ students globally across 30+ countries. Here is what some of them have to say.";
 
-const Testimonial = () => {
+/**
+ * `variant="home"` is the homepage's own presentation (a deck of boarding
+ * passes); every other page keeps the default slider unchanged.
+ */
+const Testimonial = ({ variant = "default" }: { variant?: "default" | "home" }) => {
   const [testimonials, setTestimonials] = useState<TestimonialViewModel[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState(false);
@@ -54,6 +59,48 @@ const Testimonial = () => {
   useEffect(() => {
     fetchTestimonials();
   }, []);
+
+  if (variant === "home") {
+    return (
+      <section className="fx-section fx-voices" aria-labelledby="home-voices-title">
+        <ContainerWrapper>
+          <div className="fx-voices-grid">
+            <header className="fx-voices-head">
+              <p className="fx-eyebrow" data-reveal="rise">
+                {SECTION_EYEBROW}
+              </p>
+              <h2 id="home-voices-title" className="fx-title mt-4" data-reveal="head">
+                <span className="block">{SECTION_TITLE}</span>
+              </h2>
+              <p className="fx-lede mt-5" data-reveal="rise" style={{ ["--d" as string]: 120 }}>
+                {SECTION_SUB}
+              </p>
+            </header>
+            <div className="fx-voices-stage" data-reveal="rise" style={{ ["--d" as string]: 200 }}>
+              {loading ? (
+                <div className="fx-voices-state" role="status">
+                  <CircularProgress sx={{ color: "#00999e" }} />
+                </div>
+              ) : error ? (
+                <div className="fx-voices-state" role="status">
+                  <p>Testimonials could not be loaded. Please try again.</p>
+                  <button type="button" onClick={fetchTestimonials} className="fx-btn fx-btn--teal mt-4">
+                    Retry
+                  </button>
+                </div>
+              ) : testimonials.length > 0 ? (
+                <TestimonialDeck testimonials={testimonials} />
+              ) : (
+                <div className="fx-voices-state">
+                  <p>No testimonials are available at the moment.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </ContainerWrapper>
+      </section>
+    );
+  }
 
   return (
     <section className="w-full bg-slate-50 py-8 md:py-10">

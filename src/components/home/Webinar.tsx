@@ -8,6 +8,7 @@ import WebinarSlider from "../slider/WebinarSlider";
 import { formatDate } from "@/utils/methods";
 import { toStableMediaUrl } from "@/utils/mediaUrl";
 import EventActions from "./EventActions";
+import EventsWall from "./EventsWall";
 
 interface EventData {
   title: string;
@@ -50,8 +51,43 @@ const fetchEvents = async (): Promise<EventData[]> => {
   }
 };
 
-export default async function WebinarEvent({ showHeading = true, showBrochure = false }: { showHeading?: boolean; showBrochure?: boolean }) {
+export default async function WebinarEvent({
+  showHeading = true,
+  showBrochure = false,
+  variant = "default",
+}: {
+  showHeading?: boolean;
+  showBrochure?: boolean;
+  /** "home" is the homepage's own presentation; other pages keep the default. */
+  variant?: "default" | "home";
+}) {
   const eventData = await fetchEvents();
+
+  if (variant === "home") {
+    return (
+      <section className="fx-section fx-events" aria-labelledby="home-events-title">
+        <ContainerWrapper>
+          {showHeading && (
+            <header className="fx-events-head">
+              <h2 id="home-events-title" className="fx-title" data-reveal="head">
+                <span className="block">Webinar &amp; Events</span>
+              </h2>
+            </header>
+          )}
+          {eventData.length > 0 ? (
+            <EventsWall events={eventData} />
+          ) : (
+            <div className="fx-events-empty">
+              <p>No Events are available at the moment..!</p>
+            </div>
+          )}
+          <div data-reveal="rise">
+            <EventActions showBrochure={showBrochure} />
+          </div>
+        </ContainerWrapper>
+      </section>
+    );
+  }
 
   return (
     <section className="bg-[#effdff] py-8 md:py-10 w-full overflow-hidden">

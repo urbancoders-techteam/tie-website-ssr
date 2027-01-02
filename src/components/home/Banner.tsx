@@ -1,13 +1,19 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
-import Slider from "react-slick";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import Image from "next/image";
 import BannerPill from "@/components/BannerPill";
 import ContainerWrapper from "../ContainerWrapper";
 import ModalTrigger from "@/components/ModalTrigger";
 import { baseUrl } from "@/utils/config";
 import fallbackBannerImage from "@/assets/doctor.png";
+import { globalReachDestinations } from "@/constants/home";
+import { useInView, usePageVisible, useReducedMotion } from "./motion/hooks";
 
 interface BannerItem {
   id: string;
@@ -27,15 +33,6 @@ type ApiBannerRow = {
   bannerImg?: string;
 };
 
-const SLIDE_HEIGHT =
-  "min-h-[620px] sm:min-h-[660px] md:min-h-[var(--home-banner-height,calc(100dvh-280px))]";
-const SLICK_FULL_HEIGHT =
-  "[&_.slick-slider]:relative [&_.slick-slider]:overflow-visible";
-/** Pull dots inside the banner (slick-theme defaults to bottom:-25px, which clips below fixed-height heroes). */
-const SLICK_DOTS =
-  "[&_ul.slick-dots]:!relative [&_ul.slick-dots]:!inset-auto [&_ul.slick-dots]:!mt-0 [&_ul.slick-dots]:!mb-0 [&_ul.slick-dots]:!w-auto [&_ul.slick-dots]:!translate-none [&_li.slick-active>div]:!bg-[#00B2B8] [&_li.slick-active>div]:!opacity-100";
-const TITLE_CLASS =
-  "text-[#102b43] text-[clamp(1.75rem,4vw,2.5rem)] md:text-[clamp(2rem,4.8vh,3rem)] font-extrabold leading-[1.15] tracking-tight";
 const DEFAULT_CATEGORY = "TEST PREPARATION";
 const FALLBACK_BODY =
   "Expert coaching for IELTS, TOEFL, PTE, GRE, GMAT, SAT & DUOLINGO. Personalised study plans with certified trainers online and at centres across India.";
@@ -49,6 +46,14 @@ const FALLBACK_BANNER: BannerItem = {
   image: fallbackBannerImage.src,
 };
 
+/** How long each slide stays (the tab's progress line runs for this long). */
+const SLIDE_MS = 6500;
+
+/** Destination tags that float around the window (decorative depth layer). */
+const WINDOW_TAGS = ["UK", "DE", "CA", "AU"]
+  .map((code) => globalReachDestinations.find((d) => d.code === code)?.name)
+  .filter(Boolean) as string[];
+
 function getCategoryHref(category?: string): string | undefined {
   const normalizedCategory = category?.trim().toLowerCase() ?? "";
 
@@ -61,28 +66,6 @@ function getCategoryHref(category?: string): string | undefined {
   if (normalizedCategory.includes("test")) return "/test";
 
   return undefined;
-}
-
-function BannerArrow({
-  onClick,
-  direction,
-}: {
-  onClick?: () => void;
-  direction: "prev" | "next";
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={direction === "prev" ? "Previous slide" : "Next slide"}
-      className="banner-mobile-arrow absolute bottom-4 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-[#00999E]/25 bg-white text-[#007c80] shadow-sm transition hover:bg-[#dcf5f2] md:hidden"
-      style={direction === "prev" ? { right: "3.25rem" } : { right: "1rem" }}
-    >
-      <span className="text-lg leading-none" aria-hidden>
-        {direction === "prev" ? "‹" : "›"}
-      </span>
-    </button>
-  );
 }
 
 function mapApiRowToBanner(row: ApiBannerRow): BannerItem | null {
@@ -104,103 +87,219 @@ function BannerHeroTitle({ title }: { title: string }) {
   if (isHtml) {
     return (
       <h2
-        className={`${TITLE_CLASS} [&_span]:text-[#00B2B8]`}
+        className="fx-hero-title"
         dangerouslySetInnerHTML={{ __html: trimmed }}
       />
     );
   }
-  return <h2 className={TITLE_CLASS}>{trimmed}</h2>;
+  return <h2 className="fx-hero-title">{trimmed}</h2>;
 }
 
-function BannerFallback() {
+function Chevron({ dir }: { dir: "prev" | "next" }) {
   return (
-    <div className={`relative w-full ${SLIDE_HEIGHT}`}>
-      <BannerSlide item={FALLBACK_BANNER} priority isStatic />
-    </div>
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden focusable="false">
+      <path
+        d={dir === "prev" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
-function BannerSlide({
-  item,
-  priority = false,
-  isStatic = false,
-}: {
-  item: BannerItem;
-  priority?: boolean;
-  /** A lone slide outside the carousel plays its entrance straight away. */
-  isStatic?: boolean;
-}) {
-  const category = (item.category || DEFAULT_CATEGORY).toUpperCase();
-  const body = item.content || FALLBACK_BODY;
+/**
+ * The hero: the current slide's story on the left and the view from a window
+ * seat on the right. Slides change with a shade-lift wipe in the window and a
+ * masked reveal of the copy; a thin line in the active tab shows the time left.
+ * Autoplay stops for hover, keyboard focus, a background tab, an off-screen
+ * hero, or reduced motion.
+ */
+function HeroSlides({ slides }: { slides: BannerItem[] }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [rawIndex, setIndex] = useState(0);
+  const [previous, setPrevious] = useState<number | null>(null);
+  const [hold, setHold] = useState(false);
+  const reduced = useReducedMotion();
+  const visible = usePageVisible();
+  const inView = useInView(rootRef);
+  const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
+
+  const count = slides.length;
+  const index = rawIndex % count;
+  const slide = slides[index];
+  const running = count > 1 && !hold && !reduced && visible && inView;
+
+  const go = (next: number) => {
+    const target = ((next % count) + count) % count;
+    if (target === index) return;
+    setPrevious(index);
+    setIndex(target);
+  };
+
+  // Without motion there is no progress line to finish, so a timer advances.
+  useEffect(() => {
+    if (!reduced || count < 2) return;
+    const id = window.setTimeout(() => go(index + 1), SLIDE_MS * 1.4);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [reduced, index, count]);
+
+  const onPointerDown = (event: ReactPointerEvent) => {
+    if (event.pointerType === "mouse") return;
+    swipe.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
+  };
+  const onPointerUp = (event: ReactPointerEvent) => {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3)
+      go(index + (dx < 0 ? 1 : -1));
+  };
+
+  const category = (slide.category || DEFAULT_CATEGORY).toUpperCase();
+  const body = slide.content || FALLBACK_BODY;
 
   return (
     <div
-      className={`hx-slide relative overflow-hidden bg-[#eaf8f6] ${SLIDE_HEIGHT}`}
-      data-static={isStatic || undefined}
+      ref={rootRef}
+      className="fx-hero-stage"
+      data-running={running || undefined}
+      onMouseEnter={() => setHold(true)}
+      onMouseLeave={() => setHold(false)}
+      onFocusCapture={() => setHold(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHold(false);
+      }}
     >
-      <div
-        data-hx="image"
-        className="absolute inset-x-0 top-0 h-[42%] overflow-hidden md:inset-y-0 md:left-[42%] md:right-0 md:h-full"
-      >
-        <Image
-          src={item.image}
-          alt=""
-          fill
-          className="object-cover object-center"
-          priority={priority}
-          loading={priority ? "eager" : "lazy"}
-          sizes="(max-width: 767px) 100vw, 60vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#eaf8f6] via-transparent to-transparent md:bg-gradient-to-r md:from-[#eaf8f6] md:via-[#eaf8f6]/20 md:to-transparent" />
-      </div>
-
-      <div className="relative flex min-h-[620px] items-end px-0 pb-12 pt-[270px] sm:min-h-[660px] sm:pt-[300px] md:min-h-[var(--home-banner-height,calc(100dvh-280px))] md:items-center md:py-8">
-        <ContainerWrapper className="w-full">
+      <ContainerWrapper className="fx-hero-grid">
+        <div className="fx-hero-copy">
           <div
-            data-hx="content"
-            className="relative w-full min-w-0 md:w-[53%] lg:w-[48%]"
+            className="fx-hero-copy-slide"
+            key={slide.id}
+            aria-live={hold ? "polite" : "off"}
           >
-            <div data-hx="pill" className="w-fit">
+            <div className="fx-hero-line fx-hero-pill">
               <BannerPill
-                href={item.href}
-                ariaLabel={item.href ? `Explore ${category}` : undefined}
+                href={slide.href}
+                ariaLabel={slide.href ? `Explore ${category}` : undefined}
               >
                 {category}
               </BannerPill>
             </div>
-
-            <div data-hx="title" className="mt-4">
-              <BannerHeroTitle title={item.title} />
+            <div className="fx-hero-line">
+              <BannerHeroTitle title={slide.title} />
             </div>
-
-            <p
-              data-hx="body"
-              className="mt-3 max-w-xl text-sm leading-relaxed text-[#385762] sm:text-base"
-            >
-              {body}
-            </p>
-            <div
-              data-hx="cta"
-              className="mt-5 flex flex-wrap items-center gap-3"
-            >
-              <a
-                href="tel:+919831241212"
-                data-magnetic
-                className="hx-shine inline-flex items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-primary-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover"
-              >
-                📞 Need Help Registering for an Event?
-              </a>
-              <ModalTrigger
-                variant="custom"
-                text="Free Consultation"
-                aria-label="Book a free consultation"
-                data-magnetic
-                className="hx-shine inline-flex items-center justify-center gap-2 rounded-full bg-primary-button px-5 py-3 text-center text-sm font-bold text-white shadow-[0_8px_20px_rgba(0,153,158,0.22)] transition hover:bg-primary-button-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-button-hover"
-              />
-            </div>
+            <p className="fx-hero-line fx-hero-body">{body}</p>
           </div>
-        </ContainerWrapper>
-      </div>
+
+          <div className="fx-hero-ctas">
+            <a href="tel:+919831241212" data-magnetic className="fx-btn fx-btn--teal">
+              📞 Need Help Registering for an Event?
+            </a>
+            <ModalTrigger
+              variant="custom"
+              text="Free Consultation"
+              aria-label="Book a free consultation"
+              data-magnetic
+              className="fx-btn fx-btn--navy"
+            />
+          </div>
+
+          {count > 1 && (
+            <div className="fx-hero-controls">
+              <div className="fx-hero-tabs" role="group" aria-label="Choose a slide">
+                {slides.map((item, i) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="fx-hero-tab"
+                    aria-current={i === index ? "true" : undefined}
+                    aria-label={`Slide ${i + 1} of ${count}: ${(item.category || DEFAULT_CATEGORY).toLowerCase()}`}
+                    onClick={() => go(i)}
+                  >
+                    <span className="fx-hero-tab-num" aria-hidden>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="fx-hero-tab-track" aria-hidden>
+                      {i === index && (
+                        <i
+                          key={`${item.id}-${rawIndex}`}
+                          onAnimationEnd={() => {
+                            // Reduced motion has its own, slower timer.
+                            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+                              go(index + 1);
+                          }}
+                        />
+                      )}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <div className="fx-hero-arrows">
+                <button type="button" className="fx-round" aria-label="Previous slide" onClick={() => go(index - 1)}>
+                  <Chevron dir="prev" />
+                </button>
+                <button type="button" className="fx-round" aria-label="Next slide" onClick={() => go(index + 1)}>
+                  <Chevron dir="next" />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div
+          className="fx-hero-visual"
+          onPointerDown={onPointerDown}
+          onPointerUp={onPointerUp}
+          onPointerCancel={() => (swipe.current = null)}
+        >
+          <div className="fx-window">
+            <div className="fx-window-glass">
+              {slides.map((item, i) => (
+                <div
+                  key={item.id}
+                  className="fx-window-img"
+                  data-state={i === index ? "active" : i === previous ? "leaving" : "idle"}
+                >
+                  <Image
+                    src={item.image}
+                    alt=""
+                    fill
+                    priority={i === 0}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    sizes="(max-width: 767px) 70vw, 36vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+              ))}
+              <span className="fx-window-cloud fx-window-cloud--a" aria-hidden />
+              <span className="fx-window-cloud fx-window-cloud--b" aria-hidden />
+              <span className="fx-window-glare" aria-hidden />
+              <span className="fx-window-shade" aria-hidden />
+            </div>
+            <i className="fx-route-origin" data-route-origin aria-hidden />
+          </div>
+          <ul className="fx-window-tags" aria-hidden>
+            {WINDOW_TAGS.map((name, i) => (
+              <li key={name} style={{ ["--i" as string]: i }}>
+                <svg viewBox="0 0 24 24" width="12" height="12" focusable="false">
+                  <path
+                    d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"
+                    fill="currentColor"
+                    transform="rotate(90 12 12)"
+                  />
+                </svg>
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </ContainerWrapper>
     </div>
   );
 }
@@ -241,62 +340,6 @@ export default function Banner() {
     };
   }, []);
 
-  const sliderSettings = useMemo(
-    () => ({
-      dots: true,
-      infinite: true,
-      speed: 700,
-      slidesToShow: 1,
-      adaptiveHeight: true,
-      slidesToScroll: 1,
-      autoplay: true,
-      autoplaySpeed: 2500,
-      fade: true,
-      arrows: true,
-      prevArrow: <BannerArrow direction="prev" />,
-      nextArrow: <BannerArrow direction="next" />,
-      appendDots: (dots: ReactNode) => (
-        <div>
-          {/* Mobile dots */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-1 z-30 flex justify-center px-4 md:hidden">
-            <ul className="pointer-events-auto flex items-center justify-center gap-2">
-              {dots}
-            </ul>
-          </div>
-          {/* Laptop/Desktop dots */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-[18px] z-30 hidden justify-center px-4 md:flex">
-            <ul className="pointer-events-auto flex items-center justify-center gap-2">
-              {dots}
-            </ul>
-          </div>
-        </div>
-      ),
-      customPaging: () => (
-        <div className="h-[3px] w-8 rounded-full bg-[#007c80]/30 transition-all" />
-      ),
-    }),
-    [],
-  );
-
-  if (loading) {
-    return <BannerFallback />;
-  }
-
-  if (banners.length === 0) {
-    return <BannerFallback />;
-  }
-
-  return (
-    <>
-      <div
-        className={`relative w-full ${SLIDE_HEIGHT} ${SLICK_FULL_HEIGHT} ${SLICK_DOTS}`}
-      >
-        <Slider {...sliderSettings}>
-          {banners.map((item, idx) => (
-            <BannerSlide key={item.id} item={item} priority={idx === 0} />
-          ))}
-        </Slider>
-      </div>
-    </>
-  );
+  const slides = !loading && banners.length > 0 ? banners : [FALLBACK_BANNER];
+  return <HeroSlides slides={slides} />;
 }

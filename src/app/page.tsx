@@ -6,10 +6,7 @@ import MedicalEducation from "@/components/home/MedicalEducation";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import HomeMotion from "@/components/home/motion/HomeMotion";
-import CinemaStage from "@/components/home/motion/CinemaStage";
-import JourneyRail, {
-  type JourneyStop,
-} from "@/components/home/motion/JourneyRail";
+import FlightPath from "@/components/home/motion/FlightPath";
 import "@/styles/home-motion.css";
 
 const Testimonial = dynamic(() => import("@/components/home/Testimonials"));
@@ -78,26 +75,11 @@ export const metadata: Metadata = {
   },
 };
 
-/** Checkpoints on the homepage journey rail, in page order. */
-const JOURNEY: readonly JourneyStop[] = [
-  { id: "home-testimonials", label: "Student stories" },
-  { id: "home-services", label: "Our services" },
-  { id: "home-study-abroad", label: "Destinations" },
-  { id: "home-mbbs", label: "MBBS abroad" },
-  { id: "home-study-india", label: "Study in India" },
-  { id: "home-test-prep", label: "Test prep" },
-  { id: "home-why-taksheela", label: "Why Taksheela" },
-  { id: "home-events", label: "Events" },
-  { id: "blog-section", label: "Blogs" },
-  { id: "home-faq", label: "FAQs" },
-];
-
 export default function Page() {
   return (
     <div className="home-xp">
       <HomeMotion />
-      <CinemaStage />
-      <JourneyRail stops={JOURNEY} />
+      <FlightPath />
       {/* Semantically important headings for SEO */}
       <h1 className="sr-only">
         Unlock Your Global Future with Taksheela Institute
@@ -108,73 +90,61 @@ export default function Page() {
       <h3 className="sr-only">Personalized Study Plans for Success</h3>
       <h4 className="sr-only">Contact Us for a Free Consultation</h4>
 
-      {/* The film: a sticky stage the scenes play on (normal flow without JS) */}
-      <div className="hx-track">
-        <div className="hx-stage">
-          <div data-scene="first">
-            <HomeHero />
-            <div className="h-1 bg-white" aria-hidden="true" />
-          </div>
-          <div
-            id="home-testimonials"
-            className="hx-quotes"
-            data-scene="window"
-            data-scroll
-            data-reveal="deal"
-          >
-            <Testimonial />
-          </div>
-          <div id="home-services" data-scene="deck">
-            <OurServices />
-          </div>
-          <div id="home-study-abroad" data-scene="iris">
-            <GlobalReach />
-          </div>
-          <div data-scene="fly" data-reveal="cta">
-            <HomeConsultationBanner id="study-abroad-consultation" />
-          </div>
-          <div id="home-mbbs" data-scene="doors">
-            <MedicalEducation />
-          </div>
-          <div id="home-study-india" data-scene="slide" data-reveal="deal-x">
-            <StudyInIndiaHome />
-          </div>
-          <div id="home-test-prep" data-scene="wipe">
-            <TestPrepSectionHome />
-          </div>
-          <div id="home-why-taksheela" data-scene="fly">
-            <TrustTaksheela />
-          </div>
-          <div data-scene="window" data-reveal="cta">
-            <HomeConsultationBanner id="home-consultation" />
-          </div>
-          {/* <TaksheelaInsights /> */}
-          <div id="home-events" data-scene="slide-left">
-            <div data-reveal="block">
-              <WebinarEvent showBrochure />
-            </div>
-          </div>
-          <div data-scene="deck">
-            <div data-reveal="block">
-              <Blogs />
-            </div>
-          </div>
-          <div id="home-faq" data-scene="iris">
-            <div data-reveal="block">
-              <FAQHome />
-            </div>
-          </div>
-          <div aria-hidden className="hx-porthole" />
-        </div>
+      {/* Each [data-leg] is one leg of the flight route that ties the page together. */}
+      <HomeHero />
+      <div id="home-testimonials" data-leg data-leg-label="Student stories">
+        <Testimonial variant="home" />
+      </div>
+      <div id="home-services" data-leg data-leg-label="Our services">
+        <OurServices />
+      </div>
+      <div id="home-study-abroad" data-leg data-leg-label="Destinations">
+        <GlobalReach />
+      </div>
+      <div data-leg>
+        <HomeConsultationBanner id="study-abroad-consultation" tone="light" />
+      </div>
+      <div id="home-mbbs" data-leg data-leg-label="MBBS abroad">
+        <MedicalEducation />
+      </div>
+      <div id="home-study-india" data-leg data-leg-label="Study in India">
+        <StudyInIndiaHome />
+      </div>
+      <div id="home-test-prep" data-leg data-leg-label="Test prep">
+        <TestPrepSectionHome />
+      </div>
+      <div id="home-why-taksheela" data-leg data-leg-label="Why Taksheela">
+        <TrustTaksheela />
+      </div>
+      <div data-leg>
+        <HomeConsultationBanner id="home-consultation" tone="dark" />
+      </div>
+      {/* <TaksheelaInsights /> */}
+      <div id="home-events" data-leg data-leg-label="Events">
+        <WebinarEvent showBrochure variant="home" />
+      </div>
+      <div id="blog-section" data-leg data-leg-label="Blogs">
+        <Blogs />
+      </div>
+      <div id="home-faq" data-leg data-leg-label="FAQs">
+        <FAQHome />
       </div>
     </div>
   );
 }
 
-function HomeConsultationBanner({ id }: { id: string }) {
+function HomeConsultationBanner({
+  id,
+  tone,
+}: {
+  id: string;
+  tone: "light" | "dark";
+}) {
   return (
     <ConsultationBanner
       id={id}
+      variant="home"
+      tone={tone}
       heading="Ready to Write"
       accent="Your Global Story?"
       description="Book your FREE counselling session today with one of India's most trusted overseas education consultants in India. 3,000+ students did, and never looked back."

@@ -26,44 +26,15 @@ function PlaneIcon() {
   );
 }
 
+/**
+ * Departure. A sky of flight routes (click it to launch a flight), the slide
+ * story beside a window seat, and the numbers strip. The flight route that
+ * runs through the whole homepage takes off from the window.
+ */
 export default function HomeHero() {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const counterRef = useRef<HTMLDivElement>(null);
   const hintRef = useRef<HTMLParagraphElement>(null);
   const [sky, setSky] = useState<{ touch: boolean } | null>(null);
   const [flights, setFlights] = useState(0);
-
-  useEffect(() => {
-    const hero = heroRef.current;
-    const counter = counterRef.current;
-    if (!hero || !counter) return;
-
-    const updateHeight = () => {
-      const top = hero.getBoundingClientRect().top + window.scrollY;
-      const available = window.innerHeight - top - counter.offsetHeight - 10;
-      hero.style.setProperty(
-        "--home-banner-height",
-        `${Math.max(0, available)}px`,
-      );
-      hero.style.setProperty(
-        "--hx-counter-h",
-        `${counter.offsetHeight + 10}px`,
-      );
-    };
-
-    const observer = new ResizeObserver(updateHeight);
-    observer.observe(counter);
-    // Header height can change independently of the viewport, for example when fonts load.
-    const header = document.querySelector("header");
-    if (header) observer.observe(header);
-    window.addEventListener("resize", updateHeight);
-    updateHeight();
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", updateHeight);
-    };
-  }, []);
 
   // The sky (and its hint) only appear when motion is welcome.
   useEffect(() => {
@@ -86,39 +57,42 @@ export default function HomeHero() {
       : `${sky?.touch ? "Tap" : "Click"} the sky to launch a flight`;
 
   return (
-    <div
-      ref={heroRef}
-      className="hx-hero pb-[10px]"
+    <section
+      className="fx-hero"
+      aria-label="Welcome"
+      data-leg
+      data-leg-side="R"
       data-pointer-scope
       data-scroll
     >
-      <div
-        aria-hidden
-        className="hx-sky-host"
-        style={{ bottom: "var(--hx-counter-h, 0px)" }}
-      >
+      {/* HeroSky listens on this section (its canvas host's parent) for launches. */}
+      <div className="fx-hero-sky" aria-hidden>
         {sky && <HeroSky destinations={DESTINATIONS} onLaunch={setFlights} />}
       </div>
       <Banner />
-      {sky && (
-        <p
-          ref={hintRef}
-          aria-hidden
-          className="hx-sky-hint"
-          data-unlocked={unlocked || undefined}
-          key={unlocked ? "unlocked" : "hint"}
-        >
-          <PlaneIcon />
-          {hint}
-        </p>
-      )}
-      <p aria-hidden className="hx-scroll-cue">
-        <i />
-        Scroll to take off
-      </p>
-      <div ref={counterRef}>
-        <HomeCounter />
+      <div className="fx-hero-foot">
+        <div className="fx-hero-meta">
+          {sky && (
+            <p
+              ref={hintRef}
+              aria-hidden
+              className="fx-sky-hint"
+              data-unlocked={unlocked || undefined}
+              key={unlocked ? "unlocked" : "hint"}
+            >
+              <PlaneIcon />
+              {hint}
+            </p>
+          )}
+          <p aria-hidden className="fx-scroll-cue">
+            <i />
+            Scroll to take off
+          </p>
+        </div>
+        <div data-leg-foot>
+          <HomeCounter />
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

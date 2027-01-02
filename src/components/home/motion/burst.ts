@@ -3,7 +3,7 @@
  * positioned dots at a viewport point, animates them with CSS (see
  * `.hx-burst` in home-motion.css) and removes them afterwards.
  */
-const COLOURS = ["#00999e", "#8ce3d9", "#00a88f", "#ffd166"];
+const COLOURS = ["#00999e", "#8ce3d9", "#007c80", "#0b1f33"];
 
 export function burst(
   x: number,

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import {
   FaChalkboardTeacher,
@@ -9,7 +9,6 @@ import {
   FaRegFileAlt,
 } from "react-icons/fa";
 import ContainerWrapper from "../ContainerWrapper";
-import HomeSectionHeader from "./HomeSectionHeader";
 import ModalTrigger from "../ModalTrigger";
 import { testPrepSectionHome } from "@/constants/home";
 import CountUpText from "./motion/CountUpText";
@@ -30,55 +29,33 @@ type TestPrepFeature = {
   icon: string;
 };
 
-const NAVY = "#1a2b48";
-const TEAL = "#00a699";
-
-const FEATURE_ICONS: Record<
-  string,
-  {
-    Icon: React.ComponentType<{
-      className?: string;
-      style?: React.CSSProperties;
-    }>;
-    wrap: string;
-    color: string;
-  }
-> = {
-  plans: {
-    Icon: FaClipboardList,
-    wrap: "bg-amber-100",
-    color: "#d97706",
-  },
-  trainers: {
-    Icon: FaChalkboardTeacher,
-    wrap: "bg-emerald-100",
-    color: "#059669",
-  },
-  mocks: {
-    Icon: FaRegFileAlt,
-    wrap: "bg-sky-100",
-    color: "#0284c7",
-  },
-  modes: {
-    Icon: FaLaptopHouse,
-    wrap: "bg-violet-100",
-    color: "#7c3aed",
-  },
+const FEATURE_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  plans: FaClipboardList,
+  trainers: FaChalkboardTeacher,
+  mocks: FaRegFileAlt,
+  modes: FaLaptopHouse,
 };
 
+/** The climb drawn on the result card each time a test is chosen. */
+const CLIMB = "M4 92 C 40 90, 52 74, 80 70 S 122 58, 146 40 S 188 18, 236 8";
+
+/**
+ * Test prep as a level select: pick your exam and the result card replays a
+ * climb to the average improvement, with a small reward burst at the top.
+ * The test list is a real tab list (arrow keys move between tests).
+ */
 export default function TestPrepSectionHome() {
   const data = testPrepSectionHome;
-  const [activeId, setActiveId] = useState(data.tests[0]?.id ?? "ielts");
-
-  const activeTest = useMemo(
-    () =>
-      data.tests.find((t: TestPrepTest) => t.id === activeId) ?? data.tests[0],
-    [activeId, data.tests],
-  );
-
-  // Choosing an exam "levels up" the result card with a small reward burst.
+  const tests = data.tests as TestPrepTest[];
+  const [activeId, setActiveId] = useState(tests[0]?.id ?? "ielts");
+  const activeIndex = Math.max(0, tests.findIndex((t) => t.id === activeId));
+  const activeTest = tests[activeIndex];
+  const uid = useId();
   const statRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const firstRender = useRef(true);
+
+  // Choosing an exam "levels up" the result card.
   useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
@@ -91,167 +68,138 @@ export default function TestPrepSectionHome() {
     card.setAttribute("data-levelup", "");
   }, [activeId]);
 
-  return (
-    <section
-      className="w-full py-8 md:py-10"
-      style={{ backgroundColor: "#f8f9fa" }}
-      data-scroll
-    >
-      <ContainerWrapper>
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
-          {/* Left — ~60% */}
-          <div className="min-w-0 lg:col-span-7">
-            <HomeSectionHeader
-              headerClassName="text-center lg:text-left"
-              eyebrow={data.eyebrow}
-              title={data.title}
-              subtitle={data.description}
-              eyebrowClassName="text-center text-[0.65rem] font-semibold uppercase tracking-[0.22em] sm:text-xs sm:tracking-[0.28em] lg:text-left"
-              titleClassName="mt-3 text-balance text-center text-2xl font-bold leading-tight text-[#1a2b48] sm:text-3xl md:text-[1.85rem] lg:text-left lg:text-[2rem] xl:text-[2.1rem]"
-              subtitleClassName="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-slate-600 sm:text-[0.9375rem] lg:mx-0 lg:max-w-none lg:text-left lg:text-base"
-              markerClassName="opacity-70"
-              eyebrowStyle={{ color: TEAL }}
-            />
+  const onTabKey = (event: React.KeyboardEvent, index: number) => {
+    const last = tests.length - 1;
+    let next = -1;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = index === last ? 0 : index + 1;
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = index === 0 ? last : index - 1;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = last;
+    if (next < 0) return;
+    event.preventDefault();
+    setActiveId(tests[next].id);
+    tabRefs.current[next]?.focus();
+  };
 
-            {/* Test cards */}
+  return (
+    <section className="fx-section fx-prep" aria-labelledby="home-prep-title" data-scroll>
+      <ContainerWrapper>
+        <div className="fx-prep-grid">
+          <div className="fx-prep-main">
+            <p className="fx-eyebrow" data-reveal="rise">
+              {data.eyebrow}
+            </p>
+            <h2 id="home-prep-title" className="fx-title mt-4" data-reveal="head">
+              <span className="block">{data.title}</span>
+            </h2>
+            <p className="fx-lede mt-5" data-reveal="rise" style={{ ["--d" as string]: 120 }}>
+              {data.description}
+            </p>
+
             <div
-              className="mt-8 flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:thin] sm:gap-3 lg:mt-9 [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-slate-300/90"
+              className="fx-prep-levels"
               role="tablist"
               aria-label="Select test type"
+              data-reveal="stagger"
             >
-              {data.tests.map((t: TestPrepTest) => {
+              {tests.map((t, i) => {
                 const selected = t.id === activeId;
                 return (
                   <button
                     key={t.id}
+                    ref={(el) => {
+                      tabRefs.current[i] = el;
+                    }}
+                    id={`${uid}-tab-${t.id}`}
                     type="button"
                     role="tab"
                     aria-selected={selected}
+                    aria-controls={`${uid}-panel`}
+                    tabIndex={selected ? 0 : -1}
+                    className="fx-prep-level"
+                    style={{ ["--i" as string]: i }}
                     onClick={() => setActiveId(t.id)}
-                    className={`hx-tab min-w-[5.5rem] shrink-0 snap-start rounded-xl border px-3 py-2.5 text-left transition sm:min-w-[6rem] sm:px-3.5 sm:py-3 ${
-                      selected
-                        ? "shadow-sm"
-                        : "border-slate-200/90 bg-white hover:border-slate-300"
-                    }`}
-                    style={
-                      selected
-                        ? {
-                            borderColor: TEAL,
-                            backgroundColor: "#fff",
-                          }
-                        : undefined
-                    }
+                    onKeyDown={(event) => onTabKey(event, i)}
                   >
-                    <span
-                      className="block text-[0.8125rem] font-bold sm:text-sm"
-                      style={{ color: NAVY }}
-                    >
-                      {t.name}
-                    </span>
-                    <span
-                      className={`mt-0.5 block text-[0.6875rem] font-medium sm:text-xs ${
-                        selected ? "" : "text-slate-500"
-                      }`}
-                      style={selected ? { color: TEAL } : undefined}
-                    >
-                      {t.target}
+                    <span className="fx-prep-level-name">{t.name}</span>
+                    <span className="fx-prep-level-target">{t.target}</span>
+                    <span className="fx-prep-level-bar" aria-hidden>
+                      <i />
                     </span>
                   </button>
                 );
               })}
             </div>
-
-            {/* Features 2×2 */}
-            <ul
-              data-reveal="icons"
-              className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-4 lg:mt-9"
-            >
-              {data.features.map((f: TestPrepFeature) => {
-                const cfg = FEATURE_ICONS[f.icon] ?? FEATURE_ICONS.plans;
-                const { Icon } = cfg;
-                return (
-                  <li key={f.id} className="flex gap-3">
-                    <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${cfg.wrap}`}
-                      aria-hidden
-                    >
-                      <Icon className="h-5 w-5" style={{ color: cfg.color }} />
-                    </span>
-                    <div className="min-w-0">
-                      <p
-                        className="text-sm font-bold leading-snug sm:text-[0.9375rem]"
-                        style={{ color: NAVY }}
-                      >
-                        {f.title}
-                      </p>
-                      <p className="mt-1 text-[0.8125rem] leading-relaxed text-slate-600 sm:text-sm">
-                        {f.description}
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-
-            <div className="mt-8 lg:mt-9">
-              <ModalTrigger
-                variant="custom"
-                data-magnetic
-                className="hx-shine inline-flex w-full items-center justify-center rounded-xl px-4 py-2.5 text-sm font-bold text-white shadow-md transition hover:brightness-105 sm:w-auto sm:px-5 sm:text-base"
-
-                style={{ backgroundColor: TEAL }}
-              >
-                Book a Free Counsellor{" "}
-                <span
-                  className="ml-1 inline-block"
-                  style={{ fontSize: "1.5rem" }}
-                  aria-hidden
-                >
-                  ›
-                </span>
-              </ModalTrigger>
-            </div>
           </div>
 
-          {/* Right — image + stat card */}
-          <div className="relative mx-auto w-full max-w-lg lg:col-span-5 lg:mx-0 lg:max-w-none">
-            <div
-              data-reveal="frame"
-              className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-slate-200 shadow-lg ring-1 ring-slate-200/80 sm:aspect-[5/6] lg:aspect-[4/5]"
-            >
-              <Image
-                src={data.heroImage}
-                alt="Students preparing for English and aptitude tests with laptops in a modern classroom"
-                fill
-                className="hx-parallax object-cover object-center"
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                priority={false}
-              />
-
-              <div
-                ref={statRef}
-                aria-live="polite"
-                onAnimationStart={(event) => {
-                  if (event.animationName === "hx-levelup")
-                    burstFrom(statRef.current, { count: 12, spread: 80 });
-                }}
-                className="hx-stat absolute bottom-4 left-4 z-10 max-w-[min(100%,240px)] rounded-xl border border-slate-200/80 bg-white p-4 shadow-lg sm:bottom-5 sm:left-5 sm:max-w-[260px] sm:p-4"
-              >
-                <p className="text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-slate-500 sm:text-[0.625rem]">
-                  {activeTest.statEyebrow}
-                </p>
-                <p
-                  className="mt-1.5 text-2xl font-bold leading-none tabular-nums sm:text-[1.65rem]"
-                  style={{ color: NAVY }}
-                >
-                  <CountUpText value={activeTest.statValue} durationMs={800} />
-                </p>
-                <p className="mt-2 text-[0.75rem] leading-snug text-slate-500 sm:text-[0.8125rem]">
-                  After Taksheela coaching
-                </p>
+          <div
+            className="fx-prep-result"
+            role="tabpanel"
+            id={`${uid}-panel`}
+            aria-labelledby={`${uid}-tab-${activeTest.id}`}
+          >
+            <div className="fx-prep-photo" data-reveal="wipe">
+              <div>
+                <Image
+                  src={data.heroImage}
+                  alt="Students preparing for English and aptitude tests with laptops in a modern classroom"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
               </div>
             </div>
+            <div
+              ref={statRef}
+              className="fx-prep-card"
+              aria-live="polite"
+              onAnimationStart={(event) => {
+                if (event.animationName === "fx-levelup")
+                  burstFrom(statRef.current?.querySelector(".fx-prep-peak") ?? null, {
+                    count: 12,
+                    spread: 70,
+                  });
+              }}
+            >
+              <svg className="fx-prep-climb" viewBox="0 0 240 100" aria-hidden focusable="false">
+                <path className="fx-prep-climb-base" d={CLIMB} />
+                <path key={activeId} className="fx-prep-climb-line" d={CLIMB} pathLength={1} />
+                <circle className="fx-prep-peak" cx="236" cy="8" r="5" />
+              </svg>
+              <p className="fx-prep-card-eyebrow">{activeTest.statEyebrow}</p>
+              <p className="fx-prep-card-value">
+                <CountUpText value={activeTest.statValue} durationMs={800} />
+              </p>
+              <p className="fx-prep-card-note">After Taksheela coaching</p>
+              <p className="fx-prep-card-target" aria-hidden>
+                {activeTest.name} · {activeTest.target}
+              </p>
+            </div>
           </div>
+        </div>
+
+        <ul className="fx-prep-features" data-reveal="stagger">
+          {(data.features as TestPrepFeature[]).map((f, i) => {
+            const Icon = FEATURE_ICONS[f.icon] ?? FaClipboardList;
+            return (
+              <li key={f.id} className="fx-prep-feature" style={{ ["--i" as string]: i }}>
+                <span className="fx-prep-feature-icon" aria-hidden>
+                  <Icon />
+                </span>
+                <p className="fx-prep-feature-title">{f.title}</p>
+                <p className="fx-prep-feature-text">{f.description}</p>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="fx-prep-cta" data-reveal="rise">
+          <ModalTrigger variant="custom" data-magnetic className="fx-btn fx-btn--teal">
+            Book a Free Counsellor{" "}
+            <span className="fx-arrow" style={{ fontSize: "1.5rem", lineHeight: 1 }} aria-hidden>
+              ›
+            </span>
+          </ModalTrigger>
         </div>
       </ContainerWrapper>
     </section>
